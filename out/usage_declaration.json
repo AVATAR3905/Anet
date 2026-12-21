@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-22T15:57:04Z",
+  "agent_version": "1.0.0",
+  "models_used": {
+    "none (offline deterministic mode)": 0
+  },
+  "totals": {
+    "incidents": 10,
+    "tool_calls": 224,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "blocked_write_attempts": 0,
+    "wall_clock_seconds": 6.89
+  },
+  "external_services": [
+    "none"
+  ],
+  "per_incident": [
+    {
+      "incident_id": "INC-2001",
+      "href": "INC-2001/approval_package.html",
+      "headline": "SEV1 Schema or data-contract change \u2014 null_rate_breach on bq.analytics.customer_ltv_mart",
+      "severity": "SEV1",
+      "confidence": 0.701,
+      "level": "medium",
+      "gate": "pending",
+      "tool_calls": 20,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2002",
+      "href": "INC-2002/approval_package.html",
+      "headline": "SEV2 Authentication, permissions, connectivity \u2014 table_freshness_breach on bq.analytics.shipment_otd",
+      "severity": "SEV2",
+      "confidence": 0.782,
+      "level": "high",
+      "gate": "pending",
+      "tool_calls": 20,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2003",
+      "href": "INC-2003/approval_package.html",
+      "headline": "SEV1 SQL or transformation error \u2014 metric_anomaly on bq.analytics.daily_revenue",
+      "severity": "SEV1",
+      "confidence": 0.568,
+      "level": "medium",
+      "gate": "pending",
+      "tool_calls": 28,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2004",
+      "href": "INC-2004/approval_package.html",
+      "headline": "SEV1 API failures, rate limits, dependency issues \u2014 row_count_drop on bq.raw.carrier_rates",
+      "severity": "SEV1",
+      "confidence": 0.709,
+      "level": "medium",
+      "gate": "pending",
+      "tool_calls": 21,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2005",
+      "href": "INC-2005/approval_package.html",
+      "headline": "SEV1 GCP service degradation or misconfiguration \u2014 streaming_freshness_breach on bq.raw.clickstream",
+      "severity": "SEV1",
+      "confidence": 0.765,
+      "level": "high",
+      "gate": "pending",
+      "tool_calls": 20,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2006",
+      "href": "INC-2006/approval_package.html",
+      "headline": "SEV1 Data quality / unexpected source-data conditions \u2014 row_count_anomaly on bq.analytics.partner_settlement_daily",
+      "severity": "SEV1",
+      "confidence": 0.823,
+      "level": "high",
+      "gate": "pending",
+      "tool_calls": 20,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2007",
+      "href": "INC-2007/approval_package.html",
+      "headline": "FALSE ALARM \u2014 table_freshness_breach on bq.analytics.shipments_daily is consistent with expected behaviour",
+      "severity": "SEV4",
+      "confidence": 0.95,
+      "level": "high",
+      "gate": "pending",
+      "tool_calls": 18,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2008",
+      "href": "INC-2008/approval_package.html",
+      "headline": "INCONCLUSIVE \u2014 completeness_check_failed on bq.curated.order_events: evidence insufficient for a confident root cause",
+      "severity": "SEV1",
+      "confidence": 0.483,
+      "level": "low",
+      "gate": "pending",
+      "tool_calls": 27,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2009",
+      "href": "INC-2009/approval_package.html",
+      "headline": "INCONCLUSIVE \u2014 table_freshness_breach on bq.curated.customer_sessions: evidence insufficient for a confident root cause",
+      "severity": "SEV2",
+      "confidence": 0.407,
+      "level": "low",
+      "gate": "pending",
+      "tool_calls": 29,
+      "llm_calls": 0
+    },
+    {
+      "incident_id": "INC-2010",
+      "href": "INC-2010/approval_package.html",
+      "headline": "INCONCLUSIVE \u2014 task_timeout on composer.vendor_catalog_sync: evidence insufficient for a confident root cause",
+      "severity": "SEV4",
+      "confidence": 0.448,
+      "level": "low",
+      "gate": "pending",
+      "tool_calls": 21,
+      "llm_calls": 0
+    }
+  ]
+}

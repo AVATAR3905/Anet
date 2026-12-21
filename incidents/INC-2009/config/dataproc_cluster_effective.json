@@ -1,0 +1,21 @@
+{
+  "cluster": "etl-batch-prod",
+  "image_version": "2.2-debian12",
+  "master": {
+    "machine_type": "n2-standard-4",
+    "count": 1
+  },
+  "workers": {
+    "machine_type": "n2-standard-4",
+    "count": 8,
+    "vcpus": 4,
+    "memory_gb": 16
+  },
+  "spark_properties": {
+    "spark.executor.memory": "8g",
+    "spark.executor.memoryOverhead": "1g",
+    "spark.executor.cores": "4",
+    "spark.sql.shuffle.partitions": "400"
+  },
+  "last_applied": "2026-12-16T14:31:00Z"
+}

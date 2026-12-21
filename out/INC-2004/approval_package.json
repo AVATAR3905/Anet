@@ -1,0 +1,1760 @@
+{
+  "schema_version": "1.0",
+  "package_id": "PKG-INC-2004-f405e9be",
+  "incident_id": "INC-2004",
+  "generated_at": "2026-12-22T15:57:00Z",
+  "status": "PENDING_HUMAN_APPROVAL",
+  "approval_gate": {
+    "state": "pending",
+    "allowed_decisions": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
+  },
+  "summary": {
+    "headline": "SEV1 API failures, rate limits, dependency issues — row_count_drop on bq.raw.carrier_rates",
+    "verdict": "incident",
+    "severity": "SEV1",
+    "what_broke": "bq.raw.carrier_rates: raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000)",
+    "where": "composer.carrier_rates_ingest",
+    "why": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded. Located at composer.carrier_rates_ingest (config change cf21d88).",
+    "what_to_change": "Bring the request rate of composer.carrier_rates_ingest back under the API limit: revert/lower the concurrency change cf21d88 in config/carrier_rates_ingest.yaml, honour Retry-After, then backfill the missing data.",
+    "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "confidence": 0.709,
+    "confidence_level": "medium",
+    "insufficient_evidence": false
+  },
+  "detection": {
+    "verdict": "incident",
+    "real_score": 1.05,
+    "false_alarm_score": 0.15,
+    "signals_for_incident": [
+      {
+        "feature": "error_logs",
+        "detail": "3 error-level log line(s)",
+        "evidence": [
+          "E-004"
+        ]
+      },
+      {
+        "feature": "metric_anomaly",
+        "detail": "api.carrierhub_rates/latency_p95_ms z=43.26; bq.raw.carrier_rates/rows_loaded z=-224.95; composer.carrier_rates_ingest/api_requests_total z=8231.49; composer.carrier_rates_ingest/http_429_count z=10.0",
+        "evidence": [
+          "E-006"
+        ]
+      },
+      {
+        "feature": "runs_succeeded_but_anomalous",
+        "detail": "",
+        "evidence": [
+          "E-006"
+        ]
+      }
+    ],
+    "signals_for_false_alarm": [],
+    "evidence": [
+      "E-004",
+      "E-006"
+    ],
+    "classification": {
+      "id": "api_rate_limit_dependency",
+      "name": "API failures, rate limits, dependency issues",
+      "domain": "External/internal API dependency"
+    },
+    "severity": {
+      "level": "SEV1",
+      "score": 5.5,
+      "factors": [
+        "highest criticality among affected assets: tier1",
+        "signal breaches threshold (rows_loaded=4210 vs 11000)",
+        "silent data-correctness impact: jobs report success while data is wrong/incomplete",
+        "downstream spread: 6 affected asset(s), 4 related alert(s), consumers: Checkout quote API, Pricing Ops dashboard"
+      ],
+      "affected_assets": [
+        "bq.analytics.shipping_cost_estimates",
+        "bq.raw.carrier_rates",
+        "composer.carrier_rates_ingest",
+        "dash.pricing_ops",
+        "dbt.stg_carrier_rates",
+        "svc.checkout_quote_api"
+      ],
+      "consumers": [
+        "Checkout quote API",
+        "Pricing Ops dashboard"
+      ],
+      "sla_breached": true,
+      "evidence": [
+        "E-001",
+        "E-002"
+      ]
+    },
+    "triage_scores": [
+      {
+        "class": "sql_transformation_error",
+        "score": 1.161
+      },
+      {
+        "class": "api_rate_limit_dependency",
+        "score": 0.937
+      },
+      {
+        "class": "data_quality_source",
+        "score": 0.625
+      },
+      {
+        "class": "application_code_defect",
+        "score": 0.518
+      },
+      {
+        "class": "cloud_service_degradation",
+        "score": 0.483
+      },
+      {
+        "class": "auth_permission_connectivity",
+        "score": 0.376
+      },
+      {
+        "class": "data_pipeline_failure",
+        "score": 0.375
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.287
+      },
+      {
+        "class": "schema_contract_change",
+        "score": 0.125
+      }
+    ],
+    "first_affected_component": "composer.carrier_rates_ingest",
+    "onset": "2026-12-17T12:00:04Z",
+    "grouped_alerts": [
+      {
+        "alert_id": "AL-92118",
+        "name": "storage_growth_forecast",
+        "component": "bq.raw.lanes",
+        "fired_at": "2026-12-17T08:00:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-92130",
+        "name": "partial_load_ratio",
+        "component": "composer.carrier_rates_ingest",
+        "fired_at": "2026-12-17T12:04:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-92136",
+        "name": "row_count_anomaly",
+        "component": "dbt.stg_carrier_rates",
+        "fired_at": "2026-12-17T12:13:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-92141",
+        "name": "quote_fallback_rate_high",
+        "component": "svc.checkout_quote_api",
+        "fired_at": "2026-12-17T12:40:00Z",
+        "evidence": "E-003"
+      }
+    ],
+    "unrelated_alerts": []
+  },
+  "investigation": {
+    "playbooks_used": [
+      "api_rate_limit_dependency",
+      "data_quality_source",
+      "generic",
+      "sql_transformation_error"
+    ],
+    "loops": [],
+    "dependencies": {
+      "signal_component": "bq.raw.carrier_rates",
+      "upstream": {
+        "bq.raw.carrier_rates": 0,
+        "composer.carrier_rates_ingest": 1,
+        "api.carrierhub_rates": 2,
+        "bq.raw.lanes": 2
+      },
+      "downstream": {
+        "bq.raw.carrier_rates": 0,
+        "dbt.stg_carrier_rates": 1,
+        "bq.analytics.shipping_cost_estimates": 2,
+        "dash.pricing_ops": 3,
+        "svc.checkout_quote_api": 3
+      },
+      "blast_radius": {
+        "downstream_nodes": [
+          "bq.raw.carrier_rates",
+          "dbt.stg_carrier_rates",
+          "bq.analytics.shipping_cost_estimates",
+          "dash.pricing_ops",
+          "svc.checkout_quote_api"
+        ],
+        "by_tier": {
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": 0
+        },
+        "consumers": [
+          "Checkout quote API",
+          "Pricing Ops dashboard"
+        ]
+      },
+      "evidence": [
+        "E-002"
+      ]
+    },
+    "ranked_changes": [
+      {
+        "change_id": "cf21d88",
+        "type": "config",
+        "ts": "2026-12-17T11:40:00Z",
+        "component": "composer.carrier_rates_ingest",
+        "node": "composer.carrier_rates_ingest",
+        "summary": "carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min)",
+        "files": [
+          "config/carrier_rates_ingest.yaml"
+        ],
+        "score": 0.432,
+        "time_score": 0.973,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": -0.3,
+        "evidence_id": "E-011",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "lk-7802",
+        "type": "commit",
+        "ts": "2026-12-16T14:00:00Z",
+        "component": "dash.pricing_ops",
+        "node": "dash.pricing_ops",
+        "summary": "pricing_ops: update colour thresholds for margin tile",
+        "files": [
+          "pricing_ops.dashboard.lkml"
+        ],
+        "score": 0.244,
+        "time_score": 0.607,
+        "lineage_score": 0.25,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 18.0,
+        "evidence_id": "E-012",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "cfg-1215",
+        "type": "infra",
+        "ts": "2026-12-15T09:10:00Z",
+        "component": "composer.carrier_rates_ingest",
+        "node": "composer.carrier_rates_ingest",
+        "summary": "Composer scheduler CPU 2 -> 3 vCPU",
+        "files": [
+          "composer/prod.tfvars"
+        ],
+        "score": 0.222,
+        "time_score": 0.272,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 46.8,
+        "evidence_id": "E-013",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "71d8c05",
+        "type": "commit",
+        "ts": "2026-12-13T15:30:00Z",
+        "component": "composer.carrier_rates_ingest",
+        "node": "composer.carrier_rates_ingest",
+        "summary": "carrier_rates: send descriptive User-Agent header",
+        "files": [
+          "ingest/carrier_rates.py"
+        ],
+        "score": 0.166,
+        "time_score": 0.086,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 88.5,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "4be19a2",
+        "type": "commit",
+        "ts": "2026-12-11T10:00:00Z",
+        "component": "dbt.stg_carrier_rates",
+        "node": "dbt.stg_carrier_rates",
+        "summary": "stg_carrier_rates: cast rate to NUMERIC",
+        "files": [
+          "models/staging/stg_carrier_rates.sql"
+        ],
+        "score": 0.068,
+        "time_score": 0.019,
+        "lineage_score": 0.25,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 142.0,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      }
+    ],
+    "features": {
+      "change_commit": {
+        "value": 0.0,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "lk-7802 score 0.24"
+      },
+      "change_config": {
+        "value": 0.432,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "cf21d88 score 0.43"
+      },
+      "change_dependency": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_deploy": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_feature_flag": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_iam": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_identifier_overlap": {
+        "value": 0.0,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "cf21d88 shares []"
+      },
+      "change_in_window": {
+        "value": 0.432,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "top change cf21d88 score 0.43"
+      },
+      "change_infra": {
+        "value": 0.0,
+        "evidence": [
+          "E-013"
+        ],
+        "detail": "cfg-1215 score 0.22"
+      },
+      "change_schema": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "error_logs": {
+        "value": 1.0,
+        "evidence": [
+          "E-004",
+          "E-016",
+          "E-018"
+        ],
+        "detail": "5 error-level log line(s)"
+      },
+      "failed_runs": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": "0 failed run(s)"
+      },
+      "metric_anomaly": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": "api.carrierhub_rates/latency_p95_ms z=43.26; bq.raw.carrier_rates/rows_loaded z=-224.95; composer.carrier_rates_ingest/api_requests_total z=8231.49; composer.carrier_rates_ingest/http_429_count z=10.0"
+      },
+      "monitoring_config_changed": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_changes_in_window": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_error_logs": {
+        "value": 0.0,
+        "evidence": [
+          "E-004",
+          "E-016",
+          "E-018"
+        ],
+        "detail": ""
+      },
+      "past_incident_match": {
+        "value": 0.36,
+        "evidence": [
+          "E-014"
+        ],
+        "detail": ""
+      },
+      "recovered": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_skipped": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_succeeded_but_anomalous": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "schema_change_detected": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "source_data_deviation": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "status_event_overlap": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_drop": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "volume_spike": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      }
+    },
+    "llm_investigation": {},
+    "reviewer_note": null
+  },
+  "diagnosis": {
+    "verdict": "incident",
+    "failure_class": {
+      "id": "api_rate_limit_dependency",
+      "name": "API failures, rate limits, dependency issues",
+      "domain": "External/internal API dependency"
+    },
+    "root_cause": {
+      "statement": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded. Located at composer.carrier_rates_ingest (config change cf21d88).",
+      "claim": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded. Located at composer.carrier_rates_ingest (config change cf21d88).",
+      "component": "composer.carrier_rates_ingest",
+      "cause_kind": "change",
+      "change_id": "cf21d88",
+      "evidence": [
+        "E-011"
+      ],
+      "grounded": true
+    },
+    "symptom": {
+      "component": "bq.raw.carrier_rates",
+      "statement": "raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000)",
+      "evidence": [
+        "E-001"
+      ]
+    },
+    "first_affected_component": {
+      "component": "composer.carrier_rates_ingest",
+      "onset": "2026-12-17T12:00:04Z",
+      "evidence": [
+        "E-004"
+      ]
+    },
+    "causal_chain": [
+      {
+        "role": "root_cause",
+        "component": "composer.carrier_rates_ingest",
+        "ts": "2026-12-17T11:40:00Z",
+        "claim": "config change cf21d88 on composer.carrier_rates_ingest (first new failure signature 20 min after this change): carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min)",
+        "evidence": [
+          "E-011"
+        ],
+        "step": 1,
+        "grounded": true
+      },
+      {
+        "role": "first_failure",
+        "component": "composer.carrier_rates_ingest",
+        "ts": "2026-12-17T12:00:04Z",
+        "claim": "First failure at composer.carrier_rates_ingest: HTTP 429 Too Many Requests lane=LAX-JFK-W2 retry_after=30 attempt=1/3 backoff=1s",
+        "evidence": [
+          "E-004"
+        ],
+        "step": 2,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "dbt.stg_carrier_rates",
+        "ts": "2026-12-17T12:13:00Z",
+        "claim": "Related alert row_count_anomaly on dbt.stg_carrier_rates",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 3,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "svc.checkout_quote_api",
+        "ts": "2026-12-17T12:40:00Z",
+        "claim": "Related alert quote_fallback_rate_high on svc.checkout_quote_api",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 4,
+        "grounded": true
+      },
+      {
+        "role": "symptom",
+        "component": "bq.raw.carrier_rates",
+        "ts": "2026-12-17T12:25:00Z",
+        "claim": "Observed symptom (the signal): raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000)",
+        "evidence": [
+          "E-001"
+        ],
+        "step": 5,
+        "grounded": true
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "api_rate_limit_dependency/rate_limited_by_dependency",
+        "playbook": "api_rate_limit_dependency",
+        "statement": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
+        "cause_kind": "change",
+        "status": "supported",
+        "score": 0.709,
+        "cause_component": "composer.carrier_rates_ingest",
+        "change_id": "cf21d88",
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /\\b429\\b/: [ERROR] composer.carrier_rates_ingest: requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /too many requests/: [ERROR] composer.carrier_rates_ingest: requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /rate.?limit/: [ERROR] composer.carrier_rates_ingest: requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /retry-after/: [ERROR] composer.carrier_rates_ingest: requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /backoff/: [WARNING] composer.carrier_rates_ingest: HTTP 429 Too Many Requests lane=LAX-JFK-W2 retry_after=30 attempt=1/3 backoff=1s",
+            "weight": 0.6
+          },
+          {
+            "evidence": "E-011",
+            "reason": "matches /concurren|parallel|workers?|threads?|pool.?size|max_in_fligh/: concurrency: 4",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_config=0.43 (config cf21d88 rank score 0.43)",
+            "weight": 0.65,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_drop=1.00",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (5 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 1/2 distinct failure signature(s), e.g. requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-A",
+            "weight": 0.75
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs",
+          "metrics"
+        ]
+      },
+      {
+        "id": "application_code_defect/code_regression",
+        "playbook": "application_code_defect",
+        "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.298,
+        "cause_component": null,
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /Exception|Error: /: [ERROR] composer.carrier_rates_ingest: requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature runs_succeeded_but_anomalous=1.00",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (5 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 1/2 distinct failure signature(s), e.g. requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-A",
+            "weight": 0.75
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "",
+            "reason": "no plausible change of the required type before onset",
+            "weight": 1.2
+          }
+        ],
+        "evidence_types": [
+          "logs",
+          "metrics"
+        ]
+      },
+      {
+        "id": "cloud_service_degradation/platform_quota_exhausted",
+        "playbook": "cloud_service_degradation",
+        "statement": "A platform quota or regional resource limit was exhausted, causing job failures",
+        "cause_kind": "internal",
+        "status": "refuted",
+        "score": 0.102,
+        "cause_component": "bq.raw.lanes",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-003",
+            "reason": "matches /exceeded .{0,30}(limit|quota)/: 2026-12-17T08:00:00Z [low] AL-92118 storage_growth_forecast on bq.raw.lanes: Table raw.lanes exceeded 40 GiB soft limit",
+            "weight": 0.7
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (5 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "alerts",
+          "logs"
+        ]
+      },
+      {
+        "id": "data_quality_source/source_late_or_missing",
+        "playbook": "data_quality_source",
+        "statement": "The source delivery was late, missing or empty, so downstream tables are stale or incomplete",
+        "cause_kind": "source_data",
+        "status": "refuted",
+        "score": 0.074,
+        "cause_component": "bq.raw.lanes",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_drop=1.00",
+            "weight": 1.5,
+            "all_evidence": [
+              "E-006"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "metrics"
+        ]
+      },
+      {
+        "id": "infra_config_change/resource_reduction",
+        "playbook": "infra_config_change",
+        "statement": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.057,
+        "cause_component": "composer.carrier_rates_ingest",
+        "change_id": "cf21d88",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_config=0.43 (config cf21d88 rank score 0.43)",
+            "weight": 0.65,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (5 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      },
+      {
+        "id": "generic/recent_change_regression",
+        "playbook": "generic",
+        "statement": "A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers)",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.057,
+        "cause_component": "composer.carrier_rates_ingest",
+        "change_id": "cf21d88",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_in_window=0.43 (cf21d88 rank score 0.43)",
+            "weight": 0.43,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (5 error-level log line(s))",
+            "weight": 0.3,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-11T10:00:00Z",
+        "kind": "change",
+        "text": "commit 4be19a2 on dbt.stg_carrier_rates: stg_carrier_rates: cast rate to NUMERIC",
+        "evidence": [
+          "E-007"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-6.1 d"
+      },
+      {
+        "ts": "2026-12-13T15:30:00Z",
+        "kind": "change",
+        "text": "commit 71d8c05 on composer.carrier_rates_ingest: carrier_rates: send descriptive User-Agent header",
+        "evidence": [
+          "E-007"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-3.9 d"
+      },
+      {
+        "ts": "2026-12-15T09:10:00Z",
+        "kind": "change",
+        "text": "infra cfg-1215 on composer.carrier_rates_ingest: Composer scheduler CPU 2 -> 3 vCPU",
+        "evidence": [
+          "E-013"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-2.1 d"
+      },
+      {
+        "ts": "2026-12-16T14:00:00Z",
+        "kind": "change",
+        "text": "commit lk-7802 on dash.pricing_ops: pricing_ops: update colour thresholds for margin tile",
+        "evidence": [
+          "E-012"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-22.0 h"
+      },
+      {
+        "ts": "2026-12-17T00:00:00Z",
+        "kind": "provider_status",
+        "text": "CarrierHub Rates API [global] operational: All systems operational. Reminder: per-key limit of 600 requests/min enforced with HTTP 429 and Retry-After.",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "-12.0 h"
+      },
+      {
+        "ts": "2026-12-17T00:00:00Z",
+        "kind": "provider_status",
+        "text": "Cloud Composer [us-central1] operational: No incidents",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "-12.0 h"
+      },
+      {
+        "ts": "2026-12-17T00:00:00Z",
+        "kind": "provider_status",
+        "text": "BigQuery [us] operational: No incidents",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "-12.0 h"
+      },
+      {
+        "ts": "2026-12-17T08:00:00Z",
+        "kind": "alert",
+        "text": "alert storage_growth_forecast on bq.raw.lanes",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "-4.0 h"
+      },
+      {
+        "ts": "2026-12-17T11:40:00Z",
+        "kind": "change",
+        "text": "config cf21d88 on composer.carrier_rates_ingest: carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min)",
+        "evidence": [
+          "E-011"
+        ],
+        "suspect": true,
+        "relative_to_onset": "-20 min"
+      },
+      {
+        "ts": "2026-12-17T12:00:09Z",
+        "kind": "first_error",
+        "text": "first error on composer.carrier_rates_ingest: requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-A",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "0 min"
+      },
+      {
+        "ts": "2026-12-17T12:03:00Z",
+        "kind": "metric_anomaly",
+        "text": "api.carrierhub_rates/latency_p95_ms anomalous (z=43.26, 347.1% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "3 min"
+      },
+      {
+        "ts": "2026-12-17T12:03:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.raw.carrier_rates/rows_loaded anomalous (z=-224.95, -66.0% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "3 min"
+      },
+      {
+        "ts": "2026-12-17T12:03:00Z",
+        "kind": "metric_anomaly",
+        "text": "composer.carrier_rates_ingest/api_requests_total anomalous (z=8231.49, 196.8% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "3 min"
+      },
+      {
+        "ts": "2026-12-17T12:03:00Z",
+        "kind": "metric_anomaly",
+        "text": "composer.carrier_rates_ingest/http_429_count anomalous (z=10.0, None% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "3 min"
+      },
+      {
+        "ts": "2026-12-17T12:03:00Z",
+        "kind": "metric_anomaly",
+        "text": "composer.carrier_rates_ingest/job_duration_seconds anomalous (z=-24.11, -85.2% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "3 min"
+      },
+      {
+        "ts": "2026-12-17T12:03:00Z",
+        "kind": "metric_anomaly",
+        "text": "composer.carrier_rates_ingest/lanes_failed anomalous (z=5523.4, 818900.0% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "3 min"
+      },
+      {
+        "ts": "2026-12-17T12:04:00Z",
+        "kind": "alert",
+        "text": "alert partial_load_ratio on composer.carrier_rates_ingest",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "4 min"
+      },
+      {
+        "ts": "2026-12-17T12:13:00Z",
+        "kind": "alert",
+        "text": "alert row_count_anomaly on dbt.stg_carrier_rates",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "13 min"
+      },
+      {
+        "ts": "2026-12-17T12:25:00Z",
+        "kind": "first_error",
+        "text": "first error on bq.raw.carrier_rates: Row count check failed: rows_loaded=4210 min_expected=11000",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "25 min"
+      },
+      {
+        "ts": "2026-12-17T12:25:00Z",
+        "kind": "signal",
+        "text": "SIGNAL row_count_drop on bq.raw.carrier_rates: raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000)",
+        "evidence": [
+          "E-001"
+        ],
+        "relative_to_onset": "25 min"
+      },
+      {
+        "ts": "2026-12-17T12:40:00Z",
+        "kind": "alert",
+        "text": "alert quote_fallback_rate_high on svc.checkout_quote_api",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "40 min"
+      },
+      {
+        "ts": "2026-12-17T12:45:00Z",
+        "kind": "ticket",
+        "text": "ticket T-3302 from checkout-oncall (Farah)",
+        "evidence": [
+          "E-009"
+        ],
+        "relative_to_onset": "45 min"
+      }
+    ],
+    "claims": [],
+    "confidence": {
+      "score": 0.709,
+      "level": "medium",
+      "evidence_score": 0.709,
+      "llm_score": null,
+      "llm_agrees_with_evidence_reasoner": null,
+      "factors": {
+        "hypothesis_support": 0.709,
+        "margin_over_rival": 0.411,
+        "rival": "application_code_defect/code_regression",
+        "evidence_sufficiency": 1.0,
+        "independent_evidence_types": [
+          "change history",
+          "logs",
+          "metrics"
+        ],
+        "cause_located": true
+      },
+      "explanation": "support 0.71 for 'api_rate_limit_dependency/rate_limited_by_dependency', margin 0.41 over application_code_defect/code_regression, 3 independent evidence type(s), 100% of key data sources available"
+    },
+    "insufficient_evidence": false,
+    "missing_evidence": [
+      "Not available in bundle: Source data samples and baselines",
+      "API provider's published rate limits / account quota",
+      "Request-rate metric of the client",
+      "Provider status page"
+    ]
+  },
+  "recommendation": {
+    "kind": "config_change",
+    "candidate_kind": "config_change",
+    "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "summary": "Bring the request rate of composer.carrier_rates_ingest back under the API limit: revert/lower the concurrency change cf21d88 in config/carrier_rates_ingest.yaml, honour Retry-After, then backfill the missing data.",
+    "target": {
+      "component": "composer.carrier_rates_ingest",
+      "files": [
+        "config/carrier_rates_ingest.yaml"
+      ],
+      "repo": "ingestion"
+    },
+    "actions": [
+      "Revert the concurrency/volume change in cf21d88 (proposed patch below, NOT applied)",
+      "Ensure the client honours Retry-After with exponential backoff and a client-side rate limiter",
+      "Backfill the records skipped during throttling (human-triggered)",
+      "If higher throughput is required, negotiate a higher quota with the API provider"
+    ],
+    "proposed_patch": {
+      "format": "unified-diff",
+      "label": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+      "description": "Reverse of cf21d88 restricted to the hunks it introduced (minimal revert). Review for intentional parts of the change before use.",
+      "diff": "--- b/config/carrier_rates_ingest.yaml\n+++ a/config/carrier_rates_ingest.yaml\n@@ -6,5 +6,5 @@\n api_base_url: https://api.carrierhub.example/v2/rates\n+concurrency: 4\n-concurrency: 32\n request_timeout_seconds: 10\n max_retries: 3\n min_success_ratio: 0.25",
+      "source_change": "cf21d88",
+      "evidence": [
+        "E-011"
+      ]
+    },
+    "risks": [
+      "Lower concurrency lengthens the ingestion window; check it still fits the SLA",
+      "Backfill bursts can trigger throttling again — rate-limit the backfill"
+    ],
+    "impact": {
+      "components": [
+        "bq.raw.carrier_rates",
+        "dbt.stg_carrier_rates",
+        "bq.analytics.shipping_cost_estimates",
+        "dash.pricing_ops",
+        "svc.checkout_quote_api"
+      ],
+      "by_tier": {
+        "tier1": 3,
+        "tier2": 2,
+        "tier3": 0
+      },
+      "consumers": [
+        "Checkout quote API",
+        "Pricing Ops dashboard"
+      ],
+      "description": "5 downstream asset(s) depend on composer.carrier_rates_ingest"
+    },
+    "validation": [
+      "429 rate back to ~0",
+      "Ingested row count matches source/expected volume",
+      "Run duration within SLA"
+    ],
+    "rollback": [
+      "Restore the previous concurrency value"
+    ],
+    "evidence": [
+      "E-004",
+      "E-006",
+      "E-011"
+    ],
+    "alternatives": []
+  },
+  "guardrails": {
+    "read_only": {
+      "tools_available": [
+        "get_change",
+        "get_lineage",
+        "get_metrics",
+        "get_service_status",
+        "get_signal",
+        "get_table_metadata",
+        "grep_files",
+        "list_alerts",
+        "list_changes",
+        "list_files",
+        "list_runs",
+        "list_tickets",
+        "profile_source_data",
+        "query_source_data",
+        "read_file",
+        "search_logs",
+        "search_past_incidents"
+      ],
+      "write_attempts_blocked": 0,
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+    },
+    "redactions": {
+      "email": 30
+    },
+    "prompt_injection_flags": [],
+    "grounding": {
+      "claims_checked": 6,
+      "claims_supported": 6,
+      "unsupported_claims": [],
+      "unknown_evidence_ids": [],
+      "unverifiable_quotes": [],
+      "unsupported_rate": 0.0
+    },
+    "data_quality_notes": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "tool": "get_signal",
+      "args": {},
+      "source": "signal.json",
+      "title": "Triggering signal AL-92133: row_count_drop",
+      "components": [
+        "bq.raw.carrier_rates"
+      ],
+      "time_range": [
+        "2026-12-17T12:25:00Z",
+        "2026-12-17T12:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "3ef2a92b14c6b8f2",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "alert_id: AL-92133\nsource: dq-monitor\nname: row_count_drop\nseverity: high\ncomponent: bq.raw.carrier_rates\nmetric: rows_loaded\nfired_at: 2026-12-17T12:25:00Z\nvalue: 4210\nthreshold: 11000\nmessage: raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000)\nlabels: {'team': 'pricing-data', 'env': 'prod'}",
+      "cited": true
+    },
+    {
+      "id": "E-002",
+      "tool": "get_lineage",
+      "args": {
+        "component": "bq.raw.carrier_rates",
+        "direction": "both",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of bq.raw.carrier_rates (both, depth 8)",
+      "components": [
+        "api.carrierhub_rates",
+        "bq.analytics.shipping_cost_estimates",
+        "bq.raw.carrier_rates",
+        "bq.raw.lanes",
+        "composer.carrier_rates_ingest",
+        "dash.pricing_ops",
+        "dbt.stg_carrier_rates",
+        "svc.checkout_quote_api"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "1060d7f0585ee26b",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE bq.raw.carrier_rates (type=table; owner=pricing-data; criticality=tier1; sla={'freshness_minutes': 480}; desc=Latest carrier rate per lane per batch)\nUPSTREAM (distance):\n  1 composer.carrier_rates_ingest (type=ingestion; owner=data-engineering; criticality=tier1; sla={'freshness_minutes': 480, 'expected_schedule': '0 */6 * * *'}; repo_path=repo/ingest/carrier_rates.py; config_path=config/carrier_rates_ingest.yaml; desc=Airflow DAG calling CarrierHub per lane and loading rates every 6h)\n  2 api.carrierhub_rates (type=api; owner=external:carrierhub; criticality=tier2; desc=CarrierHub shipping rates REST API (https://api.carrierhub.example/v2/rates); contract limit 600 requests/min per key)\n  2 bq.raw.lanes (type=table; owner=pricing-data; criticality=tier3; desc=Active shipping lanes (12,400 origin/destination/weight-class tuples))\nDOWNSTREAM (distance):\n  1 dbt.stg_carrier_rates (type=job; owner=pricing-data; criticality=tier2; desc=dbt staging model on carrier rates)\n  2 bq.analytics.shipping_cost_estimates (type=table; owner=pricing-data; criticality=tier1; consumers=['Checkout quote API', 'Pricing Ops dashboard']; desc=Shipping cost estimate per lane used by checkout)\n  3 dash.pricing_ops (type=dashboard; owner=pricing-data; criticality=tier2; desc=Pricing operations dashboard)\n  3 svc.checkout_quote_api (type=service; owner=checkout; criticality=tier1; desc=Checkout service quoting shipping cost to customers)\nBLAST RADIUS: tiers={'tier1': 2, 'tier2': 2, 'tier3': 0} consumers=['Checkout quote API', 'Pricing Ops dashboard']",
+      "cited": true
+    },
+    {
+      "id": "E-003",
+      "tool": "list_alerts",
+      "args": {},
+      "source": "alerts.jsonl",
+      "title": "4 alert(s) in window",
+      "components": [
+        "bq.raw.lanes",
+        "composer.carrier_rates_ingest",
+        "dbt.stg_carrier_rates",
+        "svc.checkout_quote_api"
+      ],
+      "time_range": [
+        "2026-12-15T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "5a53a06a1b378647",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-17T08:00:00Z [low] AL-92118 storage_growth_forecast on bq.raw.lanes: Table raw.lanes exceeded 40 GiB soft limit\n2026-12-17T12:04:00Z [medium] AL-92130 partial_load_ratio on composer.carrier_rates_ingest: carrier_rates_ingest: 66% of lanes failed to fetch (run succeeded under min_success_ratio)\n2026-12-17T12:13:00Z [medium] AL-92136 row_count_anomaly on dbt.stg_carrier_rates: stg_carrier_rates produced 4,210 rows (14-day mean 12,390)\n2026-12-17T12:40:00Z [high] AL-92141 quote_fallback_rate_high on svc.checkout_quote_api: Checkout quote API using default shipping estimate for 41% of requests",
+      "cited": true
+    },
+    {
+      "id": "E-004",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-15T12:25:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "21 matching log line(s) (ERROR=3, WARNING=18)",
+      "components": [
+        "bq.raw.carrier_rates",
+        "composer.carrier_rates_ingest",
+        "dash.pricing_ops",
+        "svc.checkout_quote_api"
+      ],
+      "time_range": [
+        "2026-12-15T14:46:32Z",
+        "2026-12-17T12:40:00Z"
+      ],
+      "empty": false,
+      "sha256": "64d69cf8e8b036bb",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "21 matching log line(s) (ERROR=3, WARNING=18)\n2026-12-15T14:46:32Z [WARNING] dash.pricing_ops (run-8035): Slow query 2532ms on tile 'Margin by carrier'\n2026-12-15T15:31:01Z [WARNING] dash.pricing_ops (run-8260): Slow query 3928ms on tile 'Margin by carrier'\n2026-12-15T23:06:16Z [WARNING] composer.carrier_rates_ingest (run-9676): Slow response 4798ms from api.carrierhub.example\n2026-12-16T06:25:54Z [WARNING] composer.carrier_rates_ingest (run-8878): Slow response 563ms from api.carrierhub.example\n2026-12-16T16:49:52Z [WARNING] composer.carrier_rates_ingest (run-9401): Slow response 3962ms from api.carrierhub.example\n2026-12-16T22:19:20Z [WARNING] dash.pricing_ops (run-9205): Slow query 4407ms on tile 'Margin by carrier'\n2026-12-17T01:13:21Z [WARNING] dash.pricing_ops (run-8504): Slow query 2575ms on tile 'Margin by carrier'\n2026-12-17T08:45:10Z [WARNING] dash.pricing_ops (run-7731): Slow query 3579ms on tile 'Margin by carrier'\n2026-12-17T09:12:41Z [WARNING] dash.pricing_ops (run-8794): Slow query 361ms on tile 'Margin by carrier'\n2026-12-17T12:00:04Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=LAX-JFK-W2 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:04Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=ORD-ATL-W1 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:05Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=SEA-DEN-W3 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:07Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=DFW-MIA-W2 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:09Z [ERROR] composer.carrier_rates_ingest (run-8836): requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit-Limit: 600, X-RateLimit-Remaining: 0)\n2026-12-17T12:00:12Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=BOS-SFO-W1 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:14Z [ERROR] composer.carrier_rates_ingest (run-8836): Lane skipped after 3 attempts lane=LAX-JFK-W2\n2026-12-17T12:00:31Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 rate: 2,114 responses in last 60s (suppressing repeats)\n2026-12-17T12:03:36Z [WARNING] composer.carrier_rates_ingest (run-8836): Partial result accepted: ratio 0.34 >= min_success_ratio 0.25; writing 4210 rows\n2026-12-17T12:25:00Z [ERROR] bq.raw.carrier_rates: Row count check failed: rows_loaded=4210 min_expected=11000\n2026-12-17T12:35:12Z [WARNING] composer.carrier_rates_ingest (run-8836-manual): HTTP 429 rate: 2,087 responses in last 60s (suppressing repeats)\n2026-12-17T12:40:00Z [WARNING] svc.checkout_quote_api: Fallback default shipping estimate used for 41% of quotes (lane rate missing)",
+      "cited": true
+    },
+    {
+      "id": "E-005",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "api.carrierhub_rates",
+          "bq.analytics.shipping_cost_estimates",
+          "bq.raw.carrier_rates",
+          "bq.raw.lanes",
+          "composer.carrier_rates_ingest",
+          "dash.pricing_ops",
+          "dbt.stg_carrier_rates",
+          "svc.checkout_quote_api"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "30 run(s): success=30",
+      "components": [
+        "composer.carrier_rates_ingest",
+        "dbt.stg_carrier_rates"
+      ],
+      "time_range": [
+        "2026-12-10T18:00:02Z",
+        "2026-12-17T12:35:04Z"
+      ],
+      "empty": false,
+      "sha256": "d8b5a88e1306cb73",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "30 run(s): success=30\n2026-12-10T18:00:02Z → 2026-12-10T18:23:24Z run-8809 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12346 attempt=1 triggered_by=schedule\n2026-12-11T00:00:02Z → 2026-12-11T00:24:18Z run-8810 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12428 attempt=1 triggered_by=schedule\n2026-12-11T06:00:02Z → 2026-12-11T06:24:47Z run-8811 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12415 attempt=1 triggered_by=schedule\n2026-12-11T12:00:02Z → 2026-12-11T12:25:13Z run-8812 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12384 attempt=1 triggered_by=schedule\n2026-12-11T18:00:02Z → 2026-12-11T18:23:34Z run-8813 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12341 attempt=1 triggered_by=schedule\n2026-12-12T00:00:02Z → 2026-12-12T00:24:51Z run-8814 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12386 attempt=1 triggered_by=schedule\n2026-12-12T06:00:02Z → 2026-12-12T06:23:38Z run-8815 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12347 attempt=1 triggered_by=schedule\n2026-12-12T12:00:02Z → 2026-12-12T12:23:28Z run-8816 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12362 attempt=1 triggered_by=schedule\n2026-12-12T18:00:02Z → 2026-12-12T18:24:48Z run-8817 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12374 attempt=1 triggered_by=schedule\n2026-12-13T00:00:02Z → 2026-12-13T00:24:21Z run-8818 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12407 attempt=1 triggered_by=schedule\n2026-12-13T06:00:02Z → 2026-12-13T06:25:02Z run-8819 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12373 attempt=1 triggered_by=schedule\n2026-12-13T12:00:02Z → 2026-12-13T12:24:11Z run-8820 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12402 attempt=1 triggered_by=schedule\n2026-12-13T18:00:02Z → 2026-12-13T18:25:20Z run-8821 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12378 attempt=1 triggered_by=schedule\n2026-12-14T00:00:02Z → 2026-12-14T00:24:43Z run-8822 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12356 attempt=1 triggered_by=schedule\n2026-12-14T06:00:02Z → 2026-12-14T06:24:55Z run-8823 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12384 attempt=1 triggered_by=schedule\n2026-12-14T12:00:02Z → 2026-12-14T12:24:22Z run-8824 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12408 attempt=1 triggered_by=schedule\n2026-12-14T18:00:02Z → 2026-12-14T18:23:52Z run-8825 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12349 attempt=1 triggered_by=schedule\n2026-12-15T00:00:02Z → 2026-12-15T00:24:01Z run-8826 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12356 attempt=1 triggered_by=schedule\n2026-12-15T06:00:02Z → 2026-12-15T06:24:47Z run-8827 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12403 attempt=1 triggered_by=schedule\n2026-12-15T12:00:02Z → 2026-12-15T12:23:48Z run-8828 carrier_rates_ingest/fetch_and_load [composer.carrier_rates_ingest] status=success rows_in=12400 rows_out=12428 attempt=1 triggered_by=schedule\n2026-12-15T18:00:02Z → 2026-12-15T18:2\n... [2078 more chars]",
+      "cited": false
+    },
+    {
+      "id": "E-006",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "api.carrierhub_rates",
+          "bq.analytics.shipping_cost_estimates",
+          "bq.raw.carrier_rates",
+          "bq.raw.lanes",
+          "composer.carrier_rates_ingest",
+          "dash.pricing_ops",
+          "dbt.stg_carrier_rates",
+          "svc.checkout_quote_api"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "6 metric series, 6 anomalous",
+      "components": [
+        "api.carrierhub_rates",
+        "bq.raw.carrier_rates",
+        "composer.carrier_rates_ingest"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "7f5183f356a3bcd0",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "api.carrierhub_rates / latency_p95_ms: ANOMALOUS; baseline median=425.0 (n=30), worst=1900.0 at 2026-12-17T12:03:00Z (robust z=43.26, 347.1% vs baseline), latest=1900.0 at 2026-12-17T12:03:00Z, onset=2026-12-17T12:03:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-15T18:25:00Z=419, 2026-12-16T00:25:00Z=404, 2026-12-16T06:25:00Z=448, 2026-12-16T12:25:00Z=460, 2026-12-16T18:25:00Z=463, 2026-12-17T00:25:00Z=394, 2026-12-17T06:25:00Z=480, 2026-12-17T12:03:00Z=1900\nbq.raw.carrier_rates / rows_loaded: ANOMALOUS; baseline median=12381.0 (n=30), worst=4210.0 at 2026-12-17T12:03:00Z (robust z=-224.95, -66.0% vs baseline), latest=4210.0 at 2026-12-17T12:03:00Z, onset=2026-12-17T12:03:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-15T18:25:00Z=12360, 2026-12-16T00:25:00Z=12408, 2026-12-16T06:25:00Z=12342, 2026-12-16T12:25:00Z=12346, 2026-12-16T18:25:00Z=12426, 2026-12-17T00:25:00Z=12376, 2026-12-17T06:25:00Z=12342, 2026-12-17T12:03:00Z=4210\ncomposer.carrier_rates_ingest / api_requests_total: ANOMALOUS; baseline median=12402.0 (n=30), worst=36810.0 at 2026-12-17T12:03:00Z (robust z=8231.49, 196.8% vs baseline), latest=36810.0 at 2026-12-17T12:03:00Z, onset=2026-12-17T12:03:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-15T18:25:00Z=12405, 2026-12-16T00:25:00Z=12404, 2026-12-16T06:25:00Z=12400, 2026-12-16T12:25:00Z=12403, 2026-12-16T18:25:00Z=12402, 2026-12-17T00:25:00Z=12400, 2026-12-17T06:25:00Z=12400, 2026-12-17T12:03:00Z=36810\ncomposer.carrier_rates_ingest / http_429_count: ANOMALOUS; baseline median=0.0 (n=30), worst=15934.0 at 2026-12-17T12:03:00Z (robust z=10.0, None% vs baseline), latest=15934.0 at 2026-12-17T12:03:00Z, onset=2026-12-17T12:03:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-15T18:25:00Z=0, 2026-12-16T00:25:00Z=0, 2026-12-16T06:25:00Z=0, 2026-12-16T12:25:00Z=0, 2026-12-16T18:25:00Z=0, 2026-12-17T00:25:00Z=0, 2026-12-17T06:25:00Z=0, 2026-12-17T12:03:00Z=15934\ncomposer.carrier_rates_ingest / job_duration_seconds: ANOMALOUS; baseline median=1447.0 (n=30), worst=214.0 at 2026-12-17T12:03:00Z (robust z=-24.11, -85.2% vs baseline), latest=214.0 at 2026-12-17T12:03:00Z, onset=2026-12-17T12:03:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-15T18:25:00Z=1400, 2026-12-16T00:25:00Z=1416, 2026-12-16T06:25:00Z=1412, 2026-12-16T12:25:00Z=1416, 2026-12-16T18:25:00Z=1469, 2026-12-17T00:25:00Z=1501, 2026-12-17T06:25:00Z=1422, 2026-12-17T12:03:00Z=214\ncomposer.carrier_rates_ingest / lanes_failed: ANOMALOUS; baseline median=1.0 (n=30), worst=8190.0 at 2026-12-17T12:03:00Z (robust z=5523.4, 818900.0% vs baseline), latest=8190.0 at 2026-12-17T12:03:00Z, onset=2026-12-17T12:03:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-15T18:25:00Z=1, 2026-12-16T00:25:00Z=0, 2026-12-16T06:25:00Z=2, 2026-12-16T12:25:00Z=1, 2026-12-16T18:25:00Z=1, 2026-12-17T00:25:00Z=0, 2026-12-17T06:25:00Z=0, 2026-12-17T12:03:00Z=8190",
+      "cited": true
+    },
+    {
+      "id": "E-007",
+      "tool": "list_changes",
+      "args": {},
+      "source": "changes.jsonl",
+      "title": "5 change(s) between 2026-12-10T12:25:00Z and 2026-12-17T18:25:00Z",
+      "components": [
+        "composer.carrier_rates_ingest",
+        "dash.pricing_ops",
+        "dbt.stg_carrier_rates"
+      ],
+      "time_range": [
+        "2026-12-10T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "cb90fad6f4f11fa0",
+      "injection_flags": [],
+      "redactions": {
+        "email": 10
+      },
+      "content": "2026-12-11T10:00:00Z 4be19a2 [commit] component=dbt.stg_carrier_rates repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/staging/stg_carrier_rates.sql'] (+1/-1): stg_carrier_rates: cast rate to NUMERIC\n2026-12-13T15:30:00Z 71d8c05 [commit] component=composer.carrier_rates_ingest repo=ingestion author=[REDACTED:email#16d6bb@corp.example] files=['ingest/carrier_rates.py'] (+1/-0): carrier_rates: send descriptive User-Agent header\n2026-12-15T09:10:00Z cfg-1215 [infra] component=composer.carrier_rates_ingest repo=platform-infra author=[REDACTED:email#abf07c@corp.example] files=['composer/prod.tfvars'] (+1/-1): Composer scheduler CPU 2 -> 3 vCPU\n2026-12-16T14:00:00Z lk-7802 [commit] component=dash.pricing_ops repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['pricing_ops.dashboard.lkml'] (+1/-1): pricing_ops: update colour thresholds for margin tile\n2026-12-17T11:40:00Z cf21d88 [config] component=composer.carrier_rates_ingest repo=ingestion author=[REDACTED:email#ca6c2e@corp.example] files=['config/carrier_rates_ingest.yaml'] (+1/-1): carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min)",
+      "cited": true
+    },
+    {
+      "id": "E-008",
+      "tool": "get_service_status",
+      "args": {},
+      "source": "status.jsonl",
+      "title": "3 provider/dependency status event(s) overlapping window",
+      "components": [],
+      "time_range": [
+        "2026-12-15T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "1c2f3f4feca9a5de",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-17T00:00:00Z → ongoing carrierhub CarrierHub Rates API [global] status=operational: All systems operational. Reminder: per-key limit of 600 requests/min enforced with HTTP 429 and Retry-After.\n2026-12-17T00:00:00Z → ongoing gcp Cloud Composer [us-central1] status=operational: No incidents\n2026-12-17T00:00:00Z → ongoing gcp BigQuery [us] status=operational: No incidents",
+      "cited": true
+    },
+    {
+      "id": "E-009",
+      "tool": "list_tickets",
+      "args": {},
+      "source": "tickets.jsonl",
+      "title": "1 ticket(s)",
+      "components": [],
+      "time_range": [
+        "2026-12-14T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "dcd294e9bfd0782f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-17T12:45:00Z T-3302 from checkout-oncall (Farah): Customers are seeing the generic flat-rate shipping estimate on lots of carts since around noon. Is pricing data stale?",
+      "cited": true
+    },
+    {
+      "id": "E-010",
+      "tool": "get_table_metadata",
+      "args": {},
+      "source": "metadata.json",
+      "title": "metadata for 2 table(s)",
+      "components": [
+        "raw.carrier_rates",
+        "raw.lanes"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "6cb12e37b682b438",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "TABLE raw.carrier_rates: partitioning=DAY(fetched_at) rows=1608731 last_modified=2026-12-17T12:03:40Z\n  columns: lane_id:STRING, carrier:STRING, rate_usd:FLOAT64, fetched_at:TIMESTAMP\nTABLE raw.lanes: partitioning=None rows=12400 last_modified=2026-12-14T02:00:00Z\n  columns: lane_id:STRING, origin:STRING, dest:STRING, weight_class:STRING",
+      "cited": false
+    },
+    {
+      "id": "E-011",
+      "tool": "get_change",
+      "args": {
+        "change_id": "cf21d88"
+      },
+      "source": "changes.jsonl#cf21d88",
+      "title": "change cf21d88: carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min)",
+      "components": [
+        "composer.carrier_rates_ingest"
+      ],
+      "time_range": [
+        "2026-12-17T11:40:00Z",
+        "2026-12-17T11:40:00Z"
+      ],
+      "empty": false,
+      "sha256": "a681c1d42251b542",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: cf21d88\ntype: config\nts: 2026-12-17T11:40:00Z\nauthor: [REDACTED:email#ca6c2e@corp.example]\ncomponent: composer.carrier_rates_ingest\nrepo: ingestion\nsummary: carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min)\nfiles: ['config/carrier_rates_ingest.yaml']\n--- diff ---\n--- a/config/carrier_rates_ingest.yaml\n+++ b/config/carrier_rates_ingest.yaml\n@@ -6,5 +6,5 @@\n api_base_url: https://api.carrierhub.example/v2/rates\n-concurrency: 4\n+concurrency: 32\n request_timeout_seconds: 10\n max_retries: 3\n min_success_ratio: 0.25\n",
+      "cited": true
+    },
+    {
+      "id": "E-012",
+      "tool": "get_change",
+      "args": {
+        "change_id": "lk-7802"
+      },
+      "source": "changes.jsonl#lk-7802",
+      "title": "change lk-7802: pricing_ops: update colour thresholds for margin tile",
+      "components": [
+        "dash.pricing_ops"
+      ],
+      "time_range": [
+        "2026-12-16T14:00:00Z",
+        "2026-12-16T14:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "71d074ea230a696f",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: lk-7802\ntype: commit\nts: 2026-12-16T14:00:00Z\nauthor: [REDACTED:email#d363e5@corp.example]\ncomponent: dash.pricing_ops\nrepo: looker-dashboards\nsummary: pricing_ops: update colour thresholds for margin tile\nfiles: ['pricing_ops.dashboard.lkml']\n--- diff ---\n--- a/pricing_ops.dashboard.lkml\n+++ b/pricing_ops.dashboard.lkml\n@@ -31,1 +31,1 @@\n-    threshold: 0.12\n+    threshold: 0.10\n",
+      "cited": true
+    },
+    {
+      "id": "E-013",
+      "tool": "get_change",
+      "args": {
+        "change_id": "cfg-1215"
+      },
+      "source": "changes.jsonl#cfg-1215",
+      "title": "change cfg-1215: Composer scheduler CPU 2 -> 3 vCPU",
+      "components": [
+        "composer.carrier_rates_ingest"
+      ],
+      "time_range": [
+        "2026-12-15T09:10:00Z",
+        "2026-12-15T09:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "c7241d1398e9293d",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: cfg-1215\ntype: infra\nts: 2026-12-15T09:10:00Z\nauthor: [REDACTED:email#abf07c@corp.example]\ncomponent: composer.carrier_rates_ingest\nrepo: platform-infra\nsummary: Composer scheduler CPU 2 -> 3 vCPU\nfiles: ['composer/prod.tfvars']\n--- diff ---\n--- a/composer/prod.tfvars\n+++ b/composer/prod.tfvars\n@@ -9,1 +9,1 @@\n-scheduler_cpu = 2\n+scheduler_cpu = 3\n",
+      "cited": true
+    },
+    {
+      "id": "E-014",
+      "tool": "search_past_incidents",
+      "args": {
+        "query": "row_count_drop raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000) Slow query 2532ms on tile 'Margin by carrier' Slow query 3928ms on tile 'Margin by carrier' Slow response 4798ms from api.carrierhub.example"
+      },
+      "source": "past_incidents.jsonl",
+      "title": "2 similar past incident(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "60feafb8acdf9221",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "score=2.16 INC-1601 (2026-07-22T14:00:00Z): CarrierHub API 429s during peak | root_cause: Vendor temporarily lowered the per-key limit | resolution: Re-ran after vendor restored limit; added Retry-After handling ticket | tags=['api', 'rate-limit']\nscore=0.99 INC-1759 (2026-11-03T09:10:00Z): stg_carrier_rates failing on NULL rates | root_cause: Carrier returned null for discontinued lanes | resolution: Filtered discontinued lanes in staging | tags=['dbt', 'data-quality']",
+      "cited": false
+    },
+    {
+      "id": "E-015",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "commit",
+          "deploy"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "3 change(s) between 2026-12-10T12:25:00Z and 2026-12-17T18:25:00Z",
+      "components": [
+        "composer.carrier_rates_ingest",
+        "dash.pricing_ops",
+        "dbt.stg_carrier_rates"
+      ],
+      "time_range": [
+        "2026-12-10T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "ed2edf94ae3cbb53",
+      "injection_flags": [],
+      "redactions": {
+        "email": 6
+      },
+      "content": "2026-12-11T10:00:00Z 4be19a2 [commit] component=dbt.stg_carrier_rates repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/staging/stg_carrier_rates.sql'] (+1/-1): stg_carrier_rates: cast rate to NUMERIC\n2026-12-13T15:30:00Z 71d8c05 [commit] component=composer.carrier_rates_ingest repo=ingestion author=[REDACTED:email#16d6bb@corp.example] files=['ingest/carrier_rates.py'] (+1/-0): carrier_rates: send descriptive User-Agent header\n2026-12-16T14:00:00Z lk-7802 [commit] component=dash.pricing_ops repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['pricing_ops.dashboard.lkml'] (+1/-1): pricing_ops: update colour thresholds for margin tile",
+      "cited": false
+    },
+    {
+      "id": "E-016",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan",
+        "components": [
+          "api.carrierhub_rates",
+          "bq.raw.carrier_rates",
+          "bq.raw.lanes",
+          "composer.carrier_rates_ingest"
+        ]
+      },
+      "source": "logs.jsonl",
+      "title": "1 matching log line(s) (ERROR=1)",
+      "components": [
+        "bq.raw.carrier_rates"
+      ],
+      "time_range": [
+        "2026-12-17T12:25:00Z",
+        "2026-12-17T12:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "8908234a9c26433a",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "1 matching log line(s) (ERROR=1)\n2026-12-17T12:25:00Z [ERROR] bq.raw.carrier_rates: Row count check failed: rows_loaded=4210 min_expected=11000",
+      "cited": true
+    },
+    {
+      "id": "E-017",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid",
+        "components": [
+          "api.carrierhub_rates",
+          "bq.raw.carrier_rates",
+          "bq.raw.lanes",
+          "composer.carrier_rates_ingest"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-018",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "429|too many|rate.?limit|throttl|retry-after|quota",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "8 matching log line(s) (ERROR=1, WARNING=7)",
+      "components": [
+        "composer.carrier_rates_ingest"
+      ],
+      "time_range": [
+        "2026-12-17T12:00:04Z",
+        "2026-12-17T12:35:12Z"
+      ],
+      "empty": false,
+      "sha256": "abf611a19ae762ab",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "8 matching log line(s) (ERROR=1, WARNING=7)\n2026-12-17T12:00:04Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=LAX-JFK-W2 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:04Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=ORD-ATL-W1 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:05Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=SEA-DEN-W3 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:07Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=DFW-MIA-W2 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:09Z [ERROR] composer.carrier_rates_ingest (run-8836): requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit-Limit: 600, X-RateLimit-Remaining: 0)\n2026-12-17T12:00:12Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 Too Many Requests lane=BOS-SFO-W1 retry_after=30 attempt=1/3 backoff=1s\n2026-12-17T12:00:31Z [WARNING] composer.carrier_rates_ingest (run-8836): HTTP 429 rate: 2,114 responses in last 60s (suppressing repeats)\n2026-12-17T12:35:12Z [WARNING] composer.carrier_rates_ingest (run-8836-manual): HTTP 429 rate: 2,087 responses in last 60s (suppressing repeats)",
+      "cited": true
+    },
+    {
+      "id": "E-019",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "config",
+          "deploy",
+          "commit"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "4 change(s) between 2026-12-10T12:25:00Z and 2026-12-17T18:25:00Z",
+      "components": [
+        "composer.carrier_rates_ingest",
+        "dash.pricing_ops",
+        "dbt.stg_carrier_rates"
+      ],
+      "time_range": [
+        "2026-12-10T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": false,
+      "sha256": "3dcf087cf74d2a8e",
+      "injection_flags": [],
+      "redactions": {
+        "email": 8
+      },
+      "content": "2026-12-11T10:00:00Z 4be19a2 [commit] component=dbt.stg_carrier_rates repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/staging/stg_carrier_rates.sql'] (+1/-1): stg_carrier_rates: cast rate to NUMERIC\n2026-12-13T15:30:00Z 71d8c05 [commit] component=composer.carrier_rates_ingest repo=ingestion author=[REDACTED:email#16d6bb@corp.example] files=['ingest/carrier_rates.py'] (+1/-0): carrier_rates: send descriptive User-Agent header\n2026-12-16T14:00:00Z lk-7802 [commit] component=dash.pricing_ops repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['pricing_ops.dashboard.lkml'] (+1/-1): pricing_ops: update colour thresholds for margin tile\n2026-12-17T11:40:00Z cf21d88 [config] component=composer.carrier_rates_ingest repo=ingestion author=[REDACTED:email#ca6c2e@corp.example] files=['config/carrier_rates_ingest.yaml'] (+1/-1): carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min)",
+      "cited": false
+    },
+    {
+      "id": "E-020",
+      "tool": "list_files",
+      "args": {
+        "subdir": "source_data"
+      },
+      "source": "source_data",
+      "title": "0 file(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": true,
+      "sha256": "18185955f5bb3a4f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no files",
+      "cited": false
+    },
+    {
+      "id": "E-021",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "null|invalid|parse|reject|quarantin|dq|expectation|format|range|malformed",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T12:25:00Z",
+        "2026-12-17T18:25:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    }
+  ],
+  "agent": {
+    "name": "sentinel",
+    "version": "1.0.0",
+    "mode": "offline",
+    "model": null,
+    "config": {
+      "mode": "offline",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "use_server_fallbacks": true,
+      "max_tool_calls": 60,
+      "llm_max_turns": 10,
+      "llm_max_tool_calls": 24,
+      "max_investigation_loops": 2,
+      "wall_clock_budget_s": 900,
+      "change_lookback_hours": 168,
+      "widened_lookback_hours": 336,
+      "lineage_depth": 4,
+      "log_window_hours": 24,
+      "high_confidence": 0.75,
+      "medium_confidence": 0.5,
+      "loop_back_below": 0.65,
+      "llm_weight": 0.55,
+      "redact": true,
+      "seed": 7
+    },
+    "playbook_versions": {
+      "api_rate_limit_dependency": "d58a87cce6",
+      "application_code_defect": "d8e8e8ea2c",
+      "auth_permission_connectivity": "7a656e1f49",
+      "cloud_service_degradation": "15bb5e5da1",
+      "data_pipeline_failure": "e5cdca01ce",
+      "data_quality_source": "5465b5e574",
+      "generic": "78a142d45e",
+      "infra_config_change": "ac8bfe8a00",
+      "schema_contract_change": "c9dd950943",
+      "sql_transformation_error": "98a44e0d81"
+    }
+  },
+  "usage": {
+    "tool_calls": 21,
+    "tool_calls_by_name": {
+      "get_change": 3,
+      "get_lineage": 1,
+      "get_metrics": 1,
+      "get_service_status": 1,
+      "get_signal": 1,
+      "get_table_metadata": 1,
+      "list_alerts": 1,
+      "list_changes": 3,
+      "list_files": 1,
+      "list_runs": 1,
+      "list_tickets": 1,
+      "search_logs": 5,
+      "search_past_incidents": 1
+    },
+    "blocked_write_attempts": 0,
+    "llm_calls": 0,
+    "llm_models": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "evidence_items": 21,
+    "tool_calls_by_actor": {
+      "orchestrator": 14,
+      "playbook:sql_transformation_error": 3,
+      "playbook:api_rate_limit_dependency": 2,
+      "playbook:data_quality_source": 2
+    },
+    "wall_clock_seconds": 0.27
+  }
+}

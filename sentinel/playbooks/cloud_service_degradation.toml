@@ -1,0 +1,61 @@
+id = "cloud_service_degradation"
+name = "GCP service degradation or misconfiguration"
+domain = "Managed cloud service (BigQuery, Pub/Sub, Dataflow, GCS, Composer, Dataproc)"
+description = "A managed service is degraded/unavailable, or a platform quota/resource limit is hit."
+
+[classify]
+patterns = ["unavailable", "deadline_exceeded|deadline exceeded", "internal error|backenderror|500|503", "service (unavailable|degraded)",
+            "quota", "resource_exhausted", "pubsub|pub/sub|dataflow|bigquery|gcs|composer|dataproc", "retrying|backoff"]
+
+[[hypotheses]]
+id = "provider_service_incident"
+statement = "A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible"
+cause_kind = "external"
+support_patterns = ["UNAVAILABLE", "DEADLINE_EXCEEDED|deadline exceeded", "\\b50[0234]\\b", "backendError|internalError|internal error",
+                    "service (is )?(currently )?(unavailable|degraded)", "try again later", "transient", "retrying|backoff|retry attempt",
+                    "connection reset by peer"]
+refute_patterns = ["permission|forbidden|403|access denied"]
+features = { status_event_overlap = 3.0, error_logs = 0.5, no_changes_in_window = 0.5 }
+refute_features = { change_identifier_overlap = 1.5 }
+missing_if_absent = ["Cloud provider status/incident history for the region", "Service-level error-rate metrics (e.g. Pub/Sub publish/pull errors)",
+                     "Whether other projects/regions were affected"]
+
+  [[hypotheses.probes]]
+  tool = "get_service_status"
+  args = {}
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "wait"
+  summary = "No code/config change recommended: wait for the provider incident to be resolved, escalate to the cloud provider if SLA is at risk, then backfill/catch up affected data."
+  actions = ["Track the provider incident; open a support case referencing the incident and affected project/region",
+             "Do not deploy changes to the affected pipelines during the incident (avoids confounding)",
+             "After recovery, verify the pipeline catches up; trigger a backfill for gaps (human-triggered)",
+             "Optional follow-up: evaluate multi-region / dead-letter / retry-budget hardening"]
+  risks = ["Waiting extends staleness of downstream tables for the duration of the incident",
+           "Manual retries during the incident amplify load and may hit quotas"]
+  validation = ["Provider status shows resolved", "Error/retry rate back to baseline", "Freshness and row counts recovered, no gaps"]
+  rollback = ["Nothing is changed, so nothing to roll back"]
+
+[[hypotheses]]
+id = "platform_quota_exhausted"
+statement = "A platform quota or regional resource limit was exhausted, causing job failures"
+cause_kind = "internal"
+support_patterns = ["quota", "RESOURCE_EXHAUSTED", "rateLimitExceeded", "insufficient .{0,20}quota", "ZONE_RESOURCE_POOL_EXHAUSTED",
+                    "exceeded .{0,30}(limit|quota)", "slots?"]
+refute_patterns = []
+features = { change_config = 1.0, change_infra = 1.0, error_logs = 0.5 }
+refute_features = { status_event_overlap = 1.0 }
+missing_if_absent = ["Quota usage metrics for the project/region", "Concurrent workload inventory at the time"]
+
+  [hypotheses.remediation]
+  kind = "config_change"
+  summary = "Reduce concurrency or request a quota increase for the exhausted resource used by {cause_component}."
+  actions = ["Identify the exhausted quota from the error and its current usage",
+             "Either lower job concurrency or file a quota increase request (human action)"]
+  risks = ["Lower concurrency lengthens run times", "Quota increases cost money and take time to approve"]
+  validation = ["No quota errors on the next runs", "Run duration within SLA"]
+  rollback = ["Restore previous concurrency settings"]

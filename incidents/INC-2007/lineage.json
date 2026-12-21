@@ -1,0 +1,134 @@
+{
+  "nodes": [
+    {
+      "id": "src.sftp.carrier_manifest",
+      "type": "source",
+      "owner": "partner-integrations",
+      "criticality": "tier2",
+      "description": "Daily shipment manifest from Northwind Freight carrier, delivered Mon-Sat",
+      "config_path": "config/delivery_calendar.yaml",
+      "sla": {
+        "freshness_minutes": 1800,
+        "expected_schedule": "0 2 * * 1-6"
+      },
+      "consumers": [
+        "job.carrier_manifest_load"
+      ]
+    },
+    {
+      "id": "composer.carrier_manifest_daily",
+      "type": "pipeline",
+      "owner": "logistics-data",
+      "criticality": "tier2",
+      "description": "Airflow DAG with calendar-aware sensor",
+      "repo_path": "repo/dags/carrier_manifest_daily.py",
+      "config_path": "config/delivery_calendar.yaml",
+      "sla": {
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": []
+    },
+    {
+      "id": "job.carrier_manifest_load",
+      "type": "job",
+      "owner": "logistics-data",
+      "criticality": "tier2",
+      "description": "Loads manifest CSV into BigQuery raw",
+      "sla": {
+        "freshness_minutes": 1800,
+        "expected_schedule": "0 2 * * 1-6"
+      },
+      "consumers": [
+        "bq.raw.carrier_manifest"
+      ]
+    },
+    {
+      "id": "bq.raw.carrier_manifest",
+      "type": "table",
+      "owner": "logistics-data",
+      "criticality": "tier2",
+      "description": "Raw manifest rows, partitioned by ship_date",
+      "consumers": [
+        "dbt.fct_shipments_daily"
+      ]
+    },
+    {
+      "id": "dbt.fct_shipments_daily",
+      "type": "table",
+      "owner": "logistics-data",
+      "criticality": "tier2",
+      "description": "Shipment facts by day",
+      "repo_path": "repo/dbt/fct_shipments_daily.sql",
+      "sla": {
+        "freshness_minutes": 1800,
+        "expected_schedule": "30 2 * * 1-6"
+      },
+      "consumers": [
+        "bq.analytics.shipments_daily"
+      ]
+    },
+    {
+      "id": "bq.analytics.shipments_daily",
+      "type": "table",
+      "owner": "logistics-data",
+      "criticality": "tier2",
+      "description": "Daily shipments reporting table",
+      "sla": {
+        "freshness_minutes": 1800,
+        "expected_schedule": "30 2 * * 1-6"
+      },
+      "consumers": [
+        "dash.ops.shipments"
+      ]
+    },
+    {
+      "id": "dash.ops.shipments",
+      "type": "dashboard",
+      "owner": "logistics-data",
+      "criticality": "tier3",
+      "description": "Ops shipments dashboard",
+      "consumers": [
+        "logistics ops"
+      ]
+    },
+    {
+      "id": "monitoring.alert_policies",
+      "type": "service",
+      "owner": "data-platform",
+      "criticality": "tier3",
+      "description": "Cloud Monitoring alert policies as code",
+      "config_path": "config/alert_policies.yaml",
+      "consumers": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.sftp.carrier_manifest",
+      "to": "job.carrier_manifest_load"
+    },
+    {
+      "from": "composer.carrier_manifest_daily",
+      "to": "job.carrier_manifest_load"
+    },
+    {
+      "from": "job.carrier_manifest_load",
+      "to": "bq.raw.carrier_manifest"
+    },
+    {
+      "from": "bq.raw.carrier_manifest",
+      "to": "dbt.fct_shipments_daily"
+    },
+    {
+      "from": "dbt.fct_shipments_daily",
+      "to": "bq.analytics.shipments_daily"
+    },
+    {
+      "from": "bq.analytics.shipments_daily",
+      "to": "dash.ops.shipments"
+    },
+    {
+      "from": "monitoring.alert_policies",
+      "to": "bq.analytics.shipments_daily"
+    }
+  ]
+}

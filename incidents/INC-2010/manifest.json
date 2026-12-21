@@ -1,0 +1,7 @@
+{
+  "bundle_id": "INC-2010",
+  "platform": "gcp-data-platform",
+  "created_at": "2026-12-19T04:15:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for an Airflow task timeout"
+}

@@ -1,0 +1,17 @@
+{
+  "bundle_id": "INC-2005",
+  "is_incident": true,
+  "failure_class": "cloud_service_degradation",
+  "root_cause_component": "pubsub.clickstream_events",
+  "root_cause_change_id": null,
+  "first_affected_component": "pubsub.clickstream_events",
+  "root_cause_summary": "A regional Cloud Pub/Sub degradation in us-central1 (status event starting 2026-12-18T08:12Z) caused UNAVAILABLE/DEADLINE_EXCEEDED on publish and StreamingPull, starving the Dataflow job and stalling raw.clickstream; the earlier README and dashboard commits are unrelated.",
+  "expected_remediation": "No code or config change: monitor the GCP status incident and subscription backlog, open/escalate a support case with Google, watch the gateway local buffer, and after recovery confirm the backlog drains and backfill/reprocess sessionize for the affected window if gaps remain.",
+  "key_evidence": [
+    "status.jsonl shows Cloud Pub/Sub us-central1 degraded starting 08:12, overlapping onset; Dataflow and BigQuery operational",
+    "Gateway and Dataflow logs show UNAVAILABLE / DEADLINE_EXCEEDED on Pub/Sub calls beginning 08:12",
+    "Metrics: oldest unacked age and lag climb from ~10s at 08:12 while BigQuery appends remain healthy",
+    "Commits 8e02c7b (README) and lk-7840 (dashboard filter) are docs/BI only and do not touch the pipeline",
+    "Past incident INC-1534 had the same signature and was resolved by waiting for provider recovery"
+  ]
+}

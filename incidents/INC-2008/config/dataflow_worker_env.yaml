@@ -1,0 +1,6 @@
+# Worker environment for commerce-pipelines flex templates (unchanged since 2026-03)
+runtime_env:
+  TZ: Asia/Kolkata
+  PYTHONUNBUFFERED: "1"
+machine_type: n2-standard-4
+max_workers: 12

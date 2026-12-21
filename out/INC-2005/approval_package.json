@@ -1,0 +1,1762 @@
+{
+  "schema_version": "1.0",
+  "package_id": "PKG-INC-2005-6add6af6",
+  "incident_id": "INC-2005",
+  "generated_at": "2026-12-22T15:57:02Z",
+  "status": "PENDING_HUMAN_APPROVAL",
+  "approval_gate": {
+    "state": "pending",
+    "allowed_decisions": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
+  },
+  "summary": {
+    "headline": "SEV1 GCP service degradation or misconfiguration — streaming_freshness_breach on bq.raw.clickstream",
+    "verdict": "incident",
+    "severity": "SEV1",
+    "what_broke": "bq.raw.clickstream: Table raw.clickstream has no new rows for 34 minutes (SLA 15)",
+    "where": "pubsub.clickstream_events",
+    "why": "A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible. Located at pubsub.clickstream_events (gcp:Cloud Pub/Sub/us-central1 degraded (affects pubsub.clickstream_events)).",
+    "what_to_change": "No code/config change recommended: wait for the provider incident to be resolved, escalate to the cloud provider if SLA is at risk, then backfill/catch up affected data.",
+    "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "confidence": 0.765,
+    "confidence_level": "high",
+    "insufficient_evidence": false
+  },
+  "detection": {
+    "verdict": "incident",
+    "real_score": 1.25,
+    "false_alarm_score": 0.15,
+    "signals_for_incident": [
+      {
+        "feature": "error_logs",
+        "detail": "6 error-level log line(s)",
+        "evidence": [
+          "E-004"
+        ]
+      },
+      {
+        "feature": "metric_anomaly",
+        "detail": "bq.raw.clickstream/freshness_minutes z=21.58; pubsub.clickstream_events/num_undelivered_messages z=831.39",
+        "evidence": [
+          "E-006"
+        ]
+      },
+      {
+        "feature": "runs_succeeded_but_anomalous",
+        "detail": "",
+        "evidence": [
+          "E-006"
+        ]
+      },
+      {
+        "feature": "status_event_overlap",
+        "detail": "",
+        "evidence": [
+          "E-008"
+        ]
+      }
+    ],
+    "signals_for_false_alarm": [],
+    "evidence": [
+      "E-004",
+      "E-006",
+      "E-008"
+    ],
+    "classification": {
+      "id": "cloud_service_degradation",
+      "name": "GCP service degradation or misconfiguration",
+      "domain": "Managed cloud service (BigQuery, Pub/Sub, Dataflow, GCS, Composer, Dataproc)"
+    },
+    "severity": {
+      "level": "SEV1",
+      "score": 5.5,
+      "factors": [
+        "highest criticality among affected assets: tier1",
+        "signal breaches threshold (freshness_minutes=34 vs 15)",
+        "freshness SLA of 15 min breached",
+        "silent data-correctness impact: jobs report success while data is wrong/incomplete",
+        "downstream spread: 6 affected asset(s), 4 related alert(s), consumers: n/a"
+      ],
+      "affected_assets": [
+        "bq.analytics.session_metrics",
+        "bq.raw.clickstream",
+        "dash.marketing_funnel",
+        "dataflow.clickstream_enrich",
+        "dbt.sessionize",
+        "pubsub.clickstream_events"
+      ],
+      "consumers": [],
+      "sla_breached": true,
+      "evidence": [
+        "E-001",
+        "E-002"
+      ]
+    },
+    "triage_scores": [
+      {
+        "class": "cloud_service_degradation",
+        "score": 1.5
+      },
+      {
+        "class": "sql_transformation_error",
+        "score": 1.304
+      },
+      {
+        "class": "api_rate_limit_dependency",
+        "score": 1.259
+      },
+      {
+        "class": "application_code_defect",
+        "score": 1.161
+      },
+      {
+        "class": "schema_contract_change",
+        "score": 0.705
+      },
+      {
+        "class": "auth_permission_connectivity",
+        "score": 0.514
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.51
+      },
+      {
+        "class": "data_pipeline_failure",
+        "score": 0.375
+      },
+      {
+        "class": "data_quality_source",
+        "score": 0.325
+      }
+    ],
+    "first_affected_component": "dataflow.clickstream_enrich",
+    "onset": "2026-12-17T21:56:21Z",
+    "grouped_alerts": [
+      {
+        "alert_id": "AL-93040",
+        "name": "bucket_object_count_high",
+        "component": "infra.gcs.dataflow_staging",
+        "fired_at": "2026-12-18T06:10:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-93049",
+        "name": "dataflow_system_lag_high",
+        "component": "dataflow.clickstream_enrich",
+        "fired_at": "2026-12-18T08:31:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-93051",
+        "name": "pubsub_oldest_unacked_age",
+        "component": "pubsub.clickstream_events",
+        "fired_at": "2026-12-18T08:38:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-93060",
+        "name": "publish_error_ratio_high",
+        "component": "svc.web_tracker_gateway",
+        "fired_at": "2026-12-18T08:52:00Z",
+        "evidence": "E-003"
+      }
+    ],
+    "unrelated_alerts": []
+  },
+  "investigation": {
+    "playbooks_used": [
+      "api_rate_limit_dependency",
+      "cloud_service_degradation",
+      "generic",
+      "sql_transformation_error"
+    ],
+    "loops": [],
+    "dependencies": {
+      "signal_component": "bq.raw.clickstream",
+      "upstream": {
+        "bq.raw.clickstream": 0,
+        "dataflow.clickstream_enrich": 1,
+        "infra.gcs.dataflow_staging": 2,
+        "pubsub.clickstream_events": 2,
+        "svc.web_tracker_gateway": 3
+      },
+      "downstream": {
+        "bq.raw.clickstream": 0,
+        "dbt.sessionize": 1,
+        "bq.analytics.session_metrics": 2,
+        "dash.marketing_funnel": 3
+      },
+      "blast_radius": {
+        "downstream_nodes": [
+          "dataflow.clickstream_enrich",
+          "bq.raw.clickstream",
+          "dbt.sessionize",
+          "bq.analytics.session_metrics",
+          "dash.marketing_funnel"
+        ],
+        "by_tier": {
+          "tier1": 2,
+          "tier2": 3,
+          "tier3": 0
+        },
+        "consumers": []
+      },
+      "evidence": [
+        "E-002"
+      ]
+    },
+    "ranked_changes": [
+      {
+        "change_id": "dep-0912",
+        "type": "dependency",
+        "ts": "2026-12-17T09:00:00Z",
+        "component": "svc.web_tracker_gateway",
+        "node": "svc.web_tracker_gateway",
+        "summary": "Bump google-cloud-pubsub 2.23.0 -> 2.26.0; deployed 2026-12-17T10:30Z, stable for 22h",
+        "files": [
+          "requirements.txt"
+        ],
+        "score": 0.468,
+        "time_score": 0.726,
+        "lineage_score": 1.0,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 11.5,
+        "evidence_id": "E-011",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "d44f120",
+        "type": "commit",
+        "ts": "2026-12-16T15:30:00Z",
+        "component": "dbt.sessionize",
+        "node": "dbt.sessionize",
+        "summary": "sessionize: extend lookback window from 2h to 3h",
+        "files": [
+          "models/staging/sessionize.sql"
+        ],
+        "score": 0.444,
+        "time_score": 0.447,
+        "lineage_score": 0.25,
+        "overlap_score": 0.551,
+        "prior": 1.0,
+        "shared_identifiers": [
+          "event_ts"
+        ],
+        "hours_before_onset": 29.0,
+        "evidence_id": "E-012",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "gcs-1214",
+        "type": "infra",
+        "ts": "2026-12-14T13:00:00Z",
+        "component": "infra.gcs.dataflow_staging",
+        "node": "infra.gcs.dataflow_staging",
+        "summary": "Dataflow staging bucket: lifecycle delete after 7 days",
+        "files": [
+          "terraform/gcs.tf"
+        ],
+        "score": 0.15,
+        "time_score": 0.11,
+        "lineage_score": 0.467,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 79.5,
+        "evidence_id": "E-013",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "5ca7e19",
+        "type": "commit",
+        "ts": "2026-12-12T10:20:00Z",
+        "component": "dataflow.clickstream_enrich",
+        "node": "dataflow.clickstream_enrich",
+        "summary": "clickstream_enrich: add device_family field",
+        "files": [
+          "clickstream_enrich/pipeline.py"
+        ],
+        "score": 0.148,
+        "time_score": 0.027,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 130.2,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "8e02c7b",
+        "type": "commit",
+        "ts": "2026-12-18T07:41:00Z",
+        "component": "dataflow.clickstream_enrich",
+        "node": "dataflow.clickstream_enrich",
+        "summary": "docs: add on-call runbook links to README",
+        "files": [
+          "README.md"
+        ],
+        "score": 0.064,
+        "time_score": 0.955,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 0.15,
+        "shared_identifiers": [],
+        "hours_before_onset": -0.5,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "lk-7840",
+        "type": "commit",
+        "ts": "2026-12-18T07:58:00Z",
+        "component": "dash.marketing_funnel",
+        "node": "dash.marketing_funnel",
+        "summary": "Marketing funnel: default channel filter to 'All'",
+        "files": [
+          "marketing_funnel.dashboard.lkml"
+        ],
+        "score": 0.013,
+        "time_score": 0.0,
+        "lineage_score": 0.25,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": -11.5,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      }
+    ],
+    "features": {
+      "change_commit": {
+        "value": 0.444,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "d44f120 score 0.44"
+      },
+      "change_config": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_dependency": {
+        "value": 0.468,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "dep-0912 score 0.47"
+      },
+      "change_deploy": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_feature_flag": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_iam": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_identifier_overlap": {
+        "value": 0.492,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "d44f120 shares ['event_ts']"
+      },
+      "change_in_window": {
+        "value": 0.468,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "top change dep-0912 score 0.47"
+      },
+      "change_infra": {
+        "value": 0.0,
+        "evidence": [
+          "E-013"
+        ],
+        "detail": "gcs-1214 score 0.15"
+      },
+      "change_schema": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "error_logs": {
+        "value": 1.0,
+        "evidence": [
+          "E-004",
+          "E-015"
+        ],
+        "detail": "10 error-level log line(s)"
+      },
+      "failed_runs": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": "0 failed run(s)"
+      },
+      "metric_anomaly": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": "bq.raw.clickstream/freshness_minutes z=21.58; pubsub.clickstream_events/num_undelivered_messages z=831.39"
+      },
+      "monitoring_config_changed": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_changes_in_window": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_error_logs": {
+        "value": 0.0,
+        "evidence": [
+          "E-004",
+          "E-015"
+        ],
+        "detail": ""
+      },
+      "past_incident_match": {
+        "value": 0.398,
+        "evidence": [
+          "E-014"
+        ],
+        "detail": ""
+      },
+      "recovered": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_skipped": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_succeeded_but_anomalous": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "schema_change_detected": {
+        "value": 0.3,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "raw.clickstream: -[] +['browser', 'event_id', 'event_ts', 'page', 'session_key'] ~[]"
+      },
+      "source_data_deviation": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "status_event_overlap": {
+        "value": 1.0,
+        "evidence": [
+          "E-008"
+        ],
+        "detail": ""
+      },
+      "volume_drop": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_spike": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": "dataflow.clickstream_enrich/system_lag_seconds same-weekday z=1.69; pubsub.clickstream_events/oldest_unacked_message_age_seconds same-weekday z=1.69; svc.web_tracker_gateway/publish_error_ratio same-weekday z=0.67"
+      }
+    },
+    "llm_investigation": {},
+    "reviewer_note": null
+  },
+  "diagnosis": {
+    "verdict": "incident",
+    "failure_class": {
+      "id": "cloud_service_degradation",
+      "name": "GCP service degradation or misconfiguration",
+      "domain": "Managed cloud service (BigQuery, Pub/Sub, Dataflow, GCS, Composer, Dataproc)"
+    },
+    "root_cause": {
+      "statement": "A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible. Located at pubsub.clickstream_events (gcp:Cloud Pub/Sub/us-central1 degraded (affects pubsub.clickstream_events)).",
+      "claim": "A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible. Located at pubsub.clickstream_events (gcp:Cloud Pub/Sub/us-central1 degraded (affects pubsub.clickstream_events)).",
+      "component": "pubsub.clickstream_events",
+      "cause_kind": "external",
+      "change_id": null,
+      "evidence": [
+        "E-008"
+      ],
+      "grounded": true
+    },
+    "symptom": {
+      "component": "bq.raw.clickstream",
+      "statement": "Table raw.clickstream has no new rows for 34 minutes (SLA 15)",
+      "evidence": [
+        "E-001"
+      ]
+    },
+    "first_affected_component": {
+      "component": "dataflow.clickstream_enrich",
+      "onset": "2026-12-17T21:56:21Z",
+      "evidence": [
+        "E-004"
+      ]
+    },
+    "causal_chain": [
+      {
+        "role": "root_cause",
+        "component": "pubsub.clickstream_events",
+        "ts": "2026-12-18T08:12:00Z",
+        "claim": "Cloud Pub/Sub (us-central1) reported 'degraded' from 2026-12-18T08:12:00Z: Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes.",
+        "evidence": [
+          "E-008"
+        ],
+        "step": 1,
+        "grounded": true
+      },
+      {
+        "role": "first_failure",
+        "component": "dataflow.clickstream_enrich",
+        "ts": "2026-12-18T08:13:50Z",
+        "claim": "First failure at dataflow.clickstream_enrich: Pub/Sub pull failed: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable. Retrying with backoff 1s",
+        "evidence": [
+          "E-004"
+        ],
+        "step": 2,
+        "grounded": true
+      },
+      {
+        "role": "symptom",
+        "component": "bq.raw.clickstream",
+        "ts": "2026-12-18T08:46:00Z",
+        "claim": "Observed symptom (the signal): Table raw.clickstream has no new rows for 34 minutes (SLA 15)",
+        "evidence": [
+          "E-001"
+        ],
+        "step": 3,
+        "grounded": true
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "cloud_service_degradation/provider_service_incident",
+        "playbook": "cloud_service_degradation",
+        "statement": "A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible",
+        "cause_kind": "external",
+        "status": "supported",
+        "score": 0.827,
+        "cause_component": "pubsub.clickstream_events",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /UNAVAILABLE/: [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /DEADLINE_EXCEEDED|deadline exceeded/: [ERROR] dataflow.clickstream_enrich: Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /\\b50[0234]\\b/: [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /service (is )?(currently )?(unavailable|degraded)/: [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /retrying|backoff|retry attempt/: [WARNING] svc.web_tracker_gateway: Publish to projects/acme-data-prod/topics/clickstream-events failed: 503 The service is currently unavailable. Retrying in 0.8s (attempt 2/5)",
+            "weight": 0.6
+          },
+          {
+            "evidence": "E-008",
+            "reason": "feature status_event_overlap=1.00",
+            "weight": 3.0,
+            "all_evidence": [
+              "E-008"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (10 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 4/5 distinct failure signature(s), e.g. google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 1.2
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "E-012",
+            "reason": "feature change_identifier_overlap=0.49 (d44f120 shares ['event_ts'])",
+            "weight": 0.74
+          }
+        ],
+        "evidence_types": [
+          "logs",
+          "provider status"
+        ]
+      },
+      {
+        "id": "api_rate_limit_dependency/dependency_outage_or_contract_change",
+        "playbook": "api_rate_limit_dependency",
+        "statement": "An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
+        "cause_kind": "external",
+        "status": "supported",
+        "score": 0.565,
+        "cause_component": "pubsub.clickstream_events",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /\\b50[0234]\\b/: [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-008",
+            "reason": "feature status_event_overlap=1.00",
+            "weight": 2.0,
+            "all_evidence": [
+              "E-008"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (10 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 2/5 distinct failure signature(s), e.g. google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 0.6
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "logs",
+          "provider status"
+        ]
+      },
+      {
+        "id": "generic/external_event",
+        "playbook": "generic",
+        "statement": "An external event (provider incident, dependency outage) overlapping the onset caused the anomaly",
+        "cause_kind": "external",
+        "status": "inconclusive",
+        "score": 0.413,
+        "cause_component": "pubsub.clickstream_events",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-008",
+            "reason": "feature status_event_overlap=1.00",
+            "weight": 2.5,
+            "all_evidence": [
+              "E-008"
+            ]
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "E-012",
+            "reason": "feature change_identifier_overlap=0.49 (d44f120 shares ['event_ts'])",
+            "weight": 0.49
+          }
+        ],
+        "evidence_types": [
+          "provider status"
+        ]
+      },
+      {
+        "id": "data_pipeline_failure/task_timeout_or_resource_contention",
+        "playbook": "data_pipeline_failure",
+        "statement": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time",
+        "cause_kind": "internal",
+        "status": "inconclusive",
+        "score": 0.321,
+        "cause_component": "svc.web_tracker_gateway",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /time(d)?[ _-]?out/: [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.DeadlineExceeded: 504 Deadline Exceeded (publish timeout 60s)",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /deadline/: [ERROR] dataflow.clickstream_enrich: Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (10 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 2/5 distinct failure signature(s), e.g. Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s",
+            "weight": 0.6
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "E-008",
+            "reason": "feature status_event_overlap=1.00",
+            "weight": 0.5
+          }
+        ],
+        "evidence_types": [
+          "logs"
+        ]
+      },
+      {
+        "id": "application_code_defect/code_regression",
+        "playbook": "application_code_defect",
+        "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.314,
+        "cause_component": null,
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /Exception|Error: /: [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-009",
+            "reason": "matches /timezone|tzinfo|utc|\\btz\\b|offset|naive|localtime|fromtimest/: 2026-12-18T08:55:00Z T-3377 from growth-marketer (Ishaan): Marketing funnel dashboard stopped updating around 8:15 UTC. Is that related to the dashboard filter change that went out this morning?",
+            "weight": 0.5
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature runs_succeeded_but_anomalous=1.00",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (10 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 4/5 distinct failure signature(s), e.g. google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+            "weight": 1.2
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "E-008",
+            "reason": "feature status_event_overlap=1.00",
+            "weight": 1.0
+          },
+          {
+            "evidence": "",
+            "reason": "no plausible change of the required type before onset",
+            "weight": 1.2
+          }
+        ],
+        "evidence_types": [
+          "logs",
+          "metrics",
+          "tickets"
+        ]
+      },
+      {
+        "id": "application_code_defect/dependency_upgrade_regression",
+        "playbook": "application_code_defect",
+        "statement": "A dependency/library/runtime version upgrade changed behaviour and broke the application",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.256,
+        "cause_component": "svc.web_tracker_gateway",
+        "change_id": "dep-0912",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "matches /upgrade|bump|requirements|version|pip|poetry|package/: requirements.txt",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_dependency=0.47 (dependency dep-0912 rank score 0.47)",
+            "weight": 1.17,
+            "all_evidence": [
+              "E-011"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-12T10:20:00Z",
+        "kind": "change",
+        "text": "commit 5ca7e19 on dataflow.clickstream_enrich: clickstream_enrich: add device_family field",
+        "evidence": [
+          "E-007"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-5.5 d"
+      },
+      {
+        "ts": "2026-12-14T13:00:00Z",
+        "kind": "change",
+        "text": "infra gcs-1214 on infra.gcs.dataflow_staging: Dataflow staging bucket: lifecycle delete after 7 days",
+        "evidence": [
+          "E-013"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-3.4 d"
+      },
+      {
+        "ts": "2026-12-16T11:05:00Z",
+        "kind": "provider_status",
+        "text": "Cloud Storage [europe-west1] resolved: Elevated latency for object reads in europe-west1",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "-34.9 h"
+      },
+      {
+        "ts": "2026-12-16T15:30:00Z",
+        "kind": "change",
+        "text": "commit d44f120 on dbt.sessionize: sessionize: extend lookback window from 2h to 3h",
+        "evidence": [
+          "E-012"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-30.4 h"
+      },
+      {
+        "ts": "2026-12-17T09:00:00Z",
+        "kind": "change",
+        "text": "dependency dep-0912 on svc.web_tracker_gateway: Bump google-cloud-pubsub 2.23.0 -> 2.26.0; deployed 2026-12-17T10:30Z, stable for 22h",
+        "evidence": [
+          "E-011"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-12.9 h"
+      },
+      {
+        "ts": "2026-12-18T00:00:00Z",
+        "kind": "provider_status",
+        "text": "Dataflow [us-central1] operational: No incidents reported",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "2.1 h"
+      },
+      {
+        "ts": "2026-12-18T00:00:00Z",
+        "kind": "provider_status",
+        "text": "BigQuery [us] operational: No incidents reported",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "2.1 h"
+      },
+      {
+        "ts": "2026-12-18T06:10:00Z",
+        "kind": "alert",
+        "text": "alert bucket_object_count_high on infra.gcs.dataflow_staging",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "8.2 h"
+      },
+      {
+        "ts": "2026-12-18T07:41:00Z",
+        "kind": "change",
+        "text": "commit 8e02c7b on dataflow.clickstream_enrich: docs: add on-call runbook links to README",
+        "evidence": [
+          "E-007"
+        ],
+        "suspect": false,
+        "relative_to_onset": "9.7 h"
+      },
+      {
+        "ts": "2026-12-18T08:12:00Z",
+        "kind": "provider_status",
+        "text": "Cloud Pub/Sub [us-central1] degraded: Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes.",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "10.3 h"
+      },
+      {
+        "ts": "2026-12-18T08:13:05Z",
+        "kind": "first_error",
+        "text": "first error on svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "10.3 h"
+      },
+      {
+        "ts": "2026-12-18T08:14:30Z",
+        "kind": "first_error",
+        "text": "first error on dataflow.clickstream_enrich: Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "10.3 h"
+      },
+      {
+        "ts": "2026-12-18T08:15:00Z",
+        "kind": "metric_anomaly",
+        "text": "dataflow.clickstream_enrich/system_lag_seconds anomalous (z=339.77, 16791.7% vs baseline; matches weekly pattern)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "10.3 h"
+      },
+      {
+        "ts": "2026-12-18T08:15:00Z",
+        "kind": "metric_anomaly",
+        "text": "pubsub.clickstream_events/oldest_unacked_message_age_seconds anomalous (z=477.76, 21250.0% vs baseline; matches weekly pattern)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "10.3 h"
+      },
+      {
+        "ts": "2026-12-18T08:15:00Z",
+        "kind": "metric_anomaly",
+        "text": "svc.web_tracker_gateway/publish_error_ratio anomalous (z=538.24, 39900.0% vs baseline; matches weekly pattern)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "10.3 h"
+      },
+      {
+        "ts": "2026-12-18T08:31:00Z",
+        "kind": "alert",
+        "text": "alert dataflow_system_lag_high on dataflow.clickstream_enrich",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "10.6 h"
+      },
+      {
+        "ts": "2026-12-18T08:38:00Z",
+        "kind": "alert",
+        "text": "alert pubsub_oldest_unacked_age on pubsub.clickstream_events",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "10.7 h"
+      },
+      {
+        "ts": "2026-12-18T08:46:00Z",
+        "kind": "first_error",
+        "text": "first error on bq.raw.clickstream: Freshness SLA breached: last_modified=2026-12-18T08:12:21Z age=34m sla=15m",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "10.8 h"
+      },
+      {
+        "ts": "2026-12-18T08:46:00Z",
+        "kind": "signal",
+        "text": "SIGNAL streaming_freshness_breach on bq.raw.clickstream: Table raw.clickstream has no new rows for 34 minutes (SLA 15)",
+        "evidence": [
+          "E-001"
+        ],
+        "relative_to_onset": "10.8 h"
+      },
+      {
+        "ts": "2026-12-18T08:52:00Z",
+        "kind": "alert",
+        "text": "alert publish_error_ratio_high on svc.web_tracker_gateway",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "10.9 h"
+      },
+      {
+        "ts": "2026-12-18T08:55:00Z",
+        "kind": "ticket",
+        "text": "ticket T-3377 from growth-marketer (Ishaan)",
+        "evidence": [
+          "E-009"
+        ],
+        "relative_to_onset": "11.0 h"
+      },
+      {
+        "ts": "2026-12-18T09:00:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.raw.clickstream/freshness_minutes anomalous (z=21.58, 1600.0% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "11.1 h"
+      },
+      {
+        "ts": "2026-12-18T09:00:00Z",
+        "kind": "metric_anomaly",
+        "text": "pubsub.clickstream_events/num_undelivered_messages anomalous (z=831.39, 59631.5% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "11.1 h"
+      }
+    ],
+    "claims": [],
+    "confidence": {
+      "score": 0.765,
+      "level": "high",
+      "evidence_score": 0.765,
+      "llm_score": null,
+      "llm_agrees_with_evidence_reasoner": null,
+      "factors": {
+        "hypothesis_support": 0.827,
+        "margin_over_rival": 0.505,
+        "rival": "data_pipeline_failure/task_timeout_or_resource_contention",
+        "evidence_sufficiency": 0.833,
+        "independent_evidence_types": [
+          "logs",
+          "provider status"
+        ],
+        "cause_located": true
+      },
+      "explanation": "support 0.83 for 'cloud_service_degradation/provider_service_incident', margin 0.51 over data_pipeline_failure/task_timeout_or_resource_contention, 2 independent evidence type(s), 100% of key data sources available"
+    },
+    "insufficient_evidence": false,
+    "missing_evidence": [
+      "Not available in bundle: Source data samples and baselines"
+    ]
+  },
+  "recommendation": {
+    "kind": "wait",
+    "candidate_kind": "wait",
+    "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "summary": "No code/config change recommended: wait for the provider incident to be resolved, escalate to the cloud provider if SLA is at risk, then backfill/catch up affected data.",
+    "target": {
+      "component": "pubsub.clickstream_events",
+      "files": [],
+      "repo": null
+    },
+    "actions": [
+      "Track the provider incident; open a support case referencing the incident and affected project/region",
+      "Do not deploy changes to the affected pipelines during the incident (avoids confounding)",
+      "After recovery, verify the pipeline catches up; trigger a backfill for gaps (human-triggered)",
+      "Optional follow-up: evaluate multi-region / dead-letter / retry-budget hardening"
+    ],
+    "proposed_patch": null,
+    "risks": [
+      "Waiting extends staleness of downstream tables for the duration of the incident",
+      "Manual retries during the incident amplify load and may hit quotas"
+    ],
+    "impact": {
+      "components": [
+        "dataflow.clickstream_enrich",
+        "bq.raw.clickstream",
+        "dbt.sessionize",
+        "bq.analytics.session_metrics",
+        "dash.marketing_funnel"
+      ],
+      "by_tier": {
+        "tier1": 2,
+        "tier2": 3,
+        "tier3": 0
+      },
+      "consumers": [],
+      "description": "5 downstream asset(s) depend on pubsub.clickstream_events"
+    },
+    "validation": [
+      "Provider status shows resolved",
+      "Error/retry rate back to baseline",
+      "Freshness and row counts recovered, no gaps"
+    ],
+    "rollback": [
+      "Nothing is changed, so nothing to roll back"
+    ],
+    "evidence": [
+      "E-004",
+      "E-008"
+    ],
+    "alternatives": []
+  },
+  "guardrails": {
+    "read_only": {
+      "tools_available": [
+        "get_change",
+        "get_lineage",
+        "get_metrics",
+        "get_service_status",
+        "get_signal",
+        "get_table_metadata",
+        "grep_files",
+        "list_alerts",
+        "list_changes",
+        "list_files",
+        "list_runs",
+        "list_tickets",
+        "profile_source_data",
+        "query_source_data",
+        "read_file",
+        "search_logs",
+        "search_past_incidents"
+      ],
+      "write_attempts_blocked": 0,
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+    },
+    "redactions": {
+      "email": 34
+    },
+    "prompt_injection_flags": [],
+    "grounding": {
+      "claims_checked": 4,
+      "claims_supported": 4,
+      "unsupported_claims": [],
+      "unknown_evidence_ids": [],
+      "unverifiable_quotes": [],
+      "unsupported_rate": 0.0
+    },
+    "data_quality_notes": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "tool": "get_signal",
+      "args": {},
+      "source": "signal.json",
+      "title": "Triggering signal AL-93055: streaming_freshness_breach",
+      "components": [
+        "bq.raw.clickstream"
+      ],
+      "time_range": [
+        "2026-12-18T08:46:00Z",
+        "2026-12-18T08:46:00Z"
+      ],
+      "empty": false,
+      "sha256": "20b20646232a3975",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "alert_id: AL-93055\nsource: cloud-monitoring\nname: streaming_freshness_breach\nseverity: high\ncomponent: bq.raw.clickstream\nmetric: freshness_minutes\nfired_at: 2026-12-18T08:46:00Z\nvalue: 34\nthreshold: 15\nmessage: Table raw.clickstream has no new rows for 34 minutes (SLA 15)\nlabels: {'team': 'web-analytics', 'env': 'prod'}",
+      "cited": true
+    },
+    {
+      "id": "E-002",
+      "tool": "get_lineage",
+      "args": {
+        "component": "bq.raw.clickstream",
+        "direction": "both",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of bq.raw.clickstream (both, depth 8)",
+      "components": [
+        "bq.analytics.session_metrics",
+        "bq.raw.clickstream",
+        "dash.marketing_funnel",
+        "dataflow.clickstream_enrich",
+        "dbt.sessionize",
+        "infra.gcs.dataflow_staging",
+        "pubsub.clickstream_events",
+        "svc.web_tracker_gateway"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "c71dca0143943e71",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE bq.raw.clickstream (type=table; owner=web-analytics; criticality=tier1; sla={'freshness_minutes': 15}; desc=Enriched clickstream events)\nUPSTREAM (distance):\n  1 dataflow.clickstream_enrich (type=ingestion; owner=data-engineering; criticality=tier1; sla={'freshness_minutes': 15}; repo_path=repo/dataflow-pipelines/clickstream_enrich/pipeline.py; config_path=config/clickstream_enrich.yaml; desc=Streaming Dataflow job enriching and writing clickstream to BigQuery (us-central1))\n  2 infra.gcs.dataflow_staging (type=infra; owner=platform-data; criticality=tier3; desc=GCS staging/temp bucket for Dataflow)\n  2 pubsub.clickstream_events (type=ingestion; owner=platform-messaging; criticality=tier1; desc=Cloud Pub/Sub topic clickstream-events and subscription clickstream-enrich-sub, us-central1 (managed GCP service))\n  3 svc.web_tracker_gateway (type=service; owner=web-platform; criticality=tier1; repo_path=repo/web-tracker-gateway/publisher.py; desc=Edge service receiving browser beacons and publishing to Pub/Sub (us-central1))\nDOWNSTREAM (distance):\n  1 dbt.sessionize (type=job; owner=web-analytics; criticality=tier2; sla={'expected_schedule': '10 * * * *'}; desc=Hourly dbt sessionization)\n  2 bq.analytics.session_metrics (type=table; owner=web-analytics; criticality=tier2; sla={'freshness_minutes': 120}; desc=Session-level metrics)\n  3 dash.marketing_funnel (type=dashboard; owner=web-analytics; criticality=tier2; desc=Marketing funnel dashboard)\nBLAST RADIUS: tiers={'tier1': 0, 'tier2': 3, 'tier3': 0} consumers=[]",
+      "cited": true
+    },
+    {
+      "id": "E-003",
+      "tool": "list_alerts",
+      "args": {},
+      "source": "alerts.jsonl",
+      "title": "4 alert(s) in window",
+      "components": [
+        "dataflow.clickstream_enrich",
+        "infra.gcs.dataflow_staging",
+        "pubsub.clickstream_events",
+        "svc.web_tracker_gateway"
+      ],
+      "time_range": [
+        "2026-12-16T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": false,
+      "sha256": "6cf33deef28d914e",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-18T06:10:00Z [low] AL-93040 bucket_object_count_high on infra.gcs.dataflow_staging: Bucket acme-dataflow-staging object count above soft limit\n2026-12-18T08:31:00Z [high] AL-93049 dataflow_system_lag_high on dataflow.clickstream_enrich: Dataflow job clickstream-enrich system lag 420s (threshold 120s)\n2026-12-18T08:38:00Z [high] AL-93051 pubsub_oldest_unacked_age on pubsub.clickstream_events: Subscription clickstream-enrich-sub oldest unacked message age 612s\n2026-12-18T08:52:00Z [high] AL-93060 publish_error_ratio_high on svc.web_tracker_gateway: web-tracker-gateway Pub/Sub publish error ratio 38%",
+      "cited": true
+    },
+    {
+      "id": "E-004",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-16T08:46:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "24 matching log line(s) (ERROR=6, WARNING=18)",
+      "components": [
+        "bq.raw.clickstream",
+        "dash.marketing_funnel",
+        "dataflow.clickstream_enrich",
+        "pubsub.clickstream_events",
+        "svc.web_tracker_gateway"
+      ],
+      "time_range": [
+        "2026-12-17T20:30:16Z",
+        "2026-12-18T09:15:03Z"
+      ],
+      "empty": false,
+      "sha256": "2fa43074c361b0fc",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "24 matching log line(s) (ERROR=6, WARNING=18)\n2026-12-17T20:30:16Z [WARNING] svc.web_tracker_gateway (run-7266): Slow publish 3063ms to clickstream-events\n2026-12-17T20:34:15Z [WARNING] svc.web_tracker_gateway (run-8629): Slow publish 3581ms to clickstream-events\n2026-12-17T21:56:21Z [WARNING] dataflow.clickstream_enrich (run-7600): Slow BigQuery append 3881ms for table raw.clickstream\n2026-12-17T21:57:36Z [WARNING] svc.web_tracker_gateway (run-7308): Slow publish 4194ms to clickstream-events\n2026-12-17T22:23:44Z [WARNING] dash.marketing_funnel (run-8409): Slow query 4116ms on tile 'Funnel by channel'\n2026-12-17T22:46:32Z [WARNING] svc.web_tracker_gateway (run-7581): Slow publish 1393ms to clickstream-events\n2026-12-17T23:17:22Z [WARNING] dataflow.clickstream_enrich (run-8980): Slow BigQuery append 3131ms for table raw.clickstream\n2026-12-17T23:42:38Z [WARNING] svc.web_tracker_gateway (run-9061): Slow publish 1412ms to clickstream-events\n2026-12-18T07:11:42Z [WARNING] dataflow.clickstream_enrich (run-7958): Slow BigQuery append 3459ms for table raw.clickstream\n2026-12-18T07:59:37Z [WARNING] dash.marketing_funnel (run-7817): Slow query 4112ms on tile 'Funnel by channel'\n2026-12-18T08:12:40Z [WARNING] svc.web_tracker_gateway: Publish to projects/acme-data-prod/topics/clickstream-events failed: 503 The service is currently unavailable. Retrying in 0.8s (attempt 2/5)\n2026-12-18T08:13:05Z [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.\n2026-12-18T08:13:50Z [WARNING] dataflow.clickstream_enrich (run-df-clk-2210): Pub/Sub pull failed: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable. Retrying with backoff 1s\n2026-12-18T08:14:30Z [ERROR] dataflow.clickstream_enrich (run-df-clk-2210): Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s\n2026-12-18T08:16:02Z [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.DeadlineExceeded: 504 Deadline Exceeded (publish timeout 60s)\n2026-12-18T08:18:44Z [WARNING] dataflow.clickstream_enrich (run-df-clk-2210): StreamingPull stream closed with UNAVAILABLE; reopening (reconnect attempt 7)\n2026-12-18T08:25:18Z [WARNING] dataflow.clickstream_enrich (run-df-clk-2210): StreamingPull throughput degraded: 4.1k msgs/s vs 21k msgs/s typical; workers idle waiting on Pub/Sub\n2026-12-18T08:27:55Z [WARNING] pubsub.clickstream_events: Subscription clickstream-enrich-sub oldest_unacked_message_age=356s\n2026-12-18T08:31:00Z [ERROR] dataflow.clickstream_enrich (run-df-clk-2210): System lag 420s exceeds threshold 120s\n2026-12-18T08:36:14Z [WARNING] svc.web_tracker_gateway: publish failed (503 The service is currently unavailable); buffering locally (buffer 18% full)\n2026-12-18T08:46:00Z [ERROR] bq.raw.clickstream: Freshness SLA breached: last_modified=2026-12-18T08:12:21Z age=34m sla=15m\n2026-12-18T08:50:40Z [ERROR] dataflow.clickstream_enrich (run-df-clk-2210): Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable.\n2026-12-18T09:10:12Z [WARNING] svc.web_tracker_gateway: Local retry buffer 61% full (max 100k events); oldest buffered event age 58m\n2026-12-18T09:15:03Z [WARNING] dataflow.clickstream_enrich (run-df-clk-2210): Pub/Sub pull succeeded intermittently: 3 of 10 StreamingPull attempts failed in last 5m",
+      "cited": true
+    },
+    {
+      "id": "E-005",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.analytics.session_metrics",
+          "bq.raw.clickstream",
+          "dash.marketing_funnel",
+          "dataflow.clickstream_enrich",
+          "dbt.sessionize",
+          "infra.gcs.dataflow_staging",
+          "pubsub.clickstream_events",
+          "svc.web_tracker_gateway"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "40 run(s): success=40",
+      "components": [
+        "dbt.sessionize"
+      ],
+      "time_range": [
+        "2026-12-16T18:10:00Z",
+        "2026-12-18T09:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "914cafa1ed499823",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "40 run(s): success=40\n2026-12-16T18:10:00Z → 2026-12-16T18:13:20Z run-sess-121618 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=200724 rows_out=21205 attempt=1 triggered_by=schedule\n2026-12-16T19:10:00Z → 2026-12-16T19:13:20Z run-sess-121619 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=160721 rows_out=18412 attempt=1 triggered_by=schedule\n2026-12-16T20:10:00Z → 2026-12-16T20:13:20Z run-sess-121620 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=143110 rows_out=14766 attempt=1 triggered_by=schedule\n2026-12-16T21:10:00Z → 2026-12-16T21:13:20Z run-sess-121621 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=108304 rows_out=11794 attempt=1 triggered_by=schedule\n2026-12-16T22:10:00Z → 2026-12-16T22:13:20Z run-sess-121622 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=80090 rows_out=8659 attempt=1 triggered_by=schedule\n2026-12-16T23:10:00Z → 2026-12-16T23:13:20Z run-sess-121623 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=60310 rows_out=6281 attempt=1 triggered_by=schedule\n2026-12-17T00:10:00Z → 2026-12-17T00:13:20Z run-sess-121700 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=41230 rows_out=4306 attempt=1 triggered_by=schedule\n2026-12-17T01:10:00Z → 2026-12-17T01:13:20Z run-sess-121701 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=28621 rows_out=3051 attempt=1 triggered_by=schedule\n2026-12-17T02:10:00Z → 2026-12-17T02:13:20Z run-sess-121702 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=25221 rows_out=2780 attempt=1 triggered_by=schedule\n2026-12-17T03:10:00Z → 2026-12-17T03:13:20Z run-sess-121703 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=28636 rows_out=3107 attempt=1 triggered_by=schedule\n2026-12-17T04:10:00Z → 2026-12-17T04:13:20Z run-sess-121704 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=40626 rows_out=4245 attempt=1 triggered_by=schedule\n2026-12-17T05:10:00Z → 2026-12-17T05:13:20Z run-sess-121705 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=60462 rows_out=6427 attempt=1 triggered_by=schedule\n2026-12-17T06:10:00Z → 2026-12-17T06:13:20Z run-sess-121706 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=82151 rows_out=8959 attempt=1 triggered_by=schedule\n2026-12-17T07:10:00Z → 2026-12-17T07:13:20Z run-sess-121707 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=103200 rows_out=11476 attempt=1 triggered_by=schedule\n2026-12-17T08:10:00Z → 2026-12-17T08:13:20Z run-sess-121708 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=140602 rows_out=15257 attempt=1 triggered_by=schedule\n2026-12-17T09:10:00Z → 2026-12-17T09:13:20Z run-sess-121709 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=162916 rows_out=18582 attempt=1 triggered_by=schedule\n2026-12-17T10:10:00Z → 2026-12-17T10:13:20Z run-sess-121710 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=200939 rows_out=21548 attempt=1 triggered_by=schedule\n2026-12-17T11:10:00Z → 2026-12-17T11:13:20Z run-sess-121711 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=217446 rows_out=24319 attempt=1 triggered_by=schedule\n2026-12-17T12:10:00Z → 2026-12-17T12:13:20Z run-sess-121712 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=243704 rows_out=24880 attempt=1 triggered_by=schedule\n2026-12-17T13:10:00Z → 2026-12-17T13:13:20Z run-sess-121713 dbt_sessionize_hourly/dbt_run_sessionize [dbt.sessionize] status=success rows_in=250186 rows_out=27560 attempt=1 triggered_by=schedule\n2026-12-17T14:10:00Z → 2026-12-17T14:13:20Z run-sess-121714 dbt_sessionize_hourly/dbt_run_sessio\n... [3783 more chars]",
+      "cited": false
+    },
+    {
+      "id": "E-006",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.analytics.session_metrics",
+          "bq.raw.clickstream",
+          "dash.marketing_funnel",
+          "dataflow.clickstream_enrich",
+          "dbt.sessionize",
+          "infra.gcs.dataflow_staging",
+          "pubsub.clickstream_events",
+          "svc.web_tracker_gateway"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "7 metric series, 5 anomalous",
+      "components": [
+        "bq.raw.clickstream",
+        "dataflow.clickstream_enrich",
+        "pubsub.clickstream_events",
+        "svc.web_tracker_gateway"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "f0c91c6c7a8ef3d6",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "bq.raw.clickstream / freshness_minutes: ANOMALOUS; baseline median=2.0 (n=153), worst=34.0 at 2026-12-18T09:00:00Z (robust z=21.58, 1600.0% vs baseline), latest=34.0 at 2026-12-18T09:00:00Z, onset=2026-12-18T09:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-18T02:00:00Z=1, 2026-12-18T03:00:00Z=2, 2026-12-18T04:00:00Z=1, 2026-12-18T05:00:00Z=4, 2026-12-18T06:00:00Z=4, 2026-12-18T07:00:00Z=3, 2026-12-18T08:00:00Z=4, 2026-12-18T09:00:00Z=34\nbq.raw.clickstream / rows_loaded: normal; baseline median=131099.0 (n=153), worst=1586.0 at 2026-12-18T09:25:00Z (robust z=-1.15, -98.8% vs baseline), latest=1650.0 at 2026-12-18T09:35:00Z, onset=None, same-weekday z=0.41 (weekly-pattern-consistent=True), recovered=False\n   recent: 2026-12-18T09:00:00Z=33044, 2026-12-18T09:05:00Z=1614, 2026-12-18T09:10:00Z=1721, 2026-12-18T09:15:00Z=1597, 2026-12-18T09:20:00Z=1621, 2026-12-18T09:25:00Z=1586, 2026-12-18T09:30:00Z=1627, 2026-12-18T09:35:00Z=1650\ndataflow.clickstream_enrich / system_lag_seconds: ANOMALOUS; baseline median=12.0 (n=153), worst=2027.0 at 2026-12-18T09:35:00Z (robust z=339.77, 16791.7% vs baseline), latest=2027.0 at 2026-12-18T09:35:00Z, onset=2026-12-18T08:15:00Z, same-weekday z=1.69 (weekly-pattern-consistent=True), recovered=False\n   recent: 2026-12-18T09:00:00Z=1187, 2026-12-18T09:05:00Z=1307, 2026-12-18T09:10:00Z=1427, 2026-12-18T09:15:00Z=1547, 2026-12-18T09:20:00Z=1667, 2026-12-18T09:25:00Z=1787, 2026-12-18T09:30:00Z=1907, 2026-12-18T09:35:00Z=2027\ndataflow.clickstream_enrich / worker_count: normal; baseline median=4.0 (n=153), worst=8.0 at 2026-12-18T09:00:00Z (robust z=2.7, 100.0% vs baseline), latest=8.0 at 2026-12-18T09:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-18T02:00:00Z=3, 2026-12-18T03:00:00Z=4, 2026-12-18T04:00:00Z=4, 2026-12-18T05:00:00Z=3, 2026-12-18T06:00:00Z=3, 2026-12-18T07:00:00Z=4, 2026-12-18T08:00:00Z=5, 2026-12-18T09:00:00Z=8\npubsub.clickstream_events / num_undelivered_messages: ANOMALOUS; baseline median=1788.0 (n=153), worst=1068000.0 at 2026-12-18T09:00:00Z (robust z=831.39, 59631.5% vs baseline), latest=1068000.0 at 2026-12-18T09:00:00Z, onset=2026-12-18T09:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-18T02:00:00Z=1763, 2026-12-18T03:00:00Z=2652, 2026-12-18T04:00:00Z=850, 2026-12-18T05:00:00Z=1557, 2026-12-18T06:00:00Z=2547, 2026-12-18T07:00:00Z=238, 2026-12-18T08:00:00Z=1688, 2026-12-18T09:00:00Z=1.068e+06\npubsub.clickstream_events / oldest_unacked_message_age_seconds: ANOMALOUS; baseline median=10.0 (n=153), worst=2135.0 at 2026-12-18T09:35:00Z (robust z=477.76, 21250.0% vs baseline), latest=2135.0 at 2026-12-18T09:35:00Z, onset=2026-12-18T08:15:00Z, same-weekday z=1.69 (weekly-pattern-consistent=True), recovered=False\n   recent: 2026-12-18T09:00:00Z=1260, 2026-12-18T09:05:00Z=1385, 2026-12-18T09:10:00Z=1510, 2026-12-18T09:15:00Z=1635, 2026-12-18T09:20:00Z=1760, 2026-12-18T09:25:00Z=1885, 2026-12-18T09:30:00Z=2010, 2026-12-18T09:35:00Z=2135\nsvc.web_tracker_gateway / publish_error_ratio: ANOMALOUS; baseline median=0.001 (n=153), worst=0.4 at 2026-12-18T09:15:00Z (robust z=538.24, 39900.0% vs baseline), latest=0.4 at 2026-12-18T09:35:00Z, onset=2026-12-18T08:15:00Z, same-weekday z=0.67 (weekly-pattern-consistent=True), recovered=False\n   recent: 2026-12-18T09:00:00Z=0.342, 2026-12-18T09:05:00Z=0.362, 2026-12-18T09:10:00Z=0.382, 2026-12-18T09:15:00Z=0.4, 2026-12-18T09:20:00Z=0.4, 2026-12-18T09:25:00Z=0.4, 2026-12-18T09:30:00Z=0.4, 2026-12-18T09:35:00Z=0.4",
+      "cited": true
+    },
+    {
+      "id": "E-007",
+      "tool": "list_changes",
+      "args": {},
+      "source": "changes.jsonl",
+      "title": "6 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z",
+      "components": [
+        "dash.marketing_funnel",
+        "dataflow.clickstream_enrich",
+        "dbt.sessionize",
+        "infra.gcs.dataflow_staging",
+        "svc.web_tracker_gateway"
+      ],
+      "time_range": [
+        "2026-12-11T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": false,
+      "sha256": "bf1eaa25060417bf",
+      "injection_flags": [],
+      "redactions": {
+        "email": 12
+      },
+      "content": "2026-12-12T10:20:00Z 5ca7e19 [commit] component=dataflow.clickstream_enrich repo=dataflow-pipelines author=[REDACTED:email#16d6bb@corp.example] files=['clickstream_enrich/pipeline.py'] (+1/-0): clickstream_enrich: add device_family field\n2026-12-14T13:00:00Z gcs-1214 [infra] component=infra.gcs.dataflow_staging repo=platform-infra author=[REDACTED:email#abf07c@corp.example] files=['terraform/gcs.tf'] (+1/-1): Dataflow staging bucket: lifecycle delete after 7 days\n2026-12-16T15:30:00Z d44f120 [commit] component=dbt.sessionize repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/staging/sessionize.sql'] (+1/-1): sessionize: extend lookback window from 2h to 3h\n2026-12-17T09:00:00Z dep-0912 [dependency] component=svc.web_tracker_gateway repo=web-tracker-gateway author=[REDACTED:email#a849a2@corp.example] files=['requirements.txt'] (+1/-1): Bump google-cloud-pubsub 2.23.0 -> 2.26.0; deployed 2026-12-17T10:30Z, stable for 22h\n2026-12-18T07:41:00Z 8e02c7b [commit] component=dataflow.clickstream_enrich repo=dataflow-pipelines author=[REDACTED:email#93aff1@corp.example] files=['README.md'] (+3/-0): docs: add on-call runbook links to README\n2026-12-18T07:58:00Z lk-7840 [commit] component=dash.marketing_funnel repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['marketing_funnel.dashboard.lkml'] (+1/-1): Marketing funnel: default channel filter to 'All'",
+      "cited": true
+    },
+    {
+      "id": "E-008",
+      "tool": "get_service_status",
+      "args": {},
+      "source": "status.jsonl",
+      "title": "4 provider/dependency status event(s) overlapping window",
+      "components": [],
+      "time_range": [
+        "2026-12-16T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": false,
+      "sha256": "5b58b86ebe630f79",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-18T08:12:00Z → ongoing gcp Cloud Pub/Sub [us-central1] status=degraded: Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes.\n2026-12-18T00:00:00Z → ongoing gcp Dataflow [us-central1] status=operational: No incidents reported\n2026-12-18T00:00:00Z → ongoing gcp BigQuery [us] status=operational: No incidents reported\n2026-12-16T11:05:00Z → 2026-12-16T12:40:00Z gcp Cloud Storage [europe-west1] status=resolved: Elevated latency for object reads in europe-west1",
+      "cited": true
+    },
+    {
+      "id": "E-009",
+      "tool": "list_tickets",
+      "args": {},
+      "source": "tickets.jsonl",
+      "title": "1 ticket(s)",
+      "components": [],
+      "time_range": [
+        "2026-12-15T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": false,
+      "sha256": "f0e415f31c14d20e",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-18T08:55:00Z T-3377 from growth-marketer (Ishaan): Marketing funnel dashboard stopped updating around 8:15 UTC. Is that related to the dashboard filter change that went out this morning?",
+      "cited": true
+    },
+    {
+      "id": "E-010",
+      "tool": "get_table_metadata",
+      "args": {},
+      "source": "metadata.json",
+      "title": "metadata for 1 table(s)",
+      "components": [
+        "raw.clickstream"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "a363b7fe2c44bc3a",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "TABLE raw.clickstream: partitioning=HOUR(event_ts) rows=912004311 last_modified=2026-12-18T08:12:21Z\n  columns: event_id:STRING, event_ts:TIMESTAMP, session_key:STRING, browser:STRING, device_family:STRING, page:STRING\n  SCHEMA CHANGE at 2026-12-18T08:12:21Z: added=['browser', 'event_id', 'event_ts', 'page', 'session_key'] removed=[] type_changed=[]",
+      "cited": false
+    },
+    {
+      "id": "E-011",
+      "tool": "get_change",
+      "args": {
+        "change_id": "dep-0912"
+      },
+      "source": "changes.jsonl#dep-0912",
+      "title": "change dep-0912: Bump google-cloud-pubsub 2.23.0 -> 2.26.0; deployed 2026-12-17T10:30Z, stable for 22h",
+      "components": [
+        "svc.web_tracker_gateway"
+      ],
+      "time_range": [
+        "2026-12-17T09:00:00Z",
+        "2026-12-17T09:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "d1ed275632cac62d",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: dep-0912\ntype: dependency\nts: 2026-12-17T09:00:00Z\nauthor: [REDACTED:email#a849a2@corp.example]\ncomponent: svc.web_tracker_gateway\nrepo: web-tracker-gateway\nsummary: Bump google-cloud-pubsub 2.23.0 -> 2.26.0; deployed 2026-12-17T10:30Z, stable for 22h\nfiles: ['requirements.txt']\n--- diff ---\n--- a/requirements.txt\n+++ b/requirements.txt\n@@ -3,1 +3,1 @@\n-google-cloud-pubsub==2.23.0\n+google-cloud-pubsub==2.26.0\n",
+      "cited": true
+    },
+    {
+      "id": "E-012",
+      "tool": "get_change",
+      "args": {
+        "change_id": "d44f120"
+      },
+      "source": "changes.jsonl#d44f120",
+      "title": "change d44f120: sessionize: extend lookback window from 2h to 3h",
+      "components": [
+        "dbt.sessionize"
+      ],
+      "time_range": [
+        "2026-12-16T15:30:00Z",
+        "2026-12-16T15:30:00Z"
+      ],
+      "empty": false,
+      "sha256": "5bb1721a71b8f944",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: d44f120\ntype: commit\nts: 2026-12-16T15:30:00Z\nauthor: [REDACTED:email#5c974e@corp.example]\ncomponent: dbt.sessionize\nrepo: analytics-dbt\nsummary: sessionize: extend lookback window from 2h to 3h\nfiles: ['models/staging/sessionize.sql']\n--- diff ---\n--- a/models/staging/sessionize.sql\n+++ b/models/staging/sessionize.sql\n@@ -8,1 +8,1 @@\n-    where event_ts >= timestamp_sub(current_timestamp(), interval 2 hour)\n+    where event_ts >= timestamp_sub(current_timestamp(), interval 3 hour)\n",
+      "cited": true
+    },
+    {
+      "id": "E-013",
+      "tool": "get_change",
+      "args": {
+        "change_id": "gcs-1214"
+      },
+      "source": "changes.jsonl#gcs-1214",
+      "title": "change gcs-1214: Dataflow staging bucket: lifecycle delete after 7 days",
+      "components": [
+        "infra.gcs.dataflow_staging"
+      ],
+      "time_range": [
+        "2026-12-14T13:00:00Z",
+        "2026-12-14T13:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "fa98ce1e42974fd0",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: gcs-1214\ntype: infra\nts: 2026-12-14T13:00:00Z\nauthor: [REDACTED:email#abf07c@corp.example]\ncomponent: infra.gcs.dataflow_staging\nrepo: platform-infra\nsummary: Dataflow staging bucket: lifecycle delete after 7 days\nfiles: ['terraform/gcs.tf']\n--- diff ---\n--- a/terraform/gcs.tf\n+++ b/terraform/gcs.tf\n@@ -40,3 +40,3 @@\n-    condition { age = 30 }\n+    condition { age = 7 }\n",
+      "cited": true
+    },
+    {
+      "id": "E-014",
+      "tool": "search_past_incidents",
+      "args": {
+        "query": "streaming_freshness_breach Table raw.clickstream has no new rows for 34 minutes (SLA 15) Slow publish 3063ms to clickstream-events Slow publish 3581ms to clickstream-events Slow BigQuery append 3881ms for table raw.clickstream"
+      },
+      "source": "past_incidents.jsonl",
+      "title": "2 similar past incident(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "d2a2dfac9c1adf94",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "score=2.39 INC-1534 (2026-06-11T13:20:00Z): Clickstream lag during Pub/Sub regional incident | root_cause: Cloud Pub/Sub regional degradation in us-central1 acknowledged on the GCP status page | resolution: Monitored; lag drained after provider recovery; no data loss since gateway buffer held | tags=['gcp', 'pubsub', 'provider-outage']\nscore=1.09 INC-1812 (2026-11-30T10:05:00Z): Marketing funnel dashboard empty | root_cause: Looker filter default referenced removed channel | resolution: Fixed default filter | tags=['looker', 'dashboard']",
+      "cited": false
+    },
+    {
+      "id": "E-015",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "9 matching log line(s) (ERROR=4, WARNING=5)",
+      "components": [
+        "dataflow.clickstream_enrich",
+        "svc.web_tracker_gateway"
+      ],
+      "time_range": [
+        "2026-12-18T08:12:40Z",
+        "2026-12-18T09:10:12Z"
+      ],
+      "empty": false,
+      "sha256": "7d5f2d636e0859b6",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "9 matching log line(s) (ERROR=4, WARNING=5)\n2026-12-18T08:12:40Z [WARNING] svc.web_tracker_gateway: Publish to projects/acme-data-prod/topics/clickstream-events failed: 503 The service is currently unavailable. Retrying in 0.8s (attempt 2/5)\n2026-12-18T08:13:05Z [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable.\n2026-12-18T08:13:50Z [WARNING] dataflow.clickstream_enrich (run-df-clk-2210): Pub/Sub pull failed: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable. Retrying with backoff 1s\n2026-12-18T08:14:30Z [ERROR] dataflow.clickstream_enrich (run-df-clk-2210): Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s\n2026-12-18T08:16:02Z [ERROR] svc.web_tracker_gateway: google.api_core.exceptions.DeadlineExceeded: 504 Deadline Exceeded (publish timeout 60s)\n2026-12-18T08:18:44Z [WARNING] dataflow.clickstream_enrich (run-df-clk-2210): StreamingPull stream closed with UNAVAILABLE; reopening (reconnect attempt 7)\n2026-12-18T08:36:14Z [WARNING] svc.web_tracker_gateway: publish failed (503 The service is currently unavailable); buffering locally (buffer 18% full)\n2026-12-18T08:50:40Z [ERROR] dataflow.clickstream_enrich (run-df-clk-2210): Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable.\n2026-12-18T09:10:12Z [WARNING] svc.web_tracker_gateway: Local retry buffer 61% full (max 100k events); oldest buffered event age 58m",
+      "cited": true
+    },
+    {
+      "id": "E-016",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "commit",
+          "deploy"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z",
+      "components": [
+        "dash.marketing_funnel",
+        "dataflow.clickstream_enrich",
+        "dbt.sessionize"
+      ],
+      "time_range": [
+        "2026-12-11T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": false,
+      "sha256": "1cbda815d9c29802",
+      "injection_flags": [],
+      "redactions": {
+        "email": 8
+      },
+      "content": "2026-12-12T10:20:00Z 5ca7e19 [commit] component=dataflow.clickstream_enrich repo=dataflow-pipelines author=[REDACTED:email#16d6bb@corp.example] files=['clickstream_enrich/pipeline.py'] (+1/-0): clickstream_enrich: add device_family field\n2026-12-16T15:30:00Z d44f120 [commit] component=dbt.sessionize repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/staging/sessionize.sql'] (+1/-1): sessionize: extend lookback window from 2h to 3h\n2026-12-18T07:41:00Z 8e02c7b [commit] component=dataflow.clickstream_enrich repo=dataflow-pipelines author=[REDACTED:email#93aff1@corp.example] files=['README.md'] (+3/-0): docs: add on-call runbook links to README\n2026-12-18T07:58:00Z lk-7840 [commit] component=dash.marketing_funnel repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['marketing_funnel.dashboard.lkml'] (+1/-1): Marketing funnel: default channel filter to 'All'",
+      "cited": false
+    },
+    {
+      "id": "E-017",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan",
+        "components": [
+          "bq.raw.clickstream",
+          "dataflow.clickstream_enrich",
+          "infra.gcs.dataflow_staging",
+          "pubsub.clickstream_events",
+          "svc.web_tracker_gateway"
+        ]
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-17T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-018",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid",
+        "components": [
+          "bq.raw.clickstream",
+          "dataflow.clickstream_enrich",
+          "infra.gcs.dataflow_staging",
+          "pubsub.clickstream_events",
+          "svc.web_tracker_gateway"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-17T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-019",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "429|too many|rate.?limit|throttl|retry-after|quota",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-17T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-020",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "config",
+          "deploy",
+          "commit"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z",
+      "components": [
+        "dash.marketing_funnel",
+        "dataflow.clickstream_enrich",
+        "dbt.sessionize"
+      ],
+      "time_range": [
+        "2026-12-11T08:46:00Z",
+        "2026-12-18T14:46:00Z"
+      ],
+      "empty": false,
+      "sha256": "1cbda815d9c29802",
+      "injection_flags": [],
+      "redactions": {
+        "email": 8
+      },
+      "content": "2026-12-12T10:20:00Z 5ca7e19 [commit] component=dataflow.clickstream_enrich repo=dataflow-pipelines author=[REDACTED:email#16d6bb@corp.example] files=['clickstream_enrich/pipeline.py'] (+1/-0): clickstream_enrich: add device_family field\n2026-12-16T15:30:00Z d44f120 [commit] component=dbt.sessionize repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/staging/sessionize.sql'] (+1/-1): sessionize: extend lookback window from 2h to 3h\n2026-12-18T07:41:00Z 8e02c7b [commit] component=dataflow.clickstream_enrich repo=dataflow-pipelines author=[REDACTED:email#93aff1@corp.example] files=['README.md'] (+3/-0): docs: add on-call runbook links to README\n2026-12-18T07:58:00Z lk-7840 [commit] component=dash.marketing_funnel repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['marketing_funnel.dashboard.lkml'] (+1/-1): Marketing funnel: default channel filter to 'All'",
+      "cited": false
+    }
+  ],
+  "agent": {
+    "name": "sentinel",
+    "version": "1.0.0",
+    "mode": "offline",
+    "model": null,
+    "config": {
+      "mode": "offline",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "use_server_fallbacks": true,
+      "max_tool_calls": 60,
+      "llm_max_turns": 10,
+      "llm_max_tool_calls": 24,
+      "max_investigation_loops": 2,
+      "wall_clock_budget_s": 900,
+      "change_lookback_hours": 168,
+      "widened_lookback_hours": 336,
+      "lineage_depth": 4,
+      "log_window_hours": 24,
+      "high_confidence": 0.75,
+      "medium_confidence": 0.5,
+      "loop_back_below": 0.65,
+      "llm_weight": 0.55,
+      "redact": true,
+      "seed": 7
+    },
+    "playbook_versions": {
+      "api_rate_limit_dependency": "d58a87cce6",
+      "application_code_defect": "d8e8e8ea2c",
+      "auth_permission_connectivity": "7a656e1f49",
+      "cloud_service_degradation": "15bb5e5da1",
+      "data_pipeline_failure": "e5cdca01ce",
+      "data_quality_source": "5465b5e574",
+      "generic": "78a142d45e",
+      "infra_config_change": "ac8bfe8a00",
+      "schema_contract_change": "c9dd950943",
+      "sql_transformation_error": "98a44e0d81"
+    }
+  },
+  "usage": {
+    "tool_calls": 20,
+    "tool_calls_by_name": {
+      "get_change": 3,
+      "get_lineage": 1,
+      "get_metrics": 1,
+      "get_service_status": 1,
+      "get_signal": 1,
+      "get_table_metadata": 1,
+      "list_alerts": 1,
+      "list_changes": 3,
+      "list_runs": 1,
+      "list_tickets": 1,
+      "search_logs": 5,
+      "search_past_incidents": 1
+    },
+    "blocked_write_attempts": 0,
+    "llm_calls": 0,
+    "llm_models": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "evidence_items": 20,
+    "tool_calls_by_actor": {
+      "orchestrator": 14,
+      "playbook:cloud_service_degradation": 1,
+      "playbook:sql_transformation_error": 3,
+      "playbook:api_rate_limit_dependency": 2
+    },
+    "wall_clock_seconds": 2.42
+  }
+}

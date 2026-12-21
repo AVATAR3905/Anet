@@ -1,0 +1,131 @@
+{
+  "nodes": [
+    {
+      "id": "src.pubsub.order_events",
+      "type": "source",
+      "owner": "commerce-platform",
+      "criticality": "tier1",
+      "description": "Order events from storefront, archived hourly to GCS as JSONL",
+      "sla": {
+        "freshness_minutes": 120
+      },
+      "consumers": [
+        "dataflow.order_events_batch_load"
+      ]
+    },
+    {
+      "id": "composer.order_events_daily",
+      "type": "pipeline",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Airflow DAG: batch load, reconcile, dbt",
+      "sla": {
+        "freshness_minutes": 240,
+        "expected_schedule": "0 1 * * *"
+      },
+      "consumers": []
+    },
+    {
+      "id": "lib.ingestlib",
+      "type": "service",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "Shared in-house ingestion library (partitioning, pagination, retries) used by 14 jobs",
+      "repo_path": "repo/ingestlib/partitioning.py",
+      "consumers": [
+        "dataflow.order_events_batch_load"
+      ]
+    },
+    {
+      "id": "dataflow.order_events_batch_load",
+      "type": "ingestion",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Beam batch job loading daily GCS files into curated.order_events by event-date partition",
+      "repo_path": "repo/jobs/order_events_batch_load.py",
+      "config_path": "config/order_events_load.yaml",
+      "sla": {
+        "freshness_minutes": 180,
+        "expected_schedule": "0 1 * * *"
+      },
+      "consumers": [
+        "bq.curated.order_events"
+      ]
+    },
+    {
+      "id": "bq.curated.order_events",
+      "type": "table",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Curated order events, partitioned by event_date (UTC)",
+      "sla": {
+        "freshness_minutes": 240,
+        "expected_schedule": "0 1 * * *"
+      },
+      "consumers": [
+        "dbt.fct_orders_daily"
+      ]
+    },
+    {
+      "id": "dbt.fct_orders_daily",
+      "type": "table",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Orders by day fact model",
+      "repo_path": "repo/dbt/fct_orders_daily.sql",
+      "consumers": [
+        "bq.analytics.orders_daily"
+      ]
+    },
+    {
+      "id": "bq.analytics.orders_daily",
+      "type": "table",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Daily orders reporting table",
+      "consumers": [
+        "dash.ops.order_volume"
+      ]
+    },
+    {
+      "id": "dash.ops.order_volume",
+      "type": "dashboard",
+      "owner": "commerce-data",
+      "criticality": "tier2",
+      "description": "Ops order volume dashboard",
+      "consumers": [
+        "ops leadership"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.pubsub.order_events",
+      "to": "dataflow.order_events_batch_load"
+    },
+    {
+      "from": "lib.ingestlib",
+      "to": "dataflow.order_events_batch_load"
+    },
+    {
+      "from": "composer.order_events_daily",
+      "to": "dataflow.order_events_batch_load"
+    },
+    {
+      "from": "dataflow.order_events_batch_load",
+      "to": "bq.curated.order_events"
+    },
+    {
+      "from": "bq.curated.order_events",
+      "to": "dbt.fct_orders_daily"
+    },
+    {
+      "from": "dbt.fct_orders_daily",
+      "to": "bq.analytics.orders_daily"
+    },
+    {
+      "from": "bq.analytics.orders_daily",
+      "to": "dash.ops.order_volume"
+    }
+  ]
+}

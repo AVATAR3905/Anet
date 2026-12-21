@@ -1,0 +1,103 @@
+{
+  "nodes": [
+    {
+      "id": "api.carrierhub_rates",
+      "type": "api",
+      "owner": "external:carrierhub",
+      "criticality": "tier2",
+      "description": "CarrierHub shipping rates REST API (https://api.carrierhub.example/v2/rates); contract limit 600 requests/min per key"
+    },
+    {
+      "id": "bq.raw.lanes",
+      "type": "table",
+      "owner": "pricing-data",
+      "criticality": "tier3",
+      "description": "Active shipping lanes (12,400 origin/destination/weight-class tuples)"
+    },
+    {
+      "id": "composer.carrier_rates_ingest",
+      "type": "ingestion",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Airflow DAG calling CarrierHub per lane and loading rates every 6h",
+      "repo_path": "repo/ingest/carrier_rates.py",
+      "config_path": "config/carrier_rates_ingest.yaml",
+      "sla": {
+        "freshness_minutes": 480,
+        "expected_schedule": "0 */6 * * *"
+      }
+    },
+    {
+      "id": "bq.raw.carrier_rates",
+      "type": "table",
+      "owner": "pricing-data",
+      "criticality": "tier1",
+      "description": "Latest carrier rate per lane per batch",
+      "sla": {
+        "freshness_minutes": 480
+      }
+    },
+    {
+      "id": "dbt.stg_carrier_rates",
+      "type": "job",
+      "owner": "pricing-data",
+      "criticality": "tier2",
+      "description": "dbt staging model on carrier rates"
+    },
+    {
+      "id": "bq.analytics.shipping_cost_estimates",
+      "type": "table",
+      "owner": "pricing-data",
+      "criticality": "tier1",
+      "description": "Shipping cost estimate per lane used by checkout",
+      "consumers": [
+        "Checkout quote API",
+        "Pricing Ops dashboard"
+      ]
+    },
+    {
+      "id": "svc.checkout_quote_api",
+      "type": "service",
+      "owner": "checkout",
+      "criticality": "tier1",
+      "description": "Checkout service quoting shipping cost to customers"
+    },
+    {
+      "id": "dash.pricing_ops",
+      "type": "dashboard",
+      "owner": "pricing-data",
+      "criticality": "tier2",
+      "description": "Pricing operations dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api.carrierhub_rates",
+      "to": "composer.carrier_rates_ingest"
+    },
+    {
+      "from": "bq.raw.lanes",
+      "to": "composer.carrier_rates_ingest"
+    },
+    {
+      "from": "composer.carrier_rates_ingest",
+      "to": "bq.raw.carrier_rates"
+    },
+    {
+      "from": "bq.raw.carrier_rates",
+      "to": "dbt.stg_carrier_rates"
+    },
+    {
+      "from": "dbt.stg_carrier_rates",
+      "to": "bq.analytics.shipping_cost_estimates"
+    },
+    {
+      "from": "bq.analytics.shipping_cost_estimates",
+      "to": "svc.checkout_quote_api"
+    },
+    {
+      "from": "bq.analytics.shipping_cost_estimates",
+      "to": "dash.pricing_ops"
+    }
+  ]
+}

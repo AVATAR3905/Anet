@@ -1,0 +1,10 @@
+# Delivery calendar for src.sftp.carrier_manifest (Northwind Freight)
+source: northwind-freight
+timezone: UTC
+delivery_days: [MON, TUE, WED, THU, FRI, SAT]   # carrier does not publish manifests on Sundays
+delivery_time_utc: "02:00"
+holidays:
+  - 2026-11-26
+  - 2026-12-25
+  - 2027-01-01
+on_non_delivery_day: skip          # DAG short-circuits; downstream tasks are marked skipped

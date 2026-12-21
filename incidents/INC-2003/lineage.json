@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "id": "src.app_db.orders",
+      "type": "source",
+      "owner": "commerce-platform",
+      "criticality": "tier1",
+      "description": "Cloud SQL orders database (order_lines table)"
+    },
+    {
+      "id": "composer.orders_cdc_load",
+      "type": "ingestion",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Hourly CDC extract of order_lines into BigQuery",
+      "config_path": "config/orders_cdc_load.yaml",
+      "sla": {
+        "freshness_minutes": 90,
+        "expected_schedule": "15 * * * *"
+      }
+    },
+    {
+      "id": "bq.raw.order_lines",
+      "type": "table",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Raw order lines",
+      "sla": {
+        "freshness_minutes": 90
+      }
+    },
+    {
+      "id": "bq.raw.promotions",
+      "type": "table",
+      "owner": "marketing-data",
+      "criticality": "tier2",
+      "description": "Promotion rules with validity windows (history retained; several rows per promo_code)",
+      "sla": {
+        "freshness_minutes": 10080,
+        "expected_schedule": "0 2 * * 1"
+      }
+    },
+    {
+      "id": "dbt.fct_revenue",
+      "type": "job",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "dbt incremental model computing net revenue per order line",
+      "repo_path": "repo/analytics-dbt/models/marts/fct_revenue.sql",
+      "config_path": "config/dbt_finance_daily.yaml",
+      "sla": {
+        "expected_schedule": "0 4 * * *"
+      }
+    },
+    {
+      "id": "bq.analytics.fct_revenue",
+      "type": "table",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Net revenue per order line"
+    },
+    {
+      "id": "bq.analytics.daily_revenue",
+      "type": "table",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Daily revenue rollup",
+      "repo_path": "repo/analytics-dbt/models/marts/daily_revenue.sql",
+      "consumers": [
+        "Exec Revenue dashboard",
+        "Finance close pack"
+      ],
+      "sla": {
+        "freshness_minutes": 1500
+      }
+    },
+    {
+      "id": "dash.exec_revenue",
+      "type": "dashboard",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Executive revenue dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.app_db.orders",
+      "to": "composer.orders_cdc_load"
+    },
+    {
+      "from": "composer.orders_cdc_load",
+      "to": "bq.raw.order_lines"
+    },
+    {
+      "from": "bq.raw.order_lines",
+      "to": "dbt.fct_revenue"
+    },
+    {
+      "from": "bq.raw.promotions",
+      "to": "dbt.fct_revenue"
+    },
+    {
+      "from": "dbt.fct_revenue",
+      "to": "bq.analytics.fct_revenue"
+    },
+    {
+      "from": "bq.analytics.fct_revenue",
+      "to": "bq.analytics.daily_revenue"
+    },
+    {
+      "from": "bq.analytics.daily_revenue",
+      "to": "dash.exec_revenue"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "bundle_id": "INC-2008",
+  "is_incident": true,
+  "failure_class": "application_code_defect",
+  "root_cause_component": "lib.ingestlib",
+  "root_cause_change_id": "a7c41e9",
+  "first_affected_component": "dataflow.order_events_batch_load",
+  "root_cause_summary": "Commit a7c41e9 changed ingestlib.partition_date from datetime.utcfromtimestamp to naive datetime.fromtimestamp; Dataflow workers run with TZ=Asia/Kolkata (+05:30), so events at or after 18:30 UTC are assigned to the next day's partition and are then truncated by the following day's WRITE_TRUNCATE run. The job reports success but each partition is ~16% short.",
+  "expected_remediation": "Revert/fix partition_date to use timezone-aware UTC (datetime.fromtimestamp(ts, tz=timezone.utc)), add a TZ-non-UTC unit test, redeploy template, and backfill partitions 2026-12-15..2026-12-18 from the GCS archive.",
+  "key_evidence": [
+    "Diff a7c41e9 and current partitioning.py use naive fromtimestamp",
+    "config/dataflow_worker_env.yaml TZ=Asia/Kolkata; ingestlib init logs offset +0530",
+    "Partition write summary logs show rows written to next-day partition (~16%) starting with 2026-12-15 data after deploy dep-3b90c",
+    "reconcile WARNING and completeness ratio ~0.84-0.85 since 2026-12-15, 1.0 before",
+    "Job reports SUCCESS with rows_written == rows_read; CI tests pass because they run with TZ=UTC"
+  ]
+}

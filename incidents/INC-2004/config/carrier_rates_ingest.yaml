@@ -1,0 +1,9 @@
+dag_id: carrier_rates_ingest
+schedule: "0 */6 * * *"
+destination_table: acme-data-prod.raw.carrier_rates
+api_base_url: https://api.carrierhub.example/v2/rates
+concurrency: 32
+request_timeout_seconds: 10
+max_retries: 3
+min_success_ratio: 0.25
+api_key_secret: projects/acme-data-prod/secrets/carrierhub-api-key/versions/latest

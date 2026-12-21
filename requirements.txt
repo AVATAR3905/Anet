@@ -1,0 +1,3 @@
+# Core runs on the Python 3.11+ standard library only (offline mode needs nothing else).
+# Optional: the Claude LLM investigator.
+anthropic>=2.23.0

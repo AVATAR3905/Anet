@@ -1,0 +1,47 @@
+id = "schema_contract_change"
+name = "Schema or data-contract change"
+domain = "Data contract between producer and consumer"
+description = "An upstream producer renamed, removed, added or retyped a field, breaking consumers or silently nulling data."
+
+[classify]
+patterns = ["schema", "column", "field", "contract", "unrecognized name", "no such field", "keyerror", "null(s| rate| values)",
+            "cannot (cast|convert)", "type mismatch", "missing (column|field|key)"]
+
+[[hypotheses]]
+id = "upstream_schema_change"
+statement = "An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract"
+cause_kind = "change"
+change_types = ["commit", "schema", "deploy", "config"]
+support_patterns = ["(column|field|attribute|key) .{0,60}(not found|missing|does not exist|unrecogni[sz]ed|unknown|no such)",
+                    "unrecognized name", "no such field", "schema (mismatch|change|evolution|incompatib|drift|violation)",
+                    "provided schema does not match", "keyerror", "required (field|column)", "(rename|renamed|drop|dropped|remove|removed) .{0,30}(column|field)",
+                    "null(s)? .{0,30}(column|field)|null[_ ]rate|100% null|all null", "invalid field", "contract"]
+refute_patterns = []
+features = { schema_change_detected = 2.5, change_identifier_overlap = 2.0, change_schema = 1.0, change_commit = 0.5, error_logs = 0.5 }
+refute_features = { status_event_overlap = 1.0 }
+missing_if_absent = ["Producer-side schema registry / contract history", "Raw payload sample from before and after the onset",
+                     "The producer repository change log"]
+
+  [[hypotheses.probes]]
+  tool = "get_table_metadata"
+  args = {}
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "schema|column|field|contract|keyerror|unrecognized|null", components = "{upstream}", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "code_change"
+  summary = "Restore the data contract broken by {change_id}: either revert the producer field change or update the consumer mapping in {target}, then backfill affected partitions."
+  actions = ["Preferred (fastest, lowest risk): revert the producer schema change in {change_id} (proposed patch below, NOT applied)",
+             "Alternative: update the consumer mapping/model to accept the new field name with a backward-compatible COALESCE",
+             "Backfill the downstream partitions loaded since {onset}",
+             "Add a schema-contract check (e.g. dbt contract / CI schema diff) to block uncoordinated renames"]
+  risks = ["Reverting the producer may break any consumer that already adopted the new field name",
+           "Backfill re-writes partitions consumed by dashboards; run in a maintenance window",
+           "Partial fix (consumer only) leaves other unknown consumers broken"]
+  validation = ["Null rate / error count for the affected field returns to baseline",
+                "Downstream model builds and row counts match the pre-onset baseline",
+                "Contract test passes in CI for producer and consumer"]
+  rollback = ["Re-apply the original producer change (git revert of the revert)",
+              "Restore downstream tables from BigQuery time-travel snapshot taken before backfill"]

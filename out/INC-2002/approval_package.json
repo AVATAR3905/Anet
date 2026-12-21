@@ -1,0 +1,1795 @@
+{
+  "schema_version": "1.0",
+  "package_id": "PKG-INC-2002-d252fb47",
+  "incident_id": "INC-2002",
+  "generated_at": "2026-12-22T15:56:59Z",
+  "status": "PENDING_HUMAN_APPROVAL",
+  "approval_gate": {
+    "state": "pending",
+    "allowed_decisions": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
+  },
+  "summary": {
+    "headline": "SEV2 Authentication, permissions, connectivity — table_freshness_breach on bq.analytics.shipment_otd",
+    "verdict": "incident",
+    "severity": "SEV2",
+    "what_broke": "bq.analytics.shipment_otd: Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500)",
+    "where": "infra.iam.sa_bq_loader",
+    "why": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied. Located at infra.iam.sa_bq_loader (iam change e5b7a30).",
+    "what_to_change": "Restore the minimal permission removed by e5b7a30 for the job identity (least privilege), via the IaC repository and its normal review.",
+    "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "confidence": 0.782,
+    "confidence_level": "high",
+    "insufficient_evidence": false
+  },
+  "detection": {
+    "verdict": "incident",
+    "real_score": 1.15,
+    "false_alarm_score": 0.0,
+    "signals_for_incident": [
+      {
+        "feature": "error_logs",
+        "detail": "7 error-level log line(s)",
+        "evidence": [
+          "E-004"
+        ]
+      },
+      {
+        "feature": "failed_runs",
+        "detail": "2 failed run(s)",
+        "evidence": [
+          "E-005"
+        ]
+      },
+      {
+        "feature": "metric_anomaly",
+        "detail": "bq.raw.shipments/rows_loaded z=-41.9; composer.shipments_load/bq_load_job_errors z=10.0",
+        "evidence": [
+          "E-006"
+        ]
+      }
+    ],
+    "signals_for_false_alarm": [],
+    "evidence": [
+      "E-004",
+      "E-005",
+      "E-006"
+    ],
+    "classification": {
+      "id": "auth_permission_connectivity",
+      "name": "Authentication, permissions, connectivity",
+      "domain": "Identity & access / network"
+    },
+    "severity": {
+      "level": "SEV2",
+      "score": 4.5,
+      "factors": [
+        "highest criticality among affected assets: tier1",
+        "signal breaches threshold (freshness_minutes=1545 vs 1500)",
+        "freshness SLA of 1500 min breached",
+        "downstream spread: 6 affected asset(s), 4 related alert(s), consumers: Carrier SLA report, Logistics Ops dashboard"
+      ],
+      "affected_assets": [
+        "bq.analytics.shipment_otd",
+        "bq.raw.shipments",
+        "composer.shipments_load",
+        "dash.logistics_ops",
+        "dbt.stg_shipments",
+        "infra.iam.sa_bq_loader"
+      ],
+      "consumers": [
+        "Carrier SLA report",
+        "Logistics Ops dashboard"
+      ],
+      "sla_breached": true,
+      "evidence": [
+        "E-001",
+        "E-002"
+      ]
+    },
+    "triage_scores": [
+      {
+        "class": "auth_permission_connectivity",
+        "score": 1.232
+      },
+      {
+        "class": "data_pipeline_failure",
+        "score": 0.792
+      },
+      {
+        "class": "api_rate_limit_dependency",
+        "score": 0.775
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.537
+      },
+      {
+        "class": "sql_transformation_error",
+        "score": 0.518
+      },
+      {
+        "class": "data_quality_source",
+        "score": 0.5
+      },
+      {
+        "class": "cloud_service_degradation",
+        "score": 0.456
+      },
+      {
+        "class": "application_code_defect",
+        "score": 0.268
+      },
+      {
+        "class": "schema_contract_change",
+        "score": 0.125
+      }
+    ],
+    "first_affected_component": "infra.iam.sa_bq_loader",
+    "onset": "2026-12-18T01:00:02Z",
+    "grouped_alerts": [
+      {
+        "alert_id": "AL-90398",
+        "name": "task_failed",
+        "component": "composer.shipments_load",
+        "fired_at": "2026-12-18T01:31:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-90401",
+        "name": "gcs_egress_spike",
+        "component": "src.gcs.carrier_manifests",
+        "fired_at": "2026-12-18T02:40:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-90405",
+        "name": "upstream_failed",
+        "component": "dbt.stg_shipments",
+        "fired_at": "2026-12-18T03:02:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-90420",
+        "name": "dashboard_stale_data",
+        "component": "dash.logistics_ops",
+        "fired_at": "2026-12-18T05:30:00Z",
+        "evidence": "E-003"
+      }
+    ],
+    "unrelated_alerts": []
+  },
+  "investigation": {
+    "playbooks_used": [
+      "api_rate_limit_dependency",
+      "auth_permission_connectivity",
+      "data_pipeline_failure",
+      "generic"
+    ],
+    "loops": [],
+    "dependencies": {
+      "signal_component": "bq.analytics.shipment_otd",
+      "upstream": {
+        "bq.analytics.shipment_otd": 0,
+        "dbt.stg_shipments": 1,
+        "bq.raw.carriers": 2,
+        "bq.raw.shipments": 2,
+        "composer.shipments_load": 3,
+        "infra.iam.sa_bq_loader": 4,
+        "src.gcs.carrier_manifests": 4
+      },
+      "downstream": {
+        "bq.analytics.shipment_otd": 0,
+        "dash.logistics_ops": 1
+      },
+      "blast_radius": {
+        "downstream_nodes": [
+          "composer.shipments_load",
+          "bq.raw.shipments",
+          "dbt.stg_shipments",
+          "bq.analytics.shipment_otd",
+          "dash.logistics_ops"
+        ],
+        "by_tier": {
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": 0
+        },
+        "consumers": [
+          "Carrier SLA report",
+          "Logistics Ops dashboard"
+        ]
+      },
+      "evidence": [
+        "E-002"
+      ]
+    },
+    "ranked_changes": [
+      {
+        "change_id": "e5b7a30",
+        "type": "iam",
+        "ts": "2026-12-17T22:10:00Z",
+        "component": "infra.iam.sa_bq_loader",
+        "node": "infra.iam.sa_bq_loader",
+        "summary": "terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review",
+        "files": [
+          "terraform/iam.tf"
+        ],
+        "score": 0.527,
+        "time_score": 0.924,
+        "lineage_score": 1.0,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 2.8,
+        "evidence_id": "E-010",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "gcs-0417",
+        "type": "infra",
+        "ts": "2026-12-17T16:20:00Z",
+        "component": "src.gcs.carrier_manifests",
+        "node": "src.gcs.carrier_manifests",
+        "summary": "carrier-manifests bucket: add lifecycle rule delete after 90 days",
+        "files": [
+          "terraform/gcs.tf"
+        ],
+        "score": 0.323,
+        "time_score": 0.786,
+        "lineage_score": 0.35,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 8.7,
+        "evidence_id": "E-011",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "sec-1216",
+        "type": "config",
+        "ts": "2026-12-16T11:00:00Z",
+        "component": "dbt.stg_shipments",
+        "node": "dbt.stg_shipments",
+        "summary": "Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run on 2026-12-17 verified OK",
+        "files": [
+          "secrets/rotation.yaml"
+        ],
+        "score": 0.244,
+        "time_score": 0.348,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 38.0,
+        "evidence_id": "E-012",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "5d7e1f0",
+        "type": "commit",
+        "ts": "2026-12-13T14:00:00Z",
+        "component": "bq.analytics.shipment_otd",
+        "node": "bq.analytics.shipment_otd",
+        "summary": "Document columns for shipment_otd",
+        "files": [
+          "models/marts/shipment_otd.yml"
+        ],
+        "score": 0.19,
+        "time_score": 0.051,
+        "lineage_score": 0.7,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 107.0,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "9c02ab4",
+        "type": "commit",
+        "ts": "2026-12-12T08:30:00Z",
+        "component": "composer.shipments_load",
+        "node": "composer.shipments_load",
+        "summary": "shipments_load: set retries=2, retry_delay=15m",
+        "files": [
+          "dags/shipments_load.py"
+        ],
+        "score": 0.107,
+        "time_score": 0.023,
+        "lineage_score": 0.4,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 136.5,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      }
+    ],
+    "features": {
+      "change_commit": {
+        "value": 0.0,
+        "evidence": [
+          "E-007"
+        ],
+        "detail": "5d7e1f0 score 0.19"
+      },
+      "change_config": {
+        "value": 0.0,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "sec-1216 score 0.24"
+      },
+      "change_dependency": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_deploy": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_feature_flag": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_iam": {
+        "value": 0.527,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "e5b7a30 score 0.53"
+      },
+      "change_identifier_overlap": {
+        "value": 0.0,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "e5b7a30 shares []"
+      },
+      "change_in_window": {
+        "value": 0.527,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "top change e5b7a30 score 0.53"
+      },
+      "change_infra": {
+        "value": 0.323,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "gcs-0417 score 0.32"
+      },
+      "change_schema": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "error_logs": {
+        "value": 1.0,
+        "evidence": [
+          "E-004",
+          "E-015",
+          "E-017"
+        ],
+        "detail": "13 error-level log line(s)"
+      },
+      "failed_runs": {
+        "value": 1.0,
+        "evidence": [
+          "E-005"
+        ],
+        "detail": "2 failed run(s)"
+      },
+      "metric_anomaly": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": "bq.raw.shipments/rows_loaded z=-41.9; composer.shipments_load/bq_load_job_errors z=10.0"
+      },
+      "monitoring_config_changed": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_changes_in_window": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_error_logs": {
+        "value": 0.0,
+        "evidence": [
+          "E-004",
+          "E-015",
+          "E-017"
+        ],
+        "detail": ""
+      },
+      "past_incident_match": {
+        "value": 0.543,
+        "evidence": [
+          "E-013"
+        ],
+        "detail": ""
+      },
+      "recovered": {
+        "value": 0.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "runs_skipped": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_succeeded_but_anomalous": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "schema_change_detected": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "source_data_deviation": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "status_event_overlap": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_drop": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "volume_spike": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      }
+    },
+    "llm_investigation": {},
+    "reviewer_note": null
+  },
+  "diagnosis": {
+    "verdict": "incident",
+    "failure_class": {
+      "id": "auth_permission_connectivity",
+      "name": "Authentication, permissions, connectivity",
+      "domain": "Identity & access / network"
+    },
+    "root_cause": {
+      "statement": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied. Located at infra.iam.sa_bq_loader (iam change e5b7a30).",
+      "claim": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied. Located at infra.iam.sa_bq_loader (iam change e5b7a30).",
+      "component": "infra.iam.sa_bq_loader",
+      "cause_kind": "change",
+      "change_id": "e5b7a30",
+      "evidence": [
+        "E-010"
+      ],
+      "grounded": true
+    },
+    "symptom": {
+      "component": "bq.analytics.shipment_otd",
+      "statement": "Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500)",
+      "evidence": [
+        "E-001"
+      ]
+    },
+    "first_affected_component": {
+      "component": "infra.iam.sa_bq_loader",
+      "onset": "2026-12-18T01:00:02Z",
+      "evidence": [
+        "E-004",
+        "E-015"
+      ]
+    },
+    "causal_chain": [
+      {
+        "role": "root_cause",
+        "component": "infra.iam.sa_bq_loader",
+        "ts": "2026-12-17T22:10:00Z",
+        "claim": "iam change e5b7a30 on infra.iam.sa_bq_loader (2.8 h before onset): terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review",
+        "evidence": [
+          "E-010"
+        ],
+        "step": 1,
+        "grounded": true
+      },
+      {
+        "role": "first_failure",
+        "component": "infra.iam.sa_bq_loader",
+        "ts": "2026-12-18T01:00:12Z",
+        "claim": "First failure at infra.iam.sa_bq_loader: AuditLog google.cloud.bigquery.v2.JobService.InsertJob principal=sa-bq-loader@acme-data-prod.iam.gserviceaccount.com status.code=7 PERMISSION_DENIED resource=projects/acme-data-prod/datasets/raw/table",
+        "evidence": [
+          "E-004"
+        ],
+        "step": 2,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "infra.iam.sa_bq_loader → composer.shipments_load → bq.raw.shipments → dbt.stg_shipments → bq.analytics.shipment_otd",
+        "ts": null,
+        "claim": "Impact propagates downstream along lineage: infra.iam.sa_bq_loader → composer.shipments_load → bq.raw.shipments → dbt.stg_shipments → bq.analytics.shipment_otd",
+        "evidence": [
+          "E-002"
+        ],
+        "step": 3,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "composer.shipments_load",
+        "ts": "2026-12-18T01:31:00Z",
+        "claim": "Related alert task_failed on composer.shipments_load",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 4,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "dbt.stg_shipments",
+        "ts": "2026-12-18T03:02:00Z",
+        "claim": "Related alert upstream_failed on dbt.stg_shipments",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 5,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "dash.logistics_ops",
+        "ts": "2026-12-18T05:30:00Z",
+        "claim": "Related alert dashboard_stale_data on dash.logistics_ops",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 6,
+        "grounded": true
+      },
+      {
+        "role": "symptom",
+        "component": "bq.analytics.shipment_otd",
+        "ts": "2026-12-18T05:15:00Z",
+        "claim": "Observed symptom (the signal): Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500)",
+        "evidence": [
+          "E-001"
+        ],
+        "step": 7,
+        "grounded": true
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "auth_permission_connectivity/iam_permission_removed",
+        "playbook": "auth_permission_connectivity",
+        "statement": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied",
+        "cause_kind": "change",
+        "status": "supported",
+        "score": 0.782,
+        "cause_component": "infra.iam.sa_bq_loader",
+        "change_id": "e5b7a30",
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /\\b403\\b/: [ERROR] composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipment",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /access denied/: [ERROR] composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipment",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /PERMISSION_DENIED/: [ERROR] infra.iam.sa_bq_loader: AuditLog google.cloud.bigquery.v2.JobService.InsertJob principal=sa-bq-loader@acme-data-prod.iam.gserviceaccount.com status.code=7 PERMISSION_DENIED resource=projects/acme-data-prod/datase",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /permission .{0,60}denied/: [ERROR] composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipment",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /forbidden/: [ERROR] composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipment",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /iam\\./: [ERROR] infra.iam.sa_bq_loader: AuditLog google.cloud.bigquery.v2.JobService.InsertJob principal=sa-bq-loader@acme-data-prod.iam.gserviceaccount.com status.code=7 PERMISSION_DENIED resource=projects/acme-data-prod/datase",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-010",
+            "reason": "matches /roles//: role    = \"roles/bigquery.dataEditor\"",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-010",
+            "reason": "feature change_iam=0.53 (iam e5b7a30 rank score 0.53)",
+            "weight": 1.32,
+            "all_evidence": [
+              "E-010"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015",
+              "E-017"
+            ]
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=1.00 (2 failed run(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 5/7 distinct failure signature(s), e.g. google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table ",
+            "weight": 1.07
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "data_pipeline_failure/upstream_dependency_missing",
+        "playbook": "data_pipeline_failure",
+        "statement": "A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
+        "cause_kind": "internal",
+        "status": "inconclusive",
+        "score": 0.403,
+        "cause_component": "infra.iam.sa_bq_loader",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-005",
+            "reason": "matches /upstream_failed/: 16 run(s): failed=3, success=12, upstream_failed=1",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /(file|object|partition|blob|table|input) .{0,40}(not found|m/: [ERROR] composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipment",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=1.00 (2 failed run(s))",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_drop=1.00",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 1/7 distinct failure signature(s), e.g. google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table ",
+            "weight": 0.21
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "logs",
+          "metrics",
+          "run history"
+        ]
+      },
+      {
+        "id": "infra_config_change/resource_reduction",
+        "playbook": "infra_config_change",
+        "statement": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.234,
+        "cause_component": "src.gcs.carrier_manifests",
+        "change_id": "gcs-0417",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_infra=0.32 (infra gcs-0417 rank score 0.32)",
+            "weight": 0.65,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=1.00 (2 failed run(s))",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015",
+              "E-017"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "data_pipeline_failure/task_timeout_or_resource_contention",
+        "playbook": "data_pipeline_failure",
+        "statement": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time",
+        "cause_kind": "internal",
+        "status": "inconclusive",
+        "score": 0.232,
+        "cause_component": "infra.iam.sa_bq_loader",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /time(d)?[ _-]?out/: return super().result(timeout=timeout, **kwargs)",
+            "weight": 0.6
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=1.00 (2 failed run(s))",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015",
+              "E-017"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 1/7 distinct failure signature(s), e.g. Traceback (most recent call last):\n  File \"/opt/airflow/providers/google/cloud/transfers/gcs_to_bigquery.py\", line 412, in execute\n    job.result()\n  File \"/opt",
+            "weight": 0.21
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "application_code_defect/code_regression",
+        "playbook": "application_code_defect",
+        "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.215,
+        "cause_component": null,
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /Traceback/: [ERROR] composer.shipments_load: Traceback (most recent call last):",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /Exception|Error: /: [ERROR] composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipment",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015",
+              "E-017"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 3/7 distinct failure signature(s), e.g. google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table ",
+            "weight": 0.64
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "",
+            "reason": "no plausible change of the required type before onset",
+            "weight": 1.2
+          }
+        ],
+        "evidence_types": [
+          "logs"
+        ]
+      },
+      {
+        "id": "auth_permission_connectivity/credential_expired_or_rotated",
+        "playbook": "auth_permission_connectivity",
+        "statement": "Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.129,
+        "cause_component": "infra.iam.sa_bq_loader",
+        "change_id": "e5b7a30",
+        "supporting": [
+          {
+            "evidence": "E-010",
+            "reason": "feature change_iam=0.53 (iam e5b7a30 rank score 0.53)",
+            "weight": 0.53,
+            "all_evidence": [
+              "E-010"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015",
+              "E-017"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-12T08:30:00Z",
+        "kind": "change",
+        "text": "commit 9c02ab4 on composer.shipments_load: shipments_load: set retries=2, retry_delay=15m",
+        "evidence": [
+          "E-007"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-5.7 d"
+      },
+      {
+        "ts": "2026-12-13T14:00:00Z",
+        "kind": "change",
+        "text": "commit 5d7e1f0 on bq.analytics.shipment_otd: Document columns for shipment_otd",
+        "evidence": [
+          "E-007"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-4.5 d"
+      },
+      {
+        "ts": "2026-12-16T11:00:00Z",
+        "kind": "change",
+        "text": "config sec-1216 on dbt.stg_shipments: Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run on 2026-12-17 verified OK",
+        "evidence": [
+          "E-012"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-38.0 h"
+      },
+      {
+        "ts": "2026-12-17T16:20:00Z",
+        "kind": "change",
+        "text": "infra gcs-0417 on src.gcs.carrier_manifests: carrier-manifests bucket: add lifecycle rule delete after 90 days",
+        "evidence": [
+          "E-011"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-8.7 h"
+      },
+      {
+        "ts": "2026-12-17T22:10:00Z",
+        "kind": "change",
+        "text": "iam e5b7a30 on infra.iam.sa_bq_loader: terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review",
+        "evidence": [
+          "E-010"
+        ],
+        "suspect": true,
+        "relative_to_onset": "-2.8 h"
+      },
+      {
+        "ts": "2026-12-18T01:00:02Z",
+        "kind": "run_failed",
+        "text": "run run-6218 on composer.shipments_load failed: 403 Forbidden: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied",
+        "evidence": [
+          "E-005"
+        ],
+        "relative_to_onset": "0 min"
+      },
+      {
+        "ts": "2026-12-18T01:00:11Z",
+        "kind": "first_error",
+        "text": "first error on composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table ",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "0 min"
+      },
+      {
+        "ts": "2026-12-18T01:00:12Z",
+        "kind": "first_error",
+        "text": "first error on infra.iam.sa_bq_loader: AuditLog google.cloud.bigquery.v2.JobService.InsertJob principal=sa-bq-loader@acme-data-prod.iam.gserviceaccount.com status.code=7 PERMISSION_DENIED resource=pr",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "0 min"
+      },
+      {
+        "ts": "2026-12-18T01:05:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.raw.shipments/rows_loaded anomalous (z=-41.9, -100.0% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "5 min"
+      },
+      {
+        "ts": "2026-12-18T01:31:00Z",
+        "kind": "alert",
+        "text": "alert task_failed on composer.shipments_load",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "31 min"
+      },
+      {
+        "ts": "2026-12-18T02:40:00Z",
+        "kind": "alert",
+        "text": "alert gcs_egress_spike on src.gcs.carrier_manifests",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "1.7 h"
+      },
+      {
+        "ts": "2026-12-18T03:00:05Z",
+        "kind": "run_failed",
+        "text": "run run-6318 on dbt.stg_shipments upstream_failed: upstream task load_shipments failed",
+        "evidence": [
+          "E-005"
+        ],
+        "relative_to_onset": "2.0 h"
+      },
+      {
+        "ts": "2026-12-18T03:02:00Z",
+        "kind": "alert",
+        "text": "alert upstream_failed on dbt.stg_shipments",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "2.0 h"
+      },
+      {
+        "ts": "2026-12-18T05:15:00Z",
+        "kind": "first_error",
+        "text": "first error on bq.analytics.shipment_otd: Freshness SLA breached: last_modified=2026-12-17T03:31:20Z age=1545m sla=1500m",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "4.2 h"
+      },
+      {
+        "ts": "2026-12-18T05:15:00Z",
+        "kind": "signal",
+        "text": "SIGNAL table_freshness_breach on bq.analytics.shipment_otd: Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500)",
+        "evidence": [
+          "E-001"
+        ],
+        "relative_to_onset": "4.2 h"
+      },
+      {
+        "ts": "2026-12-18T05:25:00Z",
+        "kind": "ticket",
+        "text": "ticket T-3188 from control-tower-lead (Imran)",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "4.4 h"
+      },
+      {
+        "ts": "2026-12-18T05:30:00Z",
+        "kind": "alert",
+        "text": "alert dashboard_stale_data on dash.logistics_ops",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "4.5 h"
+      }
+    ],
+    "claims": [],
+    "confidence": {
+      "score": 0.782,
+      "level": "high",
+      "evidence_score": 0.782,
+      "llm_score": null,
+      "llm_agrees_with_evidence_reasoner": null,
+      "factors": {
+        "hypothesis_support": 0.782,
+        "margin_over_rival": 0.379,
+        "rival": "data_pipeline_failure/upstream_dependency_missing",
+        "evidence_sufficiency": 1.0,
+        "independent_evidence_types": [
+          "change history",
+          "logs",
+          "run history"
+        ],
+        "cause_located": true
+      },
+      "explanation": "support 0.78 for 'auth_permission_connectivity/iam_permission_removed', margin 0.38 over data_pipeline_failure/upstream_dependency_missing, 3 independent evidence type(s), 100% of key data sources available"
+    },
+    "insufficient_evidence": false,
+    "missing_evidence": [
+      "Not available in bundle: Cloud/dependency status feed (status.jsonl)",
+      "Not available in bundle: Source data samples and baselines"
+    ]
+  },
+  "recommendation": {
+    "kind": "permission_change",
+    "candidate_kind": "permission_change",
+    "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "summary": "Restore the minimal permission removed by e5b7a30 for the job identity (least privilege), via the IaC repository and its normal review.",
+    "target": {
+      "component": "infra.iam.sa_bq_loader",
+      "files": [
+        "terraform/iam.tf"
+      ],
+      "repo": "platform-infra"
+    },
+    "actions": [
+      "Restore the specific role binding removed in e5b7a30 in terraform/iam.tf (proposed patch below, NOT applied)",
+      "Scope the grant to the affected resource (dataset/bucket), not project-wide",
+      "Re-run the failed loads after the change is applied by an authorised engineer"
+    ],
+    "proposed_patch": {
+      "format": "unified-diff",
+      "label": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+      "description": "Reverse of e5b7a30 restricted to the hunks it introduced (minimal revert). Review for intentional parts of the change before use.",
+      "diff": "--- b/terraform/iam.tf\n+++ a/terraform/iam.tf\n@@ -41,10 +41,12 @@ resource \"google_project_iam_member\" \"bq_loader_job_user\" {\n   member  = \"serviceAccount:${google_service_account.bq_loader.email}\"\n }\n\n+resource \"google_project_iam_member\" \"bq_loader_data_editor\" {\n+  project = var.project_id\n+  role    = \"roles/bigquery.dataEditor\"\n+  member  = \"serviceAccount:${google_service_account.bq_loader.email}\"\n+}\n-# Least-privilege cleanup: project-wide dataEditor removed.\n-# TODO(sec): add dataset-scoped dataEditor grants once the dataset IAM module lands.\n\n resource \"google_project_iam_member\" \"bq_loader_gcs_reader\" {\n   project = var.project_id",
+      "source_change": "e5b7a30",
+      "evidence": [
+        "E-010"
+      ]
+    },
+    "risks": [
+      "Granting broader roles than before violates least privilege",
+      "If the removal was intentional (security hardening), restoring it may conflict with policy — confirm with security owner"
+    ],
+    "impact": {
+      "components": [
+        "composer.shipments_load",
+        "bq.raw.shipments",
+        "dbt.stg_shipments",
+        "bq.analytics.shipment_otd",
+        "dash.logistics_ops"
+      ],
+      "by_tier": {
+        "tier1": 3,
+        "tier2": 2,
+        "tier3": 0
+      },
+      "consumers": [
+        "Carrier SLA report",
+        "Logistics Ops dashboard"
+      ],
+      "description": "5 downstream asset(s) depend on infra.iam.sa_bq_loader"
+    },
+    "validation": [
+      "Policy troubleshooter / test-iam-permissions shows the permission granted",
+      "Next load succeeds; table freshness restored",
+      "No new PERMISSION_DENIED errors"
+    ],
+    "rollback": [
+      "Remove the restored binding (terraform revert) — returns to current (broken) state"
+    ],
+    "evidence": [
+      "E-004",
+      "E-005",
+      "E-010"
+    ],
+    "alternatives": []
+  },
+  "guardrails": {
+    "read_only": {
+      "tools_available": [
+        "get_change",
+        "get_lineage",
+        "get_metrics",
+        "get_service_status",
+        "get_signal",
+        "get_table_metadata",
+        "grep_files",
+        "list_alerts",
+        "list_changes",
+        "list_files",
+        "list_runs",
+        "list_tickets",
+        "profile_source_data",
+        "query_source_data",
+        "read_file",
+        "search_logs",
+        "search_past_incidents"
+      ],
+      "write_attempts_blocked": 0,
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+    },
+    "redactions": {
+      "email": 30,
+      "phone": 2,
+      "secret_assignment": 2
+    },
+    "prompt_injection_flags": [],
+    "grounding": {
+      "claims_checked": 8,
+      "claims_supported": 8,
+      "unsupported_claims": [],
+      "unknown_evidence_ids": [],
+      "unverifiable_quotes": [],
+      "unsupported_rate": 0.0
+    },
+    "data_quality_notes": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "tool": "get_signal",
+      "args": {},
+      "source": "signal.json",
+      "title": "Triggering signal AL-90412: table_freshness_breach",
+      "components": [
+        "bq.analytics.shipment_otd"
+      ],
+      "time_range": [
+        "2026-12-18T05:15:00Z",
+        "2026-12-18T05:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "5798f85f6f25dcba",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "alert_id: AL-90412\nsource: cloud-monitoring\nname: table_freshness_breach\nseverity: high\ncomponent: bq.analytics.shipment_otd\nmetric: freshness_minutes\nfired_at: 2026-12-18T05:15:00Z\nvalue: 1545\nthreshold: 1500\nmessage: Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500)\nlabels: {'team': 'logistics-data', 'env': 'prod'}",
+      "cited": true
+    },
+    {
+      "id": "E-002",
+      "tool": "get_lineage",
+      "args": {
+        "component": "bq.analytics.shipment_otd",
+        "direction": "both",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of bq.analytics.shipment_otd (both, depth 8)",
+      "components": [
+        "bq.analytics.shipment_otd",
+        "bq.raw.carriers",
+        "bq.raw.shipments",
+        "composer.shipments_load",
+        "dash.logistics_ops",
+        "dbt.stg_shipments",
+        "infra.iam.sa_bq_loader",
+        "src.gcs.carrier_manifests"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "be13ee5063234f79",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE bq.analytics.shipment_otd (type=table; owner=logistics-data; criticality=tier1; sla={'freshness_minutes': 1500, 'expected_schedule': '0 3 * * *'}; consumers=['Logistics Ops dashboard', 'Carrier SLA report']; desc=On-time-delivery metrics per shipment)\nUPSTREAM (distance):\n  1 dbt.stg_shipments (type=job; owner=logistics-data; criticality=tier2; sla={'expected_schedule': '0 3 * * *'}; desc=dbt staging + OTD model run at 03:00)\n  2 bq.raw.carriers (type=table; owner=logistics-data; criticality=tier3; desc=Carrier reference data, static weekly refresh)\n  2 bq.raw.shipments (type=table; owner=data-engineering; criticality=tier1; sla={'freshness_minutes': 1500}; desc=Raw shipment rows)\n  3 composer.shipments_load (type=pipeline; owner=data-engineering; criticality=tier1; sla={'expected_schedule': '0 1 * * *', 'freshness_minutes': 1500}; repo_path=repo/dags/shipments_load.py; config_path=config/shipments_load.yaml; desc=Airflow DAG: extract manifests from GCS and load into raw.shipments)\n  4 infra.iam.sa_bq_loader (type=infra; owner=platform-security; criticality=tier1; repo_path=repo/platform-infra/iam.tf; desc=Service account used by Composer to load BigQuery raw tables)\n  4 src.gcs.carrier_manifests (type=source; owner=logistics-integrations; criticality=tier2; sla={'expected_schedule': '30 0 * * *'}; desc=Daily carrier shipment manifest files dropped in gs://acme-carrier-manifests/inbound/)\nDOWNSTREAM (distance):\n  1 dash.logistics_ops (type=dashboard; owner=logistics-data; criticality=tier2; desc=Operations dashboard for logistics control tower)\nBLAST RADIUS: tiers={'tier1': 0, 'tier2': 1, 'tier3': 0} consumers=['Carrier SLA report', 'Logistics Ops dashboard']",
+      "cited": true
+    },
+    {
+      "id": "E-003",
+      "tool": "list_alerts",
+      "args": {},
+      "source": "alerts.jsonl",
+      "title": "4 alert(s) in window",
+      "components": [
+        "composer.shipments_load",
+        "dash.logistics_ops",
+        "dbt.stg_shipments",
+        "src.gcs.carrier_manifests"
+      ],
+      "time_range": [
+        "2026-12-16T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "1029def06cf68d4a",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-18T01:31:00Z [high] AL-90398 task_failed on composer.shipments_load: Task shipments_load.load_shipments failed after 3 attempts\n2026-12-18T02:40:00Z [low] AL-90401 gcs_egress_spike on src.gcs.carrier_manifests: Bucket acme-carrier-manifests egress above daily budget\n2026-12-18T03:02:00Z [medium] AL-90405 upstream_failed on dbt.stg_shipments: Task dbt_run_shipments skipped: upstream_failed\n2026-12-18T05:30:00Z [medium] AL-90420 dashboard_stale_data on dash.logistics_ops: Dashboard Logistics Ops data older than 24h",
+      "cited": true
+    },
+    {
+      "id": "E-004",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-16T05:15:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "14 matching log line(s) (CRITICAL=1, ERROR=6, WARNING=7)",
+      "components": [
+        "bq.analytics.shipment_otd",
+        "composer.shipments_load",
+        "dash.logistics_ops",
+        "dbt.stg_shipments",
+        "infra.iam.sa_bq_loader"
+      ],
+      "time_range": [
+        "2026-12-16T06:56:24Z",
+        "2026-12-18T05:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "cb40b1e679453fba",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2,
+        "phone": 2
+      },
+      "content": "14 matching log line(s) (CRITICAL=1, ERROR=6, WARNING=7)\n2026-12-16T06:56:24Z [WARNING] dash.logistics_ops (run-9293): Slow query 1564ms on tile 'OTD by carrier'\n2026-12-16T10:09:53Z [WARNING] dash.logistics_ops (run-9712): Slow query 391ms on tile 'OTD by carrier'\n2026-12-16T17:57:15Z [WARNING] composer.shipments_load (run-8705): Task instance took 48s to start (queue latency)\n2026-12-17T15:44:43Z [WARNING] composer.shipments_load (run-7789): Task instance took 7s to start (queue latency)\n2026-12-18T00:15:29Z [WARNING] composer.shipments_load (run-8456): Task instance took 5s to start (queue latency)\n2026-12-18T01:00:11Z [ERROR] composer.shipments_load (run-6218): google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied on table acme-data-prod:raw.shipments (or it may not exist).\n2026-12-18T01:00:11Z [ERROR] composer.shipments_load (run-6218): Traceback (most recent call last):\n  File \"/opt/airflow/providers/google/cloud/transfers/gcs_to_bigquery.py\", line 412, in execute\n    job.result()\n  File \"/opt/python/site-packages/google/cloud/bigquery/job/base.py\", line 922, in result\n    return super().result(timeout=timeout, **kwargs)\ngoogle.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied on table acme-data-prod:raw.shipments\n2026-12-18T01:00:12Z [ERROR] infra.iam.sa_bq_loader (run-6218): AuditLog google.cloud.bigquery.v2.JobService.InsertJob principal=sa-bq-loader@acme-data-prod.iam.gserviceaccount.com status.code=7 PERMISSION_DENIED resource=projects/acme-data-prod/datasets/raw/tables/shipments\n2026-12-18T01:15:15Z [ERROR] composer.shipments_load (run-6218): google.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T01:30:20Z [ERROR] composer.shipments_load (run-6218): google.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T01:30:44Z [CRITICAL] composer.shipments_load (run-6218): Max retries exceeded; marking task failed. Paging on-call [REDACTED:email#916212@mailbox.example] via SMS [REDACTED:phone#138a70]\n2026-12-18T03:00:06Z [WARNING] dbt.stg_shipments (run-6318): Skipping dbt_run_shipments: upstream task load_shipments is in state failed\n2026-12-18T03:59:30Z [WARNING] composer.shipments_load (run-9609): Task instance took 19s to start (queue latency)\n2026-12-18T05:15:00Z [ERROR] bq.analytics.shipment_otd: Freshness SLA breached: last_modified=2026-12-17T03:31:20Z age=1545m sla=1500m",
+      "cited": true
+    },
+    {
+      "id": "E-005",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.analytics.shipment_otd",
+          "bq.raw.carriers",
+          "bq.raw.shipments",
+          "composer.shipments_load",
+          "dash.logistics_ops",
+          "dbt.stg_shipments",
+          "infra.iam.sa_bq_loader",
+          "src.gcs.carrier_manifests"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "16 run(s): failed=3, success=12, upstream_failed=1",
+      "components": [
+        "composer.shipments_load",
+        "dbt.stg_shipments"
+      ],
+      "time_range": [
+        "2026-12-12T01:00:02Z",
+        "2026-12-18T03:00:05Z"
+      ],
+      "empty": false,
+      "sha256": "7c708fed84c862fe",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "16 run(s): failed=3, success=12, upstream_failed=1\n2026-12-12T01:00:02Z → 2026-12-12T01:03:52Z run-6212 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47480 rows_out=47480 attempt=1 triggered_by=schedule\n2026-12-12T03:00:05Z → 2026-12-12T03:31:20Z run-6312 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4564000 rows_out=4564000 attempt=1 triggered_by=schedule\n2026-12-13T01:00:02Z → 2026-12-13T01:03:53Z run-6213 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47520 rows_out=47520 attempt=1 triggered_by=schedule\n2026-12-13T03:00:05Z → 2026-12-13T03:31:20Z run-6313 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4611000 rows_out=4611000 attempt=1 triggered_by=schedule\n2026-12-14T01:00:02Z → 2026-12-14T01:03:54Z run-6214 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47560 rows_out=47560 attempt=1 triggered_by=schedule\n2026-12-14T03:00:05Z → 2026-12-14T03:31:20Z run-6314 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4658000 rows_out=4658000 attempt=1 triggered_by=schedule\n2026-12-15T01:00:02Z → 2026-12-15T01:03:55Z run-6215 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47600 rows_out=47600 attempt=1 triggered_by=schedule\n2026-12-15T03:00:05Z → 2026-12-15T03:31:20Z run-6315 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4705000 rows_out=4705000 attempt=1 triggered_by=schedule\n2026-12-16T01:00:02Z → 2026-12-16T01:03:56Z run-6216 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47640 rows_out=47640 attempt=1 triggered_by=schedule\n2026-12-16T03:00:05Z → 2026-12-16T03:31:20Z run-6316 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4752000 rows_out=4752000 attempt=1 triggered_by=schedule\n2026-12-17T01:00:02Z → 2026-12-17T01:03:57Z run-6217 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47680 rows_out=47680 attempt=1 triggered_by=schedule\n2026-12-17T03:00:05Z → 2026-12-17T03:31:20Z run-6317 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4799000 rows_out=4799000 attempt=1 triggered_by=schedule\n2026-12-18T01:00:02Z → 2026-12-18T01:00:13Z run-6218 shipments_load/load_shipments [composer.shipments_load] status=failed rows_in=48902 rows_out=0 attempt=1 triggered_by=schedule error=403 Forbidden: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T01:15:06Z → 2026-12-18T01:15:17Z run-6218 shipments_load/load_shipments [composer.shipments_load] status=failed rows_in=48902 rows_out=0 attempt=2 triggered_by=schedule error=403 Forbidden: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T01:30:09Z → 2026-12-18T01:30:20Z run-6218 shipments_load/load_shipments [composer.shipments_load] status=failed rows_in=48902 rows_out=0 attempt=3 triggered_by=schedule error=403 Forbidden: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T03:00:05Z → 2026-12-18T03:00:06Z run-6318 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=upstream_failed rows_in=0 rows_out=0 attempt=1 triggered_by=schedule error=upstream task load_shipments failed",
+      "cited": true
+    },
+    {
+      "id": "E-006",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.analytics.shipment_otd",
+          "bq.raw.carriers",
+          "bq.raw.shipments",
+          "composer.shipments_load",
+          "dash.logistics_ops",
+          "dbt.stg_shipments",
+          "infra.iam.sa_bq_loader",
+          "src.gcs.carrier_manifests"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "4 metric series, 2 anomalous",
+      "components": [
+        "bq.analytics.shipment_otd",
+        "bq.raw.shipments",
+        "composer.shipments_load",
+        "src.gcs.carrier_manifests"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "0a0b5886d80ef14f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "bq.analytics.shipment_otd / freshness_minutes: normal; baseline median=749.0 (n=222), worst=1529.0 at 2026-12-18T05:00:00Z (robust z=1.46, 104.1% vs baseline), latest=1529.0 at 2026-12-18T05:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-17T22:00:00Z=1109, 2026-12-17T23:00:00Z=1169, 2026-12-18T00:00:00Z=1229, 2026-12-18T01:00:00Z=1289, 2026-12-18T02:00:00Z=1349, 2026-12-18T03:00:00Z=1409, 2026-12-18T04:00:00Z=1469, 2026-12-18T05:00:00Z=1529\nbq.raw.shipments / rows_loaded: ANOMALOUS; baseline median=48670.5 (n=10), worst=0.0 at 2026-12-18T01:05:00Z (robust z=-41.9, -100.0% vs baseline), latest=0.0 at 2026-12-18T01:05:00Z, onset=2026-12-18T01:05:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T01:05:00Z=45568, 2026-12-12T01:05:00Z=47530, 2026-12-13T01:05:00Z=49447, 2026-12-14T01:05:00Z=48383, 2026-12-15T01:05:00Z=49258, 2026-12-16T01:05:00Z=45036, 2026-12-17T01:05:00Z=49461, 2026-12-18T01:05:00Z=0\ncomposer.shipments_load / bq_load_job_errors: ANOMALOUS; baseline median=0.0 (n=222), worst=3.0 at 2026-12-18T01:00:00Z (robust z=10.0, None% vs baseline), latest=0.0 at 2026-12-18T05:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=True\n   recent: 2026-12-17T22:00:00Z=0, 2026-12-17T23:00:00Z=0, 2026-12-18T00:00:00Z=0, 2026-12-18T01:00:00Z=3, 2026-12-18T02:00:00Z=0, 2026-12-18T03:00:00Z=0, 2026-12-18T04:00:00Z=0, 2026-12-18T05:00:00Z=0\nsrc.gcs.carrier_manifests / files_received: normal; baseline median=14.0 (n=10), worst=15.0 at 2026-12-18T01:00:00Z (robust z=0.67, 7.1% vs baseline), latest=15.0 at 2026-12-18T01:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T01:00:00Z=14, 2026-12-12T01:00:00Z=13, 2026-12-13T01:00:00Z=13, 2026-12-14T01:00:00Z=13, 2026-12-15T01:00:00Z=15, 2026-12-16T01:00:00Z=15, 2026-12-17T01:00:00Z=14, 2026-12-18T01:00:00Z=15",
+      "cited": true
+    },
+    {
+      "id": "E-007",
+      "tool": "list_changes",
+      "args": {},
+      "source": "changes.jsonl",
+      "title": "5 change(s) between 2026-12-11T05:15:00Z and 2026-12-18T11:15:00Z",
+      "components": [
+        "bq.analytics.shipment_otd",
+        "composer.shipments_load",
+        "dbt.stg_shipments",
+        "infra.iam.sa_bq_loader",
+        "src.gcs.carrier_manifests"
+      ],
+      "time_range": [
+        "2026-12-11T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "73da7da874875dbb",
+      "injection_flags": [],
+      "redactions": {
+        "email": 10
+      },
+      "content": "2026-12-12T08:30:00Z 9c02ab4 [commit] component=composer.shipments_load repo=composer-dags author=[REDACTED:email#16d6bb@corp.example] files=['dags/shipments_load.py'] (+2/-1): shipments_load: set retries=2, retry_delay=15m\n2026-12-13T14:00:00Z 5d7e1f0 [commit] component=bq.analytics.shipment_otd repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/marts/shipment_otd.yml'] (+1/-0): Document columns for shipment_otd\n2026-12-16T11:00:00Z sec-1216 [config] component=dbt.stg_shipments repo=platform-infra author=[REDACTED:email#df878f@corp.example] files=['secrets/rotation.yaml'] (+1/-1): Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run on 2026-12-17 verified OK\n2026-12-17T16:20:00Z gcs-0417 [infra] component=src.gcs.carrier_manifests repo=platform-infra author=[REDACTED:email#abf07c@corp.example] files=['terraform/gcs.tf'] (+4/-0): carrier-manifests bucket: add lifecycle rule delete after 90 days\n2026-12-17T22:10:00Z e5b7a30 [iam] component=infra.iam.sa_bq_loader repo=platform-infra author=[REDACTED:email#22ecf4@corp.example] files=['terraform/iam.tf'] (+2/-5): terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review",
+      "cited": true
+    },
+    {
+      "id": "E-008",
+      "tool": "list_tickets",
+      "args": {},
+      "source": "tickets.jsonl",
+      "title": "1 ticket(s)",
+      "components": [],
+      "time_range": [
+        "2026-12-15T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "5a30385e42060f74",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-18T05:25:00Z T-3188 from control-tower-lead (Imran): The Logistics Ops dashboard shows yesterday's numbers and the OTD tile is greyed out. Carriers are asking for the morning report. Please look urgently.",
+      "cited": true
+    },
+    {
+      "id": "E-009",
+      "tool": "get_table_metadata",
+      "args": {},
+      "source": "metadata.json",
+      "title": "metadata for 2 table(s)",
+      "components": [
+        "raw.shipments",
+        "analytics.shipment_otd"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "4dd35a6d4ba2155a",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "TABLE raw.shipments: partitioning=DAY(_PARTITIONTIME) rows=4310872 last_modified=2026-12-17T01:03:55Z\n  columns: shipment_id:STRING, carrier_code:STRING, promised_date:DATE, delivered_date:DATE, status:STRING\nTABLE analytics.shipment_otd: partitioning=None rows=4310872 last_modified=2026-12-17T03:31:20Z\n  columns: shipment_id:STRING, carrier_code:STRING, on_time:BOOL",
+      "cited": false
+    },
+    {
+      "id": "E-010",
+      "tool": "get_change",
+      "args": {
+        "change_id": "e5b7a30"
+      },
+      "source": "changes.jsonl#e5b7a30",
+      "title": "change e5b7a30: terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review",
+      "components": [
+        "infra.iam.sa_bq_loader"
+      ],
+      "time_range": [
+        "2026-12-17T22:10:00Z",
+        "2026-12-17T22:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "0d3949870e5ddec8",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: e5b7a30\ntype: iam\nts: 2026-12-17T22:10:00Z\nauthor: [REDACTED:email#22ecf4@corp.example]\ncomponent: infra.iam.sa_bq_loader\nrepo: platform-infra\nsummary: terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review\nfiles: ['terraform/iam.tf']\n--- diff ---\n--- a/terraform/iam.tf\n+++ b/terraform/iam.tf\n@@ -41,12 +41,10 @@ resource \"google_project_iam_member\" \"bq_loader_job_user\" {\n   member  = \"serviceAccount:${google_service_account.bq_loader.email}\"\n }\n\n-resource \"google_project_iam_member\" \"bq_loader_data_editor\" {\n-  project = var.project_id\n-  role    = \"roles/bigquery.dataEditor\"\n-  member  = \"serviceAccount:${google_service_account.bq_loader.email}\"\n-}\n+# Least-privilege cleanup: project-wide dataEditor removed.\n+# TODO(sec): add dataset-scoped dataEditor grants once the dataset IAM module lands.\n\n resource \"google_project_iam_member\" \"bq_loader_gcs_reader\" {\n   project = var.project_id\n",
+      "cited": true
+    },
+    {
+      "id": "E-011",
+      "tool": "get_change",
+      "args": {
+        "change_id": "gcs-0417"
+      },
+      "source": "changes.jsonl#gcs-0417",
+      "title": "change gcs-0417: carrier-manifests bucket: add lifecycle rule delete after 90 days",
+      "components": [
+        "src.gcs.carrier_manifests"
+      ],
+      "time_range": [
+        "2026-12-17T16:20:00Z",
+        "2026-12-17T16:20:00Z"
+      ],
+      "empty": false,
+      "sha256": "0949a20c42ae1e54",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: gcs-0417\ntype: infra\nts: 2026-12-17T16:20:00Z\nauthor: [REDACTED:email#abf07c@corp.example]\ncomponent: src.gcs.carrier_manifests\nrepo: platform-infra\nsummary: carrier-manifests bucket: add lifecycle rule delete after 90 days\nfiles: ['terraform/gcs.tf']\n--- diff ---\n--- a/terraform/gcs.tf\n+++ b/terraform/gcs.tf\n@@ -22,2 +22,8 @@\n   name = \"acme-carrier-manifests\"\n+  lifecycle_rule {\n+    condition { age = 90 }\n+    action { type = \"Delete\" }\n+  }\n",
+      "cited": true
+    },
+    {
+      "id": "E-012",
+      "tool": "get_change",
+      "args": {
+        "change_id": "sec-1216"
+      },
+      "source": "changes.jsonl#sec-1216",
+      "title": "change sec-1216: Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run",
+      "components": [
+        "dbt.stg_shipments"
+      ],
+      "time_range": [
+        "2026-12-16T11:00:00Z",
+        "2026-12-16T11:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "9a38c62575f61a0e",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2,
+        "secret_assignment": 2
+      },
+      "content": "change_id: sec-1216\ntype: config\nts: 2026-12-16T11:00:00Z\nauthor: [REDACTED:email#df878f@corp.example]\ncomponent: dbt.stg_shipments\nrepo: platform-infra\nsummary: Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run on 2026-12-17 verified OK\nfiles: ['secrets/rotation.yaml']\n--- diff ---\n--- a/secrets/rotation.yaml\n+++ b/secrets/rotation.yaml\n@@ -8,3 +8,3 @@\n - secret: [REDACTED:secret_assignment#82a0da]\n-  version: 6\n+  version: 7\n",
+      "cited": true
+    },
+    {
+      "id": "E-013",
+      "tool": "search_past_incidents",
+      "args": {
+        "query": "table_freshness_breach Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500) Slow query 1564ms on tile 'OTD by carrier' Slow query 391ms on tile 'OTD by carrier' Task instance took 48s to start (queue latency)"
+      },
+      "source": "past_incidents.jsonl",
+      "title": "2 similar past incident(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "cfb57a4e2ee892dd",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "score=3.26 INC-1790 (2026-11-27T03:20:00Z): dbt run slow on shipment_otd | root_cause: Missing partition filter after refactor | resolution: Added filter in model | tags=['dbt', 'performance']\nscore=1.37 INC-1699 (2026-10-03T01:40:00Z): Carrier manifest arrived 3 hours late | root_cause: Carrier SFTP outage on partner side | resolution: Re-triggered DAG after files landed | tags=['source', 'late-data']",
+      "cited": false
+    },
+    {
+      "id": "E-014",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "iam",
+          "infra",
+          "config"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "3 change(s) between 2026-12-11T05:15:00Z and 2026-12-18T11:15:00Z",
+      "components": [
+        "dbt.stg_shipments",
+        "infra.iam.sa_bq_loader",
+        "src.gcs.carrier_manifests"
+      ],
+      "time_range": [
+        "2026-12-11T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "cf0e1d3122309bf3",
+      "injection_flags": [],
+      "redactions": {
+        "email": 6
+      },
+      "content": "2026-12-16T11:00:00Z sec-1216 [config] component=dbt.stg_shipments repo=platform-infra author=[REDACTED:email#df878f@corp.example] files=['secrets/rotation.yaml'] (+1/-1): Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run on 2026-12-17 verified OK\n2026-12-17T16:20:00Z gcs-0417 [infra] component=src.gcs.carrier_manifests repo=platform-infra author=[REDACTED:email#abf07c@corp.example] files=['terraform/gcs.tf'] (+4/-0): carrier-manifests bucket: add lifecycle rule delete after 90 days\n2026-12-17T22:10:00Z e5b7a30 [iam] component=infra.iam.sa_bq_loader repo=platform-infra author=[REDACTED:email#22ecf4@corp.example] files=['terraform/iam.tf'] (+2/-5): terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review",
+      "cited": false
+    },
+    {
+      "id": "E-015",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "403|denied|permission|forbidden|not authorized|unauthori",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "5 matching log line(s) (ERROR=5)",
+      "components": [
+        "composer.shipments_load",
+        "infra.iam.sa_bq_loader"
+      ],
+      "time_range": [
+        "2026-12-18T01:00:11Z",
+        "2026-12-18T01:30:20Z"
+      ],
+      "empty": false,
+      "sha256": "7e054b3a1929d754",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "5 matching log line(s) (ERROR=5)\n2026-12-18T01:00:11Z [ERROR] composer.shipments_load (run-6218): google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied on table acme-data-prod:raw.shipments (or it may not exist).\n2026-12-18T01:00:11Z [ERROR] composer.shipments_load (run-6218): Traceback (most recent call last):\n  File \"/opt/airflow/providers/google/cloud/transfers/gcs_to_bigquery.py\", line 412, in execute\n    job.result()\n  File \"/opt/python/site-packages/google/cloud/bigquery/job/base.py\", line 922, in result\n    return super().result(timeout=timeout, **kwargs)\ngoogle.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied on table acme-data-prod:raw.shipments\n2026-12-18T01:00:12Z [ERROR] infra.iam.sa_bq_loader (run-6218): AuditLog google.cloud.bigquery.v2.JobService.InsertJob principal=sa-bq-loader@acme-data-prod.iam.gserviceaccount.com status.code=7 PERMISSION_DENIED resource=projects/acme-data-prod/datasets/raw/tables/shipments\n2026-12-18T01:15:15Z [ERROR] composer.shipments_load (run-6218): google.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T01:30:20Z [ERROR] composer.shipments_load (run-6218): google.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied",
+      "cited": true
+    },
+    {
+      "id": "E-016",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.analytics.shipment_otd",
+          "bq.raw.carriers",
+          "bq.raw.shipments",
+          "composer.shipments_load",
+          "dbt.stg_shipments",
+          "infra.iam.sa_bq_loader",
+          "src.gcs.carrier_manifests"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "16 run(s): failed=3, success=12, upstream_failed=1",
+      "components": [
+        "composer.shipments_load",
+        "dbt.stg_shipments"
+      ],
+      "time_range": [
+        "2026-12-12T01:00:02Z",
+        "2026-12-18T03:00:05Z"
+      ],
+      "empty": false,
+      "sha256": "7c708fed84c862fe",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "16 run(s): failed=3, success=12, upstream_failed=1\n2026-12-12T01:00:02Z → 2026-12-12T01:03:52Z run-6212 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47480 rows_out=47480 attempt=1 triggered_by=schedule\n2026-12-12T03:00:05Z → 2026-12-12T03:31:20Z run-6312 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4564000 rows_out=4564000 attempt=1 triggered_by=schedule\n2026-12-13T01:00:02Z → 2026-12-13T01:03:53Z run-6213 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47520 rows_out=47520 attempt=1 triggered_by=schedule\n2026-12-13T03:00:05Z → 2026-12-13T03:31:20Z run-6313 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4611000 rows_out=4611000 attempt=1 triggered_by=schedule\n2026-12-14T01:00:02Z → 2026-12-14T01:03:54Z run-6214 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47560 rows_out=47560 attempt=1 triggered_by=schedule\n2026-12-14T03:00:05Z → 2026-12-14T03:31:20Z run-6314 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4658000 rows_out=4658000 attempt=1 triggered_by=schedule\n2026-12-15T01:00:02Z → 2026-12-15T01:03:55Z run-6215 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47600 rows_out=47600 attempt=1 triggered_by=schedule\n2026-12-15T03:00:05Z → 2026-12-15T03:31:20Z run-6315 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4705000 rows_out=4705000 attempt=1 triggered_by=schedule\n2026-12-16T01:00:02Z → 2026-12-16T01:03:56Z run-6216 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47640 rows_out=47640 attempt=1 triggered_by=schedule\n2026-12-16T03:00:05Z → 2026-12-16T03:31:20Z run-6316 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4752000 rows_out=4752000 attempt=1 triggered_by=schedule\n2026-12-17T01:00:02Z → 2026-12-17T01:03:57Z run-6217 shipments_load/load_shipments [composer.shipments_load] status=success rows_in=47680 rows_out=47680 attempt=1 triggered_by=schedule\n2026-12-17T03:00:05Z → 2026-12-17T03:31:20Z run-6317 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=success rows_in=4799000 rows_out=4799000 attempt=1 triggered_by=schedule\n2026-12-18T01:00:02Z → 2026-12-18T01:00:13Z run-6218 shipments_load/load_shipments [composer.shipments_load] status=failed rows_in=48902 rows_out=0 attempt=1 triggered_by=schedule error=403 Forbidden: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T01:15:06Z → 2026-12-18T01:15:17Z run-6218 shipments_load/load_shipments [composer.shipments_load] status=failed rows_in=48902 rows_out=0 attempt=2 triggered_by=schedule error=403 Forbidden: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T01:30:09Z → 2026-12-18T01:30:20Z run-6218 shipments_load/load_shipments [composer.shipments_load] status=failed rows_in=48902 rows_out=0 attempt=3 triggered_by=schedule error=403 Forbidden: Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied\n2026-12-18T03:00:05Z → 2026-12-18T03:00:06Z run-6318 dbt_logistics_daily/dbt_run_shipments [dbt.stg_shipments] status=upstream_failed rows_in=0 rows_out=0 attempt=1 triggered_by=schedule error=upstream task load_shipments failed",
+      "cited": false
+    },
+    {
+      "id": "E-017",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock",
+        "components": [
+          "bq.analytics.shipment_otd",
+          "bq.raw.carriers",
+          "bq.raw.shipments",
+          "composer.shipments_load",
+          "dbt.stg_shipments",
+          "infra.iam.sa_bq_loader",
+          "src.gcs.carrier_manifests"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "1 matching log line(s) (ERROR=1)",
+      "components": [
+        "composer.shipments_load"
+      ],
+      "time_range": [
+        "2026-12-18T01:00:11Z",
+        "2026-12-18T01:00:11Z"
+      ],
+      "empty": false,
+      "sha256": "6c02f2e7afd9afb9",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "1 matching log line(s) (ERROR=1)\n2026-12-18T01:00:11Z [ERROR] composer.shipments_load (run-6218): Traceback (most recent call last):\n  File \"/opt/airflow/providers/google/cloud/transfers/gcs_to_bigquery.py\", line 412, in execute\n    job.result()\n  File \"/opt/python/site-packages/google/cloud/bigquery/job/base.py\", line 922, in result\n    return super().result(timeout=timeout, **kwargs)\ngoogle.api_core.exceptions.Forbidden: 403 Access Denied: Table acme-data-prod:raw.shipments: Permission bigquery.tables.updateData denied on table acme-data-prod:raw.shipments",
+      "cited": true
+    },
+    {
+      "id": "E-018",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "not found|missing|does not exist|upstream_failed|sensor|waiting for|no such",
+        "components": [
+          "bq.analytics.shipment_otd",
+          "bq.raw.carriers",
+          "bq.raw.shipments",
+          "composer.shipments_load",
+          "dbt.stg_shipments",
+          "infra.iam.sa_bq_loader",
+          "src.gcs.carrier_manifests"
+        ]
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-17T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-019",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "429|too many|rate.?limit|throttl|retry-after|quota",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-17T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-020",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "config",
+          "deploy",
+          "commit"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "3 change(s) between 2026-12-11T05:15:00Z and 2026-12-18T11:15:00Z",
+      "components": [
+        "bq.analytics.shipment_otd",
+        "composer.shipments_load",
+        "dbt.stg_shipments"
+      ],
+      "time_range": [
+        "2026-12-11T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "96a09c98cf2b343e",
+      "injection_flags": [],
+      "redactions": {
+        "email": 6
+      },
+      "content": "2026-12-12T08:30:00Z 9c02ab4 [commit] component=composer.shipments_load repo=composer-dags author=[REDACTED:email#16d6bb@corp.example] files=['dags/shipments_load.py'] (+2/-1): shipments_load: set retries=2, retry_delay=15m\n2026-12-13T14:00:00Z 5d7e1f0 [commit] component=bq.analytics.shipment_otd repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/marts/shipment_otd.yml'] (+1/-0): Document columns for shipment_otd\n2026-12-16T11:00:00Z sec-1216 [config] component=dbt.stg_shipments repo=platform-infra author=[REDACTED:email#df878f@corp.example] files=['secrets/rotation.yaml'] (+1/-1): Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run on 2026-12-17 verified OK",
+      "cited": false
+    }
+  ],
+  "agent": {
+    "name": "sentinel",
+    "version": "1.0.0",
+    "mode": "offline",
+    "model": null,
+    "config": {
+      "mode": "offline",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "use_server_fallbacks": true,
+      "max_tool_calls": 60,
+      "llm_max_turns": 10,
+      "llm_max_tool_calls": 24,
+      "max_investigation_loops": 2,
+      "wall_clock_budget_s": 900,
+      "change_lookback_hours": 168,
+      "widened_lookback_hours": 336,
+      "lineage_depth": 4,
+      "log_window_hours": 24,
+      "high_confidence": 0.75,
+      "medium_confidence": 0.5,
+      "loop_back_below": 0.65,
+      "llm_weight": 0.55,
+      "redact": true,
+      "seed": 7
+    },
+    "playbook_versions": {
+      "api_rate_limit_dependency": "d58a87cce6",
+      "application_code_defect": "d8e8e8ea2c",
+      "auth_permission_connectivity": "7a656e1f49",
+      "cloud_service_degradation": "15bb5e5da1",
+      "data_pipeline_failure": "e5cdca01ce",
+      "data_quality_source": "5465b5e574",
+      "generic": "78a142d45e",
+      "infra_config_change": "ac8bfe8a00",
+      "schema_contract_change": "c9dd950943",
+      "sql_transformation_error": "98a44e0d81"
+    }
+  },
+  "usage": {
+    "tool_calls": 20,
+    "tool_calls_by_name": {
+      "get_change": 3,
+      "get_lineage": 1,
+      "get_metrics": 1,
+      "get_signal": 1,
+      "get_table_metadata": 1,
+      "list_alerts": 1,
+      "list_changes": 3,
+      "list_runs": 2,
+      "list_tickets": 1,
+      "search_logs": 5,
+      "search_past_incidents": 1
+    },
+    "blocked_write_attempts": 0,
+    "llm_calls": 0,
+    "llm_models": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "evidence_items": 20,
+    "tool_calls_by_actor": {
+      "orchestrator": 13,
+      "playbook:auth_permission_connectivity": 2,
+      "playbook:data_pipeline_failure": 3,
+      "playbook:api_rate_limit_dependency": 2
+    },
+    "wall_clock_seconds": 1.52
+  }
+}

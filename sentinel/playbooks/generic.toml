@@ -1,0 +1,64 @@
+id = "generic"
+name = "Generic / unclassified incident"
+domain = "Unclassified"
+description = "Fallback strategy for signals that do not match a known class: correlate recent changes, external events and the earliest anomaly along lineage."
+fallback = true
+
+[classify]
+patterns = []
+
+[[hypotheses]]
+id = "recent_change_regression"
+statement = "A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers)"
+cause_kind = "change"
+change_types = ["commit", "config", "infra", "iam", "deploy", "schema", "dependency", "feature_flag"]
+support_patterns = []
+refute_patterns = []
+features = { change_in_window = 1.0, change_identifier_overlap = 2.5, error_logs = 0.3 }
+refute_features = { status_event_overlap = 1.0 }
+missing_if_absent = ["Full change/audit history for upstream components", "Deployment records"]
+
+  [hypotheses.remediation]
+  kind = "code_change"
+  summary = "Review and, if confirmed, revert the correlated change {change_id} on {cause_component}."
+  actions = ["Have the change owner confirm the causal link", "Revert {change_id} through the normal review process (NOT applied)"]
+  risks = ["Correlation is not causation — the revert may not fix the symptom"]
+  validation = ["Symptom metric returns to baseline after the revert"]
+  rollback = ["Re-apply the change"]
+
+[[hypotheses]]
+id = "external_event"
+statement = "An external event (provider incident, dependency outage) overlapping the onset caused the anomaly"
+cause_kind = "external"
+support_patterns = []
+refute_patterns = []
+features = { status_event_overlap = 2.5, no_changes_in_window = 0.5 }
+refute_features = { change_identifier_overlap = 1.0 }
+missing_if_absent = ["Provider status history", "Dependency health metrics"]
+
+  [hypotheses.remediation]
+  kind = "wait"
+  summary = "Wait for the external event to resolve and escalate to the provider; verify recovery and backfill."
+  actions = ["Escalate to the provider/owner", "Verify recovery and backfill gaps (human-triggered)"]
+  risks = ["Staleness persists during the event"]
+  validation = ["Signal metric back to baseline"]
+  rollback = ["Nothing changed"]
+
+[[hypotheses]]
+id = "unexplained_internal_fault"
+statement = "An internal fault in the first affected component whose cause is not determinable from the available evidence"
+cause_kind = "internal"
+support_patterns = []
+refute_patterns = []
+features = { error_logs = 0.4, failed_runs = 0.4 }
+refute_features = { change_identifier_overlap = 1.0, status_event_overlap = 1.0, source_data_deviation = 1.0 }
+missing_if_absent = ["Detailed logs (stack traces) from the first affected component", "Resource metrics at failure time",
+                     "Change/audit history covering the component", "Owner's knowledge of recent manual operations"]
+
+  [hypotheses.remediation]
+  kind = "escalate"
+  summary = "Escalate to the owner of {cause_component} with the evidence gathered; collect the missing evidence listed before deciding on a change."
+  actions = ["Assign to the component owner", "Collect the listed missing evidence", "Re-run the investigation with the additional evidence (send back)"]
+  risks = ["Acting without a confirmed cause may make things worse"]
+  validation = ["Root cause confirmed by owner"]
+  rollback = ["Nothing changed"]

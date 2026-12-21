@@ -1,0 +1,5 @@
+table: acme-data-prod.curated.order_events
+input_glob: gs://acme-data-prod-archive/order_events/{yyyy}/{mm}/{dd}/*.jsonl
+partition_field: event_date
+write_disposition: WRITE_TRUNCATE   # each run replaces the partitions it writes
+schedule: "0 1 * * *"

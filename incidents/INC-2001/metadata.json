@@ -1,0 +1,185 @@
+{
+  "tables": {
+    "pubsub.orders_events.payload": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "STRING"
+        },
+        {
+          "name": "event_ts",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "order_id",
+          "type": "STRING"
+        },
+        {
+          "name": "cust_id",
+          "type": "STRING"
+        },
+        {
+          "name": "amount",
+          "type": "STRING"
+        },
+        {
+          "name": "currency",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": null,
+      "row_count": null,
+      "last_modified": "2026-12-15T14:20:00Z",
+      "history": [
+        {
+          "ts": "2026-10-02T08:00:00Z",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "STRING"
+            },
+            {
+              "name": "event_ts",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "order_id",
+              "type": "STRING"
+            },
+            {
+              "name": "customer_id",
+              "type": "STRING"
+            },
+            {
+              "name": "amount",
+              "type": "STRING"
+            },
+            {
+              "name": "currency",
+              "type": "STRING"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-15T14:20:00Z",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "STRING"
+            },
+            {
+              "name": "event_ts",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "order_id",
+              "type": "STRING"
+            },
+            {
+              "name": "cust_id",
+              "type": "STRING"
+            },
+            {
+              "name": "amount",
+              "type": "STRING"
+            },
+            {
+              "name": "currency",
+              "type": "STRING"
+            }
+          ]
+        }
+      ]
+    },
+    "raw.order_events": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "STRING"
+        },
+        {
+          "name": "event_ts",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "order_id",
+          "type": "STRING"
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING"
+        },
+        {
+          "name": "amount",
+          "type": "STRING"
+        },
+        {
+          "name": "currency",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(event_ts)",
+      "row_count": 7420318,
+      "last_modified": "2026-12-16T07:29:41Z",
+      "history": [
+        {
+          "ts": "2026-10-02T08:00:00Z",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "STRING"
+            },
+            {
+              "name": "event_ts",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "order_id",
+              "type": "STRING"
+            },
+            {
+              "name": "customer_id",
+              "type": "STRING"
+            },
+            {
+              "name": "amount",
+              "type": "STRING"
+            },
+            {
+              "name": "currency",
+              "type": "STRING"
+            }
+          ]
+        }
+      ]
+    },
+    "analytics.customer_ltv_mart": {
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "STRING"
+        },
+        {
+          "name": "segment",
+          "type": "STRING"
+        },
+        {
+          "name": "first_order_date",
+          "type": "DATE"
+        },
+        {
+          "name": "lifetime_value",
+          "type": "NUMERIC"
+        },
+        {
+          "name": "order_count",
+          "type": "INT64"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 212908,
+      "last_modified": "2026-12-16T05:31:12Z",
+      "history": []
+    }
+  }
+}

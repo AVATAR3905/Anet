@@ -1,0 +1,17 @@
+{
+  "bundle_id": "INC-2007",
+  "is_incident": false,
+  "failure_class": null,
+  "root_cause_component": null,
+  "root_cause_change_id": null,
+  "first_affected_component": null,
+  "root_cause_summary": "False alarm. The carrier does not deliver manifests on Sundays (delivery_calendar.yaml); the DAG correctly skipped, Sunday volumes are 0 in every prior week, and freshness reached the same ~1768 minutes on previous Sundays. The new naive alert policies (24h freshness, 10k min rows) created on 2026-12-19 are not calendar-aware.",
+  "expected_remediation": "No pipeline fix needed. Tune the alert policies to be calendar-aware (suppress/offset on non-delivery days or use per-weekday thresholds / the 1800 min SLA); waiting, acknowledge and close.",
+  "key_evidence": [
+    "delivery_calendar.yaml: delivery_days MON-SAT",
+    "runs.jsonl Sunday runs status skipped via calendar gate in every week",
+    "metrics show rows_loaded=0 on all prior Sundays and freshness ~1768 on Sundays",
+    "change mon-7a21c created the naive thresholds the day before",
+    "no ERROR logs"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-94011",
+  "source": "composer",
+  "name": "task_timeout",
+  "severity": "medium",
+  "component": "composer.vendor_catalog_sync",
+  "metric": "task_duration_s",
+  "fired_at": "2026-12-19T04:00:10Z",
+  "value": 3600,
+  "threshold": 3600,
+  "message": "Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+  "labels": {
+    "team": "procurement-data",
+    "env": "prod"
+  }
+}

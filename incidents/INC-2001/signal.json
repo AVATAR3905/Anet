@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-88201",
+  "source": "dq-monitor",
+  "name": "null_rate_breach",
+  "severity": "high",
+  "component": "bq.analytics.customer_ltv_mart",
+  "metric": "customer_id_null_rate",
+  "fired_at": "2026-12-16T06:42:00Z",
+  "value": 0.6217,
+  "threshold": 0.01,
+  "message": "Column customer_id in analytics.customer_ltv_mart has null rate 62.17% (threshold 1%)",
+  "labels": {
+    "team": "customer-analytics",
+    "env": "prod"
+  }
+}

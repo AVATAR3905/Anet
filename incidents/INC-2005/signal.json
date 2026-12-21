@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-93055",
+  "source": "cloud-monitoring",
+  "name": "streaming_freshness_breach",
+  "severity": "high",
+  "component": "bq.raw.clickstream",
+  "metric": "freshness_minutes",
+  "fired_at": "2026-12-18T08:46:00Z",
+  "value": 34,
+  "threshold": 15,
+  "message": "Table raw.clickstream has no new rows for 34 minutes (SLA 15)",
+  "labels": {
+    "team": "web-analytics",
+    "env": "prod"
+  }
+}

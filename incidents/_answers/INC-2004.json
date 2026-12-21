@@ -1,0 +1,17 @@
+{
+  "bundle_id": "INC-2004",
+  "is_incident": true,
+  "failure_class": "api_rate_limit_dependency",
+  "root_cause_component": "composer.carrier_rates_ingest",
+  "root_cause_change_id": "cf21d88",
+  "first_affected_component": "composer.carrier_rates_ingest",
+  "root_cause_summary": "Config change cf21d88 raised carrier_rates_ingest concurrency from 4 to 32 workers, exceeding CarrierHub's 600 requests/min per-key limit; the API returned HTTP 429 (Retry-After 30s), retries (1/2/4s backoff, max 3) gave up, and only 34% of lanes were loaded.",
+  "expected_remediation": "Revert concurrency to 4 (or a value that stays below 600 req/min with a client-side rate limiter), honour Retry-After, tighten min_success_ratio so partial loads fail the task, then re-run the ingest to backfill all lanes.",
+  "key_evidence": [
+    "HTTP 429 with Retry-After 30 and X-RateLimit-Limit 600 in run-8836 logs; 15,934 429s vs ~0 baseline",
+    "Config diff concurrency 4 -> 32 deployed 11:40, first affected run at 12:00",
+    "api_requests_total 36,810 in 214s vs 12,400 in ~1460s baseline",
+    "CarrierHub status page shows operational; code comment documents 600 req/min contract",
+    "Run status SUCCESS due to min_success_ratio 0.25"
+  ]
+}

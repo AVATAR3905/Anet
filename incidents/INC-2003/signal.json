@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-91027",
+  "source": "metric-anomaly-detector",
+  "name": "metric_anomaly",
+  "severity": "high",
+  "component": "bq.analytics.daily_revenue",
+  "metric": "daily_revenue",
+  "fired_at": "2026-12-17T05:10:00Z",
+  "value": 806420.0,
+  "threshold": 449000.0,
+  "message": "daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000)",
+  "labels": {
+    "team": "finance-data",
+    "env": "prod"
+  }
+}

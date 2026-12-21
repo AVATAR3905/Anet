@@ -1,0 +1,53 @@
+{"ts": "2026-12-16T02:44:37Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Stage 10 completed in 2167 ms", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T02:54:54Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 20 models, 8 tests", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T02:57:05Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 35 models, 8 tests", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:03:28Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 22 models, 8 tests", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:05:08Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Node etl-batch-prod-w-5 healthy", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:06:23Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Broadcast variable 16 released", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:06:25Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Stage 31 completed in 193 ms", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:09:22Z", "component": "composer.sessions_daily", "level": "INFO", "message": "DAG sessions_daily tick", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:09:28Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Autoscaler: no scaling needed (workers=8)", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:10:21Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Node etl-batch-prod-w-40 healthy", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:14:05Z", "component": "composer.sessions_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:14:22Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Job finished successfully: sessions written=38104522 duration=68m", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:27:47Z", "component": "composer.sessions_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:32:28Z", "component": "composer.sessions_daily", "level": "INFO", "message": "DAG sessions_daily tick", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T03:38:49Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Broadcast variable 24 released", "run_id": "sess-20261216"}
+{"ts": "2026-12-16T14:31:20Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Cluster etl-batch-prod update applied: workers 6 -> 8 (n2-standard-4); properties refreshed"}
+{"ts": "2026-12-17T02:00:12Z", "component": "composer.sessions_daily", "level": "INFO", "message": "Submitting Dataproc job sessionize_events to etl-batch-prod (attempt 1)", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:01:03Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Cluster etl-batch-prod: 8 workers n2-standard-4 (16 GiB), image 2.2-debian12", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:02:09Z", "component": "composer.sessions_daily", "level": "INFO", "message": "DAG sessions_daily tick", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:02:40Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Input gs://acme-data-prod-clickstream/dt=2026-12-16/ 184.3 GiB in 1421 files", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:03:31Z", "component": "composer.sessions_daily", "level": "INFO", "message": "DAG sessions_daily tick", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:03:31Z", "component": "dataproc.sessionize_events", "level": "WARNING", "message": "GCS request retry: 503 SlowDown on object part-00412.parquet (retry 1/5 succeeded)", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:10:02Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Stage 29 completed in 1466 ms", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:11:27Z", "component": "infra.dataproc.etl_cluster", "level": "WARNING", "message": "Container [pid=21044,containerID=container_1765980001234_0007_01_000006] is running beyond physical memory limits. Current usage: 9.2 GB of 9 GB physical memory used; 17.1 GB of 18.9 GB virtual memory used. Killing container.", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:11:28Z", "component": "dataproc.sessionize_events", "level": "WARNING", "message": "Lost task 112.0 in stage 6.0 (TID 3417) (etl-batch-prod-w-3 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Container killed on request. Exit code is 143", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:12:05Z", "component": "dataproc.sessionize_events", "level": "ERROR", "message": "Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:12:06Z", "component": "dataproc.sessionize_events", "level": "ERROR", "message": "at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.allocateMemoryForRecordIfNecessary", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:17:44Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Broadcast variable 22 released", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:20:41Z", "component": "infra.dataproc.etl_cluster", "level": "ERROR", "message": "etl-batch-prod-w-5: oom-killer invoked, killed process 21873 (java) total-vm:12844120kB; YARN container exit status 137", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:21:13Z", "component": "composer.sessions_daily", "level": "INFO", "message": "DAG sessions_daily tick", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:24:41Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Autoscaler: no scaling needed (workers=8)", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:31:02Z", "component": "dataproc.sessionize_events", "level": "ERROR", "message": "Stage 6 (window/groupBy at sessionize_events.py:61) failed 4 times, most recent failure: ExecutorLostFailure ... exit status: 137", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:31:03Z", "component": "dataproc.sessionize_events", "level": "ERROR", "message": "org.apache.spark.SparkException: Job aborted due to stage failure", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:31:40Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 22 models, 8 tests", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:31:40Z", "component": "composer.sessions_daily", "level": "ERROR", "message": "Dataproc job failed: state=ERROR; retrying in 5 minutes (try 1 of 3)", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:41:30Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Stage 6 completed in 9799 ms", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:48:21Z", "component": "composer.sessions_daily", "level": "INFO", "message": "DAG sessions_daily tick", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:48:53Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Broadcast variable 22 released", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:50:14Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Autoscaler: no scaling needed (workers=8)", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:51:12Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 5 models, 8 tests", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:53:51Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 24 models, 8 tests", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:55:36Z", "component": "composer.sessions_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:58:03Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Stage 20 completed in 2999 ms", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T02:59:15Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Node etl-batch-prod-w-32 healthy", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:07:50Z", "component": "infra.dataproc.etl_cluster", "level": "WARNING", "message": "Container [pid=9921,containerID=container_1765980001234_0009_01_000011] is running beyond physical memory limits. Current usage: 9.4 GB of 9 GB physical memory used. Killing container.", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:08:05Z", "component": "composer.sessions_daily", "level": "ERROR", "message": "Dataproc job failed: state=ERROR; Job aborted due to stage failure, exit code 143 (try 2 of 3)", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:16:10Z", "component": "dataproc.sessionize_events", "level": "INFO", "message": "Reading parquet footer for 8512 files", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:22:30Z", "component": "infra.dataproc.etl_cluster", "level": "INFO", "message": "Autoscaler: no scaling needed (workers=8)", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:38:21Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 31 models, 8 tests", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:38:58Z", "component": "dbt.fct_marketing_attribution", "level": "INFO", "message": "Found 16 models, 8 tests", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:43:00Z", "component": "composer.sessions_daily", "level": "ERROR", "message": "Dataproc job failed after 3 tries; marking task failed", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T03:43:06Z", "component": "dbt.fct_marketing_attribution", "level": "WARNING", "message": "Skipping dbt_attribution: upstream task sessionize_events failed", "run_id": "sess-20261217"}
+{"ts": "2026-12-17T05:15:00Z", "component": "cloud-monitoring", "level": "INFO", "message": "Alert AL-93310 table_freshness_breach opened"}

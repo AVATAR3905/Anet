@@ -1,0 +1,39 @@
+{
+  "row_count": 52000,
+  "columns": {
+    "txn_id": {
+      "null_rate": 0.0,
+      "type": "string"
+    },
+    "txn_date": {
+      "format": "%Y-%m-%d",
+      "null_rate": 0.0
+    },
+    "partner_id": {
+      "null_rate": 0.0,
+      "type": "string"
+    },
+    "merchant_ref": {
+      "null_rate": 0.004,
+      "type": "string"
+    },
+    "amount": {
+      "null_rate": 0.0,
+      "type": "decimal",
+      "min": 0.0
+    },
+    "currency": {
+      "null_rate": 0.0,
+      "type": "string"
+    },
+    "region": {
+      "null_rate": 0.0,
+      "values": [
+        "EMEA",
+        "NA",
+        "APAC",
+        "LATAM"
+      ]
+    }
+  }
+}

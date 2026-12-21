@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-90412",
+  "source": "cloud-monitoring",
+  "name": "row_count_anomaly",
+  "severity": "high",
+  "component": "bq.analytics.partner_settlement_daily",
+  "metric": "row_count",
+  "fired_at": "2026-12-18T03:05:00Z",
+  "value": 31204,
+  "threshold": 36400,
+  "message": "analytics.partner_settlement_daily row_count 31204 for business date 2026-12-17 is more than 30% below 14-day baseline (~52000)",
+  "labels": {
+    "team": "finance-data",
+    "env": "prod"
+  }
+}

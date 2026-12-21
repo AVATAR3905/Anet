@@ -1,0 +1,57 @@
+{"ts": "2026-12-14T01:00:40Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "ingestlib 2.13.2 initialised; local tz offset=+0530", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:16:15Z", "component": "composer.order_events_daily", "level": "INFO", "message": "DAG order_events_daily tick, 1 tasks in queue", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:16:33Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Concurrency: 8 threads", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:17:04Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 18 models, 14 tests", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:24:00Z", "component": "composer.order_events_daily", "level": "INFO", "message": "DAG order_events_daily tick, 13 tasks in queue", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:33:20Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Partition write summary: 20261213=451873 total=451873", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:33:51Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Staged files uploaded", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:38:02Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-791.jsonl", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T01:59:42Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-8245.jsonl", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T02:01:23Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-2119.jsonl", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T02:25:32Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-4705.jsonl", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-14T02:29:38Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-9442.jsonl", "run_id": "oe-2026-12-13-load"}
+{"ts": "2026-12-15T01:34:02Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Partition write summary: 20261214=598110 total=598110", "run_id": "oe-2026-12-14-load"}
+{"ts": "2026-12-18T01:00:44Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 20 models, 14 tests", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:01:06Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Concurrency: 8 threads", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:07:18Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Read shard 2 complete (2621 records)", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:10:14Z", "component": "composer.order_events_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:10:25Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Concurrency: 8 threads", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:21:27Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-6803.jsonl", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:33:40Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Partition write summary: 20261217=495898 20261218=88412 total=584310", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:35:28Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-4252.jsonl", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:43:16Z", "component": "composer.order_events_daily", "level": "INFO", "message": "DAG order_events_daily tick, 28 tasks in queue", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:51:44Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 23 models, 14 tests", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:53:45Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 38 models, 14 tests", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T01:58:13Z", "component": "composer.order_events_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T02:06:09Z", "component": "bq.curated.order_events", "level": "WARNING", "message": "reconcile partition=2026-12-17 table_rows=495898 source_manifest_rows=584310 diff=-88412 (-15.13%)", "run_id": "oe-2026-12-17-rec"}
+{"ts": "2026-12-18T02:12:45Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Concurrency: 8 threads", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T02:17:08Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 10 models, 14 tests", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-18T02:30:00Z", "component": "composer.order_events_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "oe-2026-12-17-load"}
+{"ts": "2026-12-19T01:00:42Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "ingestlib 2.14.0 initialised; local tz offset=+0530", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:02:10Z", "component": "dataflow.order_events_batch_load", "level": "WARNING", "message": "DeprecationWarning from apache_beam.io.gcp.bigquery: use_legacy_sql default will change (benign)", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:07:53Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-4630.jsonl", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:09:42Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-2378.jsonl", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:27:46Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Worker pool scaled to 9 workers", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:28:03Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-6097.jsonl", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:30:11Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Read 611904 records from gs://acme-data-prod-archive/order_events/2026/12/18/*.jsonl", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:33:22Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-9551.jsonl", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:33:57Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Replacing partition 20261218: existing_rows=88412 new_rows=514226 (WRITE_TRUNCATE)", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:33:58Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Replacing partition 20261219: existing_rows=0 new_rows=97678 (WRITE_TRUNCATE)", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:34:45Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Partition write summary: 20261218=514226 20261219=97678 total=611904", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:34:50Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Job finished state=DONE rows_read=611904 rows_written=611904 errors=0", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:38:42Z", "component": "composer.order_events_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:40:27Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 25 models, 14 tests", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:44:56Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-6135.jsonl", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:46:56Z", "component": "composer.order_events_daily", "level": "INFO", "message": "DAG order_events_daily tick, 29 tasks in queue", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:47:23Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 22 models, 14 tests", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:50:03Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Found 32 models, 14 tests", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:54:00Z", "component": "dbt.fct_orders_daily", "level": "INFO", "message": "Concurrency: 8 threads", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:56:36Z", "component": "composer.order_events_daily", "level": "INFO", "message": "DAG order_events_daily tick, 16 tasks in queue", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:57:59Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Worker pool scaled to 36 workers", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T01:59:27Z", "component": "src.pubsub.order_events", "level": "INFO", "message": "Archive file closed gs://acme-data-prod-archive/order_events/part-5698.jsonl", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T02:03:58Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Read shard 21 complete (8985 records)", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T02:06:12Z", "component": "bq.curated.order_events", "level": "WARNING", "message": "reconcile partition=2026-12-18 table_rows=514226 source_manifest_rows=611904 diff=-97678 (-15.96%)", "run_id": "oe-2026-12-18-rec"}
+{"ts": "2026-12-19T02:06:13Z", "component": "bq.curated.order_events", "level": "INFO", "message": "reconcile partition=2026-12-19 table_rows=97678 source_manifest_rows=(not yet available)", "run_id": "oe-2026-12-18-rec"}
+{"ts": "2026-12-19T02:07:01Z", "component": "dataflow.order_events_batch_load", "level": "INFO", "message": "Read shard 13 complete (3853 records)", "run_id": "oe-2026-12-18-load"}
+{"ts": "2026-12-19T02:10:00Z", "component": "dq-runner", "level": "ERROR", "message": "completeness_check partition=2026-12-18 ratio=0.840 below threshold 0.98", "run_id": "oe-2026-12-18-rec"}
+{"ts": "2026-12-19T02:11:15Z", "component": "composer.order_events_daily", "level": "INFO", "message": "DAG order_events_daily tick, 12 tasks in queue", "run_id": "oe-2026-12-18-load"}

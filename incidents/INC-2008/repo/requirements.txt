@@ -1,0 +1,3 @@
+apache-beam[gcp]==2.58.0
+ingestlib==2.14.0
+pyyaml==6.0.2

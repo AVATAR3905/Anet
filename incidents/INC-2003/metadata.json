@@ -1,0 +1,145 @@
+{
+  "tables": {
+    "raw.promotions": {
+      "columns": [
+        {
+          "name": "promo_code",
+          "type": "STRING"
+        },
+        {
+          "name": "discount_pct",
+          "type": "FLOAT64"
+        },
+        {
+          "name": "valid_from",
+          "type": "DATE"
+        },
+        {
+          "name": "valid_to",
+          "type": "DATE"
+        },
+        {
+          "name": "campaign_id",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 9624,
+      "last_modified": "2026-12-15T02:00:31Z",
+      "history": [
+        {
+          "ts": "2026-12-10T11:15:00Z",
+          "columns": [
+            {
+              "name": "promo_code",
+              "type": "STRING"
+            },
+            {
+              "name": "discount_pct",
+              "type": "FLOAT64"
+            },
+            {
+              "name": "valid_from",
+              "type": "DATE"
+            },
+            {
+              "name": "valid_to",
+              "type": "DATE"
+            },
+            {
+              "name": "campaign_id",
+              "type": "STRING"
+            }
+          ]
+        }
+      ]
+    },
+    "analytics.fct_revenue": {
+      "columns": [
+        {
+          "name": "order_line_id",
+          "type": "STRING"
+        },
+        {
+          "name": "order_id",
+          "type": "STRING"
+        },
+        {
+          "name": "order_date",
+          "type": "DATE"
+        },
+        {
+          "name": "sku",
+          "type": "STRING"
+        },
+        {
+          "name": "net_revenue",
+          "type": "NUMERIC"
+        },
+        {
+          "name": "campaign_id",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(order_date)",
+      "row_count": 3401822,
+      "last_modified": "2026-12-17T04:06:31Z",
+      "history": [
+        {
+          "ts": "2026-06-01T00:00:00Z",
+          "columns": [
+            {
+              "name": "order_line_id",
+              "type": "STRING"
+            },
+            {
+              "name": "order_id",
+              "type": "STRING"
+            },
+            {
+              "name": "order_date",
+              "type": "DATE"
+            },
+            {
+              "name": "sku",
+              "type": "STRING"
+            },
+            {
+              "name": "net_revenue",
+              "type": "NUMERIC"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-17T04:06:31Z",
+          "columns": [
+            {
+              "name": "order_line_id",
+              "type": "STRING"
+            },
+            {
+              "name": "order_id",
+              "type": "STRING"
+            },
+            {
+              "name": "order_date",
+              "type": "DATE"
+            },
+            {
+              "name": "sku",
+              "type": "STRING"
+            },
+            {
+              "name": "net_revenue",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "campaign_id",
+              "type": "STRING"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

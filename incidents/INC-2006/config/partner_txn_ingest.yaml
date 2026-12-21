@@ -1,0 +1,21 @@
+# partner_txn_ingest runtime config (deployed)
+source:
+  sftp_host: sftp.acme-payments.corp.example
+  path_pattern: /outbound/acme_partner_txn_{yyyymmdd}.csv
+  expected_delivery_utc: "01:00-01:30"
+parse:
+  date_columns:
+    txn_date: "%Y-%m-%d"
+  amount_column: amount
+  delimiter: ","
+validation:
+  max_reject_rate: 0.50      # fail the job only if more than 50% of rows are rejected
+  quarantine_table: acme-data-prod.quarantine.partner_txn_rejects
+dataflow:
+  region: us-central1
+  machine_type: n2-standard-4
+  max_workers: 10
+sink:
+  table: acme-data-prod.raw.partner_txn
+  partition_field: txn_date
+  write_disposition: WRITE_APPEND

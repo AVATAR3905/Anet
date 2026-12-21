@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: stg_order_events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null:
+              config:
+                severity: warn   # guest checkouts may legitimately be null

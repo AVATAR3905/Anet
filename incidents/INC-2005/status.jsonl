@@ -1,0 +1,4 @@
+{"service": "Cloud Pub/Sub", "region": "us-central1", "status": "degraded", "started_at": "2026-12-18T08:12:00Z", "ended_at": null, "description": "Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes.", "provider": "gcp"}
+{"service": "Dataflow", "region": "us-central1", "status": "operational", "started_at": "2026-12-18T00:00:00Z", "ended_at": null, "description": "No incidents reported", "provider": "gcp"}
+{"service": "BigQuery", "region": "us", "status": "operational", "started_at": "2026-12-18T00:00:00Z", "ended_at": null, "description": "No incidents reported", "provider": "gcp"}
+{"service": "Cloud Storage", "region": "europe-west1", "status": "resolved", "started_at": "2026-12-16T11:05:00Z", "ended_at": "2026-12-16T12:40:00Z", "description": "Elevated latency for object reads in europe-west1", "provider": "gcp"}

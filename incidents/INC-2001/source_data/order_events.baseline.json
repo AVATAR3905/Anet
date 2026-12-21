@@ -1,0 +1,16 @@
+{
+  "row_count": 52000,
+  "columns": {
+    "customer_id": {
+      "null_rate": 0.0,
+      "type": "string"
+    },
+    "amount": {
+      "null_rate": 0.0,
+      "type": "decimal"
+    },
+    "event_ts": {
+      "format": "%Y-%m-%dT%H:%M:%SZ"
+    }
+  }
+}

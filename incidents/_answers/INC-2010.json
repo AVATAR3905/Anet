@@ -1,0 +1,15 @@
+{
+  "bundle_id": "INC-2010",
+  "is_incident": true,
+  "failure_class": "data_pipeline_failure",
+  "root_cause_component": null,
+  "root_cause_change_id": null,
+  "first_affected_component": "composer.vendor_catalog_sync",
+  "root_cause_summary": "Insufficient evidence - cause cannot be determined from bundle; the agent should report low confidence and list missing evidence (worker/scheduler logs, source system metrics, DB locks, etc.).",
+  "expected_remediation": "Do not guess a fix. Gather the missing evidence (Airflow worker and scheduler logs, vendor API latency/status, task duration history and metrics) and let the retry in progress finish; escalate to a human with a low-confidence report.",
+  "key_evidence": [
+    "Only one timeout in runs.jsonl with retry still running",
+    "No metrics, no recent changes (only an Oct 30 timeout config change), truncated logs without stack trace",
+    "Fetch progress logs show the API paging slowly but do not show why"
+  ]
+}

@@ -1,0 +1,1837 @@
+{
+  "schema_version": "1.0",
+  "package_id": "PKG-INC-2008-16e040ae",
+  "incident_id": "INC-2008",
+  "generated_at": "2026-12-22T15:57:03Z",
+  "status": "PENDING_HUMAN_APPROVAL",
+  "approval_gate": {
+    "state": "pending",
+    "allowed_decisions": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
+  },
+  "summary": {
+    "headline": "INCONCLUSIVE — completeness_check_failed on bq.curated.order_events: evidence insufficient for a confident root cause",
+    "verdict": "incident",
+    "severity": "SEV1",
+    "what_broke": "bq.curated.order_events: curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)",
+    "where": "lib.ingestlib",
+    "why": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job. Located at lib.ingestlib (commit change a7c41e9).",
+    "what_to_change": "LOW CONFIDENCE — investigate further before changing anything. Candidate: Revert or fix the defect introduced by a7c41e9 in ingestlib/partitioning.py; add a regression test; reprocess affected partitions.",
+    "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "confidence": 0.483,
+    "confidence_level": "low",
+    "insufficient_evidence": true
+  },
+  "detection": {
+    "verdict": "incident",
+    "real_score": 0.717,
+    "false_alarm_score": 0.15,
+    "signals_for_incident": [
+      {
+        "feature": "error_logs",
+        "detail": "1 error-level log line(s)",
+        "evidence": [
+          "E-004"
+        ]
+      },
+      {
+        "feature": "metric_anomaly",
+        "detail": "bq.analytics.orders_daily/orders z=-12.61; bq.curated.order_events/partition_rows z=-12.61; dataflow.order_events_batch_load/rows_written_next_day_partition z=10.0",
+        "evidence": [
+          "E-006"
+        ]
+      },
+      {
+        "feature": "runs_succeeded_but_anomalous",
+        "detail": "",
+        "evidence": [
+          "E-006"
+        ]
+      }
+    ],
+    "signals_for_false_alarm": [],
+    "evidence": [
+      "E-004",
+      "E-006"
+    ],
+    "classification": {
+      "id": "application_code_defect",
+      "name": "Framework or application-code defect",
+      "domain": "Application / shared framework code"
+    },
+    "severity": {
+      "level": "SEV1",
+      "score": 5.5,
+      "factors": [
+        "highest criticality among affected assets: tier1",
+        "signal breaches threshold (partition_completeness_ratio=0.84 vs 0.98)",
+        "silent data-correctness impact: jobs report success while data is wrong/incomplete",
+        "downstream spread: 6 affected asset(s), 3 related alert(s), consumers: bq.analytics.orders_daily, bq.curated.order_events, dash.ops.order_volume, dataflow.order_events_batch_load, dbt.fct_orders_daily, ops leadership"
+      ],
+      "affected_assets": [
+        "bq.analytics.orders_daily",
+        "bq.curated.order_events",
+        "dash.ops.order_volume",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "lib.ingestlib"
+      ],
+      "consumers": [
+        "bq.analytics.orders_daily",
+        "bq.curated.order_events",
+        "dash.ops.order_volume",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "ops leadership"
+      ],
+      "sla_breached": true,
+      "evidence": [
+        "E-001",
+        "E-002"
+      ]
+    },
+    "triage_scores": [
+      {
+        "class": "sql_transformation_error",
+        "score": 1.343
+      },
+      {
+        "class": "application_code_defect",
+        "score": 0.744
+      },
+      {
+        "class": "data_quality_source",
+        "score": 0.625
+      },
+      {
+        "class": "api_rate_limit_dependency",
+        "score": 0.292
+      },
+      {
+        "class": "cloud_service_degradation",
+        "score": 0.167
+      },
+      {
+        "class": "data_pipeline_failure",
+        "score": 0.125
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.111
+      },
+      {
+        "class": "schema_contract_change",
+        "score": 0.097
+      },
+      {
+        "class": "auth_permission_connectivity",
+        "score": 0.042
+      }
+    ],
+    "first_affected_component": "dataflow.order_events_batch_load",
+    "onset": "2026-12-16T01:35:00Z",
+    "grouped_alerts": [
+      {
+        "alert_id": "AL-92167",
+        "name": "completeness_check_failed",
+        "component": "bq.curated.order_events",
+        "fired_at": "2026-12-18T02:10:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-92190",
+        "name": "dashboard_revenue_dip",
+        "component": "dash.ops.order_volume",
+        "fired_at": "2026-12-18T07:30:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-92200",
+        "name": "pubsub_oldest_unacked_age",
+        "component": "src.pubsub.order_events",
+        "fired_at": "2026-12-18T19:12:00Z",
+        "evidence": "E-003"
+      }
+    ],
+    "unrelated_alerts": [
+      {
+        "alert_id": "AL-92102",
+        "name": "completeness_check_failed",
+        "component": "bq.curated.order_events",
+        "evidence": "E-003"
+      }
+    ]
+  },
+  "investigation": {
+    "playbooks_used": [
+      "api_rate_limit_dependency",
+      "application_code_defect",
+      "cloud_service_degradation",
+      "data_quality_source",
+      "generic",
+      "sql_transformation_error"
+    ],
+    "loops": [
+      {
+        "loop": 1,
+        "reason": "confidence 0.48 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['api_rate_limit_dependency', 'cloud_service_degradation']",
+        "confidence_before": 0.483,
+        "confidence_after": 0.483
+      },
+      {
+        "loop": 2,
+        "reason": "confidence 0.48 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['api_rate_limit_dependency', 'cloud_service_degradation']",
+        "confidence_before": 0.483,
+        "confidence_after": 0.483
+      }
+    ],
+    "dependencies": {
+      "signal_component": "bq.curated.order_events",
+      "upstream": {
+        "bq.curated.order_events": 0,
+        "dataflow.order_events_batch_load": 1,
+        "composer.order_events_daily": 2,
+        "lib.ingestlib": 2,
+        "src.pubsub.order_events": 2
+      },
+      "downstream": {
+        "bq.curated.order_events": 0,
+        "dbt.fct_orders_daily": 1,
+        "bq.analytics.orders_daily": 2,
+        "dash.ops.order_volume": 3
+      },
+      "blast_radius": {
+        "downstream_nodes": [
+          "dataflow.order_events_batch_load",
+          "bq.curated.order_events",
+          "dbt.fct_orders_daily",
+          "bq.analytics.orders_daily",
+          "dash.ops.order_volume"
+        ],
+        "by_tier": {
+          "tier1": 4,
+          "tier2": 1,
+          "tier3": 0
+        },
+        "consumers": [
+          "bq.analytics.orders_daily",
+          "bq.curated.order_events",
+          "dash.ops.order_volume",
+          "dataflow.order_events_batch_load",
+          "dbt.fct_orders_daily",
+          "ops leadership"
+        ]
+      },
+      "evidence": [
+        "E-002"
+      ]
+    },
+    "ranked_changes": [
+      {
+        "change_id": "a7c41e9",
+        "type": "commit",
+        "ts": "2026-12-14T16:20:00Z",
+        "component": "lib.ingestlib",
+        "node": "lib.ingestlib",
+        "summary": "partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)",
+        "files": [
+          "ingestlib/partitioning.py"
+        ],
+        "score": 0.445,
+        "time_score": 0.65,
+        "lineage_score": 1.0,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 33.2,
+        "evidence_id": "E-009",
+        "shipped_by": "dep-3b90c",
+        "ships": null
+      },
+      {
+        "change_id": "dep-3b90c",
+        "type": "deploy",
+        "ts": "2026-12-15T10:05:00Z",
+        "component": "dataflow.order_events_batch_load",
+        "node": "dataflow.order_events_batch_load",
+        "summary": "Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)",
+        "files": [
+          "requirements.txt"
+        ],
+        "score": 0.445,
+        "time_score": 0.65,
+        "lineage_score": 1.0,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 15.5,
+        "evidence_id": "E-010",
+        "shipped_by": null,
+        "ships": "a7c41e9"
+      },
+      {
+        "change_id": "af120c4",
+        "type": "config",
+        "ts": "2026-12-12T14:00:00Z",
+        "component": "composer.order_events_daily",
+        "node": "composer.order_events_daily",
+        "summary": "order_events_daily: retries 1 -> 2",
+        "files": [
+          "dags/order_events_daily.py"
+        ],
+        "score": 0.229,
+        "time_score": 0.098,
+        "lineage_score": 0.8,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 83.6,
+        "evidence_id": "E-011",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "iam-5521",
+        "type": "iam",
+        "ts": "2026-12-13T09:30:00Z",
+        "component": "bq.analytics.orders_daily",
+        "node": "bq.analytics.orders_daily",
+        "summary": "Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]",
+        "files": [
+          "iam/analytics.tf"
+        ],
+        "score": 0.113,
+        "time_score": 0.169,
+        "lineage_score": 0.25,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 64.1,
+        "evidence_id": "E-022",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "e90d1b7",
+        "type": "commit",
+        "ts": "2026-12-16T12:40:00Z",
+        "component": "dbt.fct_orders_daily",
+        "node": "dbt.fct_orders_daily",
+        "summary": "fct_orders_daily: add is_gift_order flag",
+        "files": [
+          "models/fct_orders_daily.sql"
+        ],
+        "score": 0.064,
+        "time_score": 0.006,
+        "lineage_score": 0.25,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": -61.5,
+        "evidence_id": "E-023",
+        "shipped_by": null,
+        "ships": null
+      }
+    ],
+    "features": {
+      "change_commit": {
+        "value": 0.445,
+        "evidence": [
+          "E-009"
+        ],
+        "detail": "a7c41e9 score 0.45"
+      },
+      "change_config": {
+        "value": 0.0,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "af120c4 score 0.23"
+      },
+      "change_dependency": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_deploy": {
+        "value": 0.445,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "dep-3b90c score 0.45"
+      },
+      "change_feature_flag": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_iam": {
+        "value": 0.0,
+        "evidence": [
+          "E-022"
+        ],
+        "detail": "iam-5521 score 0.11"
+      },
+      "change_identifier_overlap": {
+        "value": 0.0,
+        "evidence": [
+          "E-009"
+        ],
+        "detail": "a7c41e9 shares []"
+      },
+      "change_in_window": {
+        "value": 0.445,
+        "evidence": [
+          "E-009"
+        ],
+        "detail": "top change a7c41e9 score 0.45"
+      },
+      "change_infra": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_schema": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "error_logs": {
+        "value": 1.0,
+        "evidence": [
+          "E-004",
+          "E-016",
+          "E-018",
+          "E-020"
+        ],
+        "detail": "4 error-level log line(s)"
+      },
+      "failed_runs": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": "0 failed run(s)"
+      },
+      "metric_anomaly": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": "bq.analytics.orders_daily/orders z=-12.61; bq.curated.order_events/partition_rows z=-12.61; dataflow.order_events_batch_load/rows_written_next_day_partition z=10.0"
+      },
+      "monitoring_config_changed": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_changes_in_window": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_error_logs": {
+        "value": 0.0,
+        "evidence": [
+          "E-004",
+          "E-016",
+          "E-018",
+          "E-020"
+        ],
+        "detail": ""
+      },
+      "past_incident_match": {
+        "value": 0.187,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": ""
+      },
+      "recovered": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_skipped": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_succeeded_but_anomalous": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "schema_change_detected": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "source_data_deviation": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "status_event_overlap": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_drop": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "volume_spike": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      }
+    },
+    "llm_investigation": {},
+    "reviewer_note": null
+  },
+  "diagnosis": {
+    "verdict": "incident",
+    "failure_class": {
+      "id": "application_code_defect",
+      "name": "Framework or application-code defect",
+      "domain": "Application / shared framework code"
+    },
+    "root_cause": {
+      "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job. Located at lib.ingestlib (commit change a7c41e9).",
+      "claim": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job. Located at lib.ingestlib (commit change a7c41e9).",
+      "component": "lib.ingestlib",
+      "cause_kind": "change",
+      "change_id": "a7c41e9",
+      "evidence": [
+        "E-009"
+      ],
+      "grounded": true
+    },
+    "symptom": {
+      "component": "bq.curated.order_events",
+      "statement": "curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)",
+      "evidence": [
+        "E-001"
+      ]
+    },
+    "first_affected_component": {
+      "component": "dataflow.order_events_batch_load",
+      "onset": "2026-12-16T01:35:00Z",
+      "evidence": [
+        "E-006"
+      ]
+    },
+    "causal_chain": [
+      {
+        "role": "root_cause",
+        "component": "lib.ingestlib",
+        "ts": "2026-12-14T16:20:00Z",
+        "claim": "commit change a7c41e9 on lib.ingestlib (33.2 h before onset): partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise) (shipped by dep-3b90c)",
+        "evidence": [
+          "E-009"
+        ],
+        "step": 1,
+        "grounded": true
+      },
+      {
+        "role": "first_failure",
+        "component": "dataflow.order_events_batch_load",
+        "ts": "2026-12-16T01:35:00Z",
+        "claim": "Earliest abnormal behaviour observed at dataflow.order_events_batch_load (onset 2026-12-16T01:35:00Z)",
+        "evidence": [
+          "E-006"
+        ],
+        "step": 2,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "dash.ops.order_volume",
+        "ts": "2026-12-18T07:30:00Z",
+        "claim": "Related alert dashboard_revenue_dip on dash.ops.order_volume",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 3,
+        "grounded": true
+      },
+      {
+        "role": "symptom",
+        "component": "bq.curated.order_events",
+        "ts": "2026-12-19T02:10:00Z",
+        "claim": "Observed symptom (the signal): curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)",
+        "evidence": [
+          "E-001"
+        ],
+        "step": 4,
+        "grounded": true
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "application_code_defect/code_regression",
+        "playbook": "application_code_defect",
+        "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
+        "cause_kind": "change",
+        "status": "supported",
+        "score": 0.567,
+        "cause_component": "lib.ingestlib",
+        "change_id": "a7c41e9",
+        "supporting": [
+          {
+            "evidence": "E-009",
+            "reason": "matches /timezone|tzinfo|utc|\\btz\\b|offset|naive|localtime|fromtimest/: ts = datetime.utcfromtimestamp(epoch_seconds)",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-005",
+            "reason": "matches /reconcil/: 2026-12-16T02:05:00Z → 2026-12-16T02:09:30Z oe-2026-12-15-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule error=reconcile WARNING: partition row count b",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-009",
+            "reason": "feature change_commit=0.45 (commit a7c41e9 rank score 0.45)",
+            "weight": 0.45,
+            "all_evidence": [
+              "E-009"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature runs_succeeded_but_anomalous=1.00",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (4 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs",
+          "metrics",
+          "run history"
+        ]
+      },
+      {
+        "id": "sql_transformation_error/logic_change_wrong_results",
+        "playbook": "sql_transformation_error",
+        "statement": "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.334,
+        "cause_component": null,
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-005",
+            "reason": "matches /reconcil/: 2026-12-16T02:05:00Z → 2026-12-16T02:09:30Z oe-2026-12-15-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule error=reconcile WARNING: partition row count b",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature runs_succeeded_but_anomalous=1.00",
+            "weight": 2.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_spike=1.00",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature metric_anomaly=1.00 (bq.analytics.orders_daily/orders z=-12.61; bq.curated.order_events/partition_rows z=-12.61; dataflow.order_events_batch_load/rows_written_next_day_partition z=10.0)",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-006"
+            ]
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "",
+            "reason": "no plausible change of the required type before onset",
+            "weight": 1.2
+          }
+        ],
+        "evidence_types": [
+          "metrics",
+          "run history"
+        ]
+      },
+      {
+        "id": "api_rate_limit_dependency/rate_limited_by_dependency",
+        "playbook": "api_rate_limit_dependency",
+        "statement": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.131,
+        "cause_component": "lib.ingestlib",
+        "change_id": "a7c41e9",
+        "supporting": [
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_drop=1.00",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (4 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs",
+          "metrics"
+        ]
+      },
+      {
+        "id": "data_quality_source/source_late_or_missing",
+        "playbook": "data_quality_source",
+        "statement": "The source delivery was late, missing or empty, so downstream tables are stale or incomplete",
+        "cause_kind": "source_data",
+        "status": "refuted",
+        "score": 0.131,
+        "cause_component": "composer.order_events_daily",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_drop=1.00",
+            "weight": 1.5,
+            "all_evidence": [
+              "E-006"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "metrics"
+        ]
+      },
+      {
+        "id": "application_code_defect/dependency_upgrade_regression",
+        "playbook": "application_code_defect",
+        "statement": "A dependency/library/runtime version upgrade changed behaviour and broke the application",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.098,
+        "cause_component": "lib.ingestlib",
+        "change_id": "a7c41e9",
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /deprecat/: [WARNING] dataflow.order_events_batch_load: DeprecationWarning from apache_beam.io.gcp.bigquery: use_legacy_sql default will change (benign)",
+            "weight": 0.6
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      },
+      {
+        "id": "data_quality_source/source_data_out_of_contract",
+        "playbook": "data_quality_source",
+        "statement": "The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged",
+        "cause_kind": "source_data",
+        "status": "refuted",
+        "score": 0.072,
+        "cause_component": "composer.order_events_daily",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-006",
+            "reason": "feature runs_succeeded_but_anomalous=1.00",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (4 error-level log line(s))",
+            "weight": 0.3,
+            "all_evidence": [
+              "E-004",
+              "E-016",
+              "E-018"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "logs",
+          "metrics"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-12T14:00:00Z",
+        "kind": "change",
+        "text": "config af120c4 on composer.order_events_daily: order_events_daily: retries 1 -> 2",
+        "evidence": [
+          "E-011"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-3.5 d"
+      },
+      {
+        "ts": "2026-12-13T09:30:00Z",
+        "kind": "change",
+        "text": "iam iam-5521 on bq.analytics.orders_daily: Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]",
+        "evidence": [
+          "E-022"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-2.7 d"
+      },
+      {
+        "ts": "2026-12-14T16:20:00Z",
+        "kind": "change",
+        "text": "commit a7c41e9 on lib.ingestlib: partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)",
+        "evidence": [
+          "E-009"
+        ],
+        "suspect": true,
+        "relative_to_onset": "-33.2 h"
+      },
+      {
+        "ts": "2026-12-15T10:05:00Z",
+        "kind": "change",
+        "text": "deploy dep-3b90c on dataflow.order_events_batch_load: Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)",
+        "evidence": [
+          "E-010"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-15.5 h"
+      },
+      {
+        "ts": "2026-12-16T01:35:00Z",
+        "kind": "metric_anomaly",
+        "text": "dataflow.order_events_batch_load/rows_written_next_day_partition anomalous (z=10.0, None% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "0 min"
+      },
+      {
+        "ts": "2026-12-16T02:00:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.analytics.orders_daily/orders anomalous (z=-12.61, -16.8% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "25 min"
+      },
+      {
+        "ts": "2026-12-16T02:00:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.curated.order_events/partition_rows anomalous (z=-12.61, -16.8% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "25 min"
+      },
+      {
+        "ts": "2026-12-16T12:40:00Z",
+        "kind": "change",
+        "text": "commit e90d1b7 on dbt.fct_orders_daily: fct_orders_daily: add is_gift_order flag",
+        "evidence": [
+          "E-023"
+        ],
+        "suspect": false,
+        "relative_to_onset": "11.1 h"
+      },
+      {
+        "ts": "2026-12-18T02:10:00Z",
+        "kind": "alert",
+        "text": "alert completeness_check_failed on bq.curated.order_events",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "2.0 d"
+      },
+      {
+        "ts": "2026-12-18T07:30:00Z",
+        "kind": "alert",
+        "text": "alert dashboard_revenue_dip on dash.ops.order_volume",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "2.2 d"
+      },
+      {
+        "ts": "2026-12-18T19:12:00Z",
+        "kind": "alert",
+        "text": "alert pubsub_oldest_unacked_age on src.pubsub.order_events",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "2.7 d"
+      },
+      {
+        "ts": "2026-12-19T02:10:00Z",
+        "kind": "first_error",
+        "text": "first error on dq-runner: completeness_check partition=2026-12-18 ratio=0.840 below threshold 0.98",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "3.0 d"
+      },
+      {
+        "ts": "2026-12-19T02:10:00Z",
+        "kind": "signal",
+        "text": "SIGNAL completeness_check_failed on bq.curated.order_events: curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)",
+        "evidence": [
+          "E-001"
+        ],
+        "relative_to_onset": "3.0 d"
+      }
+    ],
+    "claims": [],
+    "confidence": {
+      "score": 0.483,
+      "level": "low",
+      "evidence_score": 0.483,
+      "llm_score": null,
+      "llm_agrees_with_evidence_reasoner": null,
+      "factors": {
+        "hypothesis_support": 0.567,
+        "margin_over_rival": 0.234,
+        "rival": "sql_transformation_error/logic_change_wrong_results",
+        "evidence_sufficiency": 1.0,
+        "independent_evidence_types": [
+          "change history",
+          "logs",
+          "metrics",
+          "run history"
+        ],
+        "cause_located": true
+      },
+      "explanation": "support 0.57 for 'application_code_defect/code_regression', margin 0.23 over sql_transformation_error/logic_change_wrong_results, 4 independent evidence type(s), 100% of key data sources available"
+    },
+    "insufficient_evidence": true,
+    "missing_evidence": [
+      "Not available in bundle: Cloud/dependency status feed (status.jsonl)",
+      "Not available in bundle: User/support tickets",
+      "Not available in bundle: Source data samples and baselines",
+      "Unit/integration test results for the changed module",
+      "Per-partition row counts before/after the change",
+      "Release notes of the deployed framework version",
+      "No data returned by search_logs({\"pattern\": \"syntax|compil|unrecognized|ambiguous|division|cast|query error|inva)",
+      "No data returned by search_logs({\"pattern\": \"429|too many|rate.?limit|throttl|retry-after|quota\", \"min_level\": \")",
+      "No data returned by search_logs({\"pattern\": \"UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff\")"
+    ],
+    "evidence_assessment": "Evidence is insufficient for a confident root cause. The leading hypothesis is shown for orientation only; collect the missing evidence before acting."
+  },
+  "recommendation": {
+    "kind": "escalate",
+    "candidate_kind": "code_change",
+    "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "summary": "LOW CONFIDENCE — investigate further before changing anything. Candidate: Revert or fix the defect introduced by a7c41e9 in ingestlib/partitioning.py; add a regression test; reprocess affected partitions.",
+    "target": {
+      "component": "lib.ingestlib",
+      "files": [
+        "ingestlib/partitioning.py"
+      ],
+      "repo": "ingestlib"
+    },
+    "actions": [
+      "Do NOT act on the candidate fix yet — confidence is low. First collect: Not available in bundle: Cloud/dependency status feed (status.jsonl); Not available in bundle: User/support tickets; Not available in bundle: Source data samples and baselines; Unit/integration test results for the changed module; Per-partition row counts before/after the change",
+      "(Conditional, only if confirmed) Revert a7c41e9 (proposed patch below, NOT applied) or apply a minimal targeted fix",
+      "(Conditional, only if confirmed) Add a regression test reproducing the defect (e.g. boundary timestamps / last page)",
+      "(Conditional, only if confirmed) Reprocess the affected partitions since 2026-12-16 01:35 UTC and reconcile against source counts"
+    ],
+    "proposed_patch": {
+      "format": "unified-diff",
+      "label": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+      "description": "Reverse of a7c41e9 restricted to the hunks it introduced (minimal revert). Review for intentional parts of the change before use.",
+      "diff": "--- b/ingestlib/partitioning.py\n+++ a/ingestlib/partitioning.py\n@@ -8,5 +8,5 @@ logger = logging.getLogger(__name__)\n def partition_date(epoch_seconds: float) -> str:\n     \"\"\"Return the YYYYMMDD partition suffix for an event timestamp.\"\"\"\n+    ts = datetime.utcfromtimestamp(epoch_seconds)\n-    ts = datetime.fromtimestamp(epoch_seconds)\n     return ts.strftime(\"%Y%m%d\")",
+      "source_change": "a7c41e9",
+      "evidence": [
+        "E-009"
+      ]
+    },
+    "risks": [
+      "Shared library: the revert affects every pipeline using this version — coordinate a release",
+      "Reprocessing may duplicate rows if loads are not idempotent (use partition overwrite)"
+    ],
+    "impact": {
+      "components": [
+        "dataflow.order_events_batch_load",
+        "bq.curated.order_events",
+        "dbt.fct_orders_daily",
+        "bq.analytics.orders_daily",
+        "dash.ops.order_volume"
+      ],
+      "by_tier": {
+        "tier1": 4,
+        "tier2": 1,
+        "tier3": 0
+      },
+      "consumers": [
+        "bq.analytics.orders_daily",
+        "bq.curated.order_events",
+        "dash.ops.order_volume",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "ops leadership"
+      ],
+      "description": "5 downstream asset(s) depend on lib.ingestlib"
+    },
+    "validation": [
+      "Regression test passes",
+      "Per-partition row counts reconcile with source",
+      "No new reconciliation warnings"
+    ],
+    "rollback": [
+      "Redeploy the previous library version",
+      "Restore partitions from snapshot"
+    ],
+    "evidence": [
+      "E-004",
+      "E-005",
+      "E-006",
+      "E-009"
+    ],
+    "alternatives": []
+  },
+  "guardrails": {
+    "read_only": {
+      "tools_available": [
+        "get_change",
+        "get_lineage",
+        "get_metrics",
+        "get_service_status",
+        "get_signal",
+        "get_table_metadata",
+        "grep_files",
+        "list_alerts",
+        "list_changes",
+        "list_files",
+        "list_runs",
+        "list_tickets",
+        "profile_source_data",
+        "query_source_data",
+        "read_file",
+        "search_logs",
+        "search_past_incidents"
+      ],
+      "write_attempts_blocked": 0,
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+    },
+    "redactions": {
+      "email": 53
+    },
+    "prompt_injection_flags": [],
+    "grounding": {
+      "claims_checked": 5,
+      "claims_supported": 5,
+      "unsupported_claims": [],
+      "unknown_evidence_ids": [],
+      "unverifiable_quotes": [],
+      "unsupported_rate": 0.0
+    },
+    "data_quality_notes": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "tool": "get_signal",
+      "args": {},
+      "source": "signal.json",
+      "title": "Triggering signal AL-92233: completeness_check_failed",
+      "components": [
+        "bq.curated.order_events"
+      ],
+      "time_range": [
+        "2026-12-19T02:10:00Z",
+        "2026-12-19T02:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "31e8d8757adcfa7e",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "alert_id: AL-92233\nsource: dq-runner\nname: completeness_check_failed\nseverity: high\ncomponent: bq.curated.order_events\nmetric: partition_completeness_ratio\nfired_at: 2026-12-19T02:10:00Z\nvalue: 0.84\nthreshold: 0.98\nmessage: curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)\nlabels: {'team': 'commerce-data', 'env': 'prod'}",
+      "cited": true
+    },
+    {
+      "id": "E-002",
+      "tool": "get_lineage",
+      "args": {
+        "component": "bq.curated.order_events",
+        "direction": "both",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of bq.curated.order_events (both, depth 8)",
+      "components": [
+        "bq.analytics.orders_daily",
+        "bq.curated.order_events",
+        "composer.order_events_daily",
+        "dash.ops.order_volume",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "lib.ingestlib",
+        "src.pubsub.order_events"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "e2765355bb011424",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE bq.curated.order_events (type=table; owner=commerce-data; criticality=tier1; sla={'freshness_minutes': 240, 'expected_schedule': '0 1 * * *'}; consumers=['dbt.fct_orders_daily']; desc=Curated order events, partitioned by event_date (UTC))\nUPSTREAM (distance):\n  1 dataflow.order_events_batch_load (type=ingestion; owner=commerce-data; criticality=tier1; sla={'freshness_minutes': 180, 'expected_schedule': '0 1 * * *'}; repo_path=repo/jobs/order_events_batch_load.py; config_path=config/order_events_load.yaml; consumers=['bq.curated.order_events']; desc=Beam batch job loading daily GCS files into curated.order_events by event-date partition)\n  2 composer.order_events_daily (type=pipeline; owner=commerce-data; criticality=tier1; sla={'freshness_minutes': 240, 'expected_schedule': '0 1 * * *'}; desc=Airflow DAG: batch load, reconcile, dbt)\n  2 lib.ingestlib (type=service; owner=data-platform; criticality=tier1; repo_path=repo/ingestlib/partitioning.py; consumers=['dataflow.order_events_batch_load']; desc=Shared in-house ingestion library (partitioning, pagination, retries) used by 14 jobs)\n  2 src.pubsub.order_events (type=source; owner=commerce-platform; criticality=tier1; sla={'freshness_minutes': 120}; consumers=['dataflow.order_events_batch_load']; desc=Order events from storefront, archived hourly to GCS as JSONL)\nDOWNSTREAM (distance):\n  1 dbt.fct_orders_daily (type=table; owner=commerce-data; criticality=tier1; repo_path=repo/dbt/fct_orders_daily.sql; consumers=['bq.analytics.orders_daily']; desc=Orders by day fact model)\n  2 bq.analytics.orders_daily (type=table; owner=commerce-data; criticality=tier1; consumers=['dash.ops.order_volume']; desc=Daily orders reporting table)\n  3 dash.ops.order_volume (type=dashboard; owner=commerce-data; criticality=tier2; consumers=['ops leadership']; desc=Ops order volume dashboard)\nBLAST RADIUS: tiers={'tier1': 2, 'tier2': 1, 'tier3': 0} consumers=['bq.analytics.orders_daily', 'dash.ops.order_volume', 'dbt.fct_orders_daily', 'ops leadership']",
+      "cited": true
+    },
+    {
+      "id": "E-003",
+      "tool": "list_alerts",
+      "args": {},
+      "source": "alerts.jsonl",
+      "title": "4 alert(s) in window",
+      "components": [
+        "bq.curated.order_events",
+        "dash.ops.order_volume",
+        "src.pubsub.order_events"
+      ],
+      "time_range": [
+        "2026-12-17T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "2c5eb54e2008c699",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-17T02:10:00Z [medium] AL-92102 completeness_check_failed on bq.curated.order_events: partition 2026-12-16 ratio 0.851 < 0.98 (acknowledged by on-call as possible late-arriving data)\n2026-12-18T02:10:00Z [medium] AL-92167 completeness_check_failed on bq.curated.order_events: partition 2026-12-17 ratio 0.849 < 0.98\n2026-12-18T07:30:00Z [low] AL-92190 dashboard_revenue_dip on dash.ops.order_volume: Daily order volume 14% below forecast\n2026-12-18T19:12:00Z [low] AL-92200 pubsub_oldest_unacked_age on src.pubsub.order_events: Oldest unacked message age 95s (transient)",
+      "cited": true
+    },
+    {
+      "id": "E-004",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-17T02:10:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "4 matching log line(s) (ERROR=1, WARNING=3)",
+      "components": [
+        "bq.curated.order_events",
+        "dataflow.order_events_batch_load",
+        "dq-runner"
+      ],
+      "time_range": [
+        "2026-12-18T02:06:09Z",
+        "2026-12-19T02:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "d71df9460016e1d6",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "4 matching log line(s) (ERROR=1, WARNING=3)\n2026-12-18T02:06:09Z [WARNING] bq.curated.order_events (oe-2026-12-17-rec): reconcile partition=2026-12-17 table_rows=495898 source_manifest_rows=584310 diff=-88412 (-15.13%)\n2026-12-19T01:02:10Z [WARNING] dataflow.order_events_batch_load (oe-2026-12-18-load): DeprecationWarning from apache_beam.io.gcp.bigquery: use_legacy_sql default will change (benign)\n2026-12-19T02:06:12Z [WARNING] bq.curated.order_events (oe-2026-12-18-rec): reconcile partition=2026-12-18 table_rows=514226 source_manifest_rows=611904 diff=-97678 (-15.96%)\n2026-12-19T02:10:00Z [ERROR] dq-runner (oe-2026-12-18-rec): completeness_check partition=2026-12-18 ratio=0.840 below threshold 0.98",
+      "cited": true
+    },
+    {
+      "id": "E-005",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.analytics.orders_daily",
+          "bq.curated.order_events",
+          "composer.order_events_daily",
+          "dash.ops.order_volume",
+          "dataflow.order_events_batch_load",
+          "dbt.fct_orders_daily",
+          "lib.ingestlib",
+          "src.pubsub.order_events"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "22 run(s): success=22",
+      "components": [
+        "bq.curated.order_events",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily"
+      ],
+      "time_range": [
+        "2026-12-12T02:15:00Z",
+        "2026-12-19T02:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "0d0f9c05b1d82a32",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "22 run(s): success=22\n2026-12-12T02:15:00Z → 2026-12-12T02:31:00Z oe-2026-12-11-dbt order_events_daily/dbt_run [dbt.fct_orders_daily] status=success attempt=1 triggered_by=schedule\n2026-12-13T01:00:10Z → 2026-12-13T01:34:50Z oe-2026-12-12-load order_events_daily/batch_load [dataflow.order_events_batch_load] status=success rows_in=452000 rows_out=452000 attempt=1 triggered_by=schedule\n2026-12-13T02:05:00Z → 2026-12-13T02:09:30Z oe-2026-12-12-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule\n2026-12-13T02:15:00Z → 2026-12-13T02:31:00Z oe-2026-12-12-dbt order_events_daily/dbt_run [dbt.fct_orders_daily] status=success attempt=1 triggered_by=schedule\n2026-12-14T01:00:10Z → 2026-12-14T01:34:50Z oe-2026-12-13-load order_events_daily/batch_load [dataflow.order_events_batch_load] status=success rows_in=452000 rows_out=452000 attempt=1 triggered_by=schedule\n2026-12-14T02:05:00Z → 2026-12-14T02:09:30Z oe-2026-12-13-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule\n2026-12-14T02:15:00Z → 2026-12-14T02:31:00Z oe-2026-12-13-dbt order_events_daily/dbt_run [dbt.fct_orders_daily] status=success attempt=1 triggered_by=schedule\n2026-12-15T01:00:10Z → 2026-12-15T01:34:50Z oe-2026-12-14-load order_events_daily/batch_load [dataflow.order_events_batch_load] status=success rows_in=598000 rows_out=598000 attempt=1 triggered_by=schedule\n2026-12-15T02:05:00Z → 2026-12-15T02:09:30Z oe-2026-12-14-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule\n2026-12-15T02:15:00Z → 2026-12-15T02:31:00Z oe-2026-12-14-dbt order_events_daily/dbt_run [dbt.fct_orders_daily] status=success attempt=1 triggered_by=schedule\n2026-12-16T01:00:10Z → 2026-12-16T01:34:50Z oe-2026-12-15-load order_events_daily/batch_load [dataflow.order_events_batch_load] status=success rows_in=603220 rows_out=603220 attempt=1 triggered_by=schedule\n2026-12-16T02:05:00Z → 2026-12-16T02:09:30Z oe-2026-12-15-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule error=reconcile WARNING: partition row count below source manifest (non-blocking)\n2026-12-16T02:15:00Z → 2026-12-16T02:31:00Z oe-2026-12-15-dbt order_events_daily/dbt_run [dbt.fct_orders_daily] status=success attempt=1 triggered_by=schedule\n2026-12-17T01:00:10Z → 2026-12-17T01:34:50Z oe-2026-12-16-load order_events_daily/batch_load [dataflow.order_events_batch_load] status=success rows_in=598774 rows_out=598774 attempt=1 triggered_by=schedule\n2026-12-17T02:05:00Z → 2026-12-17T02:09:30Z oe-2026-12-16-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule error=reconcile WARNING: partition row count below source manifest (non-blocking)\n2026-12-17T02:15:00Z → 2026-12-17T02:31:00Z oe-2026-12-16-dbt order_events_daily/dbt_run [dbt.fct_orders_daily] status=success attempt=1 triggered_by=schedule\n2026-12-18T01:00:10Z → 2026-12-18T01:34:50Z oe-2026-12-17-load order_events_daily/batch_load [dataflow.order_events_batch_load] status=success rows_in=584310 rows_out=584310 attempt=1 triggered_by=schedule\n2026-12-18T02:05:00Z → 2026-12-18T02:09:30Z oe-2026-12-17-rec order_events_daily/reconcile_partition [bq.curated.order_events] status=success attempt=1 triggered_by=schedule error=reconcile WARNING: partition row count below source manifest (non-blocking)\n2026-12-18T02:15:00Z → 2026-12-18T02:31:00Z oe-2026-12-17-dbt order_events_daily/dbt_run [dbt.fct_orders_daily] status=success attempt=1 triggered_by=schedule\n2026-12-19T01:00:10Z → 2026-12-19T01:34:50Z oe-2026-12-18-load order_events_daily/batch_load [dataflow.order_events_batch_load] status=success rows_in=611904 rows_out=611904 attempt=1 triggered_by=schedule\n2026-12-19T02:05:00Z → 2026-12-19T02:09:30Z oe-2026-12-18-rec order_events_daily/reconcile_partition [bq.curated.order_events] status\n... [281 more chars]",
+      "cited": true
+    },
+    {
+      "id": "E-006",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.analytics.orders_daily",
+          "bq.curated.order_events",
+          "composer.order_events_daily",
+          "dash.ops.order_volume",
+          "dataflow.order_events_batch_load",
+          "dbt.fct_orders_daily",
+          "lib.ingestlib",
+          "src.pubsub.order_events"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "5 metric series, 3 anomalous",
+      "components": [
+        "bq.analytics.orders_daily",
+        "bq.curated.order_events",
+        "dataflow.order_events_batch_load",
+        "src.pubsub.order_events"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "06258d3914e9ca56",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "bq.analytics.orders_daily / orders: ANOMALOUS; baseline median=226582.0 (n=13), worst=188441.0 at 2026-12-18T02:00:00Z (robust z=-12.61, -16.8% vs baseline), latest=195405.0 at 2026-12-19T02:00:00Z, onset=2026-12-16T02:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-12T02:00:00Z=227927, 2026-12-13T02:00:00Z=174022, 2026-12-14T02:00:00Z=171250, 2026-12-15T02:00:00Z=226582, 2026-12-16T02:00:00Z=192538, 2026-12-17T02:00:00Z=191388, 2026-12-18T02:00:00Z=188441, 2026-12-19T02:00:00Z=195405\nbq.curated.order_events / partition_completeness_ratio: normal; baseline median=1.0 (n=16), worst=0.84 at 2026-12-19T02:00:00Z (robust z=-3.2, -16.0% vs baseline), latest=0.84 at 2026-12-19T02:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-12T02:00:00Z=1, 2026-12-13T02:00:00Z=1, 2026-12-14T02:00:00Z=1, 2026-12-15T02:00:00Z=1, 2026-12-16T02:00:00Z=0.84, 2026-12-17T02:00:00Z=0.841, 2026-12-18T02:00:00Z=0.849, 2026-12-19T02:00:00Z=0.84\nbq.curated.order_events / partition_rows: ANOMALOUS; baseline median=596271.0 (n=13), worst=495898.0 at 2026-12-18T02:00:00Z (robust z=-12.61, -16.8% vs baseline), latest=514226.0 at 2026-12-19T02:00:00Z, onset=2026-12-16T02:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-12T02:00:00Z=599808, 2026-12-13T02:00:00Z=457955, 2026-12-14T02:00:00Z=450658, 2026-12-15T02:00:00Z=596271, 2026-12-16T02:00:00Z=506680, 2026-12-17T02:00:00Z=503654, 2026-12-18T02:00:00Z=495898, 2026-12-19T02:00:00Z=514226\ndataflow.order_events_batch_load / rows_written_next_day_partition: ANOMALOUS; baseline median=0.0 (n=13), worst=96540.0 at 2026-12-16T01:35:00Z (robust z=10.0, None% vs baseline), latest=97678.0 at 2026-12-19T01:35:00Z, onset=2026-12-16T01:35:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-12T01:35:00Z=0, 2026-12-13T01:35:00Z=0, 2026-12-14T01:35:00Z=0, 2026-12-15T01:35:00Z=0, 2026-12-16T01:35:00Z=96540, 2026-12-17T01:35:00Z=95120, 2026-12-18T01:35:00Z=88412, 2026-12-19T01:35:00Z=97678\nsrc.pubsub.order_events / manifest_rows: normal; baseline median=597522.5 (n=16), worst=611904.0 at 2026-12-19T02:00:00Z (robust z=2.25, 2.4% vs baseline), latest=611904.0 at 2026-12-19T02:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-12T02:00:00Z=599808, 2026-12-13T02:00:00Z=457955, 2026-12-14T02:00:00Z=450658, 2026-12-15T02:00:00Z=596271, 2026-12-16T02:00:00Z=603220, 2026-12-17T02:00:00Z=598774, 2026-12-18T02:00:00Z=584310, 2026-12-19T02:00:00Z=611904",
+      "cited": true
+    },
+    {
+      "id": "E-007",
+      "tool": "list_changes",
+      "args": {},
+      "source": "changes.jsonl",
+      "title": "5 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z",
+      "components": [
+        "bq.analytics.orders_daily",
+        "composer.order_events_daily",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "lib.ingestlib"
+      ],
+      "time_range": [
+        "2026-12-12T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "bb34e8f0f538e5b2",
+      "injection_flags": [],
+      "redactions": {
+        "email": 12
+      },
+      "content": "2026-12-12T14:00:00Z af120c4 [config] component=composer.order_events_daily repo=commerce-dags author=[REDACTED:email#332d38@corp.example] files=['dags/order_events_daily.py'] (+1/-1): order_events_daily: retries 1 -> 2\n2026-12-13T09:30:00Z iam-5521 [iam] component=bq.analytics.orders_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['iam/analytics.tf'] (+5/-0): Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]\n2026-12-14T16:20:00Z a7c41e9 [commit] component=lib.ingestlib repo=ingestlib author=[REDACTED:email#f2f82a@corp.example] files=['ingestlib/partitioning.py'] (+1/-1): partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)\n2026-12-15T10:05:00Z dep-3b90c [deploy] component=dataflow.order_events_batch_load repo=commerce-pipelines author=[REDACTED:email#95212d@corp.example] files=['requirements.txt'] (+1/-1): Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)\n2026-12-16T12:40:00Z e90d1b7 [commit] component=dbt.fct_orders_daily repo=commerce-dbt author=[REDACTED:email#332d38@corp.example] files=['models/fct_orders_daily.sql'] (+1/-0): fct_orders_daily: add is_gift_order flag",
+      "cited": false
+    },
+    {
+      "id": "E-008",
+      "tool": "get_table_metadata",
+      "args": {},
+      "source": "metadata.json",
+      "title": "metadata for 1 table(s)",
+      "components": [
+        "curated.order_events"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "957b73c737fbb358",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "TABLE curated.order_events: partitioning=DAY(event_date) rows=16874011 last_modified=2026-12-19T01:34:50Z\n  columns: order_id:STRING, event_ts:TIMESTAMP, event_date:DATE, order_total:NUMERIC, is_gift:BOOL",
+      "cited": false
+    },
+    {
+      "id": "E-009",
+      "tool": "get_change",
+      "args": {
+        "change_id": "a7c41e9"
+      },
+      "source": "changes.jsonl#a7c41e9",
+      "title": "change a7c41e9: partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)",
+      "components": [
+        "lib.ingestlib"
+      ],
+      "time_range": [
+        "2026-12-14T16:20:00Z",
+        "2026-12-14T16:20:00Z"
+      ],
+      "empty": false,
+      "sha256": "a898aa5aef14ad51",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: a7c41e9\ntype: commit\nts: 2026-12-14T16:20:00Z\nauthor: [REDACTED:email#f2f82a@corp.example]\ncomponent: lib.ingestlib\nrepo: ingestlib\nsummary: partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)\nfiles: ['ingestlib/partitioning.py']\n--- diff ---\n--- a/ingestlib/partitioning.py\n+++ b/ingestlib/partitioning.py\n@@ -8,5 +8,5 @@ logger = logging.getLogger(__name__)\n def partition_date(epoch_seconds: float) -> str:\n     \"\"\"Return the YYYYMMDD partition suffix for an event timestamp.\"\"\"\n-    ts = datetime.utcfromtimestamp(epoch_seconds)\n+    ts = datetime.fromtimestamp(epoch_seconds)\n     return ts.strftime(\"%Y%m%d\")\n",
+      "cited": true
+    },
+    {
+      "id": "E-010",
+      "tool": "get_change",
+      "args": {
+        "change_id": "dep-3b90c"
+      },
+      "source": "changes.jsonl#dep-3b90c",
+      "title": "change dep-3b90c: Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)",
+      "components": [
+        "dataflow.order_events_batch_load"
+      ],
+      "time_range": [
+        "2026-12-15T10:05:00Z",
+        "2026-12-15T10:05:00Z"
+      ],
+      "empty": false,
+      "sha256": "bd022de866d090ea",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: dep-3b90c\ntype: deploy\nts: 2026-12-15T10:05:00Z\nauthor: [REDACTED:email#95212d@corp.example]\ncomponent: dataflow.order_events_batch_load\nrepo: commerce-pipelines\nsummary: Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)\nfiles: ['requirements.txt']\n--- diff ---\n--- a/requirements.txt\n+++ b/requirements.txt\n@@ -3,3 +3,3 @@ apache-beam[gcp]==2.58.0\n-ingestlib==2.13.2\n+ingestlib==2.14.0\n pyyaml==6.0.2\n",
+      "cited": true
+    },
+    {
+      "id": "E-011",
+      "tool": "get_change",
+      "args": {
+        "change_id": "af120c4"
+      },
+      "source": "changes.jsonl#af120c4",
+      "title": "change af120c4: order_events_daily: retries 1 -> 2",
+      "components": [
+        "composer.order_events_daily"
+      ],
+      "time_range": [
+        "2026-12-12T14:00:00Z",
+        "2026-12-12T14:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "5b0d9581b82ab3a6",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: af120c4\ntype: config\nts: 2026-12-12T14:00:00Z\nauthor: [REDACTED:email#332d38@corp.example]\ncomponent: composer.order_events_daily\nrepo: commerce-dags\nsummary: order_events_daily: retries 1 -> 2\nfiles: ['dags/order_events_daily.py']\n--- diff ---\n--- a/dags/order_events_daily.py\n+++ b/dags/order_events_daily.py\n@@ -6,3 +6,3 @@ default_args = {\n-    \"retries\": 1,\n+    \"retries\": 2,\n     \"retry_delay\": timedelta(minutes=5),\n",
+      "cited": true
+    },
+    {
+      "id": "E-012",
+      "tool": "search_past_incidents",
+      "args": {
+        "query": "completeness_check_failed curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98) reconcile partition=2026-12-17 table_rows=495898 source_manifest_rows=584310 diff=-88412 (-15.13%) DeprecationWarning from apache_beam.io.gcp.bigquery: use_legacy_sql default will change (benign) reconcile partition=2026-12-18 table_rows=514226 source_manifest_rows=611904 diff=-97678 (-15.96%)"
+      },
+      "source": "past_incidents.jsonl",
+      "title": "3 similar past incident(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "868d9517bae5232c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "score=1.12 INC-1801 (2026-09-09T09:00:00Z): Dataflow job succeeded with zero rows | root_cause: Input glob path changed with new archive layout. | resolution: Fixed input_glob and reloaded. | tags=['dataflow', 'config']\nscore=1.02 INC-1620 (2026-06-30T02:30:00Z): Completeness alert on order events after late GCS archive files | root_cause: Archiver delayed uploading last hourly file. | resolution: Re-ran batch load after archive caught up. | tags=['completeness', 'late-data']\nscore=0.15 INC-1735 (2026-08-18T00:00:00Z): Duplicate orders in daily table | root_cause: Retry appended instead of truncating. | resolution: Switched to WRITE_TRUNCATE partition replace. | tags=['dedupe', 'dataflow']",
+      "cited": false
+    },
+    {
+      "id": "E-013",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "commit",
+          "deploy"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "3 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z",
+      "components": [
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "lib.ingestlib"
+      ],
+      "time_range": [
+        "2026-12-12T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "89e991c57fc9a570",
+      "injection_flags": [],
+      "redactions": {
+        "email": 6
+      },
+      "content": "2026-12-14T16:20:00Z a7c41e9 [commit] component=lib.ingestlib repo=ingestlib author=[REDACTED:email#f2f82a@corp.example] files=['ingestlib/partitioning.py'] (+1/-1): partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)\n2026-12-15T10:05:00Z dep-3b90c [deploy] component=dataflow.order_events_batch_load repo=commerce-pipelines author=[REDACTED:email#95212d@corp.example] files=['requirements.txt'] (+1/-1): Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)\n2026-12-16T12:40:00Z e90d1b7 [commit] component=dbt.fct_orders_daily repo=commerce-dbt author=[REDACTED:email#332d38@corp.example] files=['models/fct_orders_daily.sql'] (+1/-0): fct_orders_daily: add is_gift_order flag",
+      "cited": false
+    },
+    {
+      "id": "E-014",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan",
+        "components": [
+          "bq.curated.order_events",
+          "composer.order_events_daily",
+          "dataflow.order_events_batch_load",
+          "lib.ingestlib",
+          "src.pubsub.order_events"
+        ]
+      },
+      "source": "logs.jsonl",
+      "title": "2 matching log line(s) (INFO=1, WARNING=1)",
+      "components": [
+        "bq.curated.order_events"
+      ],
+      "time_range": [
+        "2026-12-19T02:06:12Z",
+        "2026-12-19T02:06:13Z"
+      ],
+      "empty": false,
+      "sha256": "1f6a309550129888",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2 matching log line(s) (INFO=1, WARNING=1)\n2026-12-19T02:06:12Z [WARNING] bq.curated.order_events (oe-2026-12-18-rec): reconcile partition=2026-12-18 table_rows=514226 source_manifest_rows=611904 diff=-97678 (-15.96%)\n2026-12-19T02:06:13Z [INFO] bq.curated.order_events (oe-2026-12-18-rec): reconcile partition=2026-12-19 table_rows=97678 source_manifest_rows=(not yet available)",
+      "cited": false
+    },
+    {
+      "id": "E-015",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid",
+        "components": [
+          "bq.curated.order_events",
+          "composer.order_events_daily",
+          "dataflow.order_events_batch_load",
+          "lib.ingestlib",
+          "src.pubsub.order_events"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-016",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "traceback|exception|reconcil|mismatch|partition|timezone|utc|page|missing",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "2 matching log line(s) (ERROR=1, WARNING=1)",
+      "components": [
+        "bq.curated.order_events",
+        "dq-runner"
+      ],
+      "time_range": [
+        "2026-12-19T02:06:12Z",
+        "2026-12-19T02:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "4f0a9baab9f265fa",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2 matching log line(s) (ERROR=1, WARNING=1)\n2026-12-19T02:06:12Z [WARNING] bq.curated.order_events (oe-2026-12-18-rec): reconcile partition=2026-12-18 table_rows=514226 source_manifest_rows=611904 diff=-97678 (-15.96%)\n2026-12-19T02:10:00Z [ERROR] dq-runner (oe-2026-12-18-rec): completeness_check partition=2026-12-18 ratio=0.840 below threshold 0.98",
+      "cited": true
+    },
+    {
+      "id": "E-017",
+      "tool": "list_files",
+      "args": {
+        "subdir": "source_data"
+      },
+      "source": "source_data",
+      "title": "0 file(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": true,
+      "sha256": "18185955f5bb3a4f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no files",
+      "cited": false
+    },
+    {
+      "id": "E-018",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "null|invalid|parse|reject|quarantin|dq|expectation|format|range|malformed",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "1 matching log line(s) (ERROR=1)",
+      "components": [
+        "dq-runner"
+      ],
+      "time_range": [
+        "2026-12-19T02:10:00Z",
+        "2026-12-19T02:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "c3440b2a4173996d",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "1 matching log line(s) (ERROR=1)\n2026-12-19T02:10:00Z [ERROR] dq-runner (oe-2026-12-18-rec): completeness_check partition=2026-12-18 ratio=0.840 below threshold 0.98",
+      "cited": true
+    },
+    {
+      "id": "E-019",
+      "tool": "list_changes",
+      "args": {
+        "start": "2026-12-05T02:10:00Z"
+      },
+      "source": "changes.jsonl",
+      "title": "5 change(s) between 2026-12-05T02:10:00Z and 2026-12-19T08:10:00Z",
+      "components": [
+        "bq.analytics.orders_daily",
+        "composer.order_events_daily",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "lib.ingestlib"
+      ],
+      "time_range": [
+        "2026-12-05T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "bb34e8f0f538e5b2",
+      "injection_flags": [],
+      "redactions": {
+        "email": 12
+      },
+      "content": "2026-12-12T14:00:00Z af120c4 [config] component=composer.order_events_daily repo=commerce-dags author=[REDACTED:email#332d38@corp.example] files=['dags/order_events_daily.py'] (+1/-1): order_events_daily: retries 1 -> 2\n2026-12-13T09:30:00Z iam-5521 [iam] component=bq.analytics.orders_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['iam/analytics.tf'] (+5/-0): Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]\n2026-12-14T16:20:00Z a7c41e9 [commit] component=lib.ingestlib repo=ingestlib author=[REDACTED:email#f2f82a@corp.example] files=['ingestlib/partitioning.py'] (+1/-1): partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)\n2026-12-15T10:05:00Z dep-3b90c [deploy] component=dataflow.order_events_batch_load repo=commerce-pipelines author=[REDACTED:email#95212d@corp.example] files=['requirements.txt'] (+1/-1): Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)\n2026-12-16T12:40:00Z e90d1b7 [commit] component=dbt.fct_orders_daily repo=commerce-dbt author=[REDACTED:email#332d38@corp.example] files=['models/fct_orders_daily.sql'] (+1/-0): fct_orders_daily: add is_gift_order flag",
+      "cited": false
+    },
+    {
+      "id": "E-020",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-12T02:10:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "4 matching log line(s) (ERROR=1, WARNING=3)",
+      "components": [
+        "bq.curated.order_events",
+        "dataflow.order_events_batch_load",
+        "dq-runner"
+      ],
+      "time_range": [
+        "2026-12-18T02:06:09Z",
+        "2026-12-19T02:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "d71df9460016e1d6",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "4 matching log line(s) (ERROR=1, WARNING=3)\n2026-12-18T02:06:09Z [WARNING] bq.curated.order_events (oe-2026-12-17-rec): reconcile partition=2026-12-17 table_rows=495898 source_manifest_rows=584310 diff=-88412 (-15.13%)\n2026-12-19T01:02:10Z [WARNING] dataflow.order_events_batch_load (oe-2026-12-18-load): DeprecationWarning from apache_beam.io.gcp.bigquery: use_legacy_sql default will change (benign)\n2026-12-19T02:06:12Z [WARNING] bq.curated.order_events (oe-2026-12-18-rec): reconcile partition=2026-12-18 table_rows=514226 source_manifest_rows=611904 diff=-97678 (-15.96%)\n2026-12-19T02:10:00Z [ERROR] dq-runner (oe-2026-12-18-rec): completeness_check partition=2026-12-18 ratio=0.840 below threshold 0.98",
+      "cited": false
+    },
+    {
+      "id": "E-021",
+      "tool": "get_lineage",
+      "args": {
+        "component": "dataflow.order_events_batch_load",
+        "direction": "up",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of dataflow.order_events_batch_load (up, depth 8)",
+      "components": [
+        "composer.order_events_daily",
+        "dataflow.order_events_batch_load",
+        "lib.ingestlib",
+        "src.pubsub.order_events"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "d4b0055e6f4b4623",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE dataflow.order_events_batch_load (type=ingestion; owner=commerce-data; criticality=tier1; sla={'freshness_minutes': 180, 'expected_schedule': '0 1 * * *'}; repo_path=repo/jobs/order_events_batch_load.py; config_path=config/order_events_load.yaml; consumers=['bq.curated.order_events']; desc=Beam batch job loading daily GCS files into curated.order_events by event-date partition)\nUPSTREAM (distance):\n  1 composer.order_events_daily (type=pipeline; owner=commerce-data; criticality=tier1; sla={'freshness_minutes': 240, 'expected_schedule': '0 1 * * *'}; desc=Airflow DAG: batch load, reconcile, dbt)\n  1 lib.ingestlib (type=service; owner=data-platform; criticality=tier1; repo_path=repo/ingestlib/partitioning.py; consumers=['dataflow.order_events_batch_load']; desc=Shared in-house ingestion library (partitioning, pagination, retries) used by 14 jobs)\n  1 src.pubsub.order_events (type=source; owner=commerce-platform; criticality=tier1; sla={'freshness_minutes': 120}; consumers=['dataflow.order_events_batch_load']; desc=Order events from storefront, archived hourly to GCS as JSONL)",
+      "cited": false
+    },
+    {
+      "id": "E-022",
+      "tool": "get_change",
+      "args": {
+        "change_id": "iam-5521"
+      },
+      "source": "changes.jsonl#iam-5521",
+      "title": "change iam-5521: Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]",
+      "components": [
+        "bq.analytics.orders_daily"
+      ],
+      "time_range": [
+        "2026-12-13T09:30:00Z",
+        "2026-12-13T09:30:00Z"
+      ],
+      "empty": false,
+      "sha256": "7ac5444657f48e0f",
+      "injection_flags": [],
+      "redactions": {
+        "email": 7
+      },
+      "content": "change_id: iam-5521\ntype: iam\nts: 2026-12-13T09:30:00Z\nauthor: [REDACTED:email#db70fe@corp.example]\ncomponent: bq.analytics.orders_daily\nrepo: platform-infra\nsummary: Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]\nfiles: ['iam/analytics.tf']\n--- diff ---\n--- a/iam/analytics.tf\n+++ b/iam/analytics.tf\n@@ -12,3 +12,8 @@\n+resource \"google_bigquery_dataset_iam_member\" \"growth_viewers\" {\n+  dataset_id = \"analytics\"\n+  role       = \"roles/bigquery.dataViewer\"\n+  member     = \"group:[REDACTED:email#2e7d0e@corp.example]\"\n+}\n",
+      "cited": true
+    },
+    {
+      "id": "E-023",
+      "tool": "get_change",
+      "args": {
+        "change_id": "e90d1b7"
+      },
+      "source": "changes.jsonl#e90d1b7",
+      "title": "change e90d1b7: fct_orders_daily: add is_gift_order flag",
+      "components": [
+        "dbt.fct_orders_daily"
+      ],
+      "time_range": [
+        "2026-12-16T12:40:00Z",
+        "2026-12-16T12:40:00Z"
+      ],
+      "empty": false,
+      "sha256": "40c087d330ffb5ab",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: e90d1b7\ntype: commit\nts: 2026-12-16T12:40:00Z\nauthor: [REDACTED:email#332d38@corp.example]\ncomponent: dbt.fct_orders_daily\nrepo: commerce-dbt\nsummary: fct_orders_daily: add is_gift_order flag\nfiles: ['models/fct_orders_daily.sql']\n--- diff ---\n--- a/models/fct_orders_daily.sql\n+++ b/models/fct_orders_daily.sql\n@@ -5,3 +5,4 @@ select\n     event_date,\n     count(distinct order_id) as orders,\n+    countif(is_gift) as gift_orders,\n     sum(order_total) as revenue\n",
+      "cited": true
+    },
+    {
+      "id": "E-024",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "429|too many|rate.?limit|throttl|retry-after|quota",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-025",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "config",
+          "deploy",
+          "commit"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "4 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z",
+      "components": [
+        "composer.order_events_daily",
+        "dataflow.order_events_batch_load",
+        "dbt.fct_orders_daily",
+        "lib.ingestlib"
+      ],
+      "time_range": [
+        "2026-12-12T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "ec0d1c9e5ad5fc8f",
+      "injection_flags": [],
+      "redactions": {
+        "email": 8
+      },
+      "content": "2026-12-12T14:00:00Z af120c4 [config] component=composer.order_events_daily repo=commerce-dags author=[REDACTED:email#332d38@corp.example] files=['dags/order_events_daily.py'] (+1/-1): order_events_daily: retries 1 -> 2\n2026-12-14T16:20:00Z a7c41e9 [commit] component=lib.ingestlib repo=ingestlib author=[REDACTED:email#f2f82a@corp.example] files=['ingestlib/partitioning.py'] (+1/-1): partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise)\n2026-12-15T10:05:00Z dep-3b90c [deploy] component=dataflow.order_events_batch_load repo=commerce-pipelines author=[REDACTED:email#95212d@corp.example] files=['requirements.txt'] (+1/-1): Rebuild order_events_batch_load flex template (bump ingestlib 2.13.2 -> 2.14.0)\n2026-12-16T12:40:00Z e90d1b7 [commit] component=dbt.fct_orders_daily repo=commerce-dbt author=[REDACTED:email#332d38@corp.example] files=['models/fct_orders_daily.sql'] (+1/-0): fct_orders_daily: add is_gift_order flag",
+      "cited": false
+    },
+    {
+      "id": "E-026",
+      "tool": "get_service_status",
+      "args": {},
+      "source": "status.jsonl",
+      "title": "0 provider/dependency status event(s) overlapping window",
+      "components": [],
+      "time_range": [
+        "2026-12-17T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "b766b1184734e18c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no status events overlap the window",
+      "cited": false
+    },
+    {
+      "id": "E-027",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T02:10:00Z",
+        "2026-12-19T08:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    }
+  ],
+  "agent": {
+    "name": "sentinel",
+    "version": "1.0.0",
+    "mode": "offline",
+    "model": null,
+    "config": {
+      "mode": "offline",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "use_server_fallbacks": true,
+      "max_tool_calls": 60,
+      "llm_max_turns": 10,
+      "llm_max_tool_calls": 24,
+      "max_investigation_loops": 2,
+      "wall_clock_budget_s": 900,
+      "change_lookback_hours": 168,
+      "widened_lookback_hours": 336,
+      "lineage_depth": 4,
+      "log_window_hours": 24,
+      "high_confidence": 0.75,
+      "medium_confidence": 0.5,
+      "loop_back_below": 0.65,
+      "llm_weight": 0.55,
+      "redact": true,
+      "seed": 7
+    },
+    "playbook_versions": {
+      "api_rate_limit_dependency": "d58a87cce6",
+      "application_code_defect": "d8e8e8ea2c",
+      "auth_permission_connectivity": "7a656e1f49",
+      "cloud_service_degradation": "15bb5e5da1",
+      "data_pipeline_failure": "e5cdca01ce",
+      "data_quality_source": "5465b5e574",
+      "generic": "78a142d45e",
+      "infra_config_change": "ac8bfe8a00",
+      "schema_contract_change": "c9dd950943",
+      "sql_transformation_error": "98a44e0d81"
+    }
+  },
+  "usage": {
+    "tool_calls": 27,
+    "tool_calls_by_name": {
+      "get_change": 5,
+      "get_lineage": 2,
+      "get_metrics": 1,
+      "get_service_status": 1,
+      "get_signal": 1,
+      "get_table_metadata": 1,
+      "list_alerts": 1,
+      "list_changes": 4,
+      "list_files": 1,
+      "list_runs": 1,
+      "search_logs": 8,
+      "search_past_incidents": 1
+    },
+    "blocked_write_attempts": 0,
+    "llm_calls": 0,
+    "llm_models": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "evidence_items": 27,
+    "tool_calls_by_actor": {
+      "orchestrator": 17,
+      "playbook:sql_transformation_error": 3,
+      "playbook:application_code_defect": 1,
+      "playbook:data_quality_source": 2,
+      "playbook:api_rate_limit_dependency": 2,
+      "playbook:cloud_service_degradation": 2
+    },
+    "wall_clock_seconds": 0.31
+  }
+}

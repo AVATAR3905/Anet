@@ -1,0 +1,34 @@
+{
+  "incident_id": "INC-2002",
+  "tool_calls": 20,
+  "tool_calls_by_name": {
+    "get_change": 3,
+    "get_lineage": 1,
+    "get_metrics": 1,
+    "get_signal": 1,
+    "get_table_metadata": 1,
+    "list_alerts": 1,
+    "list_changes": 3,
+    "list_runs": 2,
+    "list_tickets": 1,
+    "search_logs": 5,
+    "search_past_incidents": 1
+  },
+  "blocked_write_attempts": 0,
+  "llm_calls": 0,
+  "llm_models": {},
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "evidence_items": 20,
+  "tool_calls_by_actor": {
+    "orchestrator": 13,
+    "playbook:auth_permission_connectivity": 2,
+    "playbook:data_pipeline_failure": 3,
+    "playbook:api_rate_limit_dependency": 2
+  },
+  "wall_clock_seconds": 1.52,
+  "model": null,
+  "mode": "offline"
+}

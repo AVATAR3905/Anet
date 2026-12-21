@@ -1,0 +1,105 @@
+{
+  "nodes": [
+    {
+      "id": "svc.web_tracker_gateway",
+      "type": "service",
+      "owner": "web-platform",
+      "criticality": "tier1",
+      "description": "Edge service receiving browser beacons and publishing to Pub/Sub (us-central1)",
+      "repo_path": "repo/web-tracker-gateway/publisher.py"
+    },
+    {
+      "id": "pubsub.clickstream_events",
+      "type": "ingestion",
+      "owner": "platform-messaging",
+      "criticality": "tier1",
+      "description": "Cloud Pub/Sub topic clickstream-events and subscription clickstream-enrich-sub, us-central1 (managed GCP service)"
+    },
+    {
+      "id": "dataflow.clickstream_enrich",
+      "type": "ingestion",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Streaming Dataflow job enriching and writing clickstream to BigQuery (us-central1)",
+      "repo_path": "repo/dataflow-pipelines/clickstream_enrich/pipeline.py",
+      "config_path": "config/clickstream_enrich.yaml",
+      "sla": {
+        "freshness_minutes": 15
+      }
+    },
+    {
+      "id": "infra.gcs.dataflow_staging",
+      "type": "infra",
+      "owner": "platform-data",
+      "criticality": "tier3",
+      "description": "GCS staging/temp bucket for Dataflow"
+    },
+    {
+      "id": "bq.raw.clickstream",
+      "type": "table",
+      "owner": "web-analytics",
+      "criticality": "tier1",
+      "description": "Enriched clickstream events",
+      "sla": {
+        "freshness_minutes": 15
+      }
+    },
+    {
+      "id": "dbt.sessionize",
+      "type": "job",
+      "owner": "web-analytics",
+      "criticality": "tier2",
+      "description": "Hourly dbt sessionization",
+      "sla": {
+        "expected_schedule": "10 * * * *"
+      }
+    },
+    {
+      "id": "bq.analytics.session_metrics",
+      "type": "table",
+      "owner": "web-analytics",
+      "criticality": "tier2",
+      "description": "Session-level metrics",
+      "sla": {
+        "freshness_minutes": 120
+      }
+    },
+    {
+      "id": "dash.marketing_funnel",
+      "type": "dashboard",
+      "owner": "web-analytics",
+      "criticality": "tier2",
+      "description": "Marketing funnel dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc.web_tracker_gateway",
+      "to": "pubsub.clickstream_events"
+    },
+    {
+      "from": "pubsub.clickstream_events",
+      "to": "dataflow.clickstream_enrich"
+    },
+    {
+      "from": "infra.gcs.dataflow_staging",
+      "to": "dataflow.clickstream_enrich"
+    },
+    {
+      "from": "dataflow.clickstream_enrich",
+      "to": "bq.raw.clickstream"
+    },
+    {
+      "from": "bq.raw.clickstream",
+      "to": "dbt.sessionize"
+    },
+    {
+      "from": "dbt.sessionize",
+      "to": "bq.analytics.session_metrics"
+    },
+    {
+      "from": "bq.analytics.session_metrics",
+      "to": "dash.marketing_funnel"
+    }
+  ]
+}

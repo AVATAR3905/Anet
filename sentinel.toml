@@ -1,0 +1,32 @@
+# Sentinel configuration. Every value is copied into each approval package (agent.config),
+# so a run can be reproduced exactly. Override with SENTINEL_<FIELD> env vars or CLI flags.
+
+[agent]
+mode = "auto"                 # auto: use Claude when credentials exist, else offline deterministic reasoner
+model = "claude-opus-5-5"     # LLM investigator model
+effort = "high"               # output_config.effort (adaptive thinking is on by default for this model)
+max_tokens = 16000
+use_server_fallbacks = true   # beta server-side-fallback-2026-07-01, fallbacks="default" (on refusals)
+
+# budgets (about 15 minutes per incident is the hackathon limit; typical runs: <2 s offline, 1-3 min with the LLM)
+max_tool_calls = 60
+llm_max_turns = 10
+llm_max_tool_calls = 24
+max_investigation_loops = 2
+wall_clock_budget_s = 900
+
+# investigation windows
+change_lookback_hours = 168
+widened_lookback_hours = 336
+lineage_depth = 4
+log_window_hours = 24
+
+# confidence calibration
+high_confidence = 0.75
+medium_confidence = 0.50
+loop_back_below = 0.65
+llm_weight = 0.55
+
+# guardrails
+redact = true
+seed = 7

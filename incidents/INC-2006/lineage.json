@@ -1,0 +1,155 @@
+{
+  "nodes": [
+    {
+      "id": "src.sftp.acme_partner_txn",
+      "type": "source",
+      "owner": "partner-integrations",
+      "criticality": "tier2",
+      "description": "Daily partner transaction export delivered by Acme Payments via SFTP (acme_partner_txn_YYYYMMDD.csv)",
+      "config_path": "config/partner_txn_ingest.yaml",
+      "sla": {
+        "freshness_minutes": 1560,
+        "expected_schedule": "0 1 * * *"
+      },
+      "consumers": [
+        "dataflow.partner_txn_ingest"
+      ]
+    },
+    {
+      "id": "composer.partner_txn_daily",
+      "type": "pipeline",
+      "owner": "data-platform",
+      "criticality": "tier2",
+      "description": "Airflow DAG orchestrating partner_txn ingest, dq checks and dbt run",
+      "repo_path": "repo/dags/partner_txn_daily.py",
+      "sla": {
+        "freshness_minutes": 240,
+        "expected_schedule": "0 1 * * *"
+      },
+      "consumers": []
+    },
+    {
+      "id": "dataflow.partner_txn_ingest",
+      "type": "ingestion",
+      "owner": "partner-integrations",
+      "criticality": "tier2",
+      "description": "Beam batch job: parse partner CSV, validate, load to BigQuery raw, quarantine rejects",
+      "repo_path": "repo/ingest/partner_txn_ingest.py",
+      "config_path": "config/partner_txn_ingest.yaml",
+      "sla": {
+        "freshness_minutes": 120,
+        "expected_schedule": "15 1 * * *"
+      },
+      "consumers": [
+        "bq.raw.partner_txn"
+      ]
+    },
+    {
+      "id": "bq.raw.partner_txn",
+      "type": "table",
+      "owner": "partner-integrations",
+      "criticality": "tier2",
+      "description": "Raw partner transactions, partitioned by txn_date",
+      "sla": {
+        "freshness_minutes": 180,
+        "expected_schedule": "15 1 * * *"
+      },
+      "consumers": [
+        "dbt.stg_partner_txn"
+      ]
+    },
+    {
+      "id": "bq.quarantine.partner_txn_rejects",
+      "type": "table",
+      "owner": "partner-integrations",
+      "criticality": "tier3",
+      "description": "Rows rejected by ingest validation with reject reason",
+      "consumers": []
+    },
+    {
+      "id": "dbt.stg_partner_txn",
+      "type": "view",
+      "owner": "finance-data",
+      "criticality": "tier2",
+      "description": "Staging view: typed and deduplicated partner transactions",
+      "repo_path": "repo/dbt/models/staging/stg_partner_txn.sql",
+      "consumers": [
+        "dbt.fct_partner_settlements"
+      ]
+    },
+    {
+      "id": "dbt.fct_partner_settlements",
+      "type": "table",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Settlement fact table at partner/day grain",
+      "repo_path": "repo/dbt/models/marts/fct_partner_settlements.sql",
+      "sla": {
+        "freshness_minutes": 240,
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": [
+        "bq.analytics.partner_settlement_daily"
+      ]
+    },
+    {
+      "id": "bq.analytics.partner_settlement_daily",
+      "type": "table",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Daily settlement report table consumed by finance close",
+      "sla": {
+        "freshness_minutes": 300,
+        "expected_schedule": "30 2 * * *"
+      },
+      "consumers": [
+        "finance dashboard",
+        "billing export"
+      ]
+    },
+    {
+      "id": "dash.finance.partner_settlements",
+      "type": "dashboard",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Looker dashboard: partner settlements by day/region",
+      "consumers": [
+        "finance close team"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.sftp.acme_partner_txn",
+      "to": "dataflow.partner_txn_ingest"
+    },
+    {
+      "from": "composer.partner_txn_daily",
+      "to": "dataflow.partner_txn_ingest"
+    },
+    {
+      "from": "dataflow.partner_txn_ingest",
+      "to": "bq.raw.partner_txn"
+    },
+    {
+      "from": "dataflow.partner_txn_ingest",
+      "to": "bq.quarantine.partner_txn_rejects"
+    },
+    {
+      "from": "bq.raw.partner_txn",
+      "to": "dbt.stg_partner_txn"
+    },
+    {
+      "from": "dbt.stg_partner_txn",
+      "to": "dbt.fct_partner_settlements"
+    },
+    {
+      "from": "dbt.fct_partner_settlements",
+      "to": "bq.analytics.partner_settlement_daily"
+    },
+    {
+      "from": "bq.analytics.partner_settlement_daily",
+      "to": "dash.finance.partner_settlements"
+    }
+  ]
+}

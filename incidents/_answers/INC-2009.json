@@ -1,0 +1,17 @@
+{
+  "bundle_id": "INC-2009",
+  "is_incident": true,
+  "failure_class": "infra_config_change",
+  "root_cause_component": "infra.dataproc.etl_cluster",
+  "root_cause_change_id": "tf-9b21c",
+  "first_affected_component": "dataproc.sessionize_events",
+  "root_cause_summary": "Terraform change tf-9b21c (FINOPS-212) shrank Dataproc workers from n2-highmem-8 (64 GB) to n2-standard-4 (16 GB) and cut spark.executor.memory 18g->8g and overhead 3g->1g while keeping 4 cores/executor and the same ~184 GB input; the next nightly sessionization had executors killed by YARN (exit 137/143, OOM) and failed all 3 tries, leaving customer_sessions stale.",
+  "expected_remediation": "Revert or re-tune the cluster change (restore n2-highmem-8 and executor memory, or lower cores per executor/raise shuffle partitions), then rerun the sessions_daily DAG for 2026-12-16 and downstream dbt; re-evaluate the cost-saving change with a load test.",
+  "key_evidence": [
+    "Change tf-9b21c diff: machine_type and executor memory reductions",
+    "Logs: container beyond physical memory limits 9.2 GB of 9 GB, exit codes 137/143, OutOfMemoryError",
+    "Metrics: worker_memory_gb 64->16 and yarn_containers_killed 0->53 with input_gb stable (~183)",
+    "Last successful run 2026-12-16 03:14 precedes the 14:20 apply; first failure is the next run",
+    "Red herrings: DAG callback deploy dep-72f1a, GCS 503 status event, dbt docs change"
+  ]
+}

@@ -1,0 +1,69 @@
+id = "sql_transformation_error"
+name = "SQL or transformation error"
+domain = "Transformation logic (dbt/BigQuery SQL/Spark)"
+description = "A transformation fails to compile/run, or runs successfully but produces wrong results (fan-out, filters, aggregation)."
+
+[classify]
+patterns = ["sql", "query", "dbt", "join", "duplicate", "fan.?out", "syntax", "compilation", "aggregat", "double", "revenue|totals?|sum",
+            "not unique|unique test", "row count", "mismatch|reconcil"]
+
+[[hypotheses]]
+id = "logic_change_wrong_results"
+change_file_patterns = ["\\.sql$", "(^|/)models?/", "dbt", "\\.ya?ml$", "macros?/"]
+statement = "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)"
+cause_kind = "change"
+change_types = ["commit", "deploy"]
+support_patterns = ["duplicat", "fan.?out", "cartesian", "join", "qualify|row_number|dedup|distinct on", "rows? per (order|key|id|line)|grain", "not unique|unique test|uniqueness", "double(d)?|2x|twice",
+                    "row count .{0,40}(increase|spike|grew|jump)", "distinct", "group by", "reconcil", "does not match|mismatch",
+                    "inflated|overstated|too high"]
+refute_patterns = []
+features = { runs_succeeded_but_anomalous = 2.0, change_identifier_overlap = 2.0, change_commit = 1.0, volume_spike = 1.0, metric_anomaly = 0.5 }
+refute_features = { status_event_overlap = 1.0, source_data_deviation = 1.0 }
+missing_if_absent = ["Row counts per model before/after the change", "Uniqueness test results for the join keys",
+                     "Compiled SQL of the model before and after the change"]
+
+  [[hypotheses.probes]]
+  tool = "list_changes"
+  args = { types = ["commit", "deploy"] }
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "duplicat|unique|row count|reconcil|mismatch|join|fan", components = "{upstream}" }
+
+  [hypotheses.remediation]
+  kind = "code_change"
+  summary = "Revert or correct the transformation change {change_id} in {target}, then rebuild the affected models/partitions."
+  actions = ["Revert the logic change in {change_id} (proposed patch below, NOT applied) or fix the join to use a unique key / dedupe",
+             "Rebuild the affected model(s) and every downstream model for partitions since {onset}",
+             "Add a uniqueness/row-count regression test on the join key"]
+  risks = ["Rebuilding re-publishes numbers already seen by business users — communicate the correction",
+           "Reverting may also undo an intended part of the change"]
+  validation = ["Row count and key metric (e.g. totals) return to within baseline range",
+                "Uniqueness test on the grain key passes", "Spot-check reconciliation against the source system"]
+  rollback = ["git revert of the fix", "Restore model tables via time-travel snapshot"]
+
+[[hypotheses]]
+id = "sql_compile_or_runtime_error"
+change_file_patterns = ["\\.sql$", "(^|/)models?/", "dbt", "\\.ya?ml$", "macros?/"]
+statement = "A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change"
+cause_kind = "change"
+change_types = ["commit", "deploy"]
+support_patterns = ["syntax error", "compilation error", "unrecognized name", "ambiguous", "division by zero", "invalid (cast|date|timestamp)",
+                    "bad (int|double|numeric) value", "query error", "could not (compile|parse)", "invalidQuery", "function .{0,30}not found"]
+refute_patterns = []
+features = { failed_runs = 1.0, change_identifier_overlap = 2.0, change_commit = 1.0, error_logs = 0.5 }
+refute_features = { status_event_overlap = 1.0 }
+missing_if_absent = ["Compiled SQL and full query error", "Model change history"]
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid", components = "{upstream}", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "code_change"
+  summary = "Fix or revert the SQL change {change_id} in {target}; re-run the model after review."
+  actions = ["Revert {change_id} (proposed patch below, NOT applied) or correct the failing expression",
+             "Run the model in a dev dataset against yesterday's partition before production"]
+  risks = ["Hot-fixing SQL without tests can introduce silent wrong results"]
+  validation = ["Model compiles and runs in CI/dev", "Row counts within baseline"]
+  rollback = ["git revert of the fix"]

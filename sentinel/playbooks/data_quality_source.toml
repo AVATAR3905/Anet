@@ -1,0 +1,59 @@
+id = "data_quality_source"
+name = "Data quality / unexpected source-data conditions"
+domain = "Source data"
+description = "Source data arrives late, empty, malformed or out of contract (nulls, formats, ranges, duplicates) without any code/config change."
+
+[classify]
+patterns = ["null|missing value", "invalid (date|format|value)|parse|malformed|unparseable", "reject|quarantin|bad record", "dq|data quality|expectation|check failed",
+            "negative|out of range", "duplicate", "late|not delivered|empty file|0 rows|no rows", "partner|vendor|source file"]
+
+[[hypotheses]]
+id = "source_data_out_of_contract"
+statement = "The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged"
+cause_kind = "source_data"
+support_patterns = ["null(s)?|missing value", "invalid (date|format|value|number)", "could not (parse|convert)|parse error|unparseable|malformed",
+                    "reject(ed)?|quarantin|bad records?", "(dq|data.?quality|expectation|validation) .{0,30}(fail|violat)", "negative", "out of range",
+                    "unexpected (format|value)", "does not match (format|pattern)"]
+refute_patterns = []
+features = { source_data_deviation = 3.0, no_changes_in_window = 0.5, runs_succeeded_but_anomalous = 0.5, error_logs = 0.3 }
+refute_features = { change_identifier_overlap = 1.5, schema_change_detected = 0.5 }
+missing_if_absent = ["Raw source file/extract for the affected delivery", "Source data contract / expected profile", "Partner delivery notes"]
+
+  [[hypotheses.probes]]
+  tool = "list_files"
+  args = { subdir = "source_data" }
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "null|invalid|parse|reject|quarantin|dq|expectation|format|range|malformed", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "data_correction"
+  summary = "Quarantine the out-of-contract delivery from {cause_component}, request a corrected file from the source owner, and reprocess; add contract validation at ingestion."
+  actions = ["Keep affected rows quarantined; do not publish downstream until corrected",
+             "Contact the source owner/partner with the profile deviations as evidence and request a corrected redelivery",
+             "Reprocess the corrected delivery and re-run downstream models (human-triggered)",
+             "Add/strengthen a data-contract check (format, null-rate, range) that fails fast at ingestion"]
+  risks = ["Publishing partially corrected data creates inconsistent downstream reports",
+           "Ad-hoc parsing of the new format may silently mis-parse ambiguous dates (e.g. 03/04 vs 04/03)"]
+  validation = ["Re-profile shows zero deviations vs baseline", "DQ checks pass", "Downstream totals reconcile with source control totals"]
+  rollback = ["Restore downstream tables from snapshot taken before reprocessing"]
+
+[[hypotheses]]
+id = "source_late_or_missing"
+statement = "The source delivery was late, missing or empty, so downstream tables are stale or incomplete"
+cause_kind = "source_data"
+support_patterns = ["no (new )?(files?|data|rows|records)", "file not (found|arrived|delivered)", "\\b0 rows\\b|zero rows|empty (file|extract|delivery)",
+                    "late (arrival|delivery)", "not (yet )?(delivered|arrived|received)", "missing (file|delivery|extract)"]
+refute_patterns = []
+features = { volume_drop = 1.5, no_changes_in_window = 0.5 }
+refute_features = { weekly_pattern_consistent = 1.5 }
+missing_if_absent = ["Source delivery schedule and SFTP/GCS landing log", "Partner communication"]
+
+  [hypotheses.remediation]
+  kind = "escalate"
+  summary = "Contact the owner of {cause_component} about the missing/late delivery; re-run ingestion once it lands."
+  actions = ["Confirm delivery status with the source owner", "Re-run ingestion after arrival (human-triggered)"]
+  risks = ["Downstream reports stay stale until delivery"]
+  validation = ["Delivery landed with expected row count", "Freshness restored"]
+  rollback = ["Nothing changed"]

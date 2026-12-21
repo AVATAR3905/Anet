@@ -1,0 +1,53 @@
+{"ts": "2026-12-15T01:13:25Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "Slow response 3401ms from api.carrierhub.example", "run_id": "run-8650"}
+{"ts": "2026-12-15T03:33:42Z", "component": "svc.checkout_quote_api", "level": "INFO", "message": "Quote served from shipping_cost_estimates lane cache hit_ratio=0.19", "run_id": "run-8327"}
+{"ts": "2026-12-15T08:17:36Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Scheduler heartbeat ok; 36 DAG runs in queue", "run_id": "run-7133"}
+{"ts": "2026-12-15T12:43:58Z", "component": "api.carrierhub_rates", "level": "INFO", "message": "GET /v2/rates 200 in 3679ms", "run_id": "run-8699"}
+{"ts": "2026-12-15T14:46:32Z", "component": "dash.pricing_ops", "level": "WARNING", "message": "Slow query 2532ms on tile 'Margin by carrier'", "run_id": "run-8035"}
+{"ts": "2026-12-15T15:31:01Z", "component": "dash.pricing_ops", "level": "WARNING", "message": "Slow query 3928ms on tile 'Margin by carrier'", "run_id": "run-8260"}
+{"ts": "2026-12-15T17:34:33Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Scheduler heartbeat ok; 13 DAG runs in queue", "run_id": "run-9325"}
+{"ts": "2026-12-15T21:04:41Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Scheduler heartbeat ok; 6 DAG runs in queue", "run_id": "run-9983"}
+{"ts": "2026-12-15T21:42:25Z", "component": "api.carrierhub_rates", "level": "INFO", "message": "GET /v2/rates 200 in 212ms", "run_id": "run-9741"}
+{"ts": "2026-12-15T23:06:16Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "Slow response 4798ms from api.carrierhub.example", "run_id": "run-9676"}
+{"ts": "2026-12-15T23:51:09Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Scheduler heartbeat ok; 35 DAG runs in queue", "run_id": "run-9397"}
+{"ts": "2026-12-16T01:22:17Z", "component": "bq.raw.carrier_rates", "level": "INFO", "message": "Load job committed partition fetched_at=7 rows=72769", "run_id": "run-9063"}
+{"ts": "2026-12-16T02:55:45Z", "component": "dbt.stg_carrier_rates", "level": "INFO", "message": "model stg_carrier_rates OK in 4623ms", "run_id": "run-7731"}
+{"ts": "2026-12-16T04:56:10Z", "component": "bq.analytics.shipping_cost_estimates", "level": "INFO", "message": "Table statistics refreshed", "run_id": "run-9144"}
+{"ts": "2026-12-16T06:25:54Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "Slow response 563ms from api.carrierhub.example", "run_id": "run-8878"}
+{"ts": "2026-12-16T07:36:31Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Scheduler heartbeat ok; 32 DAG runs in queue", "run_id": "run-9637"}
+{"ts": "2026-12-16T08:47:28Z", "component": "svc.checkout_quote_api", "level": "INFO", "message": "Quote served from shipping_cost_estimates lane cache hit_ratio=0.9", "run_id": "run-8801"}
+{"ts": "2026-12-16T10:13:59Z", "component": "bq.raw.carrier_rates", "level": "INFO", "message": "Load job committed partition fetched_at=60 rows=4258", "run_id": "run-7435"}
+{"ts": "2026-12-16T10:49:55Z", "component": "svc.checkout_quote_api", "level": "INFO", "message": "Quote served from shipping_cost_estimates lane cache hit_ratio=0.2", "run_id": "run-8604"}
+{"ts": "2026-12-16T12:34:11Z", "component": "dbt.stg_carrier_rates", "level": "INFO", "message": "model stg_carrier_rates OK in 2015ms", "run_id": "run-9262"}
+{"ts": "2026-12-16T14:08:13Z", "component": "api.carrierhub_rates", "level": "INFO", "message": "GET /v2/rates 200 in 3889ms", "run_id": "run-9808"}
+{"ts": "2026-12-16T16:14:27Z", "component": "svc.checkout_quote_api", "level": "INFO", "message": "Quote served from shipping_cost_estimates lane cache hit_ratio=0.28", "run_id": "run-9425"}
+{"ts": "2026-12-16T16:49:52Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "Slow response 3962ms from api.carrierhub.example", "run_id": "run-9401"}
+{"ts": "2026-12-16T18:08:58Z", "component": "bq.analytics.shipping_cost_estimates", "level": "INFO", "message": "Table statistics refreshed", "run_id": "run-8957"}
+{"ts": "2026-12-16T18:40:33Z", "component": "svc.checkout_quote_api", "level": "INFO", "message": "Quote served from shipping_cost_estimates lane cache hit_ratio=0.26", "run_id": "run-8654"}
+{"ts": "2026-12-16T20:41:42Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Scheduler heartbeat ok; 41 DAG runs in queue", "run_id": "run-9380"}
+{"ts": "2026-12-16T22:19:20Z", "component": "dash.pricing_ops", "level": "WARNING", "message": "Slow query 4407ms on tile 'Margin by carrier'", "run_id": "run-9205"}
+{"ts": "2026-12-17T01:13:21Z", "component": "dash.pricing_ops", "level": "WARNING", "message": "Slow query 2575ms on tile 'Margin by carrier'", "run_id": "run-8504"}
+{"ts": "2026-12-17T01:19:59Z", "component": "bq.raw.carrier_rates", "level": "INFO", "message": "Load job committed partition fetched_at=48 rows=111342", "run_id": "run-9283"}
+{"ts": "2026-12-17T06:00:02Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Starting carrier_rates_ingest lanes=12400 concurrency=4", "run_id": "run-8835"}
+{"ts": "2026-12-17T06:24:31Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Run complete: lanes_ok=12400 lanes_failed=0 ratio=1.00 http_429=0", "run_id": "run-8835"}
+{"ts": "2026-12-17T08:45:10Z", "component": "dash.pricing_ops", "level": "WARNING", "message": "Slow query 3579ms on tile 'Margin by carrier'", "run_id": "run-7731"}
+{"ts": "2026-12-17T09:12:41Z", "component": "dash.pricing_ops", "level": "WARNING", "message": "Slow query 361ms on tile 'Margin by carrier'", "run_id": "run-8794"}
+{"ts": "2026-12-17T10:49:42Z", "component": "dbt.stg_carrier_rates", "level": "INFO", "message": "model stg_carrier_rates OK in 556ms", "run_id": "run-8601"}
+{"ts": "2026-12-17T11:42:10Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Config sync: gs://composer-prod-config/carrier_rates_ingest.yaml updated (generation 1734435730)"}
+{"ts": "2026-12-17T12:00:02Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Starting carrier_rates_ingest lanes=12400 concurrency=32", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:04Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "HTTP 429 Too Many Requests lane=LAX-JFK-W2 retry_after=30 attempt=1/3 backoff=1s", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:04Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "HTTP 429 Too Many Requests lane=ORD-ATL-W1 retry_after=30 attempt=1/3 backoff=1s", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:05Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "HTTP 429 Too Many Requests lane=SEA-DEN-W3 retry_after=30 attempt=1/3 backoff=1s", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:07Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "HTTP 429 Too Many Requests lane=DFW-MIA-W2 retry_after=30 attempt=1/3 backoff=1s", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:09Z", "component": "composer.carrier_rates_ingest", "level": "ERROR", "message": "requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.carrierhub.example/v2/rates?origin=LAX&dest=JFK&weight_class=W2 (Retry-After: 30, X-RateLimit-Limit: 600, X-RateLimit-Remaining: 0)", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:12Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "HTTP 429 Too Many Requests lane=BOS-SFO-W1 retry_after=30 attempt=1/3 backoff=1s", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:14Z", "component": "composer.carrier_rates_ingest", "level": "ERROR", "message": "Lane skipped after 3 attempts lane=LAX-JFK-W2", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:00:31Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "HTTP 429 rate: 2,114 responses in last 60s (suppressing repeats)", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:03:35Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Run complete: lanes_ok=4210 lanes_failed=8190 ratio=0.34", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:03:36Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "Partial result accepted: ratio 0.34 >= min_success_ratio 0.25; writing 4210 rows", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:03:40Z", "component": "bq.raw.carrier_rates", "level": "INFO", "message": "Load job committed rows=4210 destination=acme-data-prod.raw.carrier_rates", "run_id": "run-8836"}
+{"ts": "2026-12-17T12:12:40Z", "component": "dbt.stg_carrier_rates", "level": "INFO", "message": "1 of 1 OK created sql view model pricing.stg_carrier_rates (4,210 rows)", "run_id": "run-dbt-1712"}
+{"ts": "2026-12-17T12:25:00Z", "component": "bq.raw.carrier_rates", "level": "ERROR", "message": "Row count check failed: rows_loaded=4210 min_expected=11000"}
+{"ts": "2026-12-17T12:35:04Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Manual trigger by oncall: starting carrier_rates_ingest lanes=12400 concurrency=32", "run_id": "run-8836-manual"}
+{"ts": "2026-12-17T12:35:12Z", "component": "composer.carrier_rates_ingest", "level": "WARNING", "message": "HTTP 429 rate: 2,087 responses in last 60s (suppressing repeats)", "run_id": "run-8836-manual"}
+{"ts": "2026-12-17T12:38:55Z", "component": "composer.carrier_rates_ingest", "level": "INFO", "message": "Run complete: lanes_ok=4388 lanes_failed=8012 ratio=0.35", "run_id": "run-8836-manual"}
+{"ts": "2026-12-17T12:40:00Z", "component": "svc.checkout_quote_api", "level": "WARNING", "message": "Fallback default shipping estimate used for 41% of quotes (lane rate missing)"}

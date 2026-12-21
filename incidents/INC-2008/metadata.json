@@ -1,0 +1,31 @@
+{
+  "tables": {
+    "curated.order_events": {
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "STRING"
+        },
+        {
+          "name": "event_ts",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "event_date",
+          "type": "DATE"
+        },
+        {
+          "name": "order_total",
+          "type": "NUMERIC"
+        },
+        {
+          "name": "is_gift",
+          "type": "BOOL"
+        }
+      ],
+      "partitioning": "DAY(event_date)",
+      "row_count": 16874011,
+      "last_modified": "2026-12-19T01:34:50Z"
+    }
+  }
+}

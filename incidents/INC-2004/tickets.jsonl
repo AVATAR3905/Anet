@@ -1,0 +1,1 @@
+{"ticket_id": "T-3302", "ts": "2026-12-17T12:45:00Z", "reporter": "checkout-oncall (Farah)", "text": "Customers are seeing the generic flat-rate shipping estimate on lots of carts since around noon. Is pricing data stale?"}

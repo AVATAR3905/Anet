@@ -1,0 +1,48 @@
+{"ts": "2026-12-14T02:40:12Z", "component": "dash.exec_revenue", "level": "WARNING", "message": "Slow query 1347ms on tile 'Revenue by region'", "run_id": "run-9962"}
+{"ts": "2026-12-14T04:48:24Z", "component": "bq.analytics.daily_revenue", "level": "INFO", "message": "Table statistics refreshed", "run_id": "run-7884"}
+{"ts": "2026-12-14T07:47:44Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Load job completed rows=2200 in 1965ms", "run_id": "run-9539"}
+{"ts": "2026-12-14T10:29:56Z", "component": "composer.orders_cdc_load", "level": "WARNING", "message": "Worker memory at 33% of limit", "run_id": "run-9331"}
+{"ts": "2026-12-14T11:20:24Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Load job completed rows=4800 in 3411ms", "run_id": "run-8743"}
+{"ts": "2026-12-14T12:25:30Z", "component": "dash.exec_revenue", "level": "WARNING", "message": "Slow query 934ms on tile 'Revenue by region'", "run_id": "run-7990"}
+{"ts": "2026-12-14T15:55:20Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Extracted 34364 changed rows from orders-db, batch committed", "run_id": "run-9684"}
+{"ts": "2026-12-14T17:15:36Z", "component": "bq.raw.promotions", "level": "INFO", "message": "Weekly promotions snapshot appended rows=118140", "run_id": "run-9263"}
+{"ts": "2026-12-14T17:55:11Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Load job completed rows=4100 in 3532ms", "run_id": "run-8242"}
+{"ts": "2026-12-14T18:01:29Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Extracted 26770 changed rows from orders-db, batch committed", "run_id": "run-9821"}
+{"ts": "2026-12-14T21:14:57Z", "component": "bq.raw.promotions", "level": "INFO", "message": "Weekly promotions snapshot appended rows=28873", "run_id": "run-8667"}
+{"ts": "2026-12-14T22:06:04Z", "component": "composer.orders_cdc_load", "level": "WARNING", "message": "Worker memory at 56% of limit", "run_id": "run-9506"}
+{"ts": "2026-12-14T22:35:43Z", "component": "dash.exec_revenue", "level": "INFO", "message": "Dashboard cache refreshed for 23 users", "run_id": "run-7935"}
+{"ts": "2026-12-14T23:55:15Z", "component": "dash.exec_revenue", "level": "INFO", "message": "Dashboard cache refreshed for 3 users", "run_id": "run-7739"}
+{"ts": "2026-12-15T00:23:43Z", "component": "composer.orders_cdc_load", "level": "WARNING", "message": "Worker memory at 43% of limit", "run_id": "run-7490"}
+{"ts": "2026-12-15T01:05:13Z", "component": "composer.orders_cdc_load", "level": "WARNING", "message": "Worker memory at 57% of limit", "run_id": "run-7908"}
+{"ts": "2026-12-15T01:46:43Z", "component": "dash.exec_revenue", "level": "INFO", "message": "Dashboard cache refreshed for 48 users", "run_id": "run-7171"}
+{"ts": "2026-12-15T02:00:28Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Extracted 41335 changed rows from orders-db, batch committed", "run_id": "run-9101"}
+{"ts": "2026-12-15T02:31:07Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Extracted 114905 changed rows from orders-db, batch committed", "run_id": "run-8234"}
+{"ts": "2026-12-15T04:27:43Z", "component": "bq.analytics.daily_revenue", "level": "INFO", "message": "Table statistics refreshed", "run_id": "run-8320"}
+{"ts": "2026-12-15T11:04:02Z", "component": "bq.raw.promotions", "level": "INFO", "message": "Weekly promotions snapshot appended rows=17773", "run_id": "run-9322"}
+{"ts": "2026-12-15T12:14:25Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Load job completed rows=2600 in 2788ms", "run_id": "run-9550"}
+{"ts": "2026-12-15T16:44:27Z", "component": "dash.exec_revenue", "level": "INFO", "message": "Dashboard cache refreshed for 58 users", "run_id": "run-9683"}
+{"ts": "2026-12-15T17:16:53Z", "component": "dash.exec_revenue", "level": "WARNING", "message": "Slow query 196ms on tile 'Revenue by region'", "run_id": "run-8020"}
+{"ts": "2026-12-15T18:55:29Z", "component": "bq.raw.promotions", "level": "INFO", "message": "Weekly promotions snapshot appended rows=116516", "run_id": "run-7877"}
+{"ts": "2026-12-15T22:52:32Z", "component": "bq.raw.promotions", "level": "INFO", "message": "Weekly promotions snapshot appended rows=47123", "run_id": "run-9933"}
+{"ts": "2026-12-16T00:23:01Z", "component": "bq.raw.promotions", "level": "INFO", "message": "Weekly promotions snapshot appended rows=61381", "run_id": "run-9367"}
+{"ts": "2026-12-16T03:15:58Z", "component": "dash.exec_revenue", "level": "INFO", "message": "Dashboard cache refreshed for 45 users", "run_id": "run-8260"}
+{"ts": "2026-12-16T04:00:04Z", "component": "dbt.fct_revenue", "level": "INFO", "message": "Running with dbt=1.8.1; 1 of 2 START sql incremental model analytics.fct_revenue", "run_id": "run-7016"}
+{"ts": "2026-12-16T04:04:02Z", "component": "dbt.fct_revenue", "level": "INFO", "message": "1 of 2 OK created sql incremental model analytics.fct_revenue [MERGE (82,244 rows, 1.8 GiB processed) in 3m 58s]", "run_id": "run-7016"}
+{"ts": "2026-12-16T04:05:20Z", "component": "bq.analytics.daily_revenue", "level": "INFO", "message": "2 of 2 OK created sql table model analytics.daily_revenue [CREATE TABLE (400 rows) in 1m 10s]", "run_id": "run-7016-d"}
+{"ts": "2026-12-16T04:27:31Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Extracted 125467 changed rows from orders-db, batch committed", "run_id": "run-9744"}
+{"ts": "2026-12-16T06:38:14Z", "component": "bq.analytics.daily_revenue", "level": "INFO", "message": "Table statistics refreshed", "run_id": "run-7109"}
+{"ts": "2026-12-16T10:41:00Z", "component": "dbt.fct_revenue", "level": "INFO", "message": "CI: dbt build --select state:modified+ passed (compile, not_null tests)", "run_id": "ci-4471"}
+{"ts": "2026-12-16T11:47:59Z", "component": "dash.exec_revenue", "level": "WARNING", "message": "Slow query 2380ms on tile 'Revenue by region'", "run_id": "run-9220"}
+{"ts": "2026-12-16T15:41:57Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Load job completed rows=4800 in 3885ms", "run_id": "run-9785"}
+{"ts": "2026-12-16T16:15:23Z", "component": "dash.exec_revenue", "level": "INFO", "message": "Dashboard cache refreshed for 32 users", "run_id": "run-8942"}
+{"ts": "2026-12-16T23:34:43Z", "component": "bq.raw.promotions", "level": "INFO", "message": "Weekly promotions snapshot appended rows=63564", "run_id": "run-8924"}
+{"ts": "2026-12-16T23:50:12Z", "component": "composer.orders_cdc_load", "level": "INFO", "message": "Extracted 104400 changed rows from orders-db, batch committed", "run_id": "run-7351"}
+{"ts": "2026-12-17T00:30:00Z", "component": "bq.analytics.daily_revenue", "level": "INFO", "message": "Table statistics refreshed", "run_id": "run-8449"}
+{"ts": "2026-12-17T04:00:04Z", "component": "dbt.fct_revenue", "level": "INFO", "message": "Running with dbt=1.8.2; 1 of 2 START sql incremental model analytics.fct_revenue", "run_id": "run-7017"}
+{"ts": "2026-12-17T04:00:20Z", "component": "bq.raw.order_lines", "level": "INFO", "message": "Source freshness OK: max(_loaded_at)=2026-12-17T03:19:10Z", "run_id": "run-7017"}
+{"ts": "2026-12-17T04:06:31Z", "component": "dbt.fct_revenue", "level": "INFO", "message": "1 of 2 OK created sql incremental model analytics.fct_revenue [MERGE (160,944 rows, 3.4 GiB processed) in 6m 28s]", "run_id": "run-7017"}
+{"ts": "2026-12-17T04:07:55Z", "component": "bq.analytics.daily_revenue", "level": "INFO", "message": "2 of 2 OK created sql table model analytics.daily_revenue [CREATE TABLE (400 rows) in 1m 15s]", "run_id": "run-7017-d"}
+{"ts": "2026-12-17T04:08:00Z", "component": "dbt.fct_revenue", "level": "WARNING", "message": "row_count deviation check: fct_revenue merged rows 160,944 vs 14-day mean 82,100 (+96.0%, limit 15%)", "run_id": "run-7017"}
+{"ts": "2026-12-17T04:08:03Z", "component": "dbt.fct_revenue", "level": "INFO", "message": "Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2", "run_id": "run-7017"}
+{"ts": "2026-12-17T05:10:00Z", "component": "bq.analytics.daily_revenue", "level": "ERROR", "message": "Metric anomaly: daily_revenue(2026-12-16)=806420.0 outside band [373700, 449000]"}
+{"ts": "2026-12-17T05:20:00Z", "component": "dash.exec_revenue", "level": "WARNING", "message": "Tile 'Yesterday revenue' value 806,420 exceeds 3-sigma of trailing 14d"}

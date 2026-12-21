@@ -1,0 +1,36 @@
+{
+  "incident_id": "INC-2001",
+  "tool_calls": 20,
+  "tool_calls_by_name": {
+    "get_change": 3,
+    "get_lineage": 1,
+    "get_metrics": 1,
+    "get_signal": 1,
+    "get_table_metadata": 1,
+    "list_alerts": 1,
+    "list_changes": 2,
+    "list_files": 1,
+    "list_runs": 1,
+    "list_tickets": 1,
+    "profile_source_data": 1,
+    "search_logs": 5,
+    "search_past_incidents": 1
+  },
+  "blocked_write_attempts": 0,
+  "llm_calls": 0,
+  "llm_models": {},
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "evidence_items": 20,
+  "tool_calls_by_actor": {
+    "orchestrator": 14,
+    "playbook:sql_transformation_error": 3,
+    "playbook:schema_contract_change": 1,
+    "playbook:data_quality_source": 2
+  },
+  "wall_clock_seconds": 1.02,
+  "model": null,
+  "mode": "offline"
+}

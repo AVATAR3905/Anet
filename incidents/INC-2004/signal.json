@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-92133",
+  "source": "dq-monitor",
+  "name": "row_count_drop",
+  "severity": "high",
+  "component": "bq.raw.carrier_rates",
+  "metric": "rows_loaded",
+  "fired_at": "2026-12-17T12:25:00Z",
+  "value": 4210,
+  "threshold": 11000,
+  "message": "raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000)",
+  "labels": {
+    "team": "pricing-data",
+    "env": "prod"
+  }
+}

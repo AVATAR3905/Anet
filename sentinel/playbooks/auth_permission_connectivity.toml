@@ -1,0 +1,81 @@
+id = "auth_permission_connectivity"
+name = "Authentication, permissions, connectivity"
+domain = "Identity & access / network"
+description = "IAM roles removed, credentials expired or rotated, network/firewall/DNS/TLS failures."
+
+[classify]
+patterns = ["403|401", "forbidden|unauthori[sz]ed|unauthenticated", "permission|access denied|not authorized", "iam|role|service account|serviceaccount",
+            "credential|token|secret|key", "connection (refused|reset|timed out)", "dns|ssl|tls|certificate|firewall|vpc"]
+
+[[hypotheses]]
+id = "iam_permission_removed"
+change_file_patterns = ["\\.(tf|tfvars|hcl|ya?ml|json)$", "iam|policy|role|terraform|acl|grant"]
+statement = "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied"
+cause_kind = "change"
+change_types = ["iam", "infra", "config"]
+support_patterns = ["\\b403\\b", "access denied", "PERMISSION_DENIED", "permission .{0,60}denied", "does not have .{0,60}(permission|access)",
+                    "not authorized", "forbidden", "missing .{0,20}permission", "iam\\.", "roles/"]
+refute_patterns = []
+features = { change_iam = 2.5, change_infra = 1.0, change_identifier_overlap = 2.0, error_logs = 0.5, failed_runs = 0.5 }
+refute_features = { status_event_overlap = 1.0 }
+missing_if_absent = ["IAM policy / audit log (SetIamPolicy) for the affected project and dataset", "Identity used by the failing job"]
+
+  [[hypotheses.probes]]
+  tool = "list_changes"
+  args = { types = ["iam", "infra", "config"] }
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "403|denied|permission|forbidden|not authorized|unauthori", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "permission_change"
+  summary = "Restore the minimal permission removed by {change_id} for the job identity (least privilege), via the IaC repository and its normal review."
+  actions = ["Restore the specific role binding removed in {change_id} in {target} (proposed patch below, NOT applied)",
+             "Scope the grant to the affected resource (dataset/bucket), not project-wide",
+             "Re-run the failed loads after the change is applied by an authorised engineer"]
+  risks = ["Granting broader roles than before violates least privilege",
+           "If the removal was intentional (security hardening), restoring it may conflict with policy — confirm with security owner"]
+  validation = ["Policy troubleshooter / test-iam-permissions shows the permission granted",
+                "Next load succeeds; table freshness restored", "No new PERMISSION_DENIED errors"]
+  rollback = ["Remove the restored binding (terraform revert) — returns to current (broken) state"]
+
+[[hypotheses]]
+id = "credential_expired_or_rotated"
+statement = "Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret"
+cause_kind = "change"
+change_types = ["config", "iam", "infra", "deploy"]
+support_patterns = ["\\b401\\b", "unauthenticated", "invalid_grant", "(token|credential|key|secret|certificate)s? .{0,40}(expired|invalid|revoked|disabled|rotated|not found)",
+                    "secret version", "key .{0,20}(disabled|deleted)", "authentication failed", "login failed"]
+refute_patterns = []
+features = { change_config = 1.0, change_iam = 1.0, change_identifier_overlap = 1.5, error_logs = 0.5 }
+refute_features = {}
+missing_if_absent = ["Secret Manager version history / key rotation log", "Credential expiry metadata"]
+
+  [hypotheses.remediation]
+  kind = "config_change"
+  summary = "Point {cause_component} to the current valid credential/secret version (rotation follow-up), through the standard secret-management process."
+  actions = ["Update the secret reference/version used by the job (NOT applied)", "Verify the identity can authenticate before re-running"]
+  risks = ["Using a long-lived key instead of workload identity increases exposure"]
+  validation = ["Authentication succeeds; job runs", "No 401/unauthenticated errors"]
+  rollback = ["Revert the secret reference to the previous version"]
+
+[[hypotheses]]
+id = "network_connectivity"
+statement = "Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)"
+cause_kind = "change"
+change_types = ["infra", "config"]
+support_patterns = ["connection (refused|reset|timed out)", "ECONNREFUSED|ETIMEDOUT", "no route to host", "name (resolution|or service not known)",
+                    "could not resolve", "ssl|tls|certificate (verify|expired)|handshake", "firewall", "unreachable"]
+refute_patterns = []
+features = { change_infra = 1.5, change_config = 0.5, error_logs = 0.5, status_event_overlap = 0.5 }
+refute_features = {}
+missing_if_absent = ["VPC flow logs / firewall rule history", "DNS resolution from the worker network", "Endpoint certificate details"]
+
+  [hypotheses.remediation]
+  kind = "infra_change"
+  summary = "Restore network path from {cause_component} to its dependency (revert the firewall/VPC/DNS change {change_id})."
+  actions = ["Revert or correct the network rule change (NOT applied)", "Test connectivity from the worker subnet"]
+  risks = ["Opening network paths wider than needed"]
+  validation = ["Connectivity test passes", "Job succeeds"]
+  rollback = ["Re-apply the previous rule set"]

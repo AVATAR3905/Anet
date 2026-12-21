@@ -1,0 +1,60 @@
+{"ts": "2026-12-14T00:12:22Z", "component": "svc.orders_service", "level": "INFO", "message": "Published OrderCreated event ack in 4629ms", "run_id": "df-9455"}
+{"ts": "2026-12-14T00:13:53Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 25 messages", "run_id": "df-7283"}
+{"ts": "2026-12-14T02:31:52Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Slow BigQuery insert 1517ms for table raw.order_events", "run_id": "df-8615"}
+{"ts": "2026-12-14T06:26:30Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 53s", "run_id": "df-8856"}
+{"ts": "2026-12-14T06:54:21Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 8s", "run_id": "df-7103"}
+{"ts": "2026-12-14T09:12:48Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Slow BigQuery insert 2776ms for table raw.order_events", "run_id": "df-8623"}
+{"ts": "2026-12-14T10:08:39Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Slow BigQuery insert 1151ms for table raw.order_events", "run_id": "df-9931"}
+{"ts": "2026-12-14T10:09:52Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Slow BigQuery insert 4044ms for table raw.order_events", "run_id": "df-7115"}
+{"ts": "2026-12-14T10:15:16Z", "component": "svc.orders_service", "level": "INFO", "message": "Published OrderCreated event ack in 1095ms", "run_id": "df-9684"}
+{"ts": "2026-12-14T14:38:31Z", "component": "bq.raw.customers", "level": "INFO", "message": "Nightly CRM snapshot loaded rows=90351", "run_id": "df-8677"}
+{"ts": "2026-12-14T15:11:13Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 9 messages", "run_id": "df-8951"}
+{"ts": "2026-12-14T15:59:28Z", "component": "svc.orders_service", "level": "INFO", "message": "Published OrderCreated event ack in 1626ms", "run_id": "df-8547"}
+{"ts": "2026-12-14T16:54:43Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 46s", "run_id": "df-8789"}
+{"ts": "2026-12-14T17:53:45Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Slow BigQuery insert 657ms for table raw.order_events", "run_id": "df-7712"}
+{"ts": "2026-12-14T18:43:42Z", "component": "bq.raw.customers", "level": "INFO", "message": "Nightly CRM snapshot loaded rows=107227", "run_id": "df-7546"}
+{"ts": "2026-12-14T19:15:16Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Autoscaling: current workers=3 target=3 backlog_seconds=43", "run_id": "df-9393"}
+{"ts": "2026-12-14T20:58:12Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Autoscaling: current workers=3 target=3 backlog_seconds=56", "run_id": "df-9696"}
+{"ts": "2026-12-15T00:37:06Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "BigQuery streaming insert batch ok rows=39203 latency_ms=4043", "run_id": "df-7202"}
+{"ts": "2026-12-15T02:35:40Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Slow BigQuery insert 3280ms for table raw.order_events", "run_id": "df-8302"}
+{"ts": "2026-12-15T02:37:52Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 58 messages", "run_id": "df-9463"}
+{"ts": "2026-12-15T03:17:51Z", "component": "bq.raw.customers", "level": "INFO", "message": "Nightly CRM snapshot loaded rows=42812", "run_id": "df-9768"}
+{"ts": "2026-12-15T04:09:03Z", "component": "svc.orders_service", "level": "INFO", "message": "Published OrderCreated event ack in 884ms", "run_id": "df-7651"}
+{"ts": "2026-12-15T04:13:39Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Autoscaling: current workers=3 target=3 backlog_seconds=57", "run_id": "df-8629"}
+{"ts": "2026-12-15T04:19:00Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 21 messages", "run_id": "df-9060"}
+{"ts": "2026-12-15T05:38:16Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 49 messages", "run_id": "df-8419"}
+{"ts": "2026-12-15T06:26:14Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 42s", "run_id": "df-8962"}
+{"ts": "2026-12-15T10:33:45Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 13 messages", "run_id": "df-9160"}
+{"ts": "2026-12-15T11:16:37Z", "component": "bq.raw.customers", "level": "INFO", "message": "Nightly CRM snapshot loaded rows=125903", "run_id": "df-9188"}
+{"ts": "2026-12-15T12:51:19Z", "component": "svc.orders_service", "level": "INFO", "message": "Published OrderCreated event ack in 2145ms", "run_id": "df-8007"}
+{"ts": "2026-12-15T16:03:40Z", "component": "svc.orders_service", "level": "INFO", "message": "Rolling update orders-service-7c9f -> 2026.12.15-2: 6/6 pods ready"}
+{"ts": "2026-12-15T16:05:10Z", "component": "svc.orders_service", "level": "INFO", "message": "Rollout complete; publishing OrderCreated v2 events"}
+{"ts": "2026-12-15T16:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3000 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-15T16:07:02Z", "component": "dataflow.order_events_ingest", "level": "DEBUG", "message": "unmapped payload keys: ['cust_id']", "run_id": "df-8120"}
+{"ts": "2026-12-15T16:11:44Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 27s", "run_id": "df-7618"}
+{"ts": "2026-12-15T16:54:36Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 30s", "run_id": "df-8979"}
+{"ts": "2026-12-15T17:37:00Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 37 messages", "run_id": "df-7740"}
+{"ts": "2026-12-15T18:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3037 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-15T20:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3074 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-15T20:50:51Z", "component": "bq.raw.customers", "level": "INFO", "message": "Nightly CRM snapshot loaded rows=116725", "run_id": "df-9212"}
+{"ts": "2026-12-15T21:37:12Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 55s", "run_id": "df-8419"}
+{"ts": "2026-12-15T21:44:51Z", "component": "dataflow.order_events_ingest", "level": "DEBUG", "message": "unmapped payload keys: ['cust_id']", "run_id": "df-8120"}
+{"ts": "2026-12-15T22:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3111 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-16T00:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3148 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-16T00:25:54Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 32s", "run_id": "df-7305"}
+{"ts": "2026-12-16T02:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3185 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-16T02:31:45Z", "component": "svc.orders_service", "level": "INFO", "message": "Published OrderCreated event ack in 3138ms", "run_id": "df-7095"}
+{"ts": "2026-12-16T03:12:09Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Counters: missing_customer_id=61844 dead_letter=2 rows_written=108213", "run_id": "df-8120"}
+{"ts": "2026-12-16T03:41:55Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "Pub/Sub ack deadline extended for 40 messages", "run_id": "df-7232"}
+{"ts": "2026-12-16T03:48:32Z", "component": "dataflow.order_events_ingest", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 18s", "run_id": "df-7171"}
+{"ts": "2026-12-16T04:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3222 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-16T05:00:12Z", "component": "dbt.stg_order_events", "level": "INFO", "message": "Running with dbt=1.8.7; concurrency: 4 threads (target='prod')", "run_id": "run-5116-a"}
+{"ts": "2026-12-16T05:08:41Z", "component": "dbt.stg_order_events", "level": "INFO", "message": "1 of 3 OK created sql incremental model analytics_staging.stg_order_events [MERGE (48,211 rows, 118.4 MiB processed) in 8m 31s]", "run_id": "run-5116-a"}
+{"ts": "2026-12-16T05:20:55Z", "component": "dbt.stg_order_events", "level": "WARNING", "message": "Warning in test not_null_stg_order_events_customer_id (models/staging/schema.yml): Got 18234 results, configured to warn if != 0", "run_id": "run-5116-b"}
+{"ts": "2026-12-16T05:25:30Z", "component": "bq.analytics.fct_orders", "level": "INFO", "message": "2 of 3 OK created sql table model analytics.fct_orders [CREATE TABLE (96,317 rows, 2.1 GiB processed) in 3m 02s]", "run_id": "run-5116-c"}
+{"ts": "2026-12-16T05:30:20Z", "component": "bq.analytics.customer_ltv_mart", "level": "WARNING", "message": "Left join to raw.customers matched 38.4% of fct_orders rows (14-day avg 99.7%)", "run_id": "run-5116-c"}
+{"ts": "2026-12-16T05:31:12Z", "component": "bq.analytics.customer_ltv_mart", "level": "INFO", "message": "3 of 3 OK created sql table model analytics.customer_ltv_mart [CREATE TABLE (212,908 rows, 640.2 MiB processed) in 9m 12s]", "run_id": "run-5116-c"}
+{"ts": "2026-12-16T05:35:02Z", "component": "dbt.stg_order_events", "level": "INFO", "message": "Done. PASS=7 WARN=1 ERROR=0 SKIP=0 TOTAL=8", "run_id": "run-5116-c"}
+{"ts": "2026-12-16T06:06:14Z", "component": "dataflow.order_events_ingest", "level": "WARNING", "message": "payload missing key 'customer_id' (logged once per 60s; 3259 similar suppressed)", "run_id": "df-8120"}
+{"ts": "2026-12-16T06:42:00Z", "component": "bq.analytics.customer_ltv_mart", "level": "ERROR", "message": "Data quality check failed: null_rate(customer_id)=0.6217 exceeds threshold 0.01 (table analytics.customer_ltv_mart)"}
+{"ts": "2026-12-16T06:55:10Z", "component": "dash.customer_360", "level": "WARNING", "message": "Tile 'Top customers by LTV' rendered with 3 rows; 'Unknown' bucket = 61% of LTV"}

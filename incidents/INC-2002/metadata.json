@@ -1,0 +1,52 @@
+{
+  "tables": {
+    "raw.shipments": {
+      "columns": [
+        {
+          "name": "shipment_id",
+          "type": "STRING"
+        },
+        {
+          "name": "carrier_code",
+          "type": "STRING"
+        },
+        {
+          "name": "promised_date",
+          "type": "DATE"
+        },
+        {
+          "name": "delivered_date",
+          "type": "DATE"
+        },
+        {
+          "name": "status",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(_PARTITIONTIME)",
+      "row_count": 4310872,
+      "last_modified": "2026-12-17T01:03:55Z",
+      "history": []
+    },
+    "analytics.shipment_otd": {
+      "columns": [
+        {
+          "name": "shipment_id",
+          "type": "STRING"
+        },
+        {
+          "name": "carrier_code",
+          "type": "STRING"
+        },
+        {
+          "name": "on_time",
+          "type": "BOOL"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 4310872,
+      "last_modified": "2026-12-17T03:31:20Z",
+      "history": []
+    }
+  }
+}

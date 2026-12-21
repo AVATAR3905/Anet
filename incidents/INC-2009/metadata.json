@@ -1,0 +1,27 @@
+{
+  "tables": {
+    "curated.customer_sessions": {
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "STRING"
+        },
+        {
+          "name": "session_start",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "events",
+          "type": "INT64"
+        },
+        {
+          "name": "channel",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(session_date)",
+      "row_count": 812004311,
+      "last_modified": "2026-12-16T03:14:22Z"
+    }
+  }
+}

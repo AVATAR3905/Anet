@@ -1,0 +1,7 @@
+job: sessionize_events
+cluster: etl-batch-prod
+input: gs://acme-data-prod-clickstream/dt={ds}/
+output: gs://acme-data-prod-curated/customer_sessions/
+args: {gap_seconds: 1800}
+spark_properties_job_level: {}      # inherits cluster-level spark defaults
+airflow: {retries: 2, retry_delay_minutes: 5, execution_timeout_minutes: 120}

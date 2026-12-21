@@ -1,0 +1,46 @@
+{
+  "tables": {
+    "raw.clickstream": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "STRING"
+        },
+        {
+          "name": "event_ts",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "session_key",
+          "type": "STRING"
+        },
+        {
+          "name": "browser",
+          "type": "STRING"
+        },
+        {
+          "name": "device_family",
+          "type": "STRING"
+        },
+        {
+          "name": "page",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "HOUR(event_ts)",
+      "row_count": 912004311,
+      "last_modified": "2026-12-18T08:12:21Z",
+      "history": [
+        {
+          "ts": "2026-12-12T10:20:00Z",
+          "columns": [
+            {
+              "name": "device_family",
+              "type": "STRING"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

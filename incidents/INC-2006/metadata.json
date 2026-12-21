@@ -1,0 +1,73 @@
+{
+  "tables": {
+    "raw.partner_txn": {
+      "columns": [
+        {
+          "name": "txn_id",
+          "type": "STRING"
+        },
+        {
+          "name": "txn_date",
+          "type": "DATE"
+        },
+        {
+          "name": "partner_id",
+          "type": "STRING"
+        },
+        {
+          "name": "merchant_ref",
+          "type": "STRING"
+        },
+        {
+          "name": "amount",
+          "type": "NUMERIC"
+        },
+        {
+          "name": "currency",
+          "type": "STRING"
+        },
+        {
+          "name": "region",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(txn_date)",
+      "row_count": 784211,
+      "last_modified": "2026-12-18T01:41:02Z",
+      "history": [
+        {
+          "ts": "2026-06-02T00:00:00Z",
+          "columns": [
+            {
+              "name": "txn_id",
+              "type": "STRING"
+            },
+            {
+              "name": "txn_date",
+              "type": "DATE"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            }
+          ]
+        }
+      ]
+    },
+    "quarantine.partner_txn_rejects": {
+      "columns": [
+        {
+          "name": "txn_id",
+          "type": "STRING"
+        },
+        {
+          "name": "reject_reason",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(_ingested_at)",
+      "row_count": 21377,
+      "last_modified": "2026-12-18T01:41:05Z"
+    }
+  }
+}

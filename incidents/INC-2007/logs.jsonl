@@ -1,0 +1,47 @@
+{"ts": "2026-12-13T02:00:05Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "calendar_gate: No delivery expected for 2026-12-13 (calendar); skipping downstream", "run_id": "sched-2026-12-13"}
+{"ts": "2026-12-19T00:07:08Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T01:05:02Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T01:15:43Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "DAG carrier_manifest_daily scheduled tick", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T02:00:06Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "calendar_gate: 2026-12-19 is a delivery day (SAT); proceeding", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T02:03:10Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Found /outbound/manifest_20261218.csv rows=13912", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T02:03:44Z", "component": "job.carrier_manifest_load", "level": "WARNING", "message": "2 rows with empty carrier_id replaced with UNKNOWN (known benign, ticket LOG-310)", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T02:20:45Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T02:28:10Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Loaded 13912 rows into raw.carrier_manifest partition 2026-12-18", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T02:32:01Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Completed successfully. PASS=5 WARN=0 ERROR=0", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T02:54:25Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T03:43:21Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Found 10 models, 9 tests", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T04:56:49Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T05:54:12Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Found 21 models, 9 tests", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T06:08:09Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T07:33:25Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T08:03:49Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Found 14 models, 9 tests", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T10:27:04Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "DAG carrier_manifest_daily scheduled tick", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T10:27:45Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T10:48:28Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "DAG carrier_manifest_daily scheduled tick", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T14:08:15Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T15:03:05Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T15:51:06Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T16:45:20Z", "component": "monitoring.alert_policies", "level": "INFO", "message": "Applied policies shipments-freshness-v1, shipments-volume-v1 (2 created)"}
+{"ts": "2026-12-19T18:32:33Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "DAG carrier_manifest_daily scheduled tick", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T18:46:34Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Found 36 models, 9 tests", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T19:19:20Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T21:31:52Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T21:52:16Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T22:30:32Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-19T22:43:52Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-19"}
+{"ts": "2026-12-20T00:11:53Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "DAG carrier_manifest_daily scheduled tick", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T01:11:53Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T02:00:05Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "calendar_gate: No delivery expected for 2026-12-20 (calendar); skipping downstream", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T02:00:07Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "Task load_manifest marked skipped (upstream short-circuit)", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T02:02:54Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T02:40:00Z", "component": "cloud-monitoring", "level": "INFO", "message": "Alert AL-91876 rows_loaded_below_expected opened"}
+{"ts": "2026-12-20T02:54:14Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T03:41:50Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T03:46:11Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T05:17:45Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Found 2 models, 9 tests", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T05:53:29Z", "component": "dbt.fct_shipments_daily", "level": "INFO", "message": "Concurrency: 4 threads", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T05:55:32Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T05:56:00Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "Heartbeat ok", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T06:37:22Z", "component": "job.carrier_manifest_load", "level": "INFO", "message": "Idle; next run per DAG schedule", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T07:10:03Z", "component": "composer.carrier_manifest_daily", "level": "INFO", "message": "DAG carrier_manifest_daily scheduled tick", "run_id": "sched-2026-12-20"}
+{"ts": "2026-12-20T08:00:00Z", "component": "cloud-monitoring", "level": "INFO", "message": "Alert AL-91877 table_freshness_breach opened"}

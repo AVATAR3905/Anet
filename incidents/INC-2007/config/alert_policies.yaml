@@ -1,0 +1,20 @@
+# alert policies (excerpt, as deployed 2026-12-19T16:45Z)
+policies:
+  - name: composer-scheduler-heartbeat
+    resource: composer.*
+    metric: scheduler_heartbeat_age_s
+    condition: "> 30"
+    severity: low
+    notify: [slack-data-platform]
+  - name: shipments-freshness-v1
+    resource: bq.analytics.shipments_daily
+    metric: freshness_minutes
+    condition: "> 1440"
+    severity: high
+    notify: [pagerduty-logistics]
+  - name: shipments-volume-v1
+    resource: job.carrier_manifest_load
+    metric: rows_loaded
+    condition: "< 10000"
+    severity: medium
+    notify: [pagerduty-logistics]

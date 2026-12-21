@@ -1,0 +1,5 @@
+dag_id: orders_cdc_load
+schedule: "15 * * * *"
+source: cloudsql://acme-data-prod:us-central1:orders-db/orders.order_lines
+destination: acme-data-prod.raw.order_lines
+batch_size: 10000

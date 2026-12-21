@@ -1,0 +1,1955 @@
+{
+  "schema_version": "1.0",
+  "package_id": "PKG-INC-2003-603121f4",
+  "incident_id": "INC-2003",
+  "generated_at": "2026-12-22T15:56:59Z",
+  "status": "PENDING_HUMAN_APPROVAL",
+  "approval_gate": {
+    "state": "pending",
+    "allowed_decisions": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
+  },
+  "summary": {
+    "headline": "SEV1 SQL or transformation error — metric_anomaly on bq.analytics.daily_revenue",
+    "verdict": "incident",
+    "severity": "SEV1",
+    "what_broke": "bq.analytics.daily_revenue: daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000)",
+    "where": "dbt.fct_revenue",
+    "why": "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates). Located at dbt.fct_revenue (commit change 3fa91bd).",
+    "what_to_change": "Revert or correct the transformation change 3fa91bd in models/marts/fct_revenue.sql, then rebuild the affected models/partitions.",
+    "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "confidence": 0.568,
+    "confidence_level": "medium",
+    "insufficient_evidence": false
+  },
+  "detection": {
+    "verdict": "incident",
+    "real_score": 0.817,
+    "false_alarm_score": 0.15,
+    "signals_for_incident": [
+      {
+        "feature": "error_logs",
+        "detail": "1 error-level log line(s)",
+        "evidence": [
+          "E-004"
+        ]
+      },
+      {
+        "feature": "metric_anomaly",
+        "detail": "bq.analytics.daily_revenue/daily_revenue z=14.96; bq.analytics.fct_revenue/rows_out z=38.98; bq.analytics.fct_revenue/rows_per_order_line z=18.96; dbt.fct_revenue/bytes_processed_gib z=51.6",
+        "evidence": [
+          "E-006"
+        ]
+      },
+      {
+        "feature": "runs_succeeded_but_anomalous",
+        "detail": "",
+        "evidence": [
+          "E-006"
+        ]
+      }
+    ],
+    "signals_for_false_alarm": [],
+    "evidence": [
+      "E-004",
+      "E-006"
+    ],
+    "classification": {
+      "id": "sql_transformation_error",
+      "name": "SQL or transformation error",
+      "domain": "Transformation logic (dbt/BigQuery SQL/Spark)"
+    },
+    "severity": {
+      "level": "SEV1",
+      "score": 5.5,
+      "factors": [
+        "highest criticality among affected assets: tier1",
+        "signal breaches threshold (daily_revenue=806420 vs 449000)",
+        "silent data-correctness impact: jobs report success while data is wrong/incomplete",
+        "downstream spread: 4 affected asset(s), 3 related alert(s), consumers: Exec Revenue dashboard, Finance close pack"
+      ],
+      "affected_assets": [
+        "bq.analytics.daily_revenue",
+        "bq.analytics.fct_revenue",
+        "dash.exec_revenue",
+        "dbt.fct_revenue"
+      ],
+      "consumers": [
+        "Exec Revenue dashboard",
+        "Finance close pack"
+      ],
+      "sla_breached": true,
+      "evidence": [
+        "E-001",
+        "E-002"
+      ]
+    },
+    "triage_scores": [
+      {
+        "class": "sql_transformation_error",
+        "score": 1.431
+      },
+      {
+        "class": "application_code_defect",
+        "score": 0.705
+      },
+      {
+        "class": "schema_contract_change",
+        "score": 0.664
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.652
+      },
+      {
+        "class": "api_rate_limit_dependency",
+        "score": 0.381
+      },
+      {
+        "class": "auth_permission_connectivity",
+        "score": 0.337
+      },
+      {
+        "class": "data_quality_source",
+        "score": 0.275
+      },
+      {
+        "class": "cloud_service_degradation",
+        "score": 0.255
+      },
+      {
+        "class": "data_pipeline_failure",
+        "score": 0.042
+      }
+    ],
+    "first_affected_component": "dbt.fct_revenue",
+    "onset": "2026-12-17T04:08:00Z",
+    "grouped_alerts": [
+      {
+        "alert_id": "AL-91019",
+        "name": "worker_cpu_high",
+        "component": "composer.orders_cdc_load",
+        "fired_at": "2026-12-17T03:40:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-91022",
+        "name": "row_count_anomaly",
+        "component": "bq.analytics.fct_revenue",
+        "fired_at": "2026-12-17T04:08:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-91031",
+        "name": "tile_value_anomaly",
+        "component": "dash.exec_revenue",
+        "fired_at": "2026-12-17T05:20:00Z",
+        "evidence": "E-003"
+      }
+    ],
+    "unrelated_alerts": []
+  },
+  "investigation": {
+    "playbooks_used": [
+      "api_rate_limit_dependency",
+      "application_code_defect",
+      "generic",
+      "infra_config_change",
+      "schema_contract_change",
+      "sql_transformation_error"
+    ],
+    "loops": [
+      {
+        "loop": 1,
+        "reason": "confidence 0.57 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['infra_config_change', 'api_rate_limit_dependency']",
+        "confidence_before": 0.568,
+        "confidence_after": 0.568
+      },
+      {
+        "loop": 2,
+        "reason": "confidence 0.57 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['infra_config_change', 'api_rate_limit_dependency']",
+        "confidence_before": 0.568,
+        "confidence_after": 0.568
+      }
+    ],
+    "dependencies": {
+      "signal_component": "bq.analytics.daily_revenue",
+      "upstream": {
+        "bq.analytics.daily_revenue": 0,
+        "bq.analytics.fct_revenue": 1,
+        "dbt.fct_revenue": 2,
+        "bq.raw.order_lines": 3,
+        "bq.raw.promotions": 3,
+        "composer.orders_cdc_load": 4,
+        "src.app_db.orders": 5
+      },
+      "downstream": {
+        "bq.analytics.daily_revenue": 0,
+        "dash.exec_revenue": 1
+      },
+      "blast_radius": {
+        "downstream_nodes": [
+          "bq.analytics.fct_revenue",
+          "bq.analytics.daily_revenue",
+          "dash.exec_revenue"
+        ],
+        "by_tier": {
+          "tier1": 3,
+          "tier2": 0,
+          "tier3": 0
+        },
+        "consumers": [
+          "Exec Revenue dashboard",
+          "Finance close pack"
+        ]
+      },
+      "evidence": [
+        "E-002"
+      ]
+    },
+    "ranked_changes": [
+      {
+        "change_id": "3fa91bd",
+        "type": "commit",
+        "ts": "2026-12-16T10:30:00Z",
+        "component": "dbt.fct_revenue",
+        "node": "dbt.fct_revenue",
+        "summary": "Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE",
+        "files": [
+          "models/marts/fct_revenue.sql"
+        ],
+        "score": 0.551,
+        "time_score": 0.621,
+        "lineage_score": 0.467,
+        "overlap_score": 0.551,
+        "prior": 1.0,
+        "shared_identifiers": [
+          "campaign_id"
+        ],
+        "hours_before_onset": 17.2,
+        "evidence_id": "E-011",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "cfg-1215",
+        "type": "config",
+        "ts": "2026-12-15T13:20:00Z",
+        "component": "composer.orders_cdc_load",
+        "node": "composer.orders_cdc_load",
+        "summary": "orders_cdc_load: batch_size 5000 -> 10000",
+        "files": [
+          "config/orders_cdc_load.yaml"
+        ],
+        "score": 0.353,
+        "time_score": 0.345,
+        "lineage_score": 1.0,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 38.3,
+        "evidence_id": "E-012",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "9a4be77",
+        "type": "dependency",
+        "ts": "2026-12-16T17:45:00Z",
+        "component": "dbt.fct_revenue",
+        "node": "dbt.fct_revenue",
+        "summary": "Bump dbt-bigquery 1.8.1 -> 1.8.2",
+        "files": [
+          "requirements.txt"
+        ],
+        "score": 0.344,
+        "time_score": 0.759,
+        "lineage_score": 0.467,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 9.9,
+        "evidence_id": "E-013",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "e90a3c4",
+        "type": "commit",
+        "ts": "2026-12-12T09:40:00Z",
+        "component": "bq.analytics.daily_revenue",
+        "node": "bq.analytics.daily_revenue",
+        "summary": "Docs: clarify net_revenue definition in daily_revenue",
+        "files": [
+          "models/marts/daily_revenue.yml"
+        ],
+        "score": 0.188,
+        "time_score": 0.042,
+        "lineage_score": 0.7,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 114.0,
+        "evidence_id": "E-023",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "lk-7731",
+        "type": "commit",
+        "ts": "2026-12-14T16:05:00Z",
+        "component": "dash.exec_revenue",
+        "node": "dash.exec_revenue",
+        "summary": "Exec Revenue: add YoY comparison tile",
+        "files": [
+          "exec_revenue.dashboard.lkml"
+        ],
+        "score": 0.12,
+        "time_score": 0.191,
+        "lineage_score": 0.25,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 59.6,
+        "evidence_id": "E-024",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "b71c0de",
+        "type": "commit",
+        "ts": "2026-12-10T11:15:00Z",
+        "component": "bq.raw.promotions",
+        "node": "bq.raw.promotions",
+        "summary": "Promotions loader: keep expired promo versions instead of overwriting",
+        "files": [
+          "loaders/promotions.py"
+        ],
+        "score": 0.103,
+        "time_score": 0.012,
+        "lineage_score": 0.4,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 160.4,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      }
+    ],
+    "features": {
+      "change_commit": {
+        "value": 0.551,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "3fa91bd score 0.55"
+      },
+      "change_config": {
+        "value": 0.353,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "cfg-1215 score 0.35"
+      },
+      "change_dependency": {
+        "value": 0.344,
+        "evidence": [
+          "E-013"
+        ],
+        "detail": "9a4be77 score 0.34"
+      },
+      "change_deploy": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_feature_flag": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_iam": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_identifier_overlap": {
+        "value": 0.551,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "3fa91bd shares ['campaign_id']"
+      },
+      "change_in_window": {
+        "value": 0.551,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "top change 3fa91bd score 0.55"
+      },
+      "change_infra": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_schema": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "error_logs": {
+        "value": 0.667,
+        "evidence": [
+          "E-004",
+          "E-021"
+        ],
+        "detail": "2 error-level log line(s)"
+      },
+      "failed_runs": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": "0 failed run(s)"
+      },
+      "metric_anomaly": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": "bq.analytics.daily_revenue/daily_revenue z=14.96; bq.analytics.fct_revenue/rows_out z=38.98; bq.analytics.fct_revenue/rows_per_order_line z=18.96; dbt.fct_revenue/bytes_processed_gib z=51.6"
+      },
+      "monitoring_config_changed": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_changes_in_window": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_error_logs": {
+        "value": 0.0,
+        "evidence": [
+          "E-004",
+          "E-021"
+        ],
+        "detail": ""
+      },
+      "past_incident_match": {
+        "value": 0.535,
+        "evidence": [
+          "E-014"
+        ],
+        "detail": ""
+      },
+      "recovered": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_skipped": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_succeeded_but_anomalous": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "schema_change_detected": {
+        "value": 0.3,
+        "evidence": [
+          "E-009"
+        ],
+        "detail": "analytics.fct_revenue: -[] +['campaign_id'] ~[]"
+      },
+      "source_data_deviation": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "status_event_overlap": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_drop": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_spike": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": ""
+      },
+      "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      }
+    },
+    "llm_investigation": {},
+    "reviewer_note": null
+  },
+  "diagnosis": {
+    "verdict": "incident",
+    "failure_class": {
+      "id": "sql_transformation_error",
+      "name": "SQL or transformation error",
+      "domain": "Transformation logic (dbt/BigQuery SQL/Spark)"
+    },
+    "root_cause": {
+      "statement": "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates). Located at dbt.fct_revenue (commit change 3fa91bd).",
+      "claim": "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates). Located at dbt.fct_revenue (commit change 3fa91bd).",
+      "component": "dbt.fct_revenue",
+      "cause_kind": "change",
+      "change_id": "3fa91bd",
+      "evidence": [
+        "E-011"
+      ],
+      "grounded": true
+    },
+    "symptom": {
+      "component": "bq.analytics.daily_revenue",
+      "statement": "daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000)",
+      "evidence": [
+        "E-001"
+      ]
+    },
+    "first_affected_component": {
+      "component": "dbt.fct_revenue",
+      "onset": "2026-12-17T04:08:00Z",
+      "evidence": [
+        "E-004"
+      ]
+    },
+    "causal_chain": [
+      {
+        "role": "root_cause",
+        "component": "dbt.fct_revenue",
+        "ts": "2026-12-16T10:30:00Z",
+        "claim": "commit change 3fa91bd on dbt.fct_revenue (17.2 h before onset): Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE — touches identifiers seen in failure evidence: campaign_id",
+        "evidence": [
+          "E-011"
+        ],
+        "step": 1,
+        "grounded": true
+      },
+      {
+        "role": "first_failure",
+        "component": "dbt.fct_revenue",
+        "ts": "2026-12-17T04:08:00Z",
+        "claim": "First failure at dbt.fct_revenue: row_count deviation check: fct_revenue merged rows 160,944 vs 14-day mean 82,100 (+96.0%, limit 15%)",
+        "evidence": [
+          "E-004"
+        ],
+        "step": 2,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "dbt.fct_revenue → bq.analytics.fct_revenue → bq.analytics.daily_revenue",
+        "ts": null,
+        "claim": "Impact propagates downstream along lineage: dbt.fct_revenue → bq.analytics.fct_revenue → bq.analytics.daily_revenue",
+        "evidence": [
+          "E-002"
+        ],
+        "step": 3,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "bq.analytics.fct_revenue",
+        "ts": "2026-12-17T04:08:00Z",
+        "claim": "Related alert row_count_anomaly on bq.analytics.fct_revenue",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 4,
+        "grounded": true
+      },
+      {
+        "role": "propagation",
+        "component": "dash.exec_revenue",
+        "ts": "2026-12-17T05:20:00Z",
+        "claim": "Related alert tile_value_anomaly on dash.exec_revenue",
+        "evidence": [
+          "E-003"
+        ],
+        "step": 5,
+        "grounded": true
+      },
+      {
+        "role": "symptom",
+        "component": "bq.analytics.daily_revenue",
+        "ts": "2026-12-17T05:10:00Z",
+        "claim": "Observed symptom (the signal): daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000)",
+        "evidence": [
+          "E-001"
+        ],
+        "step": 6,
+        "grounded": true
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "sql_transformation_error/logic_change_wrong_results",
+        "playbook": "sql_transformation_error",
+        "statement": "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)",
+        "cause_kind": "change",
+        "status": "supported",
+        "score": 0.656,
+        "cause_component": "dbt.fct_revenue",
+        "change_id": "3fa91bd",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "matches /qualify|row_number|dedup|distinct on/: qualify row_number() over (partition by promo_code order by valid_from desc) = 1",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature runs_succeeded_but_anomalous=1.00",
+            "weight": 2.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_identifier_overlap=0.55 (3fa91bd shares campaign_id)",
+            "weight": 1.1,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_commit=0.55 (commit 3fa91bd rank score 0.55)",
+            "weight": 0.55,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_spike=1.00",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-006"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature metric_anomaly=1.00 (bq.analytics.daily_revenue/daily_revenue z=14.96; bq.analytics.fct_revenue/rows_out z=38.98; bq.analytics.fct_revenue/rows_per_order_line z=18.96; dbt.fct_revenue/bytes_processed_gib z=51.6)",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-006"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "metrics"
+        ]
+      },
+      {
+        "id": "schema_contract_change/upstream_schema_change",
+        "playbook": "schema_contract_change",
+        "statement": "An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.441,
+        "cause_component": "dbt.fct_revenue",
+        "change_id": "3fa91bd",
+        "supporting": [
+          {
+            "evidence": "E-009",
+            "reason": "feature schema_change_detected=0.30 (analytics.fct_revenue: -[] +['campaign_id'] ~[])",
+            "weight": 0.75,
+            "all_evidence": [
+              "E-009"
+            ]
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_identifier_overlap=0.55 (3fa91bd shares campaign_id)",
+            "weight": 1.1,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_commit=0.55 (commit 3fa91bd rank score 0.55)",
+            "weight": 0.28,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=0.67 (2 error-level log line(s))",
+            "weight": 0.33,
+            "all_evidence": [
+              "E-004",
+              "E-021"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs",
+          "table metadata"
+        ]
+      },
+      {
+        "id": "application_code_defect/dependency_upgrade_regression",
+        "playbook": "application_code_defect",
+        "statement": "A dependency/library/runtime version upgrade changed behaviour and broke the application",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.357,
+        "cause_component": "dbt.fct_revenue",
+        "change_id": "9a4be77",
+        "supporting": [
+          {
+            "evidence": "E-013",
+            "reason": "matches /upgrade|bump|requirements|version|pip|poetry|package/: requirements.txt",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-013",
+            "reason": "feature change_dependency=0.34 (dependency 9a4be77 rank score 0.34)",
+            "weight": 0.86,
+            "all_evidence": [
+              "E-013"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      },
+      {
+        "id": "api_rate_limit_dependency/rate_limited_by_dependency",
+        "playbook": "api_rate_limit_dependency",
+        "statement": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.255,
+        "cause_component": "dbt.fct_revenue",
+        "change_id": "3fa91bd",
+        "supporting": [
+          {
+            "evidence": "E-003",
+            "reason": "matches /concurren|parallel|workers?|threads?|pool.?size|max_in_fligh/: 2026-12-17T03:40:00Z [low] AL-91019 worker_cpu_high on composer.orders_cdc_load: Composer worker CPU above 85% for 10 minutes",
+            "weight": 0.7
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_identifier_overlap=0.55 (3fa91bd shares campaign_id)",
+            "weight": 0.83,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=0.67 (2 error-level log line(s))",
+            "weight": 0.33,
+            "all_evidence": [
+              "E-004",
+              "E-021"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "alerts",
+          "change history",
+          "logs"
+        ]
+      },
+      {
+        "id": "sql_transformation_error/sql_compile_or_runtime_error",
+        "playbook": "sql_transformation_error",
+        "statement": "A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.17,
+        "cause_component": "dbt.fct_revenue",
+        "change_id": "3fa91bd",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_identifier_overlap=0.55 (3fa91bd shares campaign_id)",
+            "weight": 1.1,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_commit=0.55 (commit 3fa91bd rank score 0.55)",
+            "weight": 0.55,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=0.67 (2 error-level log line(s))",
+            "weight": 0.33,
+            "all_evidence": [
+              "E-004",
+              "E-021"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      },
+      {
+        "id": "generic/recent_change_regression",
+        "playbook": "generic",
+        "statement": "A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers)",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.156,
+        "cause_component": "dbt.fct_revenue",
+        "change_id": "3fa91bd",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_in_window=0.55 (3fa91bd rank score 0.55)",
+            "weight": 0.55,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_identifier_overlap=0.55 (3fa91bd shares campaign_id)",
+            "weight": 1.38,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=0.67 (2 error-level log line(s))",
+            "weight": 0.2,
+            "all_evidence": [
+              "E-004",
+              "E-021"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-10T11:15:00Z",
+        "kind": "change",
+        "text": "commit b71c0de on bq.raw.promotions: Promotions loader: keep expired promo versions instead of overwriting",
+        "evidence": [
+          "E-007"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-6.7 d"
+      },
+      {
+        "ts": "2026-12-12T09:40:00Z",
+        "kind": "change",
+        "text": "commit e90a3c4 on bq.analytics.daily_revenue: Docs: clarify net_revenue definition in daily_revenue",
+        "evidence": [
+          "E-023"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-4.8 d"
+      },
+      {
+        "ts": "2026-12-14T16:05:00Z",
+        "kind": "change",
+        "text": "commit lk-7731 on dash.exec_revenue: Exec Revenue: add YoY comparison tile",
+        "evidence": [
+          "E-024"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-2.5 d"
+      },
+      {
+        "ts": "2026-12-15T13:20:00Z",
+        "kind": "change",
+        "text": "config cfg-1215 on composer.orders_cdc_load: orders_cdc_load: batch_size 5000 -> 10000",
+        "evidence": [
+          "E-012"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-38.8 h"
+      },
+      {
+        "ts": "2026-12-16T10:30:00Z",
+        "kind": "change",
+        "text": "commit 3fa91bd on dbt.fct_revenue: Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE",
+        "evidence": [
+          "E-011"
+        ],
+        "suspect": true,
+        "relative_to_onset": "-17.6 h"
+      },
+      {
+        "ts": "2026-12-16T17:45:00Z",
+        "kind": "change",
+        "text": "dependency 9a4be77 on dbt.fct_revenue: Bump dbt-bigquery 1.8.1 -> 1.8.2",
+        "evidence": [
+          "E-013"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-10.4 h"
+      },
+      {
+        "ts": "2026-12-17T03:40:00Z",
+        "kind": "alert",
+        "text": "alert worker_cpu_high on composer.orders_cdc_load",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "-28 min"
+      },
+      {
+        "ts": "2026-12-17T04:08:00Z",
+        "kind": "alert",
+        "text": "alert row_count_anomaly on bq.analytics.fct_revenue",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "0 min"
+      },
+      {
+        "ts": "2026-12-17T04:30:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.analytics.daily_revenue/daily_revenue anomalous (z=14.96, 97.6% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "22 min"
+      },
+      {
+        "ts": "2026-12-17T04:30:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.analytics.fct_revenue/rows_out anomalous (z=38.98, 97.8% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "22 min"
+      },
+      {
+        "ts": "2026-12-17T04:30:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.analytics.fct_revenue/rows_per_order_line anomalous (z=18.96, 94.8% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "22 min"
+      },
+      {
+        "ts": "2026-12-17T04:30:00Z",
+        "kind": "metric_anomaly",
+        "text": "dbt.fct_revenue/bytes_processed_gib anomalous (z=51.6, 81.8% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "22 min"
+      },
+      {
+        "ts": "2026-12-17T04:30:00Z",
+        "kind": "metric_anomaly",
+        "text": "dbt.fct_revenue/run_duration_seconds anomalous (z=9.08, 71.3% vs baseline)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "22 min"
+      },
+      {
+        "ts": "2026-12-17T05:10:00Z",
+        "kind": "first_error",
+        "text": "first error on bq.analytics.daily_revenue: Metric anomaly: daily_revenue(2026-12-16)=806420.0 outside band [373700, 449000]",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "62 min"
+      },
+      {
+        "ts": "2026-12-17T05:10:00Z",
+        "kind": "signal",
+        "text": "SIGNAL metric_anomaly on bq.analytics.daily_revenue: daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000)",
+        "evidence": [
+          "E-001"
+        ],
+        "relative_to_onset": "62 min"
+      },
+      {
+        "ts": "2026-12-17T05:20:00Z",
+        "kind": "alert",
+        "text": "alert tile_value_anomaly on dash.exec_revenue",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "72 min"
+      },
+      {
+        "ts": "2026-12-17T05:40:00Z",
+        "kind": "ticket",
+        "text": "ticket T-3240 from finance-analyst (Deepak)",
+        "evidence": [
+          "E-008"
+        ],
+        "relative_to_onset": "1.5 h"
+      }
+    ],
+    "claims": [],
+    "confidence": {
+      "score": 0.568,
+      "level": "medium",
+      "evidence_score": 0.568,
+      "llm_score": null,
+      "llm_agrees_with_evidence_reasoner": null,
+      "factors": {
+        "hypothesis_support": 0.656,
+        "margin_over_rival": 0.3,
+        "rival": "application_code_defect/dependency_upgrade_regression",
+        "evidence_sufficiency": 0.833,
+        "independent_evidence_types": [
+          "change history",
+          "metrics"
+        ],
+        "cause_located": true
+      },
+      "explanation": "support 0.66 for 'sql_transformation_error/logic_change_wrong_results', margin 0.30 over application_code_defect/dependency_upgrade_regression, 2 independent evidence type(s), 100% of key data sources available"
+    },
+    "insufficient_evidence": false,
+    "missing_evidence": [
+      "Not available in bundle: Cloud/dependency status feed (status.jsonl)",
+      "Row counts per model before/after the change",
+      "Uniqueness test results for the join keys",
+      "Compiled SQL of the model before and after the change"
+    ]
+  },
+  "recommendation": {
+    "kind": "code_change",
+    "candidate_kind": "code_change",
+    "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "summary": "Revert or correct the transformation change 3fa91bd in models/marts/fct_revenue.sql, then rebuild the affected models/partitions.",
+    "target": {
+      "component": "dbt.fct_revenue",
+      "files": [
+        "models/marts/fct_revenue.sql"
+      ],
+      "repo": "analytics-dbt"
+    },
+    "actions": [
+      "Revert the logic change in 3fa91bd (proposed patch below, NOT applied) or fix the join to use a unique key / dedupe",
+      "Rebuild the affected model(s) and every downstream model for partitions since 2026-12-17 04:08 UTC",
+      "Add a uniqueness/row-count regression test on the join key"
+    ],
+    "proposed_patch": {
+      "format": "unified-diff",
+      "label": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+      "description": "Reverse of 3fa91bd restricted to the hunks it introduced (minimal revert). Review for intentional parts of the change before use.",
+      "diff": "--- b/models/marts/fct_revenue.sql\n+++ a/models/marts/fct_revenue.sql\n@@ -9,7 +9,8 @@ with lines as (\n ),\n\n promos as (\n+    select promo_code, discount_pct\n+    from {{ source('raw', 'promotions') }}\n+    qualify row_number() over (partition by promo_code order by valid_from desc) = 1\n-    select promo_code, discount_pct, campaign_id\n-    from {{ source('raw', 'promotions') }}\n )\n\n select\n@@ -18,7 +19,6 @@ select\n     l.order_date,\n     l.sku,\n     l.quantity * l.unit_price * (1 - coalesce(p.discount_pct, 0)) as net_revenue,\n-    p.campaign_id\n from lines l\n left join promos p on p.promo_code = l.promo_code",
+      "source_change": "3fa91bd",
+      "evidence": [
+        "E-011"
+      ]
+    },
+    "risks": [
+      "Rebuilding re-publishes numbers already seen by business users — communicate the correction",
+      "Reverting may also undo an intended part of the change"
+    ],
+    "impact": {
+      "components": [
+        "bq.analytics.fct_revenue",
+        "bq.analytics.daily_revenue",
+        "dash.exec_revenue"
+      ],
+      "by_tier": {
+        "tier1": 3,
+        "tier2": 0,
+        "tier3": 0
+      },
+      "consumers": [
+        "Exec Revenue dashboard",
+        "Finance close pack"
+      ],
+      "description": "3 downstream asset(s) depend on dbt.fct_revenue"
+    },
+    "validation": [
+      "Row count and key metric (e.g. totals) return to within baseline range",
+      "Uniqueness test on the grain key passes",
+      "Spot-check reconciliation against the source system"
+    ],
+    "rollback": [
+      "git revert of the fix",
+      "Restore model tables via time-travel snapshot"
+    ],
+    "evidence": [
+      "E-006",
+      "E-011"
+    ],
+    "alternatives": []
+  },
+  "guardrails": {
+    "read_only": {
+      "tools_available": [
+        "get_change",
+        "get_lineage",
+        "get_metrics",
+        "get_service_status",
+        "get_signal",
+        "get_table_metadata",
+        "grep_files",
+        "list_alerts",
+        "list_changes",
+        "list_files",
+        "list_runs",
+        "list_tickets",
+        "profile_source_data",
+        "query_source_data",
+        "read_file",
+        "search_logs",
+        "search_past_incidents"
+      ],
+      "write_attempts_blocked": 0,
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+    },
+    "redactions": {
+      "email": 54
+    },
+    "prompt_injection_flags": [],
+    "grounding": {
+      "claims_checked": 7,
+      "claims_supported": 7,
+      "unsupported_claims": [],
+      "unknown_evidence_ids": [],
+      "unverifiable_quotes": [],
+      "unsupported_rate": 0.0
+    },
+    "data_quality_notes": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "tool": "get_signal",
+      "args": {},
+      "source": "signal.json",
+      "title": "Triggering signal AL-91027: metric_anomaly",
+      "components": [
+        "bq.analytics.daily_revenue"
+      ],
+      "time_range": [
+        "2026-12-17T05:10:00Z",
+        "2026-12-17T05:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "75b59e37727a749b",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "alert_id: AL-91027\nsource: metric-anomaly-detector\nname: metric_anomaly\nseverity: high\ncomponent: bq.analytics.daily_revenue\nmetric: daily_revenue\nfired_at: 2026-12-17T05:10:00Z\nvalue: 806420.0\nthreshold: 449000.0\nmessage: daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000)\nlabels: {'team': 'finance-data', 'env': 'prod'}",
+      "cited": true
+    },
+    {
+      "id": "E-002",
+      "tool": "get_lineage",
+      "args": {
+        "component": "bq.analytics.daily_revenue",
+        "direction": "both",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of bq.analytics.daily_revenue (both, depth 8)",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "bq.analytics.fct_revenue",
+        "bq.raw.order_lines",
+        "bq.raw.promotions",
+        "composer.orders_cdc_load",
+        "dash.exec_revenue",
+        "dbt.fct_revenue",
+        "src.app_db.orders"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "e17c03f662c533a4",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE bq.analytics.daily_revenue (type=table; owner=finance-data; criticality=tier1; sla={'freshness_minutes': 1500}; repo_path=repo/analytics-dbt/models/marts/daily_revenue.sql; consumers=['Exec Revenue dashboard', 'Finance close pack']; desc=Daily revenue rollup)\nUPSTREAM (distance):\n  1 bq.analytics.fct_revenue (type=table; owner=finance-data; criticality=tier1; desc=Net revenue per order line)\n  2 dbt.fct_revenue (type=job; owner=finance-data; criticality=tier1; sla={'expected_schedule': '0 4 * * *'}; repo_path=repo/analytics-dbt/models/marts/fct_revenue.sql; config_path=config/dbt_finance_daily.yaml; desc=dbt incremental model computing net revenue per order line)\n  3 bq.raw.order_lines (type=table; owner=data-engineering; criticality=tier1; sla={'freshness_minutes': 90}; desc=Raw order lines)\n  3 bq.raw.promotions (type=table; owner=marketing-data; criticality=tier2; sla={'freshness_minutes': 10080, 'expected_schedule': '0 2 * * 1'}; desc=Promotion rules with validity windows (history retained; several rows per promo_code))\n  4 composer.orders_cdc_load (type=ingestion; owner=data-engineering; criticality=tier1; sla={'freshness_minutes': 90, 'expected_schedule': '15 * * * *'}; config_path=config/orders_cdc_load.yaml; desc=Hourly CDC extract of order_lines into BigQuery)\n  5 src.app_db.orders (type=source; owner=commerce-platform; criticality=tier1; desc=Cloud SQL orders database (order_lines table))\nDOWNSTREAM (distance):\n  1 dash.exec_revenue (type=dashboard; owner=finance-data; criticality=tier1; desc=Executive revenue dashboard)\nBLAST RADIUS: tiers={'tier1': 1, 'tier2': 0, 'tier3': 0} consumers=['Exec Revenue dashboard', 'Finance close pack']",
+      "cited": true
+    },
+    {
+      "id": "E-003",
+      "tool": "list_alerts",
+      "args": {},
+      "source": "alerts.jsonl",
+      "title": "3 alert(s) in window",
+      "components": [
+        "bq.analytics.fct_revenue",
+        "composer.orders_cdc_load",
+        "dash.exec_revenue"
+      ],
+      "time_range": [
+        "2026-12-15T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "5e0ad913e252eeae",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-17T03:40:00Z [low] AL-91019 worker_cpu_high on composer.orders_cdc_load: Composer worker CPU above 85% for 10 minutes\n2026-12-17T04:08:00Z [medium] AL-91022 row_count_anomaly on bq.analytics.fct_revenue: fct_revenue incremental merge wrote 160,944 rows (14-day mean 82,100)\n2026-12-17T05:20:00Z [high] AL-91031 tile_value_anomaly on dash.exec_revenue: Exec Revenue tile 'Yesterday revenue' above expected band",
+      "cited": true
+    },
+    {
+      "id": "E-004",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-15T05:10:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "5 matching log line(s) (ERROR=1, WARNING=4)",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "dash.exec_revenue",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-15T17:16:53Z",
+        "2026-12-17T05:20:00Z"
+      ],
+      "empty": false,
+      "sha256": "c9591b768836bb5f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "5 matching log line(s) (ERROR=1, WARNING=4)\n2026-12-15T17:16:53Z [WARNING] dash.exec_revenue (run-8020): Slow query 196ms on tile 'Revenue by region'\n2026-12-16T11:47:59Z [WARNING] dash.exec_revenue (run-9220): Slow query 2380ms on tile 'Revenue by region'\n2026-12-17T04:08:00Z [WARNING] dbt.fct_revenue (run-7017): row_count deviation check: fct_revenue merged rows 160,944 vs 14-day mean 82,100 (+96.0%, limit 15%)\n2026-12-17T05:10:00Z [ERROR] bq.analytics.daily_revenue: Metric anomaly: daily_revenue(2026-12-16)=806420.0 outside band [373700, 449000]\n2026-12-17T05:20:00Z [WARNING] dash.exec_revenue: Tile 'Yesterday revenue' value 806,420 exceeds 3-sigma of trailing 14d",
+      "cited": true
+    },
+    {
+      "id": "E-005",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.analytics.daily_revenue",
+          "bq.analytics.fct_revenue",
+          "bq.raw.order_lines",
+          "bq.raw.promotions",
+          "composer.orders_cdc_load",
+          "dash.exec_revenue",
+          "dbt.fct_revenue",
+          "src.app_db.orders"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "21 run(s): success=21",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "composer.orders_cdc_load",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-11T03:15:00Z",
+        "2026-12-17T04:06:40Z"
+      ],
+      "empty": false,
+      "sha256": "31d362c020eff42b",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "21 run(s): success=21\n2026-12-11T03:15:00Z → 2026-12-11T03:19:10Z run-cdc-1103 orders_cdc_load/extract_load [composer.orders_cdc_load] status=success rows_in=3400 rows_out=3400 attempt=1 triggered_by=schedule\n2026-12-11T04:00:04Z → 2026-12-11T04:04:02Z run-7011 dbt_finance_daily/dbt_run_fct_revenue [dbt.fct_revenue] status=success rows_in=82186 rows_out=82186 attempt=1 triggered_by=schedule\n2026-12-11T04:04:10Z → 2026-12-11T04:05:20Z run-7011-d dbt_finance_daily/dbt_run_daily_revenue [bq.analytics.daily_revenue] status=success rows_in=3400000 rows_out=400 attempt=1 triggered_by=schedule\n2026-12-12T03:15:00Z → 2026-12-12T03:19:10Z run-cdc-1203 orders_cdc_load/extract_load [composer.orders_cdc_load] status=success rows_in=3400 rows_out=3400 attempt=1 triggered_by=schedule\n2026-12-12T04:00:04Z → 2026-12-12T04:04:02Z run-7012 dbt_finance_daily/dbt_run_fct_revenue [dbt.fct_revenue] status=success rows_in=82217 rows_out=82217 attempt=1 triggered_by=schedule\n2026-12-12T04:04:10Z → 2026-12-12T04:05:20Z run-7012-d dbt_finance_daily/dbt_run_daily_revenue [bq.analytics.daily_revenue] status=success rows_in=3400000 rows_out=400 attempt=1 triggered_by=schedule\n2026-12-13T03:15:00Z → 2026-12-13T03:19:10Z run-cdc-1303 orders_cdc_load/extract_load [composer.orders_cdc_load] status=success rows_in=3400 rows_out=3400 attempt=1 triggered_by=schedule\n2026-12-13T04:00:04Z → 2026-12-13T04:04:02Z run-7013 dbt_finance_daily/dbt_run_fct_revenue [dbt.fct_revenue] status=success rows_in=82248 rows_out=82248 attempt=1 triggered_by=schedule\n2026-12-13T04:04:10Z → 2026-12-13T04:05:20Z run-7013-d dbt_finance_daily/dbt_run_daily_revenue [bq.analytics.daily_revenue] status=success rows_in=3400000 rows_out=400 attempt=1 triggered_by=schedule\n2026-12-14T03:15:00Z → 2026-12-14T03:19:10Z run-cdc-1403 orders_cdc_load/extract_load [composer.orders_cdc_load] status=success rows_in=3400 rows_out=3400 attempt=1 triggered_by=schedule\n2026-12-14T04:00:04Z → 2026-12-14T04:04:02Z run-7014 dbt_finance_daily/dbt_run_fct_revenue [dbt.fct_revenue] status=success rows_in=82279 rows_out=82279 attempt=1 triggered_by=schedule\n2026-12-14T04:04:10Z → 2026-12-14T04:05:20Z run-7014-d dbt_finance_daily/dbt_run_daily_revenue [bq.analytics.daily_revenue] status=success rows_in=3400000 rows_out=400 attempt=1 triggered_by=schedule\n2026-12-15T03:15:00Z → 2026-12-15T03:19:10Z run-cdc-1503 orders_cdc_load/extract_load [composer.orders_cdc_load] status=success rows_in=3400 rows_out=3400 attempt=1 triggered_by=schedule\n2026-12-15T04:00:04Z → 2026-12-15T04:04:02Z run-7015 dbt_finance_daily/dbt_run_fct_revenue [dbt.fct_revenue] status=success rows_in=82310 rows_out=82310 attempt=1 triggered_by=schedule\n2026-12-15T04:04:10Z → 2026-12-15T04:05:20Z run-7015-d dbt_finance_daily/dbt_run_daily_revenue [bq.analytics.daily_revenue] status=success rows_in=3400000 rows_out=400 attempt=1 triggered_by=schedule\n2026-12-16T03:15:00Z → 2026-12-16T03:19:10Z run-cdc-1603 orders_cdc_load/extract_load [composer.orders_cdc_load] status=success rows_in=3400 rows_out=3400 attempt=1 triggered_by=schedule\n2026-12-16T04:00:04Z → 2026-12-16T04:04:02Z run-7016 dbt_finance_daily/dbt_run_fct_revenue [dbt.fct_revenue] status=success rows_in=82341 rows_out=82341 attempt=1 triggered_by=schedule\n2026-12-16T04:04:10Z → 2026-12-16T04:05:20Z run-7016-d dbt_finance_daily/dbt_run_daily_revenue [bq.analytics.daily_revenue] status=success rows_in=3400000 rows_out=400 attempt=1 triggered_by=schedule\n2026-12-17T03:15:00Z → 2026-12-17T03:19:10Z run-cdc-1703 orders_cdc_load/extract_load [composer.orders_cdc_load] status=success rows_in=3400 rows_out=3400 attempt=1 triggered_by=schedule\n2026-12-17T04:00:04Z → 2026-12-17T04:06:31Z run-7017 dbt_finance_daily/dbt_run_fct_revenue [dbt.fct_revenue] status=success rows_in=82611 rows_out=160944 attempt=1 triggered_by=schedule\n2026-12-17T04:06:40Z → 2026-12-17T04:07:55Z run-7017-d dbt_finance_daily/dbt_run_daily_revenue [bq.analytics.daily_revenue] status=success rows_in=3400000 rows_out=400 attem\n... [26 more chars]",
+      "cited": false
+    },
+    {
+      "id": "E-006",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.analytics.daily_revenue",
+          "bq.analytics.fct_revenue",
+          "bq.raw.order_lines",
+          "bq.raw.promotions",
+          "composer.orders_cdc_load",
+          "dash.exec_revenue",
+          "dbt.fct_revenue",
+          "src.app_db.orders"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "7 metric series, 5 anomalous",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "bq.analytics.fct_revenue",
+        "bq.raw.order_lines",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "6ab915b0685324ba",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "bq.analytics.daily_revenue / daily_revenue: ANOMALOUS; baseline median=408067.0 (n=12), worst=806420.0 at 2026-12-17T04:30:00Z (robust z=14.96, 97.6% vs baseline), latest=806420.0 at 2026-12-17T04:30:00Z, onset=2026-12-17T04:30:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:30:00Z=442887, 2026-12-11T04:30:00Z=429271, 2026-12-12T04:30:00Z=402923, 2026-12-13T04:30:00Z=396340, 2026-12-14T04:30:00Z=413211, 2026-12-15T04:30:00Z=439297, 2026-12-16T04:30:00Z=428363, 2026-12-17T04:30:00Z=806420\nbq.analytics.daily_revenue / orders_count: normal; baseline median=21276.5 (n=12), worst=21317.0 at 2026-12-17T04:30:00Z (robust z=0.07, 0.2% vs baseline), latest=21317.0 at 2026-12-17T04:30:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:30:00Z=20722, 2026-12-11T04:30:00Z=20392, 2026-12-12T04:30:00Z=20795, 2026-12-13T04:30:00Z=21276, 2026-12-14T04:30:00Z=21940, 2026-12-15T04:30:00Z=21286, 2026-12-16T04:30:00Z=21795, 2026-12-17T04:30:00Z=21317\nbq.analytics.fct_revenue / rows_out: ANOMALOUS; baseline median=81384.0 (n=12), worst=160944.0 at 2026-12-17T04:30:00Z (robust z=38.98, 97.8% vs baseline), latest=160944.0 at 2026-12-17T04:30:00Z, onset=2026-12-17T04:30:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:30:00Z=81467, 2026-12-11T04:30:00Z=81301, 2026-12-12T04:30:00Z=82173, 2026-12-13T04:30:00Z=79537, 2026-12-14T04:30:00Z=82718, 2026-12-15T04:30:00Z=79755, 2026-12-16T04:30:00Z=80462, 2026-12-17T04:30:00Z=160944\nbq.analytics.fct_revenue / rows_per_order_line: ANOMALOUS; baseline median=1.0 (n=12), worst=1.948 at 2026-12-17T04:30:00Z (robust z=18.96, 94.8% vs baseline), latest=1.948 at 2026-12-17T04:30:00Z, onset=2026-12-17T04:30:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:30:00Z=1, 2026-12-11T04:30:00Z=1, 2026-12-12T04:30:00Z=1, 2026-12-13T04:30:00Z=1, 2026-12-14T04:30:00Z=1, 2026-12-15T04:30:00Z=1, 2026-12-16T04:30:00Z=1, 2026-12-17T04:30:00Z=1.948\nbq.raw.order_lines / rows_loaded: normal; baseline median=81379.5 (n=12), worst=82611.0 at 2026-12-17T04:30:00Z (robust z=0.59, 1.5% vs baseline), latest=82611.0 at 2026-12-17T04:30:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:30:00Z=81512, 2026-12-11T04:30:00Z=81247, 2026-12-12T04:30:00Z=82135, 2026-12-13T04:30:00Z=79552, 2026-12-14T04:30:00Z=82729, 2026-12-15T04:30:00Z=79769, 2026-12-16T04:30:00Z=80514, 2026-12-17T04:30:00Z=82611\ndbt.fct_revenue / bytes_processed_gib: ANOMALOUS; baseline median=1.87 (n=12), worst=3.4 at 2026-12-17T04:30:00Z (robust z=51.6, 81.8% vs baseline), latest=3.4 at 2026-12-17T04:30:00Z, onset=2026-12-17T04:30:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:30:00Z=1.83, 2026-12-11T04:30:00Z=1.87, 2026-12-12T04:30:00Z=1.85, 2026-12-13T04:30:00Z=1.87, 2026-12-14T04:30:00Z=1.87, 2026-12-15T04:30:00Z=1.87, 2026-12-16T04:30:00Z=1.81, 2026-12-17T04:30:00Z=3.4\ndbt.fct_revenue / run_duration_seconds: ANOMALOUS; baseline median=226.5 (n=12), worst=388.0 at 2026-12-17T04:30:00Z (robust z=9.08, 71.3% vs baseline), latest=388.0 at 2026-12-17T04:30:00Z, onset=2026-12-17T04:30:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:30:00Z=208, 2026-12-11T04:30:00Z=209, 2026-12-12T04:30:00Z=220, 2026-12-13T04:30:00Z=238, 2026-12-14T04:30:00Z=216, 2026-12-15T04:30:00Z=245, 2026-12-16T04:30:00Z=214, 2026-12-17T04:30:00Z=388",
+      "cited": true
+    },
+    {
+      "id": "E-007",
+      "tool": "list_changes",
+      "args": {},
+      "source": "changes.jsonl",
+      "title": "6 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "bq.raw.promotions",
+        "composer.orders_cdc_load",
+        "dash.exec_revenue",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-10T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "d3e3f86a4c6a4087",
+      "injection_flags": [],
+      "redactions": {
+        "email": 12
+      },
+      "content": "2026-12-10T11:15:00Z b71c0de [commit] component=bq.raw.promotions repo=marketing-loaders author=[REDACTED:email#a1685a@corp.example] files=['loaders/promotions.py'] (+1/-1): Promotions loader: keep expired promo versions instead of overwriting\n2026-12-12T09:40:00Z e90a3c4 [commit] component=bq.analytics.daily_revenue repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/marts/daily_revenue.yml'] (+1/-1): Docs: clarify net_revenue definition in daily_revenue\n2026-12-14T16:05:00Z lk-7731 [commit] component=dash.exec_revenue repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['exec_revenue.dashboard.lkml'] (+3/-0): Exec Revenue: add YoY comparison tile\n2026-12-15T13:20:00Z cfg-1215 [config] component=composer.orders_cdc_load repo=composer-dags author=[REDACTED:email#abf07c@corp.example] files=['config/orders_cdc_load.yaml'] (+1/-1): orders_cdc_load: batch_size 5000 -> 10000\n2026-12-16T10:30:00Z 3fa91bd [commit] component=dbt.fct_revenue repo=analytics-dbt author=[REDACTED:email#d1927e@corp.example] files=['models/marts/fct_revenue.sql'] (+3/-3): Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE\n2026-12-16T17:45:00Z 9a4be77 [dependency] component=dbt.fct_revenue repo=analytics-dbt author=[REDACTED:email#a849a2@corp.example] files=['requirements.txt'] (+1/-1): Bump dbt-bigquery 1.8.1 -> 1.8.2",
+      "cited": true
+    },
+    {
+      "id": "E-008",
+      "tool": "list_tickets",
+      "args": {},
+      "source": "tickets.jsonl",
+      "title": "1 ticket(s)",
+      "components": [],
+      "time_range": [
+        "2026-12-14T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "c1c8b8efe7a0ac1c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-17T05:40:00Z T-3240 from finance-analyst (Deepak): Exec dashboard says yesterday's revenue was $806K but the ERP flash report I just pulled says $412K and orders count looks normal (~21.3K). Need to know before the 9am leadership readout.",
+      "cited": true
+    },
+    {
+      "id": "E-009",
+      "tool": "get_table_metadata",
+      "args": {},
+      "source": "metadata.json",
+      "title": "metadata for 2 table(s)",
+      "components": [
+        "raw.promotions",
+        "analytics.fct_revenue"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "6af559ea2051ab04",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "TABLE raw.promotions: partitioning=None rows=9624 last_modified=2026-12-15T02:00:31Z\n  columns: promo_code:STRING, discount_pct:FLOAT64, valid_from:DATE, valid_to:DATE, campaign_id:STRING\nTABLE analytics.fct_revenue: partitioning=DAY(order_date) rows=3401822 last_modified=2026-12-17T04:06:31Z\n  columns: order_line_id:STRING, order_id:STRING, order_date:DATE, sku:STRING, net_revenue:NUMERIC, campaign_id:STRING\n  SCHEMA CHANGE at 2026-12-17T04:06:31Z: added=['campaign_id'] removed=[] type_changed=[]",
+      "cited": true
+    },
+    {
+      "id": "E-010",
+      "tool": "profile_source_data",
+      "args": {
+        "dataset": "source_data/promotions.csv"
+      },
+      "source": "source_data/promotions.csv",
+      "title": "profile of source_data/promotions.csv: 0 deviation(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "e58191cd0b523d09",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "DATASET source_data/promotions.csv: rows=30 columns=5 baseline=no\n  promo_code: type=string null_rate=0.0 distinct=15 sample=['STD', 'WINTER10', 'WINTER15']\n  discount_pct: type=numeric null_rate=0.0 distinct=7 sample=['0.00', '0.10', '0.15']\n  valid_from: type=date null_rate=0.0 distinct=2 formats={'%Y-%m-%d': 30} sample=['2026-01-01', '2026-10-01']\n  valid_to: type=date null_rate=0.0 distinct=2 formats={'%Y-%m-%d': 30} sample=['2026-09-30', '2026-12-31']\n  campaign_id: type=string null_rate=0.0 distinct=30 sample=['CMP-100', 'CMP-200', 'CMP-101']\n  duplicate keys in first column: 15\nDEVIATIONS: none detected",
+      "cited": false
+    },
+    {
+      "id": "E-011",
+      "tool": "get_change",
+      "args": {
+        "change_id": "3fa91bd"
+      },
+      "source": "changes.jsonl#3fa91bd",
+      "title": "change 3fa91bd: Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE",
+      "components": [
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-16T10:30:00Z",
+        "2026-12-16T10:30:00Z"
+      ],
+      "empty": false,
+      "sha256": "f79f66f997d2071f",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: 3fa91bd\ntype: commit\nts: 2026-12-16T10:30:00Z\nauthor: [REDACTED:email#d1927e@corp.example]\ncomponent: dbt.fct_revenue\nrepo: analytics-dbt\nsummary: Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE\nfiles: ['models/marts/fct_revenue.sql']\n--- diff ---\n--- a/models/marts/fct_revenue.sql\n+++ b/models/marts/fct_revenue.sql\n@@ -9,8 +9,7 @@ with lines as (\n ),\n\n promos as (\n-    select promo_code, discount_pct\n-    from {{ source('raw', 'promotions') }}\n-    qualify row_number() over (partition by promo_code order by valid_from desc) = 1\n+    select promo_code, discount_pct, campaign_id\n+    from {{ source('raw', 'promotions') }}\n )\n\n select\n@@ -19,6 +18,7 @@ select\n     l.order_date,\n     l.sku,\n     l.quantity * l.unit_price * (1 - coalesce(p.discount_pct, 0)) as net_revenue,\n+    p.campaign_id\n from lines l\n left join promos p on p.promo_code = l.promo_code\n",
+      "cited": true
+    },
+    {
+      "id": "E-012",
+      "tool": "get_change",
+      "args": {
+        "change_id": "cfg-1215"
+      },
+      "source": "changes.jsonl#cfg-1215",
+      "title": "change cfg-1215: orders_cdc_load: batch_size 5000 -> 10000",
+      "components": [
+        "composer.orders_cdc_load"
+      ],
+      "time_range": [
+        "2026-12-15T13:20:00Z",
+        "2026-12-15T13:20:00Z"
+      ],
+      "empty": false,
+      "sha256": "f53718b5eca61baf",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: cfg-1215\ntype: config\nts: 2026-12-15T13:20:00Z\nauthor: [REDACTED:email#abf07c@corp.example]\ncomponent: composer.orders_cdc_load\nrepo: composer-dags\nsummary: orders_cdc_load: batch_size 5000 -> 10000\nfiles: ['config/orders_cdc_load.yaml']\n--- diff ---\n--- a/config/orders_cdc_load.yaml\n+++ b/config/orders_cdc_load.yaml\n@@ -5,1 +5,1 @@\n-batch_size: 5000\n+batch_size: 10000\n",
+      "cited": true
+    },
+    {
+      "id": "E-013",
+      "tool": "get_change",
+      "args": {
+        "change_id": "9a4be77"
+      },
+      "source": "changes.jsonl#9a4be77",
+      "title": "change 9a4be77: Bump dbt-bigquery 1.8.1 -> 1.8.2",
+      "components": [
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-16T17:45:00Z",
+        "2026-12-16T17:45:00Z"
+      ],
+      "empty": false,
+      "sha256": "9581a350f7f21b7b",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: 9a4be77\ntype: dependency\nts: 2026-12-16T17:45:00Z\nauthor: [REDACTED:email#a849a2@corp.example]\ncomponent: dbt.fct_revenue\nrepo: analytics-dbt\nsummary: Bump dbt-bigquery 1.8.1 -> 1.8.2\nfiles: ['requirements.txt']\n--- diff ---\n--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1,2 +1,2 @@\n-dbt-bigquery==1.8.1\n+dbt-bigquery==1.8.2\n",
+      "cited": true
+    },
+    {
+      "id": "E-014",
+      "tool": "search_past_incidents",
+      "args": {
+        "query": "metric_anomaly daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000) Slow query 196ms on tile 'Revenue by region' Slow query 2380ms on tile 'Revenue by region' row_count deviation check: fct_revenue merged rows 160,944 vs 14-day mean 82,100 (+96.0%, limit 15%)"
+      },
+      "source": "past_incidents.jsonl",
+      "title": "2 similar past incident(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "4b8fb2ebab4f051e",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "score=3.21 INC-1688 (2026-09-30T05:30:00Z): daily_revenue under-reported by 8% | root_cause: Late-arriving CDC batch after Cloud SQL failover | resolution: Re-ran orders_cdc_load and incremental model | tags=['cdc', 'late-data', 'revenue']\nscore=0.9 INC-1742 (2026-10-28T06:10:00Z): Customer mart row counts doubled | root_cause: Join to a dimension table that gained duplicate keys (SCD history) after a loader change | resolution: Dedup CTE added to model; mart rebuilt | tags=['dbt', 'join', 'duplicates']",
+      "cited": false
+    },
+    {
+      "id": "E-015",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "commit",
+          "deploy"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "4 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "bq.raw.promotions",
+        "dash.exec_revenue",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-10T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "f5e25bb91669b6cc",
+      "injection_flags": [],
+      "redactions": {
+        "email": 8
+      },
+      "content": "2026-12-10T11:15:00Z b71c0de [commit] component=bq.raw.promotions repo=marketing-loaders author=[REDACTED:email#a1685a@corp.example] files=['loaders/promotions.py'] (+1/-1): Promotions loader: keep expired promo versions instead of overwriting\n2026-12-12T09:40:00Z e90a3c4 [commit] component=bq.analytics.daily_revenue repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/marts/daily_revenue.yml'] (+1/-1): Docs: clarify net_revenue definition in daily_revenue\n2026-12-14T16:05:00Z lk-7731 [commit] component=dash.exec_revenue repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['exec_revenue.dashboard.lkml'] (+3/-0): Exec Revenue: add YoY comparison tile\n2026-12-16T10:30:00Z 3fa91bd [commit] component=dbt.fct_revenue repo=analytics-dbt author=[REDACTED:email#d1927e@corp.example] files=['models/marts/fct_revenue.sql'] (+3/-3): Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE",
+      "cited": false
+    },
+    {
+      "id": "E-016",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan",
+        "components": [
+          "bq.analytics.daily_revenue",
+          "bq.analytics.fct_revenue",
+          "bq.raw.order_lines",
+          "bq.raw.promotions",
+          "composer.orders_cdc_load",
+          "dbt.fct_revenue",
+          "src.app_db.orders"
+        ]
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-017",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid",
+        "components": [
+          "bq.analytics.daily_revenue",
+          "bq.analytics.fct_revenue",
+          "bq.raw.order_lines",
+          "bq.raw.promotions",
+          "composer.orders_cdc_load",
+          "dbt.fct_revenue",
+          "src.app_db.orders"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-018",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "traceback|exception|reconcil|mismatch|partition|timezone|utc|page|missing",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-019",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "schema|column|field|contract|keyerror|unrecognized|null",
+        "components": [
+          "bq.analytics.daily_revenue",
+          "bq.analytics.fct_revenue",
+          "bq.raw.order_lines",
+          "bq.raw.promotions",
+          "composer.orders_cdc_load",
+          "dbt.fct_revenue",
+          "src.app_db.orders"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-020",
+      "tool": "list_changes",
+      "args": {
+        "start": "2026-12-03T05:10:00Z"
+      },
+      "source": "changes.jsonl",
+      "title": "6 change(s) between 2026-12-03T05:10:00Z and 2026-12-17T11:10:00Z",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "bq.raw.promotions",
+        "composer.orders_cdc_load",
+        "dash.exec_revenue",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-03T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "d3e3f86a4c6a4087",
+      "injection_flags": [],
+      "redactions": {
+        "email": 12
+      },
+      "content": "2026-12-10T11:15:00Z b71c0de [commit] component=bq.raw.promotions repo=marketing-loaders author=[REDACTED:email#a1685a@corp.example] files=['loaders/promotions.py'] (+1/-1): Promotions loader: keep expired promo versions instead of overwriting\n2026-12-12T09:40:00Z e90a3c4 [commit] component=bq.analytics.daily_revenue repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/marts/daily_revenue.yml'] (+1/-1): Docs: clarify net_revenue definition in daily_revenue\n2026-12-14T16:05:00Z lk-7731 [commit] component=dash.exec_revenue repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['exec_revenue.dashboard.lkml'] (+3/-0): Exec Revenue: add YoY comparison tile\n2026-12-15T13:20:00Z cfg-1215 [config] component=composer.orders_cdc_load repo=composer-dags author=[REDACTED:email#abf07c@corp.example] files=['config/orders_cdc_load.yaml'] (+1/-1): orders_cdc_load: batch_size 5000 -> 10000\n2026-12-16T10:30:00Z 3fa91bd [commit] component=dbt.fct_revenue repo=analytics-dbt author=[REDACTED:email#d1927e@corp.example] files=['models/marts/fct_revenue.sql'] (+3/-3): Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE\n2026-12-16T17:45:00Z 9a4be77 [dependency] component=dbt.fct_revenue repo=analytics-dbt author=[REDACTED:email#a849a2@corp.example] files=['requirements.txt'] (+1/-1): Bump dbt-bigquery 1.8.1 -> 1.8.2",
+      "cited": false
+    },
+    {
+      "id": "E-021",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-10T05:10:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "11 matching log line(s) (ERROR=1, WARNING=10)",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "composer.orders_cdc_load",
+        "dash.exec_revenue",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-14T02:40:12Z",
+        "2026-12-17T05:20:00Z"
+      ],
+      "empty": false,
+      "sha256": "7c4a9a19e0355a45",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "11 matching log line(s) (ERROR=1, WARNING=10)\n2026-12-14T02:40:12Z [WARNING] dash.exec_revenue (run-9962): Slow query 1347ms on tile 'Revenue by region'\n2026-12-14T10:29:56Z [WARNING] composer.orders_cdc_load (run-9331): Worker memory at 33% of limit\n2026-12-14T12:25:30Z [WARNING] dash.exec_revenue (run-7990): Slow query 934ms on tile 'Revenue by region'\n2026-12-14T22:06:04Z [WARNING] composer.orders_cdc_load (run-9506): Worker memory at 56% of limit\n2026-12-15T00:23:43Z [WARNING] composer.orders_cdc_load (run-7490): Worker memory at 43% of limit\n2026-12-15T01:05:13Z [WARNING] composer.orders_cdc_load (run-7908): Worker memory at 57% of limit\n2026-12-15T17:16:53Z [WARNING] dash.exec_revenue (run-8020): Slow query 196ms on tile 'Revenue by region'\n2026-12-16T11:47:59Z [WARNING] dash.exec_revenue (run-9220): Slow query 2380ms on tile 'Revenue by region'\n2026-12-17T04:08:00Z [WARNING] dbt.fct_revenue (run-7017): row_count deviation check: fct_revenue merged rows 160,944 vs 14-day mean 82,100 (+96.0%, limit 15%)\n2026-12-17T05:10:00Z [ERROR] bq.analytics.daily_revenue: Metric anomaly: daily_revenue(2026-12-16)=806420.0 outside band [373700, 449000]\n2026-12-17T05:20:00Z [WARNING] dash.exec_revenue: Tile 'Yesterday revenue' value 806,420 exceeds 3-sigma of trailing 14d",
+      "cited": true
+    },
+    {
+      "id": "E-022",
+      "tool": "get_lineage",
+      "args": {
+        "component": "composer.orders_cdc_load",
+        "direction": "up",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of composer.orders_cdc_load (up, depth 8)",
+      "components": [
+        "composer.orders_cdc_load",
+        "src.app_db.orders"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "bca54219ed5840aa",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE composer.orders_cdc_load (type=ingestion; owner=data-engineering; criticality=tier1; sla={'freshness_minutes': 90, 'expected_schedule': '15 * * * *'}; config_path=config/orders_cdc_load.yaml; desc=Hourly CDC extract of order_lines into BigQuery)\nUPSTREAM (distance):\n  1 src.app_db.orders (type=source; owner=commerce-platform; criticality=tier1; desc=Cloud SQL orders database (order_lines table))",
+      "cited": false
+    },
+    {
+      "id": "E-023",
+      "tool": "get_change",
+      "args": {
+        "change_id": "e90a3c4"
+      },
+      "source": "changes.jsonl#e90a3c4",
+      "title": "change e90a3c4: Docs: clarify net_revenue definition in daily_revenue",
+      "components": [
+        "bq.analytics.daily_revenue"
+      ],
+      "time_range": [
+        "2026-12-12T09:40:00Z",
+        "2026-12-12T09:40:00Z"
+      ],
+      "empty": false,
+      "sha256": "ef86af2f8cd418e7",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: e90a3c4\ntype: commit\nts: 2026-12-12T09:40:00Z\nauthor: [REDACTED:email#5c974e@corp.example]\ncomponent: bq.analytics.daily_revenue\nrepo: analytics-dbt\nsummary: Docs: clarify net_revenue definition in daily_revenue\nfiles: ['models/marts/daily_revenue.yml']\n--- diff ---\n--- a/models/marts/daily_revenue.yml\n+++ b/models/marts/daily_revenue.yml\n@@ -4,2 +4,2 @@\n-    description: Revenue per day\n+    description: Net revenue per day (after promo discounts, before tax and refunds)\n",
+      "cited": true
+    },
+    {
+      "id": "E-024",
+      "tool": "get_change",
+      "args": {
+        "change_id": "lk-7731"
+      },
+      "source": "changes.jsonl#lk-7731",
+      "title": "change lk-7731: Exec Revenue: add YoY comparison tile",
+      "components": [
+        "dash.exec_revenue"
+      ],
+      "time_range": [
+        "2026-12-14T16:05:00Z",
+        "2026-12-14T16:05:00Z"
+      ],
+      "empty": false,
+      "sha256": "cd981301fab9c08d",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: lk-7731\ntype: commit\nts: 2026-12-14T16:05:00Z\nauthor: [REDACTED:email#d363e5@corp.example]\ncomponent: dash.exec_revenue\nrepo: looker-dashboards\nsummary: Exec Revenue: add YoY comparison tile\nfiles: ['exec_revenue.dashboard.lkml']\n--- diff ---\n--- a/exec_revenue.dashboard.lkml\n+++ b/exec_revenue.dashboard.lkml\n@@ -40,0 +41,6 @@\n+  - title: Revenue YoY\n+    explore: daily_revenue\n+    type: looker_line\n",
+      "cited": true
+    },
+    {
+      "id": "E-025",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "infra",
+          "config",
+          "deploy"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "1 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z",
+      "components": [
+        "composer.orders_cdc_load"
+      ],
+      "time_range": [
+        "2026-12-10T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "f872c816fb5b06c1",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "2026-12-15T13:20:00Z cfg-1215 [config] component=composer.orders_cdc_load repo=composer-dags author=[REDACTED:email#abf07c@corp.example] files=['config/orders_cdc_load.yaml'] (+1/-1): orders_cdc_load: batch_size 5000 -> 10000",
+      "cited": false
+    },
+    {
+      "id": "E-026",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "memory|OOM|heap|exit code|killed|evicted|container",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-027",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "429|too many|rate.?limit|throttl|retry-after|quota",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-16T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-028",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "config",
+          "deploy",
+          "commit"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "5 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z",
+      "components": [
+        "bq.analytics.daily_revenue",
+        "bq.raw.promotions",
+        "composer.orders_cdc_load",
+        "dash.exec_revenue",
+        "dbt.fct_revenue"
+      ],
+      "time_range": [
+        "2026-12-10T05:10:00Z",
+        "2026-12-17T11:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "221aeddc7c765fe3",
+      "injection_flags": [],
+      "redactions": {
+        "email": 10
+      },
+      "content": "2026-12-10T11:15:00Z b71c0de [commit] component=bq.raw.promotions repo=marketing-loaders author=[REDACTED:email#a1685a@corp.example] files=['loaders/promotions.py'] (+1/-1): Promotions loader: keep expired promo versions instead of overwriting\n2026-12-12T09:40:00Z e90a3c4 [commit] component=bq.analytics.daily_revenue repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/marts/daily_revenue.yml'] (+1/-1): Docs: clarify net_revenue definition in daily_revenue\n2026-12-14T16:05:00Z lk-7731 [commit] component=dash.exec_revenue repo=looker-dashboards author=[REDACTED:email#d363e5@corp.example] files=['exec_revenue.dashboard.lkml'] (+3/-0): Exec Revenue: add YoY comparison tile\n2026-12-15T13:20:00Z cfg-1215 [config] component=composer.orders_cdc_load repo=composer-dags author=[REDACTED:email#abf07c@corp.example] files=['config/orders_cdc_load.yaml'] (+1/-1): orders_cdc_load: batch_size 5000 -> 10000\n2026-12-16T10:30:00Z 3fa91bd [commit] component=dbt.fct_revenue repo=analytics-dbt author=[REDACTED:email#d1927e@corp.example] files=['models/marts/fct_revenue.sql'] (+3/-3): Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE",
+      "cited": false
+    }
+  ],
+  "agent": {
+    "name": "sentinel",
+    "version": "1.0.0",
+    "mode": "offline",
+    "model": null,
+    "config": {
+      "mode": "offline",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "use_server_fallbacks": true,
+      "max_tool_calls": 60,
+      "llm_max_turns": 10,
+      "llm_max_tool_calls": 24,
+      "max_investigation_loops": 2,
+      "wall_clock_budget_s": 900,
+      "change_lookback_hours": 168,
+      "widened_lookback_hours": 336,
+      "lineage_depth": 4,
+      "log_window_hours": 24,
+      "high_confidence": 0.75,
+      "medium_confidence": 0.5,
+      "loop_back_below": 0.65,
+      "llm_weight": 0.55,
+      "redact": true,
+      "seed": 7
+    },
+    "playbook_versions": {
+      "api_rate_limit_dependency": "d58a87cce6",
+      "application_code_defect": "d8e8e8ea2c",
+      "auth_permission_connectivity": "7a656e1f49",
+      "cloud_service_degradation": "15bb5e5da1",
+      "data_pipeline_failure": "e5cdca01ce",
+      "data_quality_source": "5465b5e574",
+      "generic": "78a142d45e",
+      "infra_config_change": "ac8bfe8a00",
+      "schema_contract_change": "c9dd950943",
+      "sql_transformation_error": "98a44e0d81"
+    }
+  },
+  "usage": {
+    "tool_calls": 28,
+    "tool_calls_by_name": {
+      "get_change": 5,
+      "get_lineage": 2,
+      "get_metrics": 1,
+      "get_signal": 1,
+      "get_table_metadata": 1,
+      "list_alerts": 1,
+      "list_changes": 5,
+      "list_runs": 1,
+      "list_tickets": 1,
+      "profile_source_data": 1,
+      "search_logs": 8,
+      "search_past_incidents": 1
+    },
+    "blocked_write_attempts": 0,
+    "llm_calls": 0,
+    "llm_models": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "evidence_items": 28,
+    "tool_calls_by_actor": {
+      "orchestrator": 19,
+      "playbook:sql_transformation_error": 3,
+      "playbook:application_code_defect": 1,
+      "playbook:schema_contract_change": 1,
+      "playbook:infra_config_change": 2,
+      "playbook:api_rate_limit_dependency": 2
+    },
+    "wall_clock_seconds": 0.33
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "nodes": [
+    {
+      "id": "src.gcs.carrier_manifests",
+      "type": "source",
+      "owner": "logistics-integrations",
+      "criticality": "tier2",
+      "description": "Daily carrier shipment manifest files dropped in gs://acme-carrier-manifests/inbound/",
+      "sla": {
+        "expected_schedule": "30 0 * * *"
+      }
+    },
+    {
+      "id": "infra.iam.sa_bq_loader",
+      "type": "infra",
+      "owner": "platform-security",
+      "criticality": "tier1",
+      "description": "Service account used by Composer to load BigQuery raw tables",
+      "repo_path": "repo/platform-infra/iam.tf"
+    },
+    {
+      "id": "composer.shipments_load",
+      "type": "pipeline",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Airflow DAG: extract manifests from GCS and load into raw.shipments",
+      "repo_path": "repo/dags/shipments_load.py",
+      "config_path": "config/shipments_load.yaml",
+      "sla": {
+        "expected_schedule": "0 1 * * *",
+        "freshness_minutes": 1500
+      }
+    },
+    {
+      "id": "bq.raw.shipments",
+      "type": "table",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Raw shipment rows",
+      "sla": {
+        "freshness_minutes": 1500
+      }
+    },
+    {
+      "id": "bq.raw.carriers",
+      "type": "table",
+      "owner": "logistics-data",
+      "criticality": "tier3",
+      "description": "Carrier reference data, static weekly refresh"
+    },
+    {
+      "id": "dbt.stg_shipments",
+      "type": "job",
+      "owner": "logistics-data",
+      "criticality": "tier2",
+      "description": "dbt staging + OTD model run at 03:00",
+      "sla": {
+        "expected_schedule": "0 3 * * *"
+      }
+    },
+    {
+      "id": "bq.analytics.shipment_otd",
+      "type": "table",
+      "owner": "logistics-data",
+      "criticality": "tier1",
+      "description": "On-time-delivery metrics per shipment",
+      "sla": {
+        "freshness_minutes": 1500,
+        "expected_schedule": "0 3 * * *"
+      },
+      "consumers": [
+        "Logistics Ops dashboard",
+        "Carrier SLA report"
+      ]
+    },
+    {
+      "id": "dash.logistics_ops",
+      "type": "dashboard",
+      "owner": "logistics-data",
+      "criticality": "tier2",
+      "description": "Operations dashboard for logistics control tower"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.gcs.carrier_manifests",
+      "to": "composer.shipments_load"
+    },
+    {
+      "from": "infra.iam.sa_bq_loader",
+      "to": "composer.shipments_load"
+    },
+    {
+      "from": "composer.shipments_load",
+      "to": "bq.raw.shipments"
+    },
+    {
+      "from": "bq.raw.shipments",
+      "to": "dbt.stg_shipments"
+    },
+    {
+      "from": "bq.raw.carriers",
+      "to": "dbt.stg_shipments"
+    },
+    {
+      "from": "dbt.stg_shipments",
+      "to": "bq.analytics.shipment_otd"
+    },
+    {
+      "from": "bq.analytics.shipment_otd",
+      "to": "dash.logistics_ops"
+    }
+  ]
+}

@@ -1,0 +1,1312 @@
+{
+  "schema_version": "1.0",
+  "package_id": "PKG-INC-2010-b36d3ead",
+  "incident_id": "INC-2010",
+  "generated_at": "2026-12-22T15:57:04Z",
+  "status": "PENDING_HUMAN_APPROVAL",
+  "approval_gate": {
+    "state": "pending",
+    "allowed_decisions": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
+  },
+  "summary": {
+    "headline": "INCONCLUSIVE — task_timeout on composer.vendor_catalog_sync: evidence insufficient for a confident root cause",
+    "verdict": "incident",
+    "severity": "SEV4",
+    "what_broke": "composer.vendor_catalog_sync: Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+    "where": "composer.vendor_catalog_sync",
+    "why": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time. Located at composer.vendor_catalog_sync (internal fault in composer.vendor_catalog_sync).",
+    "what_to_change": "LOW CONFIDENCE — investigate further before changing anything. Candidate: Investigate why composer.vendor_catalog_sync ran past its timeout; re-run the task once the blocking condition is cleared (human-triggered).",
+    "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "confidence": 0.448,
+    "confidence_level": "low",
+    "insufficient_evidence": true
+  },
+  "detection": {
+    "verdict": "incident",
+    "real_score": 0.317,
+    "false_alarm_score": 0.075,
+    "signals_for_incident": [
+      {
+        "feature": "error_logs",
+        "detail": "1 error-level log line(s)",
+        "evidence": [
+          "E-004"
+        ]
+      },
+      {
+        "feature": "failed_runs",
+        "detail": "1 failed run(s)",
+        "evidence": [
+          "E-005"
+        ]
+      }
+    ],
+    "signals_for_false_alarm": [],
+    "evidence": [
+      "E-004",
+      "E-005"
+    ],
+    "classification": {
+      "id": "data_pipeline_failure",
+      "name": "Data pipeline / orchestration failure",
+      "domain": "Pipeline orchestration (Composer/Airflow, Dataflow, scheduled jobs)"
+    },
+    "severity": {
+      "level": "SEV4",
+      "score": 1.0,
+      "factors": [
+        "highest criticality among affected assets: tier3/unknown"
+      ],
+      "affected_assets": [
+        "bq.raw.vendor_catalog",
+        "composer.vendor_catalog_sync"
+      ],
+      "consumers": [],
+      "sla_breached": false,
+      "evidence": [
+        "E-001",
+        "E-002"
+      ]
+    },
+    "triage_scores": [
+      {
+        "class": "data_pipeline_failure",
+        "score": 0.417
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.367
+      },
+      {
+        "class": "cloud_service_degradation",
+        "score": 0.292
+      },
+      {
+        "class": "data_quality_source",
+        "score": 0.275
+      },
+      {
+        "class": "auth_permission_connectivity",
+        "score": 0.247
+      },
+      {
+        "class": "sql_transformation_error",
+        "score": 0.167
+      },
+      {
+        "class": "application_code_defect",
+        "score": 0.062
+      },
+      {
+        "class": "api_rate_limit_dependency",
+        "score": 0.042
+      },
+      {
+        "class": "schema_contract_change",
+        "score": 0.042
+      }
+    ],
+    "first_affected_component": "composer.vendor_catalog_sync",
+    "onset": "2026-12-19T03:00:05Z",
+    "grouped_alerts": [
+      {
+        "alert_id": "AL-93988",
+        "name": "composer_worker_cpu_high",
+        "component": "composer.vendor_catalog_sync",
+        "fired_at": "2026-12-19T03:10:00Z",
+        "evidence": "E-003"
+      }
+    ],
+    "unrelated_alerts": []
+  },
+  "investigation": {
+    "playbooks_used": [
+      "auth_permission_connectivity",
+      "cloud_service_degradation",
+      "data_pipeline_failure",
+      "data_quality_source",
+      "generic",
+      "infra_config_change"
+    ],
+    "loops": [
+      {
+        "loop": 1,
+        "reason": "confidence 0.44 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['data_quality_source', 'auth_permission_connectivity']",
+        "confidence_before": 0.439,
+        "confidence_after": 0.448
+      },
+      {
+        "loop": 2,
+        "reason": "confidence 0.45 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['data_quality_source', 'auth_permission_connectivity']",
+        "confidence_before": 0.448,
+        "confidence_after": 0.448
+      }
+    ],
+    "dependencies": {
+      "signal_component": "composer.vendor_catalog_sync",
+      "upstream": {
+        "composer.vendor_catalog_sync": 0,
+        "src.api.vendor_catalog": 1
+      },
+      "downstream": {
+        "composer.vendor_catalog_sync": 0,
+        "bq.raw.vendor_catalog": 1
+      },
+      "blast_radius": {
+        "downstream_nodes": [
+          "bq.raw.vendor_catalog"
+        ],
+        "by_tier": {
+          "tier1": 0,
+          "tier2": 0,
+          "tier3": 1
+        },
+        "consumers": []
+      },
+      "evidence": [
+        "E-002"
+      ]
+    },
+    "ranked_changes": [],
+    "features": {
+      "change_commit": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_config": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_dependency": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_deploy": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_feature_flag": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_iam": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_identifier_overlap": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_in_window": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_infra": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_schema": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "error_logs": {
+        "value": 1.0,
+        "evidence": [
+          "E-004",
+          "E-010",
+          "E-017"
+        ],
+        "detail": "3 error-level log line(s)"
+      },
+      "failed_runs": {
+        "value": 0.5,
+        "evidence": [
+          "E-005"
+        ],
+        "detail": "1 failed run(s)"
+      },
+      "metric_anomaly": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "monitoring_config_changed": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_changes_in_window": {
+        "value": 1.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_error_logs": {
+        "value": 0.0,
+        "evidence": [
+          "E-004",
+          "E-010",
+          "E-017"
+        ],
+        "detail": ""
+      },
+      "past_incident_match": {
+        "value": 0.048,
+        "evidence": [
+          "E-008"
+        ],
+        "detail": ""
+      },
+      "recovered": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_skipped": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_succeeded_but_anomalous": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "schema_change_detected": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "source_data_deviation": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "status_event_overlap": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_drop": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_spike": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      }
+    },
+    "llm_investigation": {},
+    "reviewer_note": null
+  },
+  "diagnosis": {
+    "verdict": "incident",
+    "failure_class": {
+      "id": "data_pipeline_failure",
+      "name": "Data pipeline / orchestration failure",
+      "domain": "Pipeline orchestration (Composer/Airflow, Dataflow, scheduled jobs)"
+    },
+    "root_cause": {
+      "statement": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time. Located at composer.vendor_catalog_sync (internal fault in composer.vendor_catalog_sync).",
+      "claim": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time. Located at composer.vendor_catalog_sync (internal fault in composer.vendor_catalog_sync).",
+      "component": "composer.vendor_catalog_sync",
+      "cause_kind": "internal",
+      "change_id": null,
+      "evidence": [
+        "E-003",
+        "E-004"
+      ],
+      "grounded": true
+    },
+    "symptom": {
+      "component": "composer.vendor_catalog_sync",
+      "statement": "Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+      "evidence": [
+        "E-001"
+      ]
+    },
+    "first_affected_component": {
+      "component": "composer.vendor_catalog_sync",
+      "onset": "2026-12-19T03:00:05Z",
+      "evidence": [
+        "E-003",
+        "E-004",
+        "E-005",
+        "E-017"
+      ]
+    },
+    "causal_chain": [
+      {
+        "role": "root_cause",
+        "component": "composer.vendor_catalog_sync",
+        "ts": "2026-12-19T03:00:05Z",
+        "claim": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (cause not further localisable from available evidence)",
+        "evidence": [
+          "E-003",
+          "E-004"
+        ],
+        "step": 1,
+        "grounded": true
+      },
+      {
+        "role": "first_failure",
+        "component": "composer.vendor_catalog_sync",
+        "ts": "2026-12-19T04:00:05Z",
+        "claim": "First failure at composer.vendor_catalog_sync: Task timed out after 3600 seconds; terminating process [log truncated]",
+        "evidence": [
+          "E-004"
+        ],
+        "step": 2,
+        "grounded": true
+      },
+      {
+        "role": "symptom",
+        "component": "composer.vendor_catalog_sync",
+        "ts": "2026-12-19T04:00:10Z",
+        "claim": "Observed symptom (the signal): Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+        "evidence": [
+          "E-001"
+        ],
+        "step": 3,
+        "grounded": true
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "data_pipeline_failure/task_timeout_or_resource_contention",
+        "playbook": "data_pipeline_failure",
+        "statement": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time",
+        "cause_kind": "internal",
+        "status": "supported",
+        "score": 0.722,
+        "cause_component": "composer.vendor_catalog_sync",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /time(d)?[ _-]?out/: [ERROR] composer.vendor_catalog_sync: Task timed out after 3600 seconds; terminating process [log truncated]",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /timed out/: [ERROR] composer.vendor_catalog_sync: Task timed out after 3600 seconds; terminating process [log truncated]",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-001",
+            "reason": "matches /execution_timeout/: message: Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+            "weight": 0.9
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=0.50 (1 failed run(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-010",
+              "E-017"
+            ]
+          },
+          {
+            "evidence": "E-005",
+            "reason": "explains 1/1 distinct failure signature(s), e.g. AirflowTaskTimeout: Timeout, PID: 18231",
+            "weight": 1.5
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "alerts",
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "generic/unexplained_internal_fault",
+        "playbook": "generic",
+        "statement": "An internal fault in the first affected component whose cause is not determinable from the available evidence",
+        "cause_kind": "internal",
+        "status": "refuted",
+        "score": 0.047,
+        "cause_component": "composer.vendor_catalog_sync",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
+            "weight": 0.4,
+            "all_evidence": [
+              "E-004",
+              "E-010",
+              "E-017"
+            ]
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=0.50 (1 failed run(s))",
+            "weight": 0.2,
+            "all_evidence": [
+              "E-005"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "cloud_service_degradation/platform_quota_exhausted",
+        "playbook": "cloud_service_degradation",
+        "statement": "A platform quota or regional resource limit was exhausted, causing job failures",
+        "cause_kind": "internal",
+        "status": "refuted",
+        "score": 0.025,
+        "cause_component": "composer.vendor_catalog_sync",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-010",
+              "E-017"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "logs"
+        ]
+      },
+      {
+        "id": "data_pipeline_failure/upstream_dependency_missing",
+        "playbook": "data_pipeline_failure",
+        "statement": "A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
+        "cause_kind": "internal",
+        "status": "refuted",
+        "score": 0.025,
+        "cause_component": "composer.vendor_catalog_sync",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=0.50 (1 failed run(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-005"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "run history"
+        ]
+      },
+      {
+        "id": "api_rate_limit_dependency/dependency_outage_or_contract_change",
+        "playbook": "api_rate_limit_dependency",
+        "statement": "An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
+        "cause_kind": "external",
+        "status": "refuted",
+        "score": 0.0,
+        "cause_component": null,
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-010",
+              "E-017"
+            ]
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "",
+            "reason": "no external status event overlaps the onset",
+            "weight": 0.8
+          }
+        ],
+        "evidence_types": [
+          "logs"
+        ]
+      },
+      {
+        "id": "api_rate_limit_dependency/rate_limited_by_dependency",
+        "playbook": "api_rate_limit_dependency",
+        "statement": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.0,
+        "cause_component": null,
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-003",
+            "reason": "matches /concurren|parallel|workers?|threads?|pool.?size|max_in_fligh/: 2026-12-19T03:10:00Z [low] AL-93988 composer_worker_cpu_high on composer.vendor_catalog_sync: Composer worker CPU 82% for 5 minutes",
+            "weight": 0.7
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-010",
+              "E-017"
+            ]
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "",
+            "reason": "no plausible change of the required type before onset",
+            "weight": 1.2
+          }
+        ],
+        "evidence_types": [
+          "alerts",
+          "logs"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-19T03:00:05Z",
+        "kind": "run_failed",
+        "text": "run vcs-20261219 on composer.vendor_catalog_sync timeout: AirflowTaskTimeout: Timeout, PID: 18231",
+        "evidence": [
+          "E-005"
+        ],
+        "relative_to_onset": "0 min"
+      },
+      {
+        "ts": "2026-12-19T03:10:00Z",
+        "kind": "alert",
+        "text": "alert composer_worker_cpu_high on composer.vendor_catalog_sync",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "10 min"
+      },
+      {
+        "ts": "2026-12-19T04:00:05Z",
+        "kind": "first_error",
+        "text": "first error on composer.vendor_catalog_sync: Task timed out after 3600 seconds; terminating process [log truncated]",
+        "evidence": [
+          "E-004"
+        ],
+        "relative_to_onset": "60 min"
+      },
+      {
+        "ts": "2026-12-19T04:00:10Z",
+        "kind": "signal",
+        "text": "SIGNAL task_timeout on composer.vendor_catalog_sync: Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+        "evidence": [
+          "E-001"
+        ],
+        "relative_to_onset": "60 min"
+      }
+    ],
+    "claims": [],
+    "confidence": {
+      "score": 0.448,
+      "level": "low",
+      "evidence_score": 0.448,
+      "llm_score": null,
+      "llm_agrees_with_evidence_reasoner": null,
+      "factors": {
+        "hypothesis_support": 0.722,
+        "margin_over_rival": 0.722,
+        "rival": null,
+        "evidence_sufficiency": 0.9,
+        "independent_evidence_types": [
+          "alerts",
+          "logs",
+          "run history"
+        ],
+        "cause_located": true
+      },
+      "explanation": "support 0.72 for 'data_pipeline_failure/task_timeout_or_resource_contention', margin 0.72 over no rival, 3 independent evidence type(s), 80% of key data sources available"
+    },
+    "insufficient_evidence": true,
+    "missing_evidence": [
+      "Not available in bundle: Metric time series (metrics.jsonl)",
+      "Not available in bundle: Table schema metadata & history (metadata.json)",
+      "Not available in bundle: Cloud/dependency status feed (status.jsonl)",
+      "Not available in bundle: User/support tickets",
+      "Not available in bundle: Repository snapshot",
+      "Not available in bundle: Deployed configuration files",
+      "Not available in bundle: Source data samples and baselines",
+      "Worker/executor logs for the timed-out task attempt",
+      "Execution-time history of the task (p50/p95)",
+      "Source-system or warehouse load metrics at the time (slots, locks, queue depth)",
+      "No data returned by get_metrics({\"components\": [\"bq.raw.vendor_catalog\", \"composer.vendor_catalog_sync\", \"src.ap)",
+      "No data returned by list_changes({})"
+    ],
+    "evidence_assessment": "Evidence is insufficient for a confident root cause. The leading hypothesis is shown for orientation only; collect the missing evidence before acting."
+  },
+  "recommendation": {
+    "kind": "escalate",
+    "candidate_kind": "escalate",
+    "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "summary": "LOW CONFIDENCE — investigate further before changing anything. Candidate: Investigate why composer.vendor_catalog_sync ran past its timeout; re-run the task once the blocking condition is cleared (human-triggered).",
+    "target": {
+      "component": "composer.vendor_catalog_sync",
+      "files": [],
+      "repo": null
+    },
+    "actions": [
+      "Do NOT act on the candidate fix yet — confidence is low. First collect: Not available in bundle: Metric time series (metrics.jsonl); Not available in bundle: Table schema metadata & history (metadata.json); Not available in bundle: Cloud/dependency status feed (status.jsonl); Not available in bundle: User/support tickets; Not available in bundle: Repository snapshot",
+      "(Conditional, only if confirmed) Check the worker/executor logs of the timed-out attempt for the blocking step",
+      "(Conditional, only if confirmed) If a long-running query or lock is the cause, coordinate with its owner before re-running",
+      "(Conditional, only if confirmed) Re-run the failed task manually after review (not done by the agent)"
+    ],
+    "proposed_patch": null,
+    "risks": [
+      "Re-running while the blocking condition persists repeats the timeout and consumes quota",
+      "Concurrent runs can produce duplicate loads if the task is not idempotent"
+    ],
+    "impact": {
+      "components": [
+        "bq.raw.vendor_catalog"
+      ],
+      "by_tier": {
+        "tier1": 0,
+        "tier2": 0,
+        "tier3": 1
+      },
+      "consumers": [],
+      "description": "1 downstream asset(s) depend on composer.vendor_catalog_sync"
+    },
+    "validation": [
+      "Task completes within its historical p95 duration",
+      "Downstream freshness SLA restored"
+    ],
+    "rollback": [
+      "No change applied; if a re-run misbehaves, cancel it and restore the affected partition from snapshot"
+    ],
+    "evidence": [
+      "E-001",
+      "E-004",
+      "E-005"
+    ],
+    "alternatives": []
+  },
+  "guardrails": {
+    "read_only": {
+      "tools_available": [
+        "get_change",
+        "get_lineage",
+        "get_metrics",
+        "get_service_status",
+        "get_signal",
+        "get_table_metadata",
+        "grep_files",
+        "list_alerts",
+        "list_changes",
+        "list_files",
+        "list_runs",
+        "list_tickets",
+        "profile_source_data",
+        "query_source_data",
+        "read_file",
+        "search_logs",
+        "search_past_incidents"
+      ],
+      "write_attempts_blocked": 0,
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+    },
+    "redactions": {},
+    "prompt_injection_flags": [],
+    "grounding": {
+      "claims_checked": 4,
+      "claims_supported": 4,
+      "unsupported_claims": [],
+      "unknown_evidence_ids": [],
+      "unverifiable_quotes": [],
+      "unsupported_rate": 0.0
+    },
+    "data_quality_notes": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "tool": "get_signal",
+      "args": {},
+      "source": "signal.json",
+      "title": "Triggering signal AL-94011: task_timeout",
+      "components": [
+        "composer.vendor_catalog_sync"
+      ],
+      "time_range": [
+        "2026-12-19T04:00:10Z",
+        "2026-12-19T04:00:10Z"
+      ],
+      "empty": false,
+      "sha256": "c65eba9987c3fd10",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "alert_id: AL-94011\nsource: composer\nname: task_timeout\nseverity: medium\ncomponent: composer.vendor_catalog_sync\nmetric: task_duration_s\nfired_at: 2026-12-19T04:00:10Z\nvalue: 3600\nthreshold: 3600\nmessage: Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)\nlabels: {'team': 'procurement-data', 'env': 'prod'}",
+      "cited": true
+    },
+    {
+      "id": "E-002",
+      "tool": "get_lineage",
+      "args": {
+        "component": "composer.vendor_catalog_sync",
+        "direction": "both",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of composer.vendor_catalog_sync (both, depth 8)",
+      "components": [
+        "bq.raw.vendor_catalog",
+        "composer.vendor_catalog_sync",
+        "src.api.vendor_catalog"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "f0c15a3f787f5151",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE composer.vendor_catalog_sync (type=pipeline; owner=procurement-data; criticality=tier3; sla={'freshness_minutes': 1560, 'expected_schedule': '0 3 * * *'}; desc=Airflow DAG syncing vendor catalog into BigQuery)\nUPSTREAM (distance):\n  1 src.api.vendor_catalog (type=api; owner=procurement-systems; criticality=tier3; desc=Vendor catalog REST API)\nDOWNSTREAM (distance):\n  1 bq.raw.vendor_catalog (type=table; owner=procurement-data; criticality=tier3; desc=Raw vendor catalog snapshot)\nBLAST RADIUS: tiers={'tier1': 0, 'tier2': 0, 'tier3': 1} consumers=[]",
+      "cited": true
+    },
+    {
+      "id": "E-003",
+      "tool": "list_alerts",
+      "args": {},
+      "source": "alerts.jsonl",
+      "title": "1 alert(s) in window",
+      "components": [
+        "composer.vendor_catalog_sync"
+      ],
+      "time_range": [
+        "2026-12-17T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": false,
+      "sha256": "d66a75c45c2b7321",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-19T03:10:00Z [low] AL-93988 composer_worker_cpu_high on composer.vendor_catalog_sync: Composer worker CPU 82% for 5 minutes",
+      "cited": true
+    },
+    {
+      "id": "E-004",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-17T04:00:10Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "2 matching log line(s) (ERROR=1, WARNING=1)",
+      "components": [
+        "composer.vendor_catalog_sync"
+      ],
+      "time_range": [
+        "2026-12-19T03:10:00Z",
+        "2026-12-19T04:00:05Z"
+      ],
+      "empty": false,
+      "sha256": "044751ecf99c5981",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2 matching log line(s) (ERROR=1, WARNING=1)\n2026-12-19T03:10:00Z [WARNING] composer.vendor_catalog_sync (vcs-20261219): Worker CPU high on airflow-worker-3 (82%)\n2026-12-19T04:00:05Z [ERROR] composer.vendor_catalog_sync (vcs-20261219): Task timed out after 3600 seconds; terminating process [log truncated]",
+      "cited": true
+    },
+    {
+      "id": "E-005",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.raw.vendor_catalog",
+          "composer.vendor_catalog_sync",
+          "src.api.vendor_catalog"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "7 run(s): running=1, success=5, timeout=1",
+      "components": [
+        "composer.vendor_catalog_sync"
+      ],
+      "time_range": [
+        "2026-12-14T03:00:05Z",
+        "2026-12-19T04:05:10Z"
+      ],
+      "empty": false,
+      "sha256": "12cc594a5c9c1cba",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "7 run(s): running=1, success=5, timeout=1\n2026-12-14T03:00:05Z → 2026-12-14T03:18:00Z vcs-20261214 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-15T03:00:05Z → 2026-12-15T03:21:00Z vcs-20261215 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-16T03:00:05Z → 2026-12-16T03:12:00Z vcs-20261216 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-17T03:00:05Z → 2026-12-17T03:15:00Z vcs-20261217 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-18T03:00:05Z → 2026-12-18T03:18:00Z vcs-20261218 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-19T03:00:05Z → 2026-12-19T04:00:05Z vcs-20261219 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=timeout attempt=1 triggered_by=schedule error=AirflowTaskTimeout: Timeout, PID: 18231\n2026-12-19T04:05:10Z → None vcs-20261219 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=running attempt=2 triggered_by=schedule",
+      "cited": true
+    },
+    {
+      "id": "E-006",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.raw.vendor_catalog",
+          "composer.vendor_catalog_sync",
+          "src.api.vendor_catalog"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "0 metric series, 0 anomalous",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": true,
+      "sha256": "bbb5426229af7b3c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no metrics found",
+      "cited": false
+    },
+    {
+      "id": "E-007",
+      "tool": "list_changes",
+      "args": {},
+      "source": "changes.jsonl",
+      "title": "0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z",
+      "components": [],
+      "time_range": [
+        "2026-12-12T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "f86bcb889e744b9f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no changes in window",
+      "cited": false
+    },
+    {
+      "id": "E-008",
+      "tool": "search_past_incidents",
+      "args": {
+        "query": "task_timeout Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2) Worker CPU high on airflow-worker-3 (82%) Task timed out after 3600 seconds; terminating process [log truncated]"
+      },
+      "source": "past_incidents.jsonl",
+      "title": "1 similar past incident(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "46db7dbe246c301a",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "score=0.29 INC-1488 (2026-04-11T04:00:00Z): vendor_catalog_sync slow | root_cause: Unknown; self-resolved. | resolution: No action. | tags=['timeout']",
+      "cited": false
+    },
+    {
+      "id": "E-009",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "composer.vendor_catalog_sync",
+          "src.api.vendor_catalog"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "7 run(s): running=1, success=5, timeout=1",
+      "components": [
+        "composer.vendor_catalog_sync"
+      ],
+      "time_range": [
+        "2026-12-14T03:00:05Z",
+        "2026-12-19T04:05:10Z"
+      ],
+      "empty": false,
+      "sha256": "12cc594a5c9c1cba",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "7 run(s): running=1, success=5, timeout=1\n2026-12-14T03:00:05Z → 2026-12-14T03:18:00Z vcs-20261214 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-15T03:00:05Z → 2026-12-15T03:21:00Z vcs-20261215 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-16T03:00:05Z → 2026-12-16T03:12:00Z vcs-20261216 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-17T03:00:05Z → 2026-12-17T03:15:00Z vcs-20261217 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-18T03:00:05Z → 2026-12-18T03:18:00Z vcs-20261218 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=success attempt=1 triggered_by=schedule\n2026-12-19T03:00:05Z → 2026-12-19T04:00:05Z vcs-20261219 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=timeout attempt=1 triggered_by=schedule error=AirflowTaskTimeout: Timeout, PID: 18231\n2026-12-19T04:05:10Z → None vcs-20261219 vendor_catalog_sync/sync_vendor_catalog [composer.vendor_catalog_sync] status=running attempt=2 triggered_by=schedule",
+      "cited": false
+    },
+    {
+      "id": "E-010",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock",
+        "components": [
+          "composer.vendor_catalog_sync",
+          "src.api.vendor_catalog"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "1 matching log line(s) (ERROR=1)",
+      "components": [
+        "composer.vendor_catalog_sync"
+      ],
+      "time_range": [
+        "2026-12-19T04:00:05Z",
+        "2026-12-19T04:00:05Z"
+      ],
+      "empty": false,
+      "sha256": "d18ff537ac45a82e",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "1 matching log line(s) (ERROR=1)\n2026-12-19T04:00:05Z [ERROR] composer.vendor_catalog_sync (vcs-20261219): Task timed out after 3600 seconds; terminating process [log truncated]",
+      "cited": true
+    },
+    {
+      "id": "E-011",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "not found|missing|does not exist|upstream_failed|sensor|waiting for|no such",
+        "components": [
+          "composer.vendor_catalog_sync",
+          "src.api.vendor_catalog"
+        ]
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-012",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "infra",
+          "config",
+          "deploy"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z",
+      "components": [],
+      "time_range": [
+        "2026-12-12T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "f86bcb889e744b9f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no changes in window",
+      "cited": false
+    },
+    {
+      "id": "E-013",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "memory|OOM|heap|exit code|killed|evicted|container",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-014",
+      "tool": "get_service_status",
+      "args": {},
+      "source": "status.jsonl",
+      "title": "0 provider/dependency status event(s) overlapping window",
+      "components": [],
+      "time_range": [
+        "2026-12-17T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "b766b1184734e18c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no status events overlap the window",
+      "cited": false
+    },
+    {
+      "id": "E-015",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-016",
+      "tool": "list_changes",
+      "args": {
+        "start": "2026-12-05T04:00:10Z"
+      },
+      "source": "changes.jsonl",
+      "title": "0 change(s) between 2026-12-05T04:00:10Z and 2026-12-19T10:00:10Z",
+      "components": [],
+      "time_range": [
+        "2026-12-05T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "f86bcb889e744b9f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no changes in window",
+      "cited": false
+    },
+    {
+      "id": "E-017",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-12T04:00:10Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "2 matching log line(s) (ERROR=1, WARNING=1)",
+      "components": [
+        "composer.vendor_catalog_sync"
+      ],
+      "time_range": [
+        "2026-12-19T03:10:00Z",
+        "2026-12-19T04:00:05Z"
+      ],
+      "empty": false,
+      "sha256": "044751ecf99c5981",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2 matching log line(s) (ERROR=1, WARNING=1)\n2026-12-19T03:10:00Z [WARNING] composer.vendor_catalog_sync (vcs-20261219): Worker CPU high on airflow-worker-3 (82%)\n2026-12-19T04:00:05Z [ERROR] composer.vendor_catalog_sync (vcs-20261219): Task timed out after 3600 seconds; terminating process [log truncated]",
+      "cited": true
+    },
+    {
+      "id": "E-018",
+      "tool": "list_files",
+      "args": {
+        "subdir": "source_data"
+      },
+      "source": "source_data",
+      "title": "0 file(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": true,
+      "sha256": "18185955f5bb3a4f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no files",
+      "cited": false
+    },
+    {
+      "id": "E-019",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "null|invalid|parse|reject|quarantin|dq|expectation|format|range|malformed",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-020",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "iam",
+          "infra",
+          "config"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z",
+      "components": [],
+      "time_range": [
+        "2026-12-12T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "f86bcb889e744b9f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no changes in window",
+      "cited": false
+    },
+    {
+      "id": "E-021",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "403|denied|permission|forbidden|not authorized|unauthori",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    }
+  ],
+  "agent": {
+    "name": "sentinel",
+    "version": "1.0.0",
+    "mode": "offline",
+    "model": null,
+    "config": {
+      "mode": "offline",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "use_server_fallbacks": true,
+      "max_tool_calls": 60,
+      "llm_max_turns": 10,
+      "llm_max_tool_calls": 24,
+      "max_investigation_loops": 2,
+      "wall_clock_budget_s": 900,
+      "change_lookback_hours": 168,
+      "widened_lookback_hours": 336,
+      "lineage_depth": 4,
+      "log_window_hours": 24,
+      "high_confidence": 0.75,
+      "medium_confidence": 0.5,
+      "loop_back_below": 0.65,
+      "llm_weight": 0.55,
+      "redact": true,
+      "seed": 7
+    },
+    "playbook_versions": {
+      "api_rate_limit_dependency": "d58a87cce6",
+      "application_code_defect": "d8e8e8ea2c",
+      "auth_permission_connectivity": "7a656e1f49",
+      "cloud_service_degradation": "15bb5e5da1",
+      "data_pipeline_failure": "e5cdca01ce",
+      "data_quality_source": "5465b5e574",
+      "generic": "78a142d45e",
+      "infra_config_change": "ac8bfe8a00",
+      "schema_contract_change": "c9dd950943",
+      "sql_transformation_error": "98a44e0d81"
+    }
+  },
+  "usage": {
+    "tool_calls": 21,
+    "tool_calls_by_name": {
+      "get_lineage": 1,
+      "get_metrics": 1,
+      "get_service_status": 1,
+      "get_signal": 1,
+      "list_alerts": 1,
+      "list_changes": 4,
+      "list_files": 1,
+      "list_runs": 2,
+      "search_logs": 8,
+      "search_past_incidents": 1
+    },
+    "blocked_write_attempts": 0,
+    "llm_calls": 0,
+    "llm_models": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "evidence_items": 21,
+    "tool_calls_by_actor": {
+      "orchestrator": 10,
+      "playbook:data_pipeline_failure": 3,
+      "playbook:infra_config_change": 2,
+      "playbook:cloud_service_degradation": 2,
+      "playbook:data_quality_source": 2,
+      "playbook:auth_permission_connectivity": 2
+    },
+    "wall_clock_seconds": 0.16
+  }
+}

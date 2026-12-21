@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-92233",
+  "source": "dq-runner",
+  "name": "completeness_check_failed",
+  "severity": "high",
+  "component": "bq.curated.order_events",
+  "metric": "partition_completeness_ratio",
+  "fired_at": "2026-12-19T02:10:00Z",
+  "value": 0.84,
+  "threshold": 0.98,
+  "message": "curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)",
+  "labels": {
+    "team": "commerce-data",
+    "env": "prod"
+  }
+}

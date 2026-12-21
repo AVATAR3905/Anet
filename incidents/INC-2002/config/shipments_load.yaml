@@ -1,0 +1,8 @@
+dag_id: shipments_load
+schedule: "0 1 * * *"
+service_account: sa-bq-loader@acme-data-prod.iam.gserviceaccount.com
+source_bucket: acme-carrier-manifests
+destination_table: acme-data-prod.raw.shipments
+retries: 2
+retry_delay_minutes: 15
+verbose_client_logging: true

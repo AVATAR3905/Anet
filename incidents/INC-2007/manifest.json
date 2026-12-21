@@ -1,0 +1,7 @@
+{
+  "bundle_id": "INC-2007",
+  "platform": "gcp-data-platform",
+  "created_at": "2026-12-20T08:10:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for a freshness alert on the shipments analytics table"
+}

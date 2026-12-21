@@ -1,0 +1,132 @@
+{
+  "nodes": [
+    {
+      "id": "src.gcs.clickstream_raw",
+      "type": "source",
+      "owner": "web-platform",
+      "criticality": "tier1",
+      "description": "Daily clickstream export (Parquet) in GCS partitioned by dt",
+      "sla": {
+        "freshness_minutes": 1560
+      },
+      "consumers": [
+        "dataproc.sessionize_events"
+      ]
+    },
+    {
+      "id": "composer.sessions_daily",
+      "type": "pipeline",
+      "owner": "marketing-data",
+      "criticality": "tier1",
+      "description": "Airflow DAG: sessionize -> dbt attribution",
+      "sla": {
+        "freshness_minutes": 1560,
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": []
+    },
+    {
+      "id": "infra.dataproc.etl_cluster",
+      "type": "infra",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "Dataproc cluster etl-batch-prod (Terraform managed)",
+      "repo_path": "repo/infra/dataproc_etl_cluster.tf",
+      "config_path": "config/dataproc_cluster_effective.json",
+      "consumers": [
+        "dataproc.sessionize_events"
+      ]
+    },
+    {
+      "id": "dataproc.sessionize_events",
+      "type": "job",
+      "owner": "marketing-data",
+      "criticality": "tier1",
+      "description": "PySpark job that builds customer sessions from raw clickstream",
+      "repo_path": "repo/jobs/sessionize_events.py",
+      "config_path": "config/sessionize_job.yaml",
+      "sla": {
+        "freshness_minutes": 180,
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": [
+        "bq.curated.customer_sessions"
+      ]
+    },
+    {
+      "id": "bq.curated.customer_sessions",
+      "type": "table",
+      "owner": "marketing-data",
+      "criticality": "tier1",
+      "description": "Sessionized clickstream, partitioned by session_date",
+      "sla": {
+        "freshness_minutes": 1560,
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": [
+        "dbt.fct_marketing_attribution"
+      ]
+    },
+    {
+      "id": "dbt.fct_marketing_attribution",
+      "type": "table",
+      "owner": "marketing-data",
+      "criticality": "tier1",
+      "description": "Marketing attribution fact",
+      "repo_path": "repo/dbt/fct_marketing_attribution.sql",
+      "consumers": [
+        "bq.analytics.marketing_daily"
+      ]
+    },
+    {
+      "id": "bq.analytics.marketing_daily",
+      "type": "table",
+      "owner": "marketing-data",
+      "criticality": "tier2",
+      "description": "Marketing daily report table",
+      "consumers": [
+        "dash.marketing.attribution"
+      ]
+    },
+    {
+      "id": "dash.marketing.attribution",
+      "type": "dashboard",
+      "owner": "marketing-data",
+      "criticality": "tier2",
+      "description": "Attribution dashboard",
+      "consumers": [
+        "marketing leadership"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.gcs.clickstream_raw",
+      "to": "dataproc.sessionize_events"
+    },
+    {
+      "from": "infra.dataproc.etl_cluster",
+      "to": "dataproc.sessionize_events"
+    },
+    {
+      "from": "composer.sessions_daily",
+      "to": "dataproc.sessionize_events"
+    },
+    {
+      "from": "dataproc.sessionize_events",
+      "to": "bq.curated.customer_sessions"
+    },
+    {
+      "from": "bq.curated.customer_sessions",
+      "to": "dbt.fct_marketing_attribution"
+    },
+    {
+      "from": "dbt.fct_marketing_attribution",
+      "to": "bq.analytics.marketing_daily"
+    },
+    {
+      "from": "bq.analytics.marketing_daily",
+      "to": "dash.marketing.attribution"
+    }
+  ]
+}

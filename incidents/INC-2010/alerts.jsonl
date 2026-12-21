@@ -1,0 +1,1 @@
+{"alert_id": "AL-93988", "source": "cloud-monitoring", "name": "composer_worker_cpu_high", "severity": "low", "component": "composer.vendor_catalog_sync", "metric": "worker_cpu_pct", "fired_at": "2026-12-19T03:10:00Z", "value": 82, "threshold": 80, "message": "Composer worker CPU 82% for 5 minutes", "labels": {"team": "data-platform", "env": "prod"}}

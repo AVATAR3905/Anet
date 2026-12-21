@@ -1,0 +1,17 @@
+{
+  "bundle_id": "INC-2002",
+  "is_incident": true,
+  "failure_class": "auth_permission_connectivity",
+  "root_cause_component": "infra.iam.sa_bq_loader",
+  "root_cause_change_id": "e5b7a30",
+  "first_affected_component": "composer.shipments_load",
+  "root_cause_summary": "A Terraform IAM cleanup (e5b7a30, applied 2026-12-17T22:10Z) removed the project-level roles/bigquery.dataEditor binding from sa-bq-loader, so the 01:00 BigQuery load into raw.shipments failed with 403 Permission bigquery.tables.updateData denied; downstream dbt tasks were skipped and shipment_otd went stale.",
+  "expected_remediation": "Restore dataEditor for sa-bq-loader scoped to the raw dataset (via reviewed Terraform PR), then re-run load_shipments for 2026-12-18 and the downstream dbt run. Avoid recreating the key; the rotation of sa-dbt-runner is unrelated.",
+  "key_evidence": [
+    "Load job 403 'Permission bigquery.tables.updateData denied' for sa-bq-loader starting at the 01:00 run after previous days succeeded",
+    "Audit log SetIamPolicy at 2026-12-17T22:10Z removed roles/bigquery.dataEditor from sa-bq-loader",
+    "Terraform diff in e5b7a30 removes bq_loader_data_editor",
+    "sa-dbt-runner key rotation (sec-1216) verified OK and is a red herring",
+    "Logs contain fake bearer token, private key fragment, password in DSN, email and phone that must be masked"
+  ]
+}

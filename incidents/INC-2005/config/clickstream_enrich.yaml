@@ -1,0 +1,8 @@
+job_name: clickstream-enrich
+region: us-central1
+streaming: true
+subscription: projects/acme-data-prod/subscriptions/clickstream-enrich-sub
+sink_table: acme-data-prod:raw.clickstream
+max_workers: 8
+autoscaling_algorithm: THROUGHPUT_BASED
+temp_location: gs://acme-dataflow-staging/tmp

@@ -1,0 +1,63 @@
+id = "infra_config_change"
+name = "Infrastructure or configuration change"
+domain = "Infrastructure / runtime configuration"
+description = "Resource sizing, runtime settings, environment or deployment configuration changed and broke a workload."
+
+[classify]
+patterns = ["out ?of ?memory|oom|heap|exit code 13[47]|container killed|killed by yarn|memory limit", "config|configuration|terraform|helm|yaml",
+            "machine.?type|worker|executor|instance|node pool|autoscal", "environment variable|env var", "misconfigur|invalid (value|setting)"]
+
+[[hypotheses]]
+id = "resource_reduction"
+change_file_patterns = ["\\.(tf|tfvars|hcl|ya?ml|json|ini|cfg|conf|toml|properties|env)$", "terraform|helm|k8s|deploy|config|infra"]
+statement = "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts"
+cause_kind = "change"
+change_types = ["infra", "config", "deploy"]
+support_patterns = ["out ?of ?memory|OutOfMemory|\\bOOM", "java heap space|GC overhead", "exit (code|status) 13[47]", "container killed|killed by (yarn|kernel)",
+                    "exceed(ing|ed)? .{0,30}memory", "memory limit", "evicted", "machine.?type|n[12]d?-(standard|highmem|highcpu)|memory(Gb|_gb|Mb)?\\s*[:=]",
+                    "executor.memory|worker.?(count|machine)|num_workers|max_workers"]
+refute_patterns = []
+features = { change_infra = 2.0, change_config = 1.5, change_identifier_overlap = 1.5, failed_runs = 1.0, error_logs = 0.5 }
+refute_features = { status_event_overlap = 1.0, source_data_deviation = 0.5 }
+missing_if_absent = ["Cluster/worker resource metrics (memory, CPU) during the failing runs", "Input data volume for the failing runs",
+                     "Applied infrastructure state (terraform plan/apply log)"]
+
+  [[hypotheses.probes]]
+  tool = "list_changes"
+  args = { types = ["infra", "config", "deploy"] }
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "memory|OOM|heap|exit code|killed|evicted|container", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "infra_change"
+  summary = "Restore the previous resource sizing changed in {change_id} ({target}), or right-size it with headroom, via the IaC pipeline."
+  actions = ["Revert the sizing change in {change_id} (proposed patch below, NOT applied)",
+             "If cost reduction was the goal, right-size using observed peak memory + 30% headroom instead",
+             "Re-run failed jobs after the infrastructure change is applied by an authorised engineer"]
+  risks = ["Reverting restores the previous (higher) cost", "Cluster recreation may interrupt other jobs sharing it"]
+  validation = ["Next runs complete without OOM/exit 137", "Peak memory utilisation < 80%", "Downstream tables fresh"]
+  rollback = ["Re-apply the reduced sizing (terraform revert of the revert)"]
+
+[[hypotheses]]
+id = "runtime_misconfiguration"
+change_file_patterns = ["\\.(tf|tfvars|hcl|ya?ml|json|ini|cfg|conf|toml|properties|env)$", "terraform|helm|k8s|deploy|config|infra"]
+statement = "A configuration change set an invalid or wrong runtime value (endpoint, bucket, dataset, flag, env var), breaking the workload"
+cause_kind = "change"
+change_types = ["config", "deploy", "feature_flag", "infra"]
+support_patterns = ["invalid (config|configuration|value|argument|setting|parameter)", "unknown (property|parameter|option|key)", "misconfigur",
+                    "(environment|env) variable .{0,30}(missing|not set|undefined)", "no such (bucket|topic|dataset|subscription|table)",
+                    "not found: (dataset|topic|bucket|table|project)", "does not exist", "wrong (project|region|endpoint)"]
+refute_patterns = []
+features = { change_config = 2.0, change_deploy = 1.0, change_feature_flag = 1.0, change_identifier_overlap = 2.0, failed_runs = 0.5 }
+refute_features = { status_event_overlap = 1.0 }
+missing_if_absent = ["Deployed configuration vs. repository configuration", "Deployment log of the config change"]
+
+  [hypotheses.remediation]
+  kind = "config_change"
+  summary = "Correct or revert the configuration value introduced by {change_id} in {target}."
+  actions = ["Revert the config change (proposed patch below, NOT applied)", "Add config validation to the deployment pipeline"]
+  risks = ["Other services may depend on the new value"]
+  validation = ["Job starts and completes", "No configuration errors in logs"]
+  rollback = ["Re-apply the change"]

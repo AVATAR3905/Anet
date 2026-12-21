@@ -1,0 +1,27 @@
+# Usage declaration
+
+| Item | Value |
+|---|---|
+| Agent | Sentinel 1.0.0 (`sentinel/__init__.py`) |
+| Reasoning modes | `offline`: deterministic evidence reasoner, no model. `llm`: Claude investigator plus the deterministic reasoner. `auto`: `llm` if credentials exist, else `offline`. |
+| Model | `claude-opus-5-5` (configurable via `sentinel.toml`, `--model` or `SENTINEL_MODEL`). Adaptive thinking (API default) and `output_config.effort = "high"`. |
+| Refusal fallback | Server-side, `fallbacks="default"` with beta header `server-side-fallback-2026-07-01`. The model actually used is recorded per call in `trace.jsonl` (`llm_call.model`). |
+| Prompts | `sentinel/reasoning/prompts.py`, with `PROMPT_VERSION` and a hash. The output JSON schema is in the same file. |
+| Seeds / determinism | The deterministic reasoner is fully deterministic: same bundle and config give the same package, except timestamps. `seed = 7` is recorded. The Claude API exposes no sampling seed on this model; LLM-mode variance is bounded by evidence-anchored confidence blending (the LLM can raise confidence by at most +0.15). |
+| Configuration | `sentinel.toml`. The effective config is embedded in every package (`agent.config`) together with playbook file hashes. |
+| External services | **Offline mode: none.** LLM mode: Anthropic Messages API (`api.anthropic.com`) only. It receives only redacted evidence; secrets and personal data are masked at the tool gateway before any model call. |
+| Libraries | Python standard library. Optional: `anthropic` Python SDK (MIT). |
+| Token and tool-call totals | Generated per run in `out/usage_declaration.json` (aggregate and per incident) and `out/<id>/usage.json`. Fields: tool calls by name, blocked write attempts, LLM calls, input/output/cache tokens, wall-clock seconds. |
+
+## Totals for the practice set (offline run)
+
+These are reproduced by `python -m sentinel run-all --mode offline`. The authoritative numbers are in `out/usage_declaration.json`.
+
+| Metric | Value |
+|---|---|
+| Incidents | 10 |
+| Tool calls | about 224 in total (about 22 per incident) |
+| LLM calls / tokens | 0 / 0 |
+| Wall clock | about 7 s in total |
+
+For an LLM-mode submission, run `python -m sentinel run-all --mode llm` and attach the generated `out/usage_declaration.json`. It lists the models and per-incident token counts.

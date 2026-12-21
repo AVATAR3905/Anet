@@ -1,0 +1,10 @@
+job_name: order-events-ingest
+region: us-central1
+runner: DataflowRunner
+streaming: true
+subscription: projects/acme-data-prod/subscriptions/orders-events-bq-sub
+sink_table: acme-data-prod:raw.order_events
+dead_letter_table: acme-data-prod:raw.order_events_dead_letter
+max_workers: 6
+machine_type: n2-standard-2
+service_account: sa-dataflow-ingest@acme-data-prod.iam.gserviceaccount.com

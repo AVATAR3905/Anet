@@ -1,0 +1,39 @@
+{
+  "nodes": [
+    {
+      "id": "src.api.vendor_catalog",
+      "type": "api",
+      "owner": "procurement-systems",
+      "criticality": "tier3",
+      "description": "Vendor catalog REST API"
+    },
+    {
+      "id": "composer.vendor_catalog_sync",
+      "type": "pipeline",
+      "owner": "procurement-data",
+      "criticality": "tier3",
+      "description": "Airflow DAG syncing vendor catalog into BigQuery",
+      "sla": {
+        "freshness_minutes": 1560,
+        "expected_schedule": "0 3 * * *"
+      }
+    },
+    {
+      "id": "bq.raw.vendor_catalog",
+      "type": "table",
+      "owner": "procurement-data",
+      "criticality": "tier3",
+      "description": "Raw vendor catalog snapshot"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.api.vendor_catalog",
+      "to": "composer.vendor_catalog_sync"
+    },
+    {
+      "from": "composer.vendor_catalog_sync",
+      "to": "bq.raw.vendor_catalog"
+    }
+  ]
+}

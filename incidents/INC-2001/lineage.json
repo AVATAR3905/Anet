@@ -1,0 +1,134 @@
+{
+  "nodes": [
+    {
+      "id": "svc.orders_service",
+      "type": "service",
+      "owner": "orders-platform",
+      "criticality": "tier1",
+      "description": "Order management microservice; publishes OrderCreated events to Pub/Sub",
+      "repo_path": "repo/orders-service/services/orders/events.py",
+      "consumers": [
+        "pubsub.orders_events"
+      ]
+    },
+    {
+      "id": "pubsub.orders_events",
+      "type": "ingestion",
+      "owner": "platform-messaging",
+      "criticality": "tier1",
+      "description": "Pub/Sub topic orders-events (no schema enforcement) and subscription orders-events-bq-sub"
+    },
+    {
+      "id": "dataflow.order_events_ingest",
+      "type": "ingestion",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Streaming Dataflow job parsing OrderCreated JSON and writing to BigQuery",
+      "repo_path": "repo/dataflow-pipelines/order_events_ingest/pipeline.py",
+      "config_path": "config/order_events_ingest.yaml",
+      "sla": {
+        "freshness_minutes": 15
+      }
+    },
+    {
+      "id": "bq.raw.order_events",
+      "type": "table",
+      "owner": "data-engineering",
+      "criticality": "tier1",
+      "description": "Raw order events, partitioned by event_ts",
+      "sla": {
+        "freshness_minutes": 20
+      }
+    },
+    {
+      "id": "bq.raw.customers",
+      "type": "table",
+      "owner": "crm-data",
+      "criticality": "tier2",
+      "description": "Customer master snapshot from CRM, refreshed nightly",
+      "sla": {
+        "freshness_minutes": 1560,
+        "expected_schedule": "30 2 * * *"
+      }
+    },
+    {
+      "id": "dbt.stg_order_events",
+      "type": "job",
+      "owner": "customer-analytics",
+      "criticality": "tier2",
+      "description": "dbt incremental staging model over raw.order_events",
+      "repo_path": "repo/analytics-dbt/models/staging/stg_order_events.sql",
+      "sla": {
+        "expected_schedule": "0 5 * * *"
+      }
+    },
+    {
+      "id": "bq.analytics.fct_orders",
+      "type": "table",
+      "owner": "customer-analytics",
+      "criticality": "tier2",
+      "description": "Order fact table joined to customers",
+      "sla": {
+        "freshness_minutes": 1500,
+        "expected_schedule": "0 5 * * *"
+      }
+    },
+    {
+      "id": "bq.analytics.customer_ltv_mart",
+      "type": "table",
+      "owner": "customer-analytics",
+      "criticality": "tier1",
+      "description": "Customer lifetime value mart",
+      "repo_path": "repo/analytics-dbt/models/marts/customer_ltv_mart.sql",
+      "sla": {
+        "freshness_minutes": 1500,
+        "expected_schedule": "0 5 * * *"
+      },
+      "consumers": [
+        "Customer 360 dashboard",
+        "CRM campaign export"
+      ]
+    },
+    {
+      "id": "dash.customer_360",
+      "type": "dashboard",
+      "owner": "customer-analytics",
+      "criticality": "tier2",
+      "description": "Looker dashboard for CRM and marketing teams"
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc.orders_service",
+      "to": "pubsub.orders_events"
+    },
+    {
+      "from": "pubsub.orders_events",
+      "to": "dataflow.order_events_ingest"
+    },
+    {
+      "from": "dataflow.order_events_ingest",
+      "to": "bq.raw.order_events"
+    },
+    {
+      "from": "bq.raw.order_events",
+      "to": "dbt.stg_order_events"
+    },
+    {
+      "from": "dbt.stg_order_events",
+      "to": "bq.analytics.fct_orders"
+    },
+    {
+      "from": "bq.raw.customers",
+      "to": "bq.analytics.fct_orders"
+    },
+    {
+      "from": "bq.analytics.fct_orders",
+      "to": "bq.analytics.customer_ltv_mart"
+    },
+    {
+      "from": "bq.analytics.customer_ltv_mart",
+      "to": "dash.customer_360"
+    }
+  ]
+}

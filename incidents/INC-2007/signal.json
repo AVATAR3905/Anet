@@ -1,0 +1,17 @@
+{
+  "alert_id": "AL-91877",
+  "source": "cloud-monitoring",
+  "name": "table_freshness_breach",
+  "severity": "high",
+  "component": "bq.analytics.shipments_daily",
+  "metric": "freshness_minutes",
+  "fired_at": "2026-12-20T08:00:00Z",
+  "value": 1768,
+  "threshold": 1440,
+  "message": "Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440)",
+  "labels": {
+    "team": "logistics-data",
+    "env": "prod",
+    "policy": "shipments-freshness-v1"
+  }
+}

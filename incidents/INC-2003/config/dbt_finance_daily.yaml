@@ -1,0 +1,6 @@
+dag_id: dbt_finance_daily
+schedule: "0 4 * * *"
+dbt_command: "dbt run --select fct_revenue+ --target prod"
+dbt_version: "1.8.2"
+threads: 4
+alert_on_row_count_deviation_pct: 15

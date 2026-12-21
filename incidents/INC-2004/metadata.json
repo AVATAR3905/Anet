@@ -1,0 +1,52 @@
+{
+  "tables": {
+    "raw.carrier_rates": {
+      "columns": [
+        {
+          "name": "lane_id",
+          "type": "STRING"
+        },
+        {
+          "name": "carrier",
+          "type": "STRING"
+        },
+        {
+          "name": "rate_usd",
+          "type": "FLOAT64"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TIMESTAMP"
+        }
+      ],
+      "partitioning": "DAY(fetched_at)",
+      "row_count": 1608731,
+      "last_modified": "2026-12-17T12:03:40Z",
+      "history": []
+    },
+    "raw.lanes": {
+      "columns": [
+        {
+          "name": "lane_id",
+          "type": "STRING"
+        },
+        {
+          "name": "origin",
+          "type": "STRING"
+        },
+        {
+          "name": "dest",
+          "type": "STRING"
+        },
+        {
+          "name": "weight_class",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 12400,
+      "last_modified": "2026-12-14T02:00:00Z",
+      "history": []
+    }
+  }
+}

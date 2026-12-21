@@ -1,0 +1,60 @@
+id = "api_rate_limit_dependency"
+name = "API failures, rate limits, dependency issues"
+domain = "External/internal API dependency"
+description = "Calls to an API are throttled (429), failing (5xx), or the API contract/version changed; libraries/dependencies broke."
+
+[classify]
+patterns = ["\\b429\\b|too many requests|rate.?limit|throttl|retry-after", "api|endpoint|http|rest|client", "\\b50[234]\\b|bad gateway|gateway timeout",
+            "dependency|library|package|version", "partial (load|data)|incomplete"]
+
+[[hypotheses]]
+id = "rate_limited_by_dependency"
+statement = "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded"
+cause_kind = "change"
+change_types = ["config", "deploy", "commit"]
+support_patterns = ["\\b429\\b", "too many requests", "rate.?limit", "throttl", "retry-after", "quota (exceeded|exhausted)", "backoff",
+                    "concurren|parallel|workers?|threads?|pool.?size|max_in_flight|batch.?size|requests? per"]
+refute_patterns = []
+features = { change_config = 1.5, change_identifier_overlap = 1.5, volume_drop = 1.0, error_logs = 0.5 }
+refute_features = { status_event_overlap = 0.5 }
+missing_if_absent = ["API provider's published rate limits / account quota", "Request-rate metric of the client", "Provider status page"]
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "429|too many|rate.?limit|throttl|retry-after|quota", min_level = "WARNING" }
+
+  [[hypotheses.probes]]
+  tool = "list_changes"
+  args = { types = ["config", "deploy", "commit"] }
+
+  [hypotheses.remediation]
+  kind = "config_change"
+  summary = "Bring the request rate of {cause_component} back under the API limit: revert/lower the concurrency change {change_id} in {target}, honour Retry-After, then backfill the missing data."
+  actions = ["Revert the concurrency/volume change in {change_id} (proposed patch below, NOT applied)",
+             "Ensure the client honours Retry-After with exponential backoff and a client-side rate limiter",
+             "Backfill the records skipped during throttling (human-triggered)",
+             "If higher throughput is required, negotiate a higher quota with the API provider"]
+  risks = ["Lower concurrency lengthens the ingestion window; check it still fits the SLA",
+           "Backfill bursts can trigger throttling again — rate-limit the backfill"]
+  validation = ["429 rate back to ~0", "Ingested row count matches source/expected volume", "Run duration within SLA"]
+  rollback = ["Restore the previous concurrency value"]
+
+[[hypotheses]]
+id = "dependency_outage_or_contract_change"
+statement = "An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)"
+cause_kind = "external"
+support_patterns = ["\\b50[0234]\\b", "bad gateway|gateway timeout|service unavailable", "unexpected (response|payload|status|format)", "deprecat",
+                    "no longer supported|unsupported version|sunset", "(json|payload) .{0,20}(decode|parse) error", "ModuleNotFoundError|ImportError|AttributeError: module",
+                    "version conflict|incompatible"]
+refute_patterns = ["\\b429\\b"]
+features = { status_event_overlap = 2.0, change_dependency = 2.0, error_logs = 0.5 }
+refute_features = {}
+missing_if_absent = ["Dependency provider status / changelog", "Exact library versions before and after"]
+
+  [hypotheses.remediation]
+  kind = "escalate"
+  summary = "Escalate to the dependency owner/provider; if a dependency upgrade ({change_id}) is involved, pin back to the last known-good version."
+  actions = ["Confirm the provider incident or contract change with the provider", "Pin the dependency to the last good version if an upgrade caused it (NOT applied)"]
+  risks = ["Pinning old versions may reintroduce fixed vulnerabilities"]
+  validation = ["Dependency calls succeed", "Data completeness restored"]
+  rollback = ["Unpin the version"]

@@ -1,0 +1,63 @@
+id = "application_code_defect"
+name = "Framework or application-code defect"
+domain = "Application / shared framework code"
+description = "A bug in ingestion framework or application code (logic, timezone, pagination, error handling, dependency upgrade)."
+
+[classify]
+patterns = ["traceback|exception|error:", "typeerror|attributeerror|indexerror|valueerror|nullpointer|keyerror", "timezone|tz|utc|offset",
+            "pagination|page|offset|cursor", "partition", "reconcil|mismatch|missing rows|incomplete", "library|framework|sdk|lib"]
+
+[[hypotheses]]
+id = "code_regression"
+change_file_patterns = ["\\.(py|java|scala|go|js|ts|rb|cs|kt|rs)$", "requirements|pom\\.xml|package\\.json|setup\\.(py|cfg)|pyproject|go\\.mod|Dockerfile"]
+statement = "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job"
+cause_kind = "change"
+change_types = ["commit", "deploy"]
+support_patterns = ["Traceback", "Exception|Error: ", "TypeError|AttributeError|IndexError|ValueError|NullPointer|ZeroDivision",
+                    "timezone|tzinfo|utc|\\btz\\b|offset|naive|localtime|fromtimestamp", "pagination|next.?page|page.?token|cursor|last page",
+                    "off.?by.?one|range\\(|< len|<= len", "partition .{0,40}(mismatch|wrong|missing|unexpected)", "reconcil", "missing rows|row.?count mismatch|incomplete",
+                    "swallow|except:|pass\\b"]
+refute_patterns = []
+features = { change_commit = 1.0, change_deploy = 0.5, change_identifier_overlap = 2.0, runs_succeeded_but_anomalous = 1.0, error_logs = 0.5 }
+refute_features = { status_event_overlap = 1.0, source_data_deviation = 1.0 }
+missing_if_absent = ["Unit/integration test results for the changed module", "Per-partition row counts before/after the change",
+                     "Release notes of the deployed framework version"]
+
+  [[hypotheses.probes]]
+  tool = "list_changes"
+  args = { types = ["commit", "deploy"] }
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "traceback|exception|reconcil|mismatch|partition|timezone|utc|page|missing", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "code_change"
+  summary = "Revert or fix the defect introduced by {change_id} in {target}; add a regression test; reprocess affected partitions."
+  actions = ["Revert {change_id} (proposed patch below, NOT applied) or apply a minimal targeted fix",
+             "Add a regression test reproducing the defect (e.g. boundary timestamps / last page)",
+             "Reprocess the affected partitions since {onset} and reconcile against source counts"]
+  risks = ["Shared library: the revert affects every pipeline using this version — coordinate a release",
+           "Reprocessing may duplicate rows if loads are not idempotent (use partition overwrite)"]
+  validation = ["Regression test passes", "Per-partition row counts reconcile with source", "No new reconciliation warnings"]
+  rollback = ["Redeploy the previous library version", "Restore partitions from snapshot"]
+
+[[hypotheses]]
+id = "dependency_upgrade_regression"
+change_file_patterns = ["\\.(py|java|scala|go|js|ts|rb|cs|kt|rs)$", "requirements|pom\\.xml|package\\.json|setup\\.(py|cfg)|pyproject|go\\.mod|Dockerfile"]
+statement = "A dependency/library/runtime version upgrade changed behaviour and broke the application"
+cause_kind = "change"
+change_types = ["dependency", "deploy", "commit"]
+support_patterns = ["upgrade|bump|requirements|version|pip|poetry|package", "ModuleNotFoundError|ImportError", "deprecat", "incompatible|breaking change"]
+refute_patterns = []
+features = { change_dependency = 2.5, change_identifier_overlap = 1.0, failed_runs = 0.5 }
+refute_features = {}
+missing_if_absent = ["Lock file / installed versions before and after", "Dependency changelog"]
+
+  [hypotheses.remediation]
+  kind = "code_change"
+  summary = "Pin {cause_component} back to the last known-good dependency version from {change_id}; plan a tested upgrade."
+  actions = ["Pin the dependency version (NOT applied)", "Run the test-suite against the new version in CI before re-upgrading"]
+  risks = ["Old versions may carry security fixes debt"]
+  validation = ["Job succeeds on pinned version"]
+  rollback = ["Unpin"]

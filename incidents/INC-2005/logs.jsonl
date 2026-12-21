@@ -1,0 +1,47 @@
+{"ts": "2026-12-17T20:30:16Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "Slow publish 3063ms to clickstream-events", "run_id": "run-7266"}
+{"ts": "2026-12-17T20:34:15Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "Slow publish 3581ms to clickstream-events", "run_id": "run-8629"}
+{"ts": "2026-12-17T21:56:21Z", "component": "dataflow.clickstream_enrich", "level": "WARNING", "message": "Slow BigQuery append 3881ms for table raw.clickstream", "run_id": "run-7600"}
+{"ts": "2026-12-17T21:57:36Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "Slow publish 4194ms to clickstream-events", "run_id": "run-7308"}
+{"ts": "2026-12-17T22:23:44Z", "component": "dash.marketing_funnel", "level": "WARNING", "message": "Slow query 4116ms on tile 'Funnel by channel'", "run_id": "run-8409"}
+{"ts": "2026-12-17T22:27:26Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 27s", "run_id": "run-7418"}
+{"ts": "2026-12-17T22:32:51Z", "component": "svc.web_tracker_gateway", "level": "INFO", "message": "Published batch of 43 events ack in 4533ms", "run_id": "run-9525"}
+{"ts": "2026-12-17T22:46:32Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "Slow publish 1393ms to clickstream-events", "run_id": "run-7581"}
+{"ts": "2026-12-17T23:14:19Z", "component": "pubsub.clickstream_events", "level": "INFO", "message": "Subscription clickstream-enrich-sub num_undelivered_messages=31", "run_id": "run-9923"}
+{"ts": "2026-12-17T23:14:47Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 40s", "run_id": "run-8629"}
+{"ts": "2026-12-17T23:17:22Z", "component": "dataflow.clickstream_enrich", "level": "WARNING", "message": "Slow BigQuery append 3131ms for table raw.clickstream", "run_id": "run-8980"}
+{"ts": "2026-12-17T23:18:28Z", "component": "dbt.sessionize", "level": "INFO", "message": "model sessionize OK in 2746ms", "run_id": "run-8201"}
+{"ts": "2026-12-17T23:42:38Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "Slow publish 1412ms to clickstream-events", "run_id": "run-9061"}
+{"ts": "2026-12-18T01:05:35Z", "component": "pubsub.clickstream_events", "level": "INFO", "message": "Subscription clickstream-enrich-sub num_undelivered_messages=16", "run_id": "run-8909"}
+{"ts": "2026-12-18T01:49:14Z", "component": "pubsub.clickstream_events", "level": "INFO", "message": "Subscription clickstream-enrich-sub num_undelivered_messages=6", "run_id": "run-8015"}
+{"ts": "2026-12-18T01:51:34Z", "component": "dbt.sessionize", "level": "INFO", "message": "model sessionize OK in 3972ms", "run_id": "run-9832"}
+{"ts": "2026-12-18T02:11:44Z", "component": "svc.web_tracker_gateway", "level": "INFO", "message": "Published batch of 22 events ack in 3170ms", "run_id": "run-9572"}
+{"ts": "2026-12-18T03:09:59Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "BigQuery Storage Write API append ok rows=57914 latency_ms=3017", "run_id": "run-9526"}
+{"ts": "2026-12-18T03:53:31Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Autoscaling: current workers=4 target=4 backlog_seconds=10", "run_id": "run-8214"}
+{"ts": "2026-12-18T04:11:37Z", "component": "dbt.sessionize", "level": "INFO", "message": "model sessionize OK in 1013ms", "run_id": "run-9909"}
+{"ts": "2026-12-18T04:23:53Z", "component": "pubsub.clickstream_events", "level": "INFO", "message": "Subscription clickstream-enrich-sub num_undelivered_messages=12", "run_id": "run-9587"}
+{"ts": "2026-12-18T05:09:16Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Autoscaling: current workers=4 target=4 backlog_seconds=42", "run_id": "run-8382"}
+{"ts": "2026-12-18T05:40:02Z", "component": "pubsub.clickstream_events", "level": "INFO", "message": "Subscription clickstream-enrich-sub num_undelivered_messages=50", "run_id": "run-7550"}
+{"ts": "2026-12-18T05:49:12Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Autoscaling: current workers=4 target=4 backlog_seconds=7", "run_id": "run-7029"}
+{"ts": "2026-12-18T07:11:42Z", "component": "dataflow.clickstream_enrich", "level": "WARNING", "message": "Slow BigQuery append 3459ms for table raw.clickstream", "run_id": "run-7958"}
+{"ts": "2026-12-18T07:41:30Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "No pipeline change detected for commit 8e02c7b (docs only); job not redeployed"}
+{"ts": "2026-12-18T07:49:21Z", "component": "svc.web_tracker_gateway", "level": "INFO", "message": "Published batch of 42 events ack in 3458ms", "run_id": "run-7121"}
+{"ts": "2026-12-18T07:50:53Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Pub/Sub checkpoint committed, watermark lag 18s", "run_id": "run-8859"}
+{"ts": "2026-12-18T07:59:37Z", "component": "dash.marketing_funnel", "level": "WARNING", "message": "Slow query 4112ms on tile 'Funnel by channel'", "run_id": "run-7817"}
+{"ts": "2026-12-18T08:12:40Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "Publish to projects/acme-data-prod/topics/clickstream-events failed: 503 The service is currently unavailable. Retrying in 0.8s (attempt 2/5)"}
+{"ts": "2026-12-18T08:13:05Z", "component": "svc.web_tracker_gateway", "level": "ERROR", "message": "google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable."}
+{"ts": "2026-12-18T08:13:50Z", "component": "dataflow.clickstream_enrich", "level": "WARNING", "message": "Pub/Sub pull failed: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable. Retrying with backoff 1s", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T08:14:30Z", "component": "dataflow.clickstream_enrich", "level": "ERROR", "message": "Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T08:16:02Z", "component": "svc.web_tracker_gateway", "level": "ERROR", "message": "google.api_core.exceptions.DeadlineExceeded: 504 Deadline Exceeded (publish timeout 60s)"}
+{"ts": "2026-12-18T08:18:44Z", "component": "dataflow.clickstream_enrich", "level": "WARNING", "message": "StreamingPull stream closed with UNAVAILABLE; reopening (reconnect attempt 7)", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T08:20:10Z", "component": "bq.raw.clickstream", "level": "INFO", "message": "Storage Write API stream healthy; append offset advancing (low volume)"}
+{"ts": "2026-12-18T08:22:31Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Autoscaling: scaling up from 4 to 8 workers (backlog_seconds=214)", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T08:25:18Z", "component": "dataflow.clickstream_enrich", "level": "WARNING", "message": "StreamingPull throughput degraded: 4.1k msgs/s vs 21k msgs/s typical; workers idle waiting on Pub/Sub", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T08:27:55Z", "component": "pubsub.clickstream_events", "level": "WARNING", "message": "Subscription clickstream-enrich-sub oldest_unacked_message_age=356s"}
+{"ts": "2026-12-18T08:31:00Z", "component": "dataflow.clickstream_enrich", "level": "ERROR", "message": "System lag 420s exceeds threshold 120s", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T08:36:14Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "publish failed (503 The service is currently unavailable); buffering locally (buffer 18% full)"}
+{"ts": "2026-12-18T08:46:00Z", "component": "bq.raw.clickstream", "level": "ERROR", "message": "Freshness SLA breached: last_modified=2026-12-18T08:12:21Z age=34m sla=15m"}
+{"ts": "2026-12-18T08:50:40Z", "component": "dataflow.clickstream_enrich", "level": "ERROR", "message": "Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable.", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T09:10:12Z", "component": "svc.web_tracker_gateway", "level": "WARNING", "message": "Local retry buffer 61% full (max 100k events); oldest buffered event age 58m"}
+{"ts": "2026-12-18T09:15:03Z", "component": "dataflow.clickstream_enrich", "level": "WARNING", "message": "Pub/Sub pull succeeded intermittently: 3 of 10 StreamingPull attempts failed in last 5m", "run_id": "run-df-clk-2210"}
+{"ts": "2026-12-18T09:20:00Z", "component": "dbt.sessionize", "level": "INFO", "message": "model sessionize OK in 190442ms (input rows below 14-day hourly mean)", "run_id": "run-sess-121809"}
+{"ts": "2026-12-18T09:30:00Z", "component": "dataflow.clickstream_enrich", "level": "INFO", "message": "Worker VM and Dataflow service health checks passing; job state RUNNING", "run_id": "run-df-clk-2210"}

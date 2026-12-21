@@ -1,0 +1,63 @@
+id = "data_pipeline_failure"
+name = "Data pipeline / orchestration failure"
+domain = "Pipeline orchestration (Composer/Airflow, Dataflow, scheduled jobs)"
+description = "Tasks failing, timing out, stuck, or blocked on upstream dependencies; scheduler/worker problems."
+
+[classify]
+patterns = ["time(d)? ?out", "timed out", "upstream_failed", "sensor", "zombie", "heartbeat", "dag", "task .{0,30}(failed|killed)",
+            "retry|retries exhausted", "stuck|stalled|hung", "not (updated|refreshed)|stale|freshness", "skipped"]
+
+[[hypotheses]]
+id = "task_timeout_or_resource_contention"
+statement = "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time"
+cause_kind = "internal"
+support_patterns = ["time(d)?[ _-]?out", "timed out", "execution_timeout", "deadline", "zombie", "heartbeat", "SIGTERM",
+                    "stuck|stalled|hung", "lock (wait|timeout)|deadlock", "slot|queue(d)? for", "long[- ]running"]
+refute_patterns = []
+features = { failed_runs = 1.0, error_logs = 0.5 }
+refute_features = { status_event_overlap = 0.5 }
+missing_if_absent = ["Worker/executor logs for the timed-out task attempt", "Execution-time history of the task (p50/p95)",
+                     "Source-system or warehouse load metrics at the time (slots, locks, queue depth)"]
+
+  [[hypotheses.probes]]
+  tool = "list_runs"
+  args = { components = "{upstream}" }
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock", components = "{upstream}", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "escalate"
+  summary = "Investigate why {cause_component} ran past its timeout; re-run the task once the blocking condition is cleared (human-triggered)."
+  actions = ["Check the worker/executor logs of the timed-out attempt for the blocking step",
+             "If a long-running query or lock is the cause, coordinate with its owner before re-running",
+             "Re-run the failed task manually after review (not done by the agent)"]
+  risks = ["Re-running while the blocking condition persists repeats the timeout and consumes quota",
+           "Concurrent runs can produce duplicate loads if the task is not idempotent"]
+  validation = ["Task completes within its historical p95 duration", "Downstream freshness SLA restored"]
+  rollback = ["No change applied; if a re-run misbehaves, cancel it and restore the affected partition from snapshot"]
+
+[[hypotheses]]
+id = "upstream_dependency_missing"
+statement = "A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited"
+cause_kind = "internal"
+support_patterns = ["upstream_failed", "sensor .{0,40}(time|fail)", "(file|object|partition|blob|table|input) .{0,40}(not found|missing|does not exist|not exist|absent)",
+                    "no such (file|object)", "waiting for", "not (yet )?(arrived|available|landed)", "404"]
+refute_patterns = []
+features = { failed_runs = 1.0, volume_drop = 0.5 }
+refute_features = {}
+missing_if_absent = ["Landing bucket listing / upstream task status for the expected input", "Upstream producer delivery log"]
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "not found|missing|does not exist|upstream_failed|sensor|waiting for|no such", components = "{upstream}" }
+
+  [hypotheses.remediation]
+  kind = "escalate"
+  summary = "Restore the missing upstream input for {cause_component} with its owner, then re-run dependants (human-triggered)."
+  actions = ["Confirm with the upstream owner when the input will be available",
+             "Once present, re-run the dependent tasks in lineage order"]
+  risks = ["Running on partial input produces incomplete downstream tables"]
+  validation = ["Input present and complete (row count within baseline)", "Downstream tasks succeed"]
+  rollback = ["No change applied"]

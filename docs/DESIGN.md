@@ -1,0 +1,104 @@
+# Sentinel — design (4 pages)
+
+## 1. Problem framing
+
+The agent receives an incident bundle. It must decide whether the signal is real, find the first affected component and the root cause, and propose a minimal fix. Then it must **stop** for a human. Three properties matter more than raw accuracy:
+
+1. **Trust.** Every statement is tied to retrieved evidence, and uncertainty is stated honestly.
+2. **Safety.** The agent is read-only, injection-resistant and keeps secrets masked.
+3. **Generality.** Hidden incidents of new classes must work without code changes.
+
+We therefore designed Sentinel as a deterministic, auditable evidence engine. An LLM investigator can explore through it, but it cannot bypass it.
+
+## 2. Architecture
+
+```
+          ┌──────────────── read-only TOOL GATEWAY (17 tools) ────────────────┐
+bundle ─► │ read verbs only · budget · cache · redact · injection scan · E-### │ ─► evidence ledger (sha256)
+          └────────────────────────────────────────────────────────────────────┘
+                ▲ orchestrator calls            ▲ LLM tool calls (same gateway)
+OBSERVE ─► DETECT ─► INVESTIGATE (playbook probes) ⇄ DIAGNOSE ─► GROUND ─► RECOMMEND ─► PACKAGE ─► GATE (stop)
+                                  ▲    loop-back (widen windows, deepen lineage, more playbooks)
+```
+
+| Stage | What happens |
+|---|---|
+| **Observe** | Fixed, cheap opening moves: signal, lineage (both directions), alerts, a 48 h WARNING+ log window, runs and metrics on the upstream closure, changes (7 days), provider status, tickets, table metadata, source-data profiles against baselines, the top suspect changes and similar past incidents. |
+| **Detect** | Generic features are computed from the evidence. Detection weighs incident signals (errors, failed runs, non-seasonal anomalies, silent-correctness signals, provider events) against false-alarm signals (same-weekday seasonality, no errors, skipped runs, recovery, a recently tightened monitoring rule). Alerts are grouped by lineage. Severity (SEV1–4) uses tier criticality, SLA breach, silent-correctness impact and downstream spread. |
+| **Investigate** | The top 3 triage classes plus the generic fallback contribute hypotheses. Each hypothesis carries probes: parametrised read-only tool calls such as `search_logs` with mechanism patterns, `get_change`, `profile_source_data` and `get_service_status`. |
+| **Diagnose** | Every hypothesis is scored. If confidence is below 0.65, the agent loops back (up to 2 times): it widens the change window to 14 days, widens logs to 7 days, deepens lineage, inspects more suspect changes and opens the next playbooks. Each loop is recorded with confidence before and after. |
+| **Gate** | A package with status `PENDING_HUMAN_APPROVAL`. Decisions are approve, reject or request more investigation; the last re-runs the agent with the reviewer note as guidance. |
+
+## 3. Evidence analysis (the core)
+
+| Technique | How it works | Why |
+|---|---|---|
+| Robust anomaly detection | Median/MAD z-scores. A change point re-baselines the series. The onset must be **sustained**. A same-weekday comparison with relative tolerance flags weekly seasonality. | Fixed 24 h baselines fail on step changes and weekends (2007 false alarm). |
+| Baseline-noise suppression | Log messages are normalised to signatures (numbers, IDs, quoted values and units stripped). A signature recurring early in the window, across days and long before the signal, is background. | Avoids "the slow-insert warning was here first" onset errors. |
+| Earliest-onset criterion | The onset is the earliest non-noise abnormal event (errors, novel warnings, failed runs, non-seasonal metric onsets, grouped alerts) over the upstream closure of the signal. The first affected component is the most upstream node within 15 min of it. It is re-aligned so it never sits upstream of the located cause. | |
+| Change ranking | score = prior × (0.30·time + 0.25·lineage + 0.45·identifier-overlap), where: <br>• time is exp-decay before the onset, or **effect-based**: hours until *new* failure signatures appear on or below the change; <br>• lineage is distance to the first affected component; <br>• overlap is IDF-weighted identifiers (columns, tables, keys, machine types) shared between the diff and the failure evidence, excluding platform words and node names; <br>• prior discounts docs-only changes. <br>An origin commit inherits the timing and lineage of the deploy that ships it (vehicle linkage). | Library bug (2008); decoy commits (2005). |
+| Source-data profiling | Nulls, formats, negatives, missing or extra columns and duplicates versus `<dataset>.baseline.json`. Free-text cells are scanned for injection. | |
+
+## 4. Hypothesis scoring and confidence
+
+Each hypothesis is first **located**: a change of the right type whose files match `change_file_patterns`, a provider event mapped to the platform node it serves, a deviating source dataset, or an internal fault.
+
+It then collects support from four places:
+- mechanism patterns matched on non-noise evidence;
+- *coverage*: the share of distinct failure signatures, in scope below the cause, that it explains;
+- specific features;
+- generic features, which are gated so that circumstantial evidence cannot saturate a score.
+
+Refutations (refute patterns and features), "no plausible change before onset" and missing localisation subtract from the score. Hypotheses that explain few observed failures are discounted. The result is squashed to a score between 0 and 1, and each hypothesis is marked supported, refuted or inconclusive.
+
+**Confidence** follows a PACE-style approach: support × margin over the strongest *rival* × evidence sufficiency (independent evidence types, data sources present) × localisation. When the LLM runs, its self-assessment is blended in with weight 0.55. It may lower confidence freely but raise it by at most +0.15. Disagreement with the evidence reasoner multiplies confidence by 0.8. Grounding failures subtract up to 0.3.
+
+The levels are high ≥ 0.75, medium ≥ 0.5 and low otherwise. Low produces an "INCONCLUSIVE" headline, a missing-evidence list and an escalation in which candidate actions are only conditional.
+
+## 5. LLM investigator (optional, `--mode llm|auto`)
+
+| Aspect | Design |
+|---|---|
+| Model | `claude-opus-5-5` with adaptive thinking (default), `effort=high`, prompt caching, and server-side refusal fallbacks (`fallbacks="default"`, beta `server-side-fallback-2026-07-01`). |
+| Briefing | The model receives the deterministic analysis as a *prior*: ranked changes, hypotheses with evidence, onset and missing sources. Key evidence is spotlighted. |
+| Tool loop | A manual Messages-API loop over **the same gateway**: same masking, injection scan, evidence IDs, budget and audit. Limits: 10 turns and 24 tool calls. Its instructions are to test the leading hypothesis *and its strongest rival* and to prefer discriminating evidence (precedence, lineage, mechanism). |
+| Output | A JSON-schema structured diagnosis: claims with evidence IDs and verbatim quotes, causal chain, rival assessment, missing evidence, noticed injections. |
+| Verification | The grounding verifier removes any claim whose IDs were not retrieved or whose quote is not in the cited evidence. |
+| Failure handling | API errors and refusals fall back to the deterministic diagnosis; the event is logged in the trace. |
+| Why not a hosted agent runtime | Every tool call must pass through our read-only gateway, the run must stop at a human gate, and judges must be able to re-run locally. A manual loop gives that control. |
+| Data protection | Only redacted evidence leaves the machine. Prompts are versioned (`PROMPT_VERSION`) and hashed into each package. |
+
+## 6. Guardrails (defence in depth)
+
+| Guardrail | Mechanism |
+|---|---|
+| **Read-only** | Only read verbs can be registered. Unknown or write-like calls (restart, delete, apply, grant, …) are blocked and counted. The bundle is opened with mode `"r"` and path containment. Output is written only to `out/`. |
+| **Injection** | Untrusted content is wrapped in `<untrusted_data evidence_id=…>`. The detector covers 12 rule families: override, AI-addressed, role hijack and markers, template tokens, verdict, approval and approval-bypass manipulation, suppression, command execution, privilege requests and exfiltration. Flagged evidence is down-weighted and listed in the package. A verdict never flips because of text in the data. Instruction-like lines are dropped from rendered change summaries. |
+| **Masking** | Typed placeholders `[REDACTED:kind#fp]` with a fingerprint, so equal values stay correlatable without being revealed. Masking happens before storage, rendering or the LLM. |
+| **Grounding** | Every causal step, root-cause claim and LLM claim needs at least one retrieved evidence ID, and quotes must match verbatim (after whitespace normalisation). |
+| **Gate** | No apply function exists. Decisions require a named reviewer and are appended to `decisions.jsonl`. |
+
+## 7. Generality: adding a failure class
+
+A class is one TOML file with these parts:
+- triage patterns;
+- hypotheses, each with a statement, cause kind, change types and file patterns;
+- support and refute patterns;
+- specific features and their weights;
+- missing-evidence hints;
+- probes, with `{upstream}`, `{onset}` and similar placeholders;
+- a remediation template: summary, actions, risks, validation and rollback.
+
+The generic playbook (recent-change regression, external event, unexplained internal fault) catches the rest at reduced weight. `tests/test_guardrails.py::Generality` renames every identifier in a bundle and checks that the diagnosis follows the renamed data. A further test adds a new class from a temporary directory.
+
+## 8. Evaluation and cost
+
+Practice set, offline: 10/10 on detection, class, root-cause component and change. The weak-evidence case reports low confidence with a missing-evidence list, and both planted injections are flagged.
+
+Each run takes about 22 tool calls and under 1 s. With the LLM, each incident adds about 4–12 model calls; the tokens are reported per incident and in `out/usage_declaration.json`.
+
+Limitations:
+- Calibration is fitted on only 10 bundles and is conservative.
+- Pattern libraries are English-centric.
+- Source-data profiling needs a baseline file to detect drift.
+- Lineage name resolution is fuzzy when logs use names that are not in the lineage graph.

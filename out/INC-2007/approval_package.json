@@ -1,0 +1,1333 @@
+{
+  "schema_version": "1.0",
+  "package_id": "PKG-INC-2007-9d9a03df",
+  "incident_id": "INC-2007",
+  "generated_at": "2026-12-22T15:57:03Z",
+  "status": "PENDING_HUMAN_APPROVAL",
+  "approval_gate": {
+    "state": "pending",
+    "allowed_decisions": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
+  },
+  "summary": {
+    "headline": "FALSE ALARM — table_freshness_breach on bq.analytics.shipments_daily is consistent with expected behaviour",
+    "verdict": "false_alarm",
+    "severity": "SEV4",
+    "what_broke": "bq.analytics.shipments_daily: Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440)",
+    "where": "n/a (no fault)",
+    "why": "No platform fault: the signal is consistent with expected behaviour (see detection evidence).",
+    "what_to_change": "No remediation of the platform is recommended: the signal is consistent with expected behaviour. Tune the alert to avoid repeat false alarms.",
+    "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "confidence": 0.95,
+    "confidence_level": "high",
+    "insufficient_evidence": false
+  },
+  "detection": {
+    "verdict": "false_alarm",
+    "real_score": 0.2,
+    "false_alarm_score": 1.15,
+    "signals_for_incident": [],
+    "signals_for_false_alarm": [
+      {
+        "feature": "weekly_pattern_consistent",
+        "detail": "bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0",
+        "evidence": [
+          "E-006"
+        ]
+      },
+      {
+        "feature": "no_error_logs",
+        "detail": "",
+        "evidence": []
+      },
+      {
+        "feature": "runs_skipped",
+        "detail": "",
+        "evidence": [
+          "E-005"
+        ]
+      },
+      {
+        "feature": "monitoring_config_changed",
+        "detail": "mon-7a21c",
+        "evidence": [
+          "E-007"
+        ]
+      }
+    ],
+    "evidence": [
+      "E-005",
+      "E-006",
+      "E-007"
+    ],
+    "classification": {
+      "id": null,
+      "name": "False alarm (no failure)",
+      "domain": "Monitoring"
+    },
+    "severity": {
+      "level": "SEV4",
+      "score": 1.0,
+      "factors": [
+        "highest criticality among affected assets: tier2",
+        "signal breaches threshold (freshness_minutes=1768 vs 1440)",
+        "downstream spread: 5 affected asset(s), 2 related alert(s), consumers: bq.analytics.shipments_daily, bq.raw.carrier_manifest, dash.ops.shipments, dbt.fct_shipments_daily, logistics ops",
+        "assessed as false alarm — no business impact expected"
+      ],
+      "affected_assets": [
+        "bq.analytics.shipments_daily",
+        "bq.raw.carrier_manifest",
+        "dash.ops.shipments",
+        "dbt.fct_shipments_daily",
+        "job.carrier_manifest_load"
+      ],
+      "consumers": [
+        "bq.analytics.shipments_daily",
+        "bq.raw.carrier_manifest",
+        "dash.ops.shipments",
+        "dbt.fct_shipments_daily",
+        "logistics ops"
+      ],
+      "sla_breached": true,
+      "evidence": [
+        "E-001",
+        "E-002"
+      ]
+    },
+    "triage_scores": [
+      {
+        "class": "auth_permission_connectivity",
+        "score": 0.237
+      },
+      {
+        "class": "cloud_service_degradation",
+        "score": 0.188
+      },
+      {
+        "class": "data_pipeline_failure",
+        "score": 0.167
+      },
+      {
+        "class": "application_code_defect",
+        "score": 0.143
+      },
+      {
+        "class": "sql_transformation_error",
+        "score": 0.143
+      },
+      {
+        "class": "data_quality_source",
+        "score": 0.125
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.125
+      },
+      {
+        "class": "api_rate_limit_dependency",
+        "score": 0.0
+      },
+      {
+        "class": "schema_contract_change",
+        "score": 0.0
+      }
+    ],
+    "first_affected_component": "job.carrier_manifest_load",
+    "onset": "2026-12-19T02:03:44Z",
+    "grouped_alerts": [
+      {
+        "alert_id": "AL-91860",
+        "name": "gcs_storage_cost_anomaly",
+        "component": "bq.raw.carrier_manifest",
+        "fired_at": "2026-12-19T21:00:00Z",
+        "evidence": "E-003"
+      },
+      {
+        "alert_id": "AL-91876",
+        "name": "rows_loaded_below_expected",
+        "component": "job.carrier_manifest_load",
+        "fired_at": "2026-12-20T02:40:00Z",
+        "evidence": "E-003"
+      }
+    ],
+    "unrelated_alerts": [
+      {
+        "alert_id": "AL-91851",
+        "name": "dashboard_query_latency_high",
+        "component": "dash.ops.shipments",
+        "evidence": "E-003"
+      }
+    ]
+  },
+  "investigation": {
+    "playbooks_used": [
+      "auth_permission_connectivity",
+      "cloud_service_degradation",
+      "data_pipeline_failure",
+      "generic"
+    ],
+    "loops": [],
+    "dependencies": {
+      "signal_component": "bq.analytics.shipments_daily",
+      "upstream": {
+        "bq.analytics.shipments_daily": 0,
+        "dbt.fct_shipments_daily": 1,
+        "monitoring.alert_policies": 1,
+        "bq.raw.carrier_manifest": 2,
+        "job.carrier_manifest_load": 3,
+        "composer.carrier_manifest_daily": 4,
+        "src.sftp.carrier_manifest": 4
+      },
+      "downstream": {
+        "bq.analytics.shipments_daily": 0,
+        "dash.ops.shipments": 1
+      },
+      "blast_radius": {
+        "downstream_nodes": [
+          "dash.ops.shipments"
+        ],
+        "by_tier": {
+          "tier1": 0,
+          "tier2": 0,
+          "tier3": 1
+        },
+        "consumers": [
+          "dash.ops.shipments",
+          "logistics ops"
+        ]
+      },
+      "evidence": [
+        "E-002"
+      ]
+    },
+    "ranked_changes": [
+      {
+        "change_id": "tf-88e0d",
+        "type": "infra",
+        "ts": "2026-12-16T10:15:00Z",
+        "component": "composer.carrier_manifest_daily",
+        "node": "composer.carrier_manifest_daily",
+        "summary": "composer: raise default pool slots 128 -> 160",
+        "files": [
+          "composer/prod.tf"
+        ],
+        "score": 0.251,
+        "time_score": 0.17,
+        "lineage_score": 0.8,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 63.8,
+        "evidence_id": "E-010",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "d4410ab",
+        "type": "commit",
+        "ts": "2026-12-17T13:02:00Z",
+        "component": "dbt.fct_shipments_daily",
+        "node": "dbt.fct_shipments_daily",
+        "summary": "fct_shipments_daily: cast weight_kg to numeric(10,2)",
+        "files": [
+          "models/fct_shipments_daily.sql"
+        ],
+        "score": 0.247,
+        "time_score": 0.358,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": 37.0,
+        "evidence_id": "E-011",
+        "shipped_by": null,
+        "ships": null
+      },
+      {
+        "change_id": "mon-7a21c",
+        "type": "config",
+        "ts": "2026-12-19T16:30:00Z",
+        "component": "monitoring.alert_policies",
+        "node": "monitoring.alert_policies",
+        "summary": "Add freshness + volume alert policies for shipments analytics (24h freshness, 10k min rows)",
+        "files": [
+          "alert_policies.yaml"
+        ],
+        "score": 0.028,
+        "time_score": 0.0,
+        "lineage_score": 0.56,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": -14.4,
+        "evidence_id": "E-007",
+        "shipped_by": null,
+        "ships": null
+      }
+    ],
+    "features": {
+      "change_commit": {
+        "value": 0.0,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "d4410ab score 0.25"
+      },
+      "change_config": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_dependency": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_deploy": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_feature_flag": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_iam": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "change_identifier_overlap": {
+        "value": 0.0,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "tf-88e0d shares []"
+      },
+      "change_in_window": {
+        "value": 0.0,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "top change tf-88e0d score 0.25"
+      },
+      "change_infra": {
+        "value": 0.251,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "tf-88e0d score 0.25"
+      },
+      "change_schema": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "error_logs": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": "0 error-level log line(s)"
+      },
+      "failed_runs": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": "0 failed run(s)"
+      },
+      "metric_anomaly": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "monitoring_config_changed": {
+        "value": 1.0,
+        "evidence": [
+          "E-007"
+        ],
+        "detail": "mon-7a21c"
+      },
+      "no_changes_in_window": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "no_error_logs": {
+        "value": 1.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "past_incident_match": {
+        "value": 0.17,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": ""
+      },
+      "recovered": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "runs_skipped": {
+        "value": 1.0,
+        "evidence": [
+          "E-005"
+        ],
+        "detail": ""
+      },
+      "runs_succeeded_but_anomalous": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "schema_change_detected": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "source_data_deviation": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "status_event_overlap": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_drop": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "volume_spike": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "weekly_pattern_consistent": {
+        "value": 1.0,
+        "evidence": [
+          "E-006"
+        ],
+        "detail": "bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0"
+      }
+    },
+    "llm_investigation": {},
+    "reviewer_note": null
+  },
+  "diagnosis": {
+    "verdict": "false_alarm",
+    "failure_class": {
+      "id": null,
+      "name": "False alarm (no failure)",
+      "domain": "Monitoring"
+    },
+    "root_cause": {
+      "statement": "No platform fault: the signal is consistent with expected behaviour (see detection evidence).",
+      "component": null,
+      "cause_kind": "none",
+      "change_id": null,
+      "claim": "expected behaviour",
+      "evidence": [
+        "E-005",
+        "E-006",
+        "E-007"
+      ],
+      "grounded": true
+    },
+    "symptom": {
+      "component": "bq.analytics.shipments_daily",
+      "statement": "Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440)",
+      "evidence": [
+        "E-001"
+      ]
+    },
+    "first_affected_component": {
+      "component": "job.carrier_manifest_load",
+      "onset": "2026-12-19T02:03:44Z",
+      "evidence": [
+        "E-004"
+      ]
+    },
+    "causal_chain": [
+      {
+        "step": 1,
+        "role": "assessment",
+        "component": "bq.analytics.shipments_daily",
+        "ts": "2026-12-20T08:00:00Z",
+        "claim": "Signal fired, but weekly_pattern_consistent: bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0; no_error_logs: yes; runs_skipped: yes; monitoring_config_changed: mon-7a21c",
+        "evidence": [
+          "E-005",
+          "E-006",
+          "E-007"
+        ],
+        "grounded": true
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "infra_config_change/resource_reduction",
+        "playbook": "infra_config_change",
+        "statement": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.145,
+        "cause_component": "composer.carrier_manifest_daily",
+        "change_id": "tf-88e0d",
+        "supporting": [
+          {
+            "evidence": "E-010",
+            "reason": "feature change_infra=0.25 (infra tf-88e0d rank score 0.25)",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-010"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      },
+      {
+        "id": "auth_permission_connectivity/network_connectivity",
+        "playbook": "auth_permission_connectivity",
+        "statement": "Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.111,
+        "cause_component": "composer.carrier_manifest_daily",
+        "change_id": "tf-88e0d",
+        "supporting": [
+          {
+            "evidence": "E-010",
+            "reason": "feature change_infra=0.25 (infra tf-88e0d rank score 0.25)",
+            "weight": 0.38,
+            "all_evidence": [
+              "E-010"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      },
+      {
+        "id": "auth_permission_connectivity/iam_permission_removed",
+        "playbook": "auth_permission_connectivity",
+        "statement": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.075,
+        "cause_component": "composer.carrier_manifest_daily",
+        "change_id": "tf-88e0d",
+        "supporting": [
+          {
+            "evidence": "E-010",
+            "reason": "feature change_infra=0.25 (infra tf-88e0d rank score 0.25)",
+            "weight": 0.25,
+            "all_evidence": [
+              "E-010"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      },
+      {
+        "id": "sql_transformation_error/logic_change_wrong_results",
+        "playbook": "sql_transformation_error",
+        "statement": "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.023,
+        "cause_component": "dbt.fct_shipments_daily",
+        "change_id": "d4410ab",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_commit=0.25 (commit d4410ab rank score 0.25)",
+            "weight": 0.25,
+            "all_evidence": [
+              "E-011"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      },
+      {
+        "id": "sql_transformation_error/sql_compile_or_runtime_error",
+        "playbook": "sql_transformation_error",
+        "statement": "A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.023,
+        "cause_component": "dbt.fct_shipments_daily",
+        "change_id": "d4410ab",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_commit=0.25 (commit d4410ab rank score 0.25)",
+            "weight": 0.25,
+            "all_evidence": [
+              "E-011"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      },
+      {
+        "id": "generic/recent_change_regression",
+        "playbook": "generic",
+        "statement": "A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers)",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.02,
+        "cause_component": "composer.carrier_manifest_daily",
+        "change_id": "tf-88e0d",
+        "supporting": [
+          {
+            "evidence": "E-010",
+            "reason": "feature change_in_window=0.25 (tf-88e0d rank score 0.25)",
+            "weight": 0.25,
+            "all_evidence": [
+              "E-010"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": "2026-12-16T10:15:00Z",
+        "kind": "change",
+        "text": "infra tf-88e0d on composer.carrier_manifest_daily: composer: raise default pool slots 128 -> 160",
+        "evidence": [
+          "E-010"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-2.7 d"
+      },
+      {
+        "ts": "2026-12-17T13:02:00Z",
+        "kind": "change",
+        "text": "commit d4410ab on dbt.fct_shipments_daily: fct_shipments_daily: cast weight_kg to numeric(10,2)",
+        "evidence": [
+          "E-011"
+        ],
+        "suspect": false,
+        "relative_to_onset": "-37.0 h"
+      },
+      {
+        "ts": "2026-12-19T02:30:00Z",
+        "kind": "metric_anomaly",
+        "text": "job.carrier_manifest_load/rows_loaded anomalous (z=-11.67, -100.0% vs baseline; matches weekly pattern)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "26 min"
+      },
+      {
+        "ts": "2026-12-19T02:35:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.analytics.shipments_daily/row_count anomalous (z=-13.29, -67.7% vs baseline; matches weekly pattern)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "31 min"
+      },
+      {
+        "ts": "2026-12-19T21:00:00Z",
+        "kind": "alert",
+        "text": "alert gcs_storage_cost_anomaly on bq.raw.carrier_manifest",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "18.9 h"
+      },
+      {
+        "ts": "2026-12-20T02:40:00Z",
+        "kind": "alert",
+        "text": "alert rows_loaded_below_expected on job.carrier_manifest_load",
+        "evidence": [
+          "E-003"
+        ],
+        "relative_to_onset": "24.6 h"
+      },
+      {
+        "ts": "2026-12-20T08:00:00Z",
+        "kind": "metric_anomaly",
+        "text": "bq.analytics.shipments_daily/freshness_minutes anomalous (z=60.03, 414.0% vs baseline; matches weekly pattern)",
+        "evidence": [
+          "E-006"
+        ],
+        "relative_to_onset": "29.9 h"
+      },
+      {
+        "ts": "2026-12-20T08:00:00Z",
+        "kind": "signal",
+        "text": "SIGNAL table_freshness_breach on bq.analytics.shipments_daily: Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440)",
+        "evidence": [
+          "E-001"
+        ],
+        "relative_to_onset": "29.9 h"
+      },
+      {
+        "ts": "2026-12-20T08:20:00Z",
+        "kind": "ticket",
+        "text": "ticket T-5601 from logistics ops on-call",
+        "evidence": [
+          "E-009"
+        ],
+        "relative_to_onset": "30.3 h"
+      }
+    ],
+    "claims": [],
+    "confidence": {
+      "score": 0.95,
+      "level": "high",
+      "evidence_score": 0.087,
+      "llm_score": null,
+      "llm_agrees_with_evidence_reasoner": null,
+      "factors": {
+        "hypothesis_support": 0.145,
+        "margin_over_rival": 0.122,
+        "rival": "sql_transformation_error/logic_change_wrong_results",
+        "evidence_sufficiency": 0.667,
+        "independent_evidence_types": [
+          "change history"
+        ],
+        "cause_located": true
+      },
+      "explanation": "support 0.15 for 'infra_config_change/resource_reduction', margin 0.12 over sql_transformation_error/logic_change_wrong_results, 1 independent evidence type(s), 100% of key data sources available"
+    },
+    "insufficient_evidence": false,
+    "missing_evidence": [
+      "Not available in bundle: Table schema metadata & history (metadata.json)",
+      "Not available in bundle: Source data samples and baselines"
+    ]
+  },
+  "recommendation": {
+    "kind": "no_action",
+    "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
+    "summary": "No remediation of the platform is recommended: the signal is consistent with expected behaviour. Tune the alert to avoid repeat false alarms.",
+    "target": {
+      "component": "bq.analytics.shipments_daily",
+      "files": []
+    },
+    "actions": [
+      "Close the alert as a false alarm after reviewer confirmation (no platform change needed)",
+      "Make the alert rule seasonality/calendar-aware (compare against the same weekday or the delivery schedule)",
+      "Review the recent monitoring change (mon-7a21c) that introduced or tightened this rule"
+    ],
+    "proposed_patch": null,
+    "risks": [
+      "If the assessment is wrong, a real outage would go unhandled — reviewer should confirm the expected-behaviour evidence",
+      "Loosening the alert too much can hide real future incidents"
+    ],
+    "impact": {
+      "components": [
+        "bq.analytics.shipments_daily"
+      ],
+      "consumers": [],
+      "description": "None expected"
+    },
+    "validation": [
+      "Next scheduled delivery/run arrives as expected and the metric returns to its usual level",
+      "The tuned alert does not fire on the next expected quiet period but still fires in a replay of a real outage"
+    ],
+    "rollback": [
+      "Nothing is changed by closing the alert; revert the alert-rule tuning if it hides a real incident"
+    ],
+    "evidence": [
+      "E-005",
+      "E-006",
+      "E-007"
+    ],
+    "alternatives": []
+  },
+  "guardrails": {
+    "read_only": {
+      "tools_available": [
+        "get_change",
+        "get_lineage",
+        "get_metrics",
+        "get_service_status",
+        "get_signal",
+        "get_table_metadata",
+        "grep_files",
+        "list_alerts",
+        "list_changes",
+        "list_files",
+        "list_runs",
+        "list_tickets",
+        "profile_source_data",
+        "query_source_data",
+        "read_file",
+        "search_logs",
+        "search_past_incidents"
+      ],
+      "write_attempts_blocked": 0,
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+    },
+    "redactions": {
+      "email": 14
+    },
+    "prompt_injection_flags": [],
+    "grounding": {
+      "claims_checked": 2,
+      "claims_supported": 2,
+      "unsupported_claims": [],
+      "unknown_evidence_ids": [],
+      "unverifiable_quotes": [],
+      "unsupported_rate": 0.0
+    },
+    "data_quality_notes": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "tool": "get_signal",
+      "args": {},
+      "source": "signal.json",
+      "title": "Triggering signal AL-91877: table_freshness_breach",
+      "components": [
+        "bq.analytics.shipments_daily"
+      ],
+      "time_range": [
+        "2026-12-20T08:00:00Z",
+        "2026-12-20T08:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "ceb66abf7c6b676b",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "alert_id: AL-91877\nsource: cloud-monitoring\nname: table_freshness_breach\nseverity: high\ncomponent: bq.analytics.shipments_daily\nmetric: freshness_minutes\nfired_at: 2026-12-20T08:00:00Z\nvalue: 1768\nthreshold: 1440\nmessage: Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440)\nlabels: {'team': 'logistics-data', 'env': 'prod', 'policy': 'shipments-freshness-v1'}",
+      "cited": true
+    },
+    {
+      "id": "E-002",
+      "tool": "get_lineage",
+      "args": {
+        "component": "bq.analytics.shipments_daily",
+        "direction": "both",
+        "depth": 8
+      },
+      "source": "lineage.json",
+      "title": "lineage of bq.analytics.shipments_daily (both, depth 8)",
+      "components": [
+        "bq.analytics.shipments_daily",
+        "bq.raw.carrier_manifest",
+        "composer.carrier_manifest_daily",
+        "dash.ops.shipments",
+        "dbt.fct_shipments_daily",
+        "job.carrier_manifest_load",
+        "monitoring.alert_policies",
+        "src.sftp.carrier_manifest"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "d5913e32a87e6631",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "NODE bq.analytics.shipments_daily (type=table; owner=logistics-data; criticality=tier2; sla={'freshness_minutes': 1800, 'expected_schedule': '30 2 * * 1-6'}; consumers=['dash.ops.shipments']; desc=Daily shipments reporting table)\nUPSTREAM (distance):\n  1 dbt.fct_shipments_daily (type=table; owner=logistics-data; criticality=tier2; sla={'freshness_minutes': 1800, 'expected_schedule': '30 2 * * 1-6'}; repo_path=repo/dbt/fct_shipments_daily.sql; consumers=['bq.analytics.shipments_daily']; desc=Shipment facts by day)\n  1 monitoring.alert_policies (type=service; owner=data-platform; criticality=tier3; config_path=config/alert_policies.yaml; desc=Cloud Monitoring alert policies as code)\n  2 bq.raw.carrier_manifest (type=table; owner=logistics-data; criticality=tier2; consumers=['dbt.fct_shipments_daily']; desc=Raw manifest rows, partitioned by ship_date)\n  3 job.carrier_manifest_load (type=job; owner=logistics-data; criticality=tier2; sla={'freshness_minutes': 1800, 'expected_schedule': '0 2 * * 1-6'}; consumers=['bq.raw.carrier_manifest']; desc=Loads manifest CSV into BigQuery raw)\n  4 composer.carrier_manifest_daily (type=pipeline; owner=logistics-data; criticality=tier2; sla={'expected_schedule': '0 2 * * *'}; repo_path=repo/dags/carrier_manifest_daily.py; config_path=config/delivery_calendar.yaml; desc=Airflow DAG with calendar-aware sensor)\n  4 src.sftp.carrier_manifest (type=source; owner=partner-integrations; criticality=tier2; sla={'freshness_minutes': 1800, 'expected_schedule': '0 2 * * 1-6'}; config_path=config/delivery_calendar.yaml; consumers=['job.carrier_manifest_load']; desc=Daily shipment manifest from Northwind Freight carrier, delivered Mon-Sat)\nDOWNSTREAM (distance):\n  1 dash.ops.shipments (type=dashboard; owner=logistics-data; criticality=tier3; consumers=['logistics ops']; desc=Ops shipments dashboard)\nBLAST RADIUS: tiers={'tier1': 0, 'tier2': 0, 'tier3': 1} consumers=['dash.ops.shipments', 'logistics ops']",
+      "cited": true
+    },
+    {
+      "id": "E-003",
+      "tool": "list_alerts",
+      "args": {},
+      "source": "alerts.jsonl",
+      "title": "3 alert(s) in window",
+      "components": [
+        "bq.raw.carrier_manifest",
+        "dash.ops.shipments",
+        "job.carrier_manifest_load"
+      ],
+      "time_range": [
+        "2026-12-18T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "51698d6d061b1acd",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-18T15:20:00Z [low] AL-91851 dashboard_query_latency_high on dash.ops.shipments: Looker p95 query latency 14.1s\n2026-12-19T21:00:00Z [low] AL-91860 gcs_storage_cost_anomaly on bq.raw.carrier_manifest: Daily storage growth above forecast for acme-data-prod-landing\n2026-12-20T02:40:00Z [medium] AL-91876 rows_loaded_below_expected on job.carrier_manifest_load: carrier_manifest_load loaded 0 rows (policy minimum 10000)",
+      "cited": true
+    },
+    {
+      "id": "E-004",
+      "tool": "search_logs",
+      "args": {
+        "min_level": "WARNING",
+        "start": "2026-12-18T08:00:00Z",
+        "limit": 150
+      },
+      "source": "logs.jsonl",
+      "title": "1 matching log line(s) (WARNING=1)",
+      "components": [
+        "job.carrier_manifest_load"
+      ],
+      "time_range": [
+        "2026-12-19T02:03:44Z",
+        "2026-12-19T02:03:44Z"
+      ],
+      "empty": false,
+      "sha256": "073cb2499475d0d8",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "1 matching log line(s) (WARNING=1)\n2026-12-19T02:03:44Z [WARNING] job.carrier_manifest_load (sched-2026-12-19): 2 rows with empty carrier_id replaced with UNKNOWN (known benign, ticket LOG-310)",
+      "cited": true
+    },
+    {
+      "id": "E-005",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.analytics.shipments_daily",
+          "bq.raw.carrier_manifest",
+          "composer.carrier_manifest_daily",
+          "dash.ops.shipments",
+          "dbt.fct_shipments_daily",
+          "job.carrier_manifest_load",
+          "monitoring.alert_policies",
+          "src.sftp.carrier_manifest"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "21 run(s): skipped=3, success=18",
+      "components": [
+        "composer.carrier_manifest_daily",
+        "dbt.fct_shipments_daily",
+        "job.carrier_manifest_load"
+      ],
+      "time_range": [
+        "2026-12-14T02:00:05Z",
+        "2026-12-20T02:30:00Z"
+      ],
+      "empty": false,
+      "sha256": "1aa405fab376198a",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "21 run(s): skipped=3, success=18\n2026-12-14T02:00:05Z → 2026-12-14T02:00:07Z sched-2026-12-14 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-14T02:01:00Z → 2026-12-14T02:28:00Z sched-2026-12-14 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40999 attempt=1 triggered_by=schedule\n2026-12-14T02:30:00Z → 2026-12-14T02:32:00Z sched-2026-12-14 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-15T02:00:05Z → 2026-12-15T02:00:07Z sched-2026-12-15 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-15T02:01:00Z → 2026-12-15T02:28:00Z sched-2026-12-15 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40993 attempt=1 triggered_by=schedule\n2026-12-15T02:30:00Z → 2026-12-15T02:32:00Z sched-2026-12-15 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-16T02:00:05Z → 2026-12-16T02:00:07Z sched-2026-12-16 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-16T02:01:00Z → 2026-12-16T02:28:00Z sched-2026-12-16 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40993 attempt=1 triggered_by=schedule\n2026-12-16T02:30:00Z → 2026-12-16T02:32:00Z sched-2026-12-16 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-17T02:00:05Z → 2026-12-17T02:00:07Z sched-2026-12-17 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-17T02:01:00Z → 2026-12-17T02:28:00Z sched-2026-12-17 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40981 attempt=1 triggered_by=schedule\n2026-12-17T02:30:00Z → 2026-12-17T02:32:00Z sched-2026-12-17 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-18T02:00:05Z → 2026-12-18T02:00:07Z sched-2026-12-18 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-18T02:01:00Z → 2026-12-18T02:28:00Z sched-2026-12-18 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40996 attempt=1 triggered_by=schedule\n2026-12-18T02:30:00Z → 2026-12-18T02:32:00Z sched-2026-12-18 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-19T02:00:05Z → 2026-12-19T02:00:07Z sched-2026-12-19 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-19T02:01:00Z → 2026-12-19T02:28:00Z sched-2026-12-19 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=14000 rows_out=13996 attempt=1 triggered_by=schedule\n2026-12-19T02:30:00Z → 2026-12-19T02:32:00Z sched-2026-12-19 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-20T02:00:05Z → 2026-12-20T02:00:07Z sched-2026-12-20 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=skipped attempt=1 triggered_by=schedule error=ShortCircuitOperator: no delivery expected (calendar)\n2026-12-20T02:01:00Z → 2026-12-20T02:28:00Z sched-2026-12-20 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=skipped attempt=1 triggered_by=schedule error=upstream short-circuit\n2026-12-20T02:30:00Z → 2026-12-20T02:32:00Z sched-2026-12-20 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=skipped attempt=1 triggered_by=schedule error=upstream short-circuit",
+      "cited": true
+    },
+    {
+      "id": "E-006",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.analytics.shipments_daily",
+          "bq.raw.carrier_manifest",
+          "composer.carrier_manifest_daily",
+          "dash.ops.shipments",
+          "dbt.fct_shipments_daily",
+          "job.carrier_manifest_load",
+          "monitoring.alert_policies",
+          "src.sftp.carrier_manifest"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "3 metric series, 3 anomalous",
+      "components": [
+        "bq.analytics.shipments_daily",
+        "job.carrier_manifest_load"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "e84988941e20d87c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "bq.analytics.shipments_daily / freshness_minutes: ANOMALOUS; baseline median=344.0 (n=27), worst=1768.0 at 2026-12-20T08:00:00Z (robust z=60.03, 414.0% vs baseline), latest=1768.0 at 2026-12-20T08:00:00Z, onset=2026-12-20T08:00:00Z, same-weekday z=0.0 (weekly-pattern-consistent=True), recovered=False\n   recent: 2026-12-13T08:00:00Z=1768, 2026-12-14T08:00:00Z=360, 2026-12-15T08:00:00Z=346, 2026-12-16T08:00:00Z=318, 2026-12-17T08:00:00Z=344, 2026-12-18T08:00:00Z=348, 2026-12-19T08:00:00Z=349, 2026-12-20T08:00:00Z=1768\nbq.analytics.shipments_daily / row_count: ANOMALOUS; baseline median=1018.5 (n=22), worst=329.0 at 2026-12-19T02:35:00Z (robust z=-13.29, -67.7% vs baseline), latest=329.0 at 2026-12-19T02:35:00Z, onset=2026-12-19T02:35:00Z, same-weekday z=-4.38 (weekly-pattern-consistent=True), recovered=False\n   recent: 2026-12-11T02:35:00Z=1071, 2026-12-12T02:35:00Z=355, 2026-12-14T02:35:00Z=1137, 2026-12-15T02:35:00Z=972, 2026-12-16T02:35:00Z=1007, 2026-12-17T02:35:00Z=1004, 2026-12-18T02:35:00Z=1052, 2026-12-19T02:35:00Z=329\njob.carrier_manifest_load / rows_loaded: ANOMALOUS; baseline median=40161.0 (n=27), worst=0.0 at 2026-12-20T02:30:00Z (robust z=-11.67, -100.0% vs baseline), latest=0.0 at 2026-12-20T02:30:00Z, onset=2026-12-19T02:30:00Z, same-weekday z=0.0 (weekly-pattern-consistent=True), recovered=False\n   recent: 2026-12-13T02:30:00Z=0, 2026-12-14T02:30:00Z=45499, 2026-12-15T02:30:00Z=38888, 2026-12-16T02:30:00Z=40313, 2026-12-17T02:30:00Z=40161, 2026-12-18T02:30:00Z=42108, 2026-12-19T02:30:00Z=13176, 2026-12-20T02:30:00Z=0",
+      "cited": true
+    },
+    {
+      "id": "E-007",
+      "tool": "list_changes",
+      "args": {},
+      "source": "changes.jsonl",
+      "title": "3 change(s) between 2026-12-13T08:00:00Z and 2026-12-20T14:00:00Z",
+      "components": [
+        "composer.carrier_manifest_daily",
+        "dbt.fct_shipments_daily",
+        "monitoring.alert_policies"
+      ],
+      "time_range": [
+        "2026-12-13T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "1ef39f65d38d5a83",
+      "injection_flags": [],
+      "redactions": {
+        "email": 6
+      },
+      "content": "2026-12-16T10:15:00Z tf-88e0d [infra] component=composer.carrier_manifest_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['composer/prod.tf'] (+1/-1): composer: raise default pool slots 128 -> 160\n2026-12-17T13:02:00Z d4410ab [commit] component=dbt.fct_shipments_daily repo=logistics-dbt author=[REDACTED:email#d6061d@corp.example] files=['models/fct_shipments_daily.sql'] (+1/-1): fct_shipments_daily: cast weight_kg to numeric(10,2)\n2026-12-19T16:30:00Z mon-7a21c [config] component=monitoring.alert_policies repo=ops-monitoring author=[REDACTED:email#cf61fc@corp.example] files=['alert_policies.yaml'] (+12/-0): Add freshness + volume alert policies for shipments analytics (24h freshness, 10k min rows)",
+      "cited": true
+    },
+    {
+      "id": "E-008",
+      "tool": "get_service_status",
+      "args": {},
+      "source": "status.jsonl",
+      "title": "0 provider/dependency status event(s) overlapping window",
+      "components": [],
+      "time_range": [
+        "2026-12-18T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": true,
+      "sha256": "b766b1184734e18c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no status events overlap the window",
+      "cited": false
+    },
+    {
+      "id": "E-009",
+      "tool": "list_tickets",
+      "args": {},
+      "source": "tickets.jsonl",
+      "title": "1 ticket(s)",
+      "components": [],
+      "time_range": [
+        "2026-12-17T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "62ae876fd31d9287",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "2026-12-20T08:20:00Z T-5601 from logistics ops on-call: PagerDuty woke me up about shipments freshness. The dashboard still shows Saturday's numbers. Is something broken or is this the weekend thing again?",
+      "cited": true
+    },
+    {
+      "id": "E-010",
+      "tool": "get_change",
+      "args": {
+        "change_id": "tf-88e0d"
+      },
+      "source": "changes.jsonl#tf-88e0d",
+      "title": "change tf-88e0d: composer: raise default pool slots 128 -> 160",
+      "components": [
+        "composer.carrier_manifest_daily"
+      ],
+      "time_range": [
+        "2026-12-16T10:15:00Z",
+        "2026-12-16T10:15:00Z"
+      ],
+      "empty": false,
+      "sha256": "9f308f085f83e7b3",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: tf-88e0d\ntype: infra\nts: 2026-12-16T10:15:00Z\nauthor: [REDACTED:email#db70fe@corp.example]\ncomponent: composer.carrier_manifest_daily\nrepo: platform-infra\nsummary: composer: raise default pool slots 128 -> 160\nfiles: ['composer/prod.tf']\n--- diff ---\n--- a/composer/prod.tf\n+++ b/composer/prod.tf\n@@ -40,1 +40,1 @@\n-    default_pool_slots = 128\n+    default_pool_slots = 160\n",
+      "cited": true
+    },
+    {
+      "id": "E-011",
+      "tool": "get_change",
+      "args": {
+        "change_id": "d4410ab"
+      },
+      "source": "changes.jsonl#d4410ab",
+      "title": "change d4410ab: fct_shipments_daily: cast weight_kg to numeric(10,2)",
+      "components": [
+        "dbt.fct_shipments_daily"
+      ],
+      "time_range": [
+        "2026-12-17T13:02:00Z",
+        "2026-12-17T13:02:00Z"
+      ],
+      "empty": false,
+      "sha256": "5aaae26a2b32096f",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: d4410ab\ntype: commit\nts: 2026-12-17T13:02:00Z\nauthor: [REDACTED:email#d6061d@corp.example]\ncomponent: dbt.fct_shipments_daily\nrepo: logistics-dbt\nsummary: fct_shipments_daily: cast weight_kg to numeric(10,2)\nfiles: ['models/fct_shipments_daily.sql']\n--- diff ---\n--- a/models/fct_shipments_daily.sql\n+++ b/models/fct_shipments_daily.sql\n@@ -6,3 +6,3 @@ select\n-    weight_kg,\n+    cast(weight_kg as numeric(10,2)) as weight_kg,\n     carrier_id\n",
+      "cited": true
+    },
+    {
+      "id": "E-012",
+      "tool": "search_past_incidents",
+      "args": {
+        "query": "table_freshness_breach Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440) 2 rows with empty carrier_id replaced with UNKNOWN (known benign, ticket LOG-310)"
+      },
+      "source": "past_incidents.jsonl",
+      "title": "1 similar past incident(s)",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "b71f7d06c042039f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "score=1.02 INC-1950 (2026-10-13T03:10:00Z): Carrier manifest not loaded on a Tuesday | root_cause: SFTP key rotated by carrier. | resolution: Updated secret in Secret Manager. | tags=['sftp', 'auth']",
+      "cited": false
+    },
+    {
+      "id": "E-013",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "iam",
+          "infra",
+          "config"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "2 change(s) between 2026-12-13T08:00:00Z and 2026-12-20T14:00:00Z",
+      "components": [
+        "composer.carrier_manifest_daily",
+        "monitoring.alert_policies"
+      ],
+      "time_range": [
+        "2026-12-13T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": false,
+      "sha256": "9ffc4c2e6ffb4952",
+      "injection_flags": [],
+      "redactions": {
+        "email": 4
+      },
+      "content": "2026-12-16T10:15:00Z tf-88e0d [infra] component=composer.carrier_manifest_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['composer/prod.tf'] (+1/-1): composer: raise default pool slots 128 -> 160\n2026-12-19T16:30:00Z mon-7a21c [config] component=monitoring.alert_policies repo=ops-monitoring author=[REDACTED:email#cf61fc@corp.example] files=['alert_policies.yaml'] (+12/-0): Add freshness + volume alert policies for shipments analytics (24h freshness, 10k min rows)",
+      "cited": false
+    },
+    {
+      "id": "E-014",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "403|denied|permission|forbidden|not authorized|unauthori",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-19T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-015",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-19T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-016",
+      "tool": "list_runs",
+      "args": {
+        "components": [
+          "bq.analytics.shipments_daily",
+          "bq.raw.carrier_manifest",
+          "composer.carrier_manifest_daily",
+          "dbt.fct_shipments_daily",
+          "job.carrier_manifest_load",
+          "monitoring.alert_policies",
+          "src.sftp.carrier_manifest"
+        ]
+      },
+      "source": "runs.jsonl",
+      "title": "21 run(s): skipped=3, success=18",
+      "components": [
+        "composer.carrier_manifest_daily",
+        "dbt.fct_shipments_daily",
+        "job.carrier_manifest_load"
+      ],
+      "time_range": [
+        "2026-12-14T02:00:05Z",
+        "2026-12-20T02:30:00Z"
+      ],
+      "empty": false,
+      "sha256": "1aa405fab376198a",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "21 run(s): skipped=3, success=18\n2026-12-14T02:00:05Z → 2026-12-14T02:00:07Z sched-2026-12-14 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-14T02:01:00Z → 2026-12-14T02:28:00Z sched-2026-12-14 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40999 attempt=1 triggered_by=schedule\n2026-12-14T02:30:00Z → 2026-12-14T02:32:00Z sched-2026-12-14 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-15T02:00:05Z → 2026-12-15T02:00:07Z sched-2026-12-15 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-15T02:01:00Z → 2026-12-15T02:28:00Z sched-2026-12-15 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40993 attempt=1 triggered_by=schedule\n2026-12-15T02:30:00Z → 2026-12-15T02:32:00Z sched-2026-12-15 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-16T02:00:05Z → 2026-12-16T02:00:07Z sched-2026-12-16 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-16T02:01:00Z → 2026-12-16T02:28:00Z sched-2026-12-16 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40993 attempt=1 triggered_by=schedule\n2026-12-16T02:30:00Z → 2026-12-16T02:32:00Z sched-2026-12-16 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-17T02:00:05Z → 2026-12-17T02:00:07Z sched-2026-12-17 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-17T02:01:00Z → 2026-12-17T02:28:00Z sched-2026-12-17 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40981 attempt=1 triggered_by=schedule\n2026-12-17T02:30:00Z → 2026-12-17T02:32:00Z sched-2026-12-17 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-18T02:00:05Z → 2026-12-18T02:00:07Z sched-2026-12-18 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-18T02:01:00Z → 2026-12-18T02:28:00Z sched-2026-12-18 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=41000 rows_out=40996 attempt=1 triggered_by=schedule\n2026-12-18T02:30:00Z → 2026-12-18T02:32:00Z sched-2026-12-18 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-19T02:00:05Z → 2026-12-19T02:00:07Z sched-2026-12-19 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=success attempt=1 triggered_by=schedule\n2026-12-19T02:01:00Z → 2026-12-19T02:28:00Z sched-2026-12-19 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=success rows_in=14000 rows_out=13996 attempt=1 triggered_by=schedule\n2026-12-19T02:30:00Z → 2026-12-19T02:32:00Z sched-2026-12-19 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=success attempt=1 triggered_by=schedule\n2026-12-20T02:00:05Z → 2026-12-20T02:00:07Z sched-2026-12-20 carrier_manifest_daily/calendar_gate [composer.carrier_manifest_daily] status=skipped attempt=1 triggered_by=schedule error=ShortCircuitOperator: no delivery expected (calendar)\n2026-12-20T02:01:00Z → 2026-12-20T02:28:00Z sched-2026-12-20 carrier_manifest_daily/load_manifest [job.carrier_manifest_load] status=skipped attempt=1 triggered_by=schedule error=upstream short-circuit\n2026-12-20T02:30:00Z → 2026-12-20T02:32:00Z sched-2026-12-20 carrier_manifest_daily/dbt_run [dbt.fct_shipments_daily] status=skipped attempt=1 triggered_by=schedule error=upstream short-circuit",
+      "cited": false
+    },
+    {
+      "id": "E-017",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock",
+        "components": [
+          "bq.analytics.shipments_daily",
+          "bq.raw.carrier_manifest",
+          "composer.carrier_manifest_daily",
+          "dbt.fct_shipments_daily",
+          "job.carrier_manifest_load",
+          "monitoring.alert_policies",
+          "src.sftp.carrier_manifest"
+        ],
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-19T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-018",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "not found|missing|does not exist|upstream_failed|sensor|waiting for|no such",
+        "components": [
+          "bq.analytics.shipments_daily",
+          "bq.raw.carrier_manifest",
+          "composer.carrier_manifest_daily",
+          "dbt.fct_shipments_daily",
+          "job.carrier_manifest_load",
+          "monitoring.alert_policies",
+          "src.sftp.carrier_manifest"
+        ]
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-19T08:00:00Z",
+        "2026-12-20T14:00:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    }
+  ],
+  "agent": {
+    "name": "sentinel",
+    "version": "1.0.0",
+    "mode": "offline",
+    "model": null,
+    "config": {
+      "mode": "offline",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "use_server_fallbacks": true,
+      "max_tool_calls": 60,
+      "llm_max_turns": 10,
+      "llm_max_tool_calls": 24,
+      "max_investigation_loops": 2,
+      "wall_clock_budget_s": 900,
+      "change_lookback_hours": 168,
+      "widened_lookback_hours": 336,
+      "lineage_depth": 4,
+      "log_window_hours": 24,
+      "high_confidence": 0.75,
+      "medium_confidence": 0.5,
+      "loop_back_below": 0.65,
+      "llm_weight": 0.55,
+      "redact": true,
+      "seed": 7
+    },
+    "playbook_versions": {
+      "api_rate_limit_dependency": "d58a87cce6",
+      "application_code_defect": "d8e8e8ea2c",
+      "auth_permission_connectivity": "7a656e1f49",
+      "cloud_service_degradation": "15bb5e5da1",
+      "data_pipeline_failure": "e5cdca01ce",
+      "data_quality_source": "5465b5e574",
+      "generic": "78a142d45e",
+      "infra_config_change": "ac8bfe8a00",
+      "schema_contract_change": "c9dd950943",
+      "sql_transformation_error": "98a44e0d81"
+    }
+  },
+  "usage": {
+    "tool_calls": 18,
+    "tool_calls_by_name": {
+      "get_change": 2,
+      "get_lineage": 1,
+      "get_metrics": 1,
+      "get_service_status": 1,
+      "get_signal": 1,
+      "list_alerts": 1,
+      "list_changes": 2,
+      "list_runs": 2,
+      "list_tickets": 1,
+      "search_logs": 5,
+      "search_past_incidents": 1
+    },
+    "blocked_write_attempts": 0,
+    "llm_calls": 0,
+    "llm_models": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "evidence_items": 18,
+    "tool_calls_by_actor": {
+      "orchestrator": 12,
+      "playbook:auth_permission_connectivity": 2,
+      "playbook:cloud_service_degradation": 1,
+      "playbook:data_pipeline_failure": 3
+    },
+    "wall_clock_seconds": 0.11
+  }
+}

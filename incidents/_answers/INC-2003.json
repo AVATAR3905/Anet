@@ -1,0 +1,17 @@
+{
+  "bundle_id": "INC-2003",
+  "is_incident": true,
+  "failure_class": "sql_transformation_error",
+  "root_cause_component": "dbt.fct_revenue",
+  "root_cause_change_id": "3fa91bd",
+  "first_affected_component": "dbt.fct_revenue",
+  "root_cause_summary": "Commit 3fa91bd removed the QUALIFY ROW_NUMBER dedupe on raw.promotions in fct_revenue; since promotions holds multiple rows per promo_code, the left join fans out (rows_per_order_line ~1.95), doubling net revenue in daily_revenue despite a SUCCESS dbt run.",
+  "expected_remediation": "Restore the dedupe (or join on promo_code plus validity window / one row per code) in fct_revenue, add a unique test on order_line_id, re-run the incremental model for 2026-12-16 and downstream daily_revenue, and notify finance.",
+  "key_evidence": [
+    "fct_revenue rows_out 160,944 vs ~82k stable source rows_loaded; rows_per_order_line jumps 1.0 -> 1.95 at the 12-17 run",
+    "Diff in 3fa91bd drops the qualify row_number() dedupe in the promos CTE",
+    "raw.promotions has two rows per promo_code (source_data, change b71c0de switched loader to WRITE_APPEND)",
+    "Order count stable (~21.3K) while revenue doubled; ERP figure 412K per finance ticket",
+    "dbt run status was success; no error logs at the failing step"
+  ]
+}
