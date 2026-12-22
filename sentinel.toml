@@ -2,8 +2,12 @@
 # so a run can be reproduced exactly. Override with SENTINEL_<FIELD> env vars or CLI flags.
 
 [agent]
-mode = "offline"              # offline (default, no network) | auto (add Claude if credentials work) | llm (require Claude)
-model = "claude-opus-5-5"     # LLM investigator model
+mode = "offline"              # offline (default, no network) | auto (add the agent if it works) | llm (require it)
+provider = "anthropic"        # anthropic | openai | gemini | ollama | lmstudio | vllm | groq | openrouter | mistral
+                              # | openai-compatible (set base_url) | "package.module:Class"  -- see docs/AGENTS.md
+base_url = ""                 # override the provider's URL (OpenAI-compatible servers)
+api_key_env = ""              # NAME of the env var holding the key (never put a key in this file)
+model = "claude-opus-5-5"     # model for the chosen provider (non-Anthropic providers: set this)
 effort = "high"               # output_config.effort (adaptive thinking is on by default for this model)
 max_tokens = 16000
 use_server_fallbacks = true   # beta server-side-fallback-2026-07-01, fallbacks="default" (on refusals)

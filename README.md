@@ -64,7 +64,17 @@ What happens with `--mode auto`:
 | A key that's invalid, out of credit, blocked by the network, or without access to the model | Offline agent. A free check at start-up (one Models API call) catches this before any incident runs, and the note says why. |
 | A working key | Claude on top of the offline agent. Retries with backoff on 429/5xx/overload. A refusal, a malformed answer or a failed call makes that incident fall back to the offline diagnosis, and its package says `llm-fallback-offline (reason)`. |
 
-**Test the Claude path without a key:** `python -m sentinel selftest-llm`. This runs the real `anthropic` SDK and the real agent loop against a local mock of the Messages API (no network, no cost). The mock checks every request against the API's rules, such as no sampling parameters, no forced tool choice, every tool call answered, and thinking blocks passed back unchanged. It also injects 10 failure modes: overload, rate limit, a rejected beta, refusal, malformed output, invented citations, a cut-off tool call, server errors and a bad key. It proves the plumbing and the safe fallbacks, not diagnostic quality.
+**Any other agent.** Claude is one option. The same safeguards apply to any agent you connect (full guide: [docs/AGENTS.md](docs/AGENTS.md)):
+
+| How | Command |
+|---|---|
+| Any OpenAI-compatible API: OpenAI, Gemini, Groq, OpenRouter, Mistral, or a local Ollama, LM Studio or vLLM | `python -m sentinel run-all --provider ollama --model <model>` (presets), or `--provider openai-compatible --base-url <url>` |
+| Your own agent class (LangChain, LlamaIndex, an internal service, anything) | `python -m sentinel run-all --provider mypackage.module:MyAgent` (template: [examples/agents/my_agent.py](examples/agents/my_agent.py)) |
+| An external agent over MCP (Claude Code, Cursor, VS Code, any MCP client) | `python -m sentinel mcp --bundle incidents/INC-2001` |
+
+The OpenAI-compatible adapter needs no extra library. Local models keep all data on the machine, and the usage declaration lists every endpoint that received data.
+
+**Test the agent paths without a key:** `python -m sentinel selftest-llm`. This runs the real Claude adapter (official SDK) and the OpenAI-compatible adapter against local mock APIs (no network, no cost), across 20 scenarios. The mocks reject any request that breaks the API's rules, such as no sampling parameters, no forced tool choice, every tool call answered, and thinking blocks passed back unchanged. They also inject failures: overload, rate limits, rejected optional features, refusals, malformed or fenced output, invented citations, cut-off tool calls, servers without tool or JSON-schema support, server errors and bad keys. It proves the plumbing and the safe fallbacks, not diagnostic quality.
 
 ## Robustness
 
@@ -83,10 +93,11 @@ Hidden incidents won't look exactly like the practice set, so the test suite (`t
 | `python -m sentinel serve` | local review UI with Approve / Reject / Request more investigation buttons |
 | `python -m sentinel eval` | score against `incidents/_answers/` (practice set only) |
 | `python -m sentinel validate-bundle <dir>` | check a bundle against [docs/BUNDLE_FORMAT.md](docs/BUNDLE_FORMAT.md) |
-| `python -m sentinel selftest-llm` | test the Claude code path against a local mock API (no key needed) |
+| `python -m sentinel selftest-llm` | test the agent adapters against local mock APIs (no key needed) |
+| `python -m sentinel mcp --bundle <dir>` | let an external agent investigate one bundle over MCP |
 | `python -m unittest discover -s tests -v` | guardrail, robustness, generality and API-contract tests |
 
-Common flags: `--mode offline|auto|llm` (default `offline`), `--model`, `--effort`, `--playbooks <extra dir>`, `--config sentinel.toml`, `--out`, `--incidents`.
+Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--base-url`, `--api-key-env`, `--model`, `--effort`, `--playbooks <extra dir>`, `--config sentinel.toml`, `--out`, `--incidents`.
 
 ## Outputs, per incident
 

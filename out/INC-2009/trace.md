@@ -17,13 +17,13 @@
 - `get_change({"change_id": "dep-72f1a"})` → **E-012** change dep-72f1a: Deploy DAG sessions_daily: add Slack on_failure_callback
 - `search_past_incidents({"query": "table_freshness_breach Table curated.customer_sessions not updated for 1561 minutes (SLA 1560) GCS request retry: 503 SlowDown on object part-00412.parquet (retry 1/5 succeeded) Container [pid=21044,containerID=container_1765980001234_0007_01_000006] is running beyond physical memory limits. Curre Lost task 112.0 in stage 6.0 (TID 3417) (etl-batch-prod-w-3 executor 5): ExecutorLostFailure (executor 5 exited caused b"})` → **E-013** 1 similar past incident(s)
 
-## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.3s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 1.25, false-alarm score 0.0)
 - **DECISION** triage: cloud_service_degradation=1.25, infra_config_change=1.021, api_rate_limit_dependency=0.825, data_pipeline_failure=0.792, sql_transformation_error=0.784
 - **DECISION** onset 2026-12-15T04:00:00Z; first affected component infra.dataproc.etl_cluster; 4 related alert(s) grouped, 0 unrelated
 
-## [0.2s] Stage: investigate — playbooks: cloud_service_degradation, infra_config_change, api_rate_limit_dependency, generic
+## [0.3s] Stage: investigate — playbooks: cloud_service_degradation, infra_config_change, api_rate_limit_dependency, generic
 
 - (H+) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible
 - `get_service_status({})` → **E-008** (cached) 1 provider/dependency status event(s) overlapping window
@@ -41,7 +41,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.2s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts — supported (score 0.64) evidence E-004, E-005, E-006, E-011
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.57) evidence E-004, E-008
@@ -60,7 +60,7 @@
 - `get_change({"change_id": "iam-6120"})` → **E-022** change iam-6120: Grant dataViewer on marketing dataset to bi-readers group
 - `get_change({"change_id": "b5e7d20"})` → **E-023** change b5e7d20: fct_marketing_attribution: document columns in schema.yml
 
-## [0.4s] Stage: investigate — loop-back 1
+## [0.5s] Stage: investigate — loop-back 1
 
 - (H+) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time
 - `list_runs({"components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"]})` → **E-024** 16 run(s): failed=3, success=12, upstream_failed=1
@@ -73,7 +73,7 @@
 - (H+) **sql_transformation_error/sql_compile_or_runtime_error** A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change
 - `search_logs({"pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"], "min_level": "WARNING"})` → **E-029** 0 matching log line(s) ()
 
-## [0.4s] Stage: diagnose — score hypotheses against evidence
+## [0.6s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts — supported (score 0.64) evidence E-004, E-005, E-006, E-011
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.57) evidence E-004, E-008
@@ -92,7 +92,7 @@
 - `get_change({"change_id": "iam-6120"})` → **E-022** (cached) change iam-6120: Grant dataViewer on marketing dataset to bi-readers group
 - `get_change({"change_id": "b5e7d20"})` → **E-023** (cached) change b5e7d20: fct_marketing_attribution: document columns in schema.yml
 
-## [0.5s] Stage: investigate — loop-back 2
+## [0.8s] Stage: investigate — loop-back 2
 
 - `list_runs({"components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"]})` → **E-024** (cached) 16 run(s): failed=3, success=12, upstream_failed=1
 - `search_logs({"pattern": "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"], "min_level": "WARNING"})` → **E-025** (cached) 0 matching log line(s) ()
@@ -101,7 +101,7 @@
 - `search_logs({"pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"]})` → **E-028** (cached) 0 matching log line(s) ()
 - `search_logs({"pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"], "min_level": "WARNING"})` → **E-029** (cached) 0 matching log line(s) ()
 
-## [0.5s] Stage: diagnose — score hypotheses against evidence
+## [0.8s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts — supported (score 0.64) evidence E-004, E-005, E-006, E-011
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.57) evidence E-004, E-008
@@ -111,9 +111,9 @@
 - (H~) **auth_permission_connectivity/network_connectivity** Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) — inconclusive (score 0.22) evidence E-004, E-008, E-011
 - **DECISION** top hypothesis infra_config_change/resource_reduction (score 0.64); evidence-derived confidence 0.41: support 0.64 for 'infra_config_change/resource_reduction', margin 0.07 over cloud_service_degradation/provider_service_incident, 4 independent evidence type(s), 100% of key data sources available
 
-## [0.6s] Stage: package — assemble the evidence-backed approval package
+## [1.0s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.6s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [1.0s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

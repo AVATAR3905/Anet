@@ -25,5 +25,6 @@ fi
 "$PY" -m sentinel run-all --incidents incidents --out out
 echo
 echo "Open out/index.html, or review and decide in the browser with:  $PY -m sentinel serve"
-echo "Optional Claude investigator: set ANTHROPIC_API_KEY (or run 'ant auth login'), then add --mode auto to run-all."
-echo "Test that path without a key:  $PY -m sentinel selftest-llm"
+echo "Optional AI agent (Claude, OpenAI, Gemini, a local Ollama, your own class, or MCP): see docs/AGENTS.md"
+echo "  e.g. run-all --provider anthropic   (with ANTHROPIC_API_KEY set)   or   run-all --provider ollama --model <model>"
+echo "Test the agent adapters without a key:  $PY -m sentinel selftest-llm"

@@ -14,4 +14,7 @@
 6. **Gate (1.5 min).** On INC-2009, click **Request more investigation** with the note "check the provider status for GCS". The agent re-runs with the note as guidance, and the new package is again pending. Then approve INC-2002 with a reviewer name; `decision.json` is written.
 7. **Trace and usage (1 min).** Open `out/INC-2008/trace.md`. It shows the stages, every tool call with its evidence ID, the hypothesis updates and the loop-back with confidence before and after. Then open `out/usage_declaration.json`.
 8. **Generality (30 s).** Show `sentinel/playbooks/*.toml` and run `python -m unittest tests.test_guardrails -k Generality`: a renamed bundle gives a renamed answer.
-9. **Claude option (1 min, optional).** With no key, run `python -m sentinel selftest-llm`: the real SDK and the real agent loop pass 10/10 scenarios against the local mock API, including refusal, overload and invented citations. With a key, run `python -m sentinel run --bundle incidents/INC-2001 --mode llm` and show the extra LLM steps in the trace and the token counts in `usage.json`.
+9. **Connect any agent (1.5 min, optional).**
+   - With no key, run `python -m sentinel selftest-llm`. The Claude and OpenAI-compatible adapters pass 20/20 scenarios against local mock APIs, including refusal, overload, invented citations and servers without tool support.
+   - Run `python -m sentinel run --bundle incidents/INC-2003 --provider examples.agents.my_agent:MyAgent` to show a plug-in agent going through the same gateway and gate.
+   - With a local Ollama, run `--provider ollama --model <model>`; with a key, `--provider anthropic --mode llm`. Show the provider, endpoint and tokens in `usage.json`.

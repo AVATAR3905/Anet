@@ -12,13 +12,13 @@
 - `list_changes({})` → **E-007** 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z
 - `search_past_incidents({"query": "task_timeout Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2) Worker CPU high on airflow-worker-3 (82%) Task timed out after 3600 seconds; terminating process [log truncated]"})` → **E-008** 1 similar past incident(s)
 
-## [0.1s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 0.317, false-alarm score 0.075)
 - **DECISION** triage: data_pipeline_failure=0.417, infra_config_change=0.367, cloud_service_degradation=0.292, data_quality_source=0.275, auth_permission_connectivity=0.247
 - **DECISION** onset 2026-12-19T03:00:05Z; first affected component composer.vendor_catalog_sync; 1 related alert(s) grouped, 0 unrelated
 
-## [0.1s] Stage: investigate — playbooks: data_pipeline_failure, infra_config_change, cloud_service_degradation, generic
+## [0.2s] Stage: investigate — playbooks: data_pipeline_failure, infra_config_change, cloud_service_degradation, generic
 
 - (H+) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time
 - `list_runs({"components": ["composer.vendor_catalog_sync", "src.api.vendor_catalog"]})` → **E-009** 7 run(s): running=1, success=5, timeout=1
@@ -37,7 +37,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.1s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time — supported (score 0.71) evidence E-001, E-004, E-005
 - (H~) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence — refuted (score 0.04) evidence E-004, E-005
@@ -62,7 +62,7 @@
 - (H+) **auth_permission_connectivity/credential_expired_or_rotated** Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret
 - (H+) **auth_permission_connectivity/network_connectivity** Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)
 
-## [0.2s] Stage: diagnose — score hypotheses against evidence
+## [0.3s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time — supported (score 0.72) evidence E-001, E-004, E-005
 - (H~) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence — refuted (score 0.05) evidence E-004, E-005
@@ -75,14 +75,14 @@
 - `list_changes({"start": "2026-12-05T04:00:10Z"})` → **E-016** (cached) 0 change(s) between 2026-12-05T04:00:10Z and 2026-12-19T10:00:10Z
 - `search_logs({"min_level": "WARNING", "start": "2026-12-12T04:00:10Z", "limit": 150})` → **E-017** (cached) 2 matching log line(s) (ERROR=1, WARNING=1)
 
-## [0.2s] Stage: investigate — loop-back 2
+## [0.3s] Stage: investigate — loop-back 2
 
 - `list_files({"subdir": "source_data"})` → **E-018** (cached) 0 file(s)
 - `search_logs({"pattern": "null|invalid|parse|reject|quarantin|dq|expectation|format|range|malformed", "min_level": "WARNING"})` → **E-019** (cached) 0 matching log line(s) ()
 - `list_changes({"types": ["iam", "infra", "config"]})` → **E-020** (cached) 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z
 - `search_logs({"pattern": "403|denied|permission|forbidden|not authorized|unauthori", "min_level": "WARNING"})` → **E-021** (cached) 0 matching log line(s) ()
 
-## [0.2s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time — supported (score 0.72) evidence E-001, E-004, E-005
 - (H~) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence — refuted (score 0.05) evidence E-004, E-005
@@ -92,9 +92,9 @@
 - (H~) **api_rate_limit_dependency/rate_limited_by_dependency** Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded — refuted (score 0.00) evidence E-003, E-004
 - **DECISION** top hypothesis data_pipeline_failure/task_timeout_or_resource_contention (score 0.72); evidence-derived confidence 0.45: support 0.72 for 'data_pipeline_failure/task_timeout_or_resource_contention', margin 0.72 over no rival, 3 independent evidence type(s), 80% of key data sources available
 
-## [0.2s] Stage: package — assemble the evidence-backed approval package
+## [0.4s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.2s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.4s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

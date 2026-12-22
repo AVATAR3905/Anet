@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2009-1d93eef9",
   "incident_id": "INC-2009",
-  "generated_at": "2026-12-22T17:47:32Z",
+  "generated_at": "2026-12-22T19:36:27Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -2039,8 +2039,13 @@
     "version": "1.0.0",
     "mode": "offline",
     "model": null,
+    "provider": null,
+    "endpoint": null,
     "config": {
       "mode": "offline",
+      "provider": "anthropic",
+      "base_url": "",
+      "api_key_env": "",
       "model": "claude-opus-5-5",
       "effort": "high",
       "max_tokens": 16000,
@@ -2108,6 +2113,6 @@
       "playbook:data_pipeline_failure": 3,
       "playbook:sql_transformation_error": 3
     },
-    "wall_clock_seconds": 0.62
+    "wall_clock_seconds": 0.98
   }
 }

@@ -1,6 +1,6 @@
 # SEV2 Authentication, permissions, connectivity — table_freshness_breach on bq.analytics.shipment_otd
 
-**Package** `PKG-INC-2002-d252fb47` · **Incident** `INC-2002` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T17:47:29Z
+**Package** `PKG-INC-2002-d252fb47` · **Incident** `INC-2002` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:22Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -133,7 +133,7 @@ Change: `e5b7a30` · evidence `E-010`
 
 ## Usage
 
-- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.39s
+- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.61s
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

@@ -18,13 +18,13 @@
 - `get_change({"change_id": "gcs-1214"})` → **E-013** change gcs-1214: Dataflow staging bucket: lifecycle delete after 7 days
 - `search_past_incidents({"query": "streaming_freshness_breach Table raw.clickstream has no new rows for 34 minutes (SLA 15) Slow publish 3063ms to clickstream-events Slow publish 3581ms to clickstream-events Slow BigQuery append 3881ms for table raw.clickstream"})` → **E-014** 2 similar past incident(s)
 
-## [0.3s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.6s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 1.25, false-alarm score 0.15)
 - **DECISION** triage: cloud_service_degradation=1.5, sql_transformation_error=1.304, api_rate_limit_dependency=1.259, application_code_defect=1.161, schema_contract_change=0.705
 - **DECISION** onset 2026-12-17T20:30:16Z; first affected component svc.web_tracker_gateway; 4 related alert(s) grouped, 0 unrelated
 
-## [0.4s] Stage: investigate — playbooks: cloud_service_degradation, sql_transformation_error, api_rate_limit_dependency, generic
+## [0.6s] Stage: investigate — playbooks: cloud_service_degradation, sql_transformation_error, api_rate_limit_dependency, generic
 
 - (H+) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible
 - `get_service_status({})` → **E-008** (cached) 4 provider/dependency status event(s) overlapping window
@@ -43,7 +43,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.4s] Stage: diagnose — score hypotheses against evidence
+## [0.7s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.83) evidence E-004, E-008
 - (H~) **api_rate_limit_dependency/dependency_outage_or_contract_change** An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade) — supported (score 0.57) evidence E-004, E-008
@@ -53,10 +53,10 @@
 - (H~) **application_code_defect/dependency_upgrade_regression** A dependency/library/runtime version upgrade changed behaviour and broke the application — inconclusive (score 0.26) evidence E-011
 - **DECISION** top hypothesis cloud_service_degradation/provider_service_incident (score 0.83); evidence-derived confidence 0.77: support 0.83 for 'cloud_service_degradation/provider_service_incident', margin 0.51 over data_pipeline_failure/task_timeout_or_resource_contention, 2 independent evidence type(s), 100% of key data sources available
 
-## [0.5s] Stage: package — assemble the evidence-backed approval package
+## [0.8s] Stage: package — assemble the evidence-backed approval package
 
 - **DECISION** first affected component revised svc.web_tracker_gateway -> dataflow.clickstream_enrich: svc.web_tracker_gateway lies upstream of the located cause pubsub.clickstream_events
 
-## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.8s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

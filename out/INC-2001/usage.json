@@ -30,7 +30,9 @@
     "playbook:schema_contract_change": 1,
     "playbook:data_quality_source": 2
   },
-  "wall_clock_seconds": 0.42,
+  "wall_clock_seconds": 0.81,
   "model": null,
-  "mode": "offline"
+  "mode": "offline",
+  "provider": null,
+  "endpoint": null
 }

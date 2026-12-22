@@ -1,6 +1,6 @@
 # FALSE ALARM — table_freshness_breach on bq.analytics.shipments_daily is consistent with expected behaviour
 
-**Package** `PKG-INC-2007-9d9a03df` · **Incident** `INC-2007` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T17:47:31Z
+**Package** `PKG-INC-2007-9d9a03df` · **Incident** `INC-2007` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:26Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -98,7 +98,7 @@ Change: `None` · evidence `E-005`, `E-006`, `E-007`
 
 ## Usage
 
-- Tool calls: 18 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.22s
+- Tool calls: 18 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.36s
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

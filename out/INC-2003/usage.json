@@ -31,7 +31,9 @@
     "playbook:infra_config_change": 2,
     "playbook:api_rate_limit_dependency": 2
   },
-  "wall_clock_seconds": 0.44,
+  "wall_clock_seconds": 0.7,
   "model": null,
-  "mode": "offline"
+  "mode": "offline",
+  "provider": null,
+  "endpoint": null
 }

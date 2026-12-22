@@ -1,6 +1,6 @@
 # SEV1 GCP service degradation or misconfiguration — streaming_freshness_breach on bq.raw.clickstream
 
-**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T17:47:30Z
+**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:24Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -115,7 +115,7 @@ Change: `None` · evidence `E-008`
 
 ## Usage
 
-- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.5s
+- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.73s
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

@@ -436,7 +436,10 @@ class Investigation:
             "agent": {"name": "sentinel", "version": __version__, "mode": ("offline" if not self.llm else
                                f"llm-fallback-offline ({(self.llm_result or {}).get('error')})"
                                if (self.llm_result or {}).get("error") else "llm"),
-                      "model": getattr(self.llm, "model", None), "config": self.config.to_dict(),
+                      "model": getattr(self.llm, "model", None),
+                      "provider": getattr(self.llm, "provider", None) if self.llm else None,
+                      "endpoint": getattr(self.llm, "endpoint", None) if self.llm else None,
+                      "config": self.config.to_dict(),
                       "playbook_versions": {pid: hashlib.sha256(Path(pb.path).read_bytes()).hexdigest()[:10]
                                             for pid, pb in self.registry.playbooks.items()}},
             "usage": usage,

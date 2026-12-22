@@ -4,7 +4,7 @@
 |---|---|
 | Agent | Sentinel 1.0.0 (`sentinel/__init__.py`) |
 | Reasoning modes | `offline` (default): deterministic evidence reasoner, no model, no network. `llm`: Claude investigator plus the deterministic reasoner; refuses to start without working credentials. `auto`: `llm` if a start-up check of the credentials succeeds, else `offline`. |
-| Model | `claude-opus-5-5` (configurable via `sentinel.toml`, `--model` or `SENTINEL_MODEL`). Adaptive thinking (API default) and `output_config.effort = "high"`. |
+| Model | Default agent: `claude-opus-5-5` (configurable via `sentinel.toml`, `--model` or `SENTINEL_MODEL`), with adaptive thinking (API default) and `output_config.effort = "high"`. Other agents: any OpenAI-compatible model (`--provider` plus `--model`), your own agent class, or an external agent over MCP (see [AGENTS.md](AGENTS.md)). Each package records `agent.provider`, `agent.model` and `agent.endpoint`. `out/usage_declaration.json` lists every endpoint that received (masked) data. |
 | Refusal fallback | Server-side, `fallbacks="default"` with beta header `server-side-fallback-2026-07-01`. The model actually used is recorded per call in `trace.jsonl` (`llm_call.model`). |
 | Prompts | `sentinel/reasoning/prompts.py`, with `PROMPT_VERSION` and a hash. The output JSON schema is in the same file. |
 | Seeds / determinism | The deterministic reasoner is fully deterministic: same bundle and config give the same package, except timestamps. `seed = 7` is recorded. The Claude API exposes no sampling seed on this model; LLM-mode variance is bounded by evidence-anchored confidence blending (the LLM can raise confidence by at most +0.15). |

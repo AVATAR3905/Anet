@@ -31,6 +31,11 @@ def _config(args) -> AgentConfig:
     ov = {}
     if getattr(args, "mode", None):
         ov["mode"] = args.mode
+    for k in ("provider", "base_url", "api_key_env"):
+        if getattr(args, k, None):
+            ov[k] = getattr(args, k)
+    if getattr(args, "provider", None) and not getattr(args, "mode", None):
+        ov["mode"] = "auto"  # naming a provider means "use it if it works"
     if getattr(args, "model", None):
         ov["model"] = args.model
     if getattr(args, "effort", None):
@@ -41,28 +46,30 @@ def _config(args) -> AgentConfig:
 def make_llm(config: AgentConfig, quiet: bool = False):
     if config.mode == "offline":
         return None
-    from sentinel.reasoning.llm import ClaudeInvestigator, llm_available
+    from sentinel.reasoning import providers
 
     def unavailable(reason: str):
         if config.mode == "llm":
-            raise SystemExit(f"error: --mode llm requested but the LLM is unavailable ({reason}). "
+            raise SystemExit(f"error: --mode llm requested but agent '{config.provider}' is unavailable ({reason}). "
                              "Use --mode auto or --mode offline to run the deterministic investigator.")
-        msg = f"LLM mode unavailable ({reason}); running the deterministic investigator only."
+        msg = f"agent '{config.provider}' unavailable ({reason}); running the deterministic investigator only."
         if not quiet:
             print("note: " + msg, file=sys.stderr)
         return None
 
-    if not llm_available():
-        return unavailable("install `anthropic` and run `ant auth login` or set ANTHROPIC_API_KEY")
     try:
-        llm = ClaudeInvestigator(config)
-    except Exception as exc:  # e.g. no resolvable credentials
-        return unavailable(f"{type(exc).__name__}: {str(exc)[:160]}")
-    problem = llm.preflight()
+        llm = providers.create(config)
+    except providers.ProviderError as exc:
+        return unavailable(str(exc))
+    try:
+        problem = llm.preflight()
+    except Exception as exc:  # a plugin's preflight must not crash the run
+        problem = f"{type(exc).__name__}: {str(exc)[:160]}"
     if problem:
-        return unavailable(f"credential/model check failed: {problem}")
+        return unavailable(f"start-up check failed: {problem}")
     if not quiet:
-        print(f"note: LLM investigator enabled ({config.model}, effort {config.effort})", file=sys.stderr)
+        print(f"note: agent enabled: {getattr(llm, 'provider', config.provider)} / {getattr(llm, 'model', config.model)} "
+              f"-> {getattr(llm, 'endpoint', '?')}", file=sys.stderr)
     return llm
 
 
@@ -72,6 +79,13 @@ def investigate(bundle: Path, out_root: Path, config: AgentConfig, registry: Pla
     from sentinel.render import render_html, render_markdown
     inv = Investigation(bundle, config, registry, llm=llm, options=RunOptions(reviewer_note=reviewer_note))
     pkg = inv.run()
+    return write_outputs(inv, pkg, out_root, reviewer_note, quiet)
+
+
+def write_outputs(inv, pkg: dict, out_root: Path, reviewer_note: str | None = None, quiet: bool = False,
+                  stream=None) -> dict:
+    from sentinel.render import render_html, render_markdown
+    stream = stream or sys.stdout
     out = out_root / pkg["incident_id"]
     out.mkdir(parents=True, exist_ok=True)
     if reviewer_note:
@@ -89,15 +103,17 @@ def investigate(bundle: Path, out_root: Path, config: AgentConfig, registry: Pla
     inv.trace.write_jsonl(out / "trace.jsonl")
     (out / "trace.md").write_text(inv.trace.to_markdown(), encoding="utf-8")
     (out / "usage.json").write_text(json.dumps({"incident_id": pkg["incident_id"], **pkg["usage"],
-                                                "model": pkg["agent"]["model"], "mode": pkg["agent"]["mode"]}, indent=2),
+                                                "model": pkg["agent"]["model"], "mode": pkg["agent"]["mode"],
+                                                "provider": pkg["agent"].get("provider"),
+                                                "endpoint": pkg["agent"].get("endpoint")}, indent=2),
                                     encoding="utf-8")
     if not quiet:
         s = pkg["summary"]
-        print(f"{pkg['incident_id']}: {s['headline']}")
+        print(f"{pkg['incident_id']}: {s['headline']}", file=stream)
         print(f"   root cause: {s['where']} | change {pkg['diagnosis']['root_cause'].get('change_id')} | "
               f"confidence {s['confidence']:.2f} ({s['confidence_level']}) | tools {pkg['usage']['tool_calls']} | "
-              f"LLM calls {pkg['usage']['llm_calls']} | {pkg['usage'].get('wall_clock_seconds')}s")
-        print(f"   -> {out / 'approval_package.html'}  (status {pkg['status']})")
+              f"LLM calls {pkg['usage']['llm_calls']} | {pkg['usage'].get('wall_clock_seconds')}s", file=stream)
+        print(f"   -> {out / 'approval_package.html'}  (status {pkg['status']})", file=stream)
     return pkg
 
 
@@ -106,6 +122,7 @@ def write_index(out_root: Path) -> None:
     rows, totals = [], {"incidents": 0, "tool_calls": 0, "llm_calls": 0, "input_tokens": 0, "output_tokens": 0,
                         "cache_read_input_tokens": 0, "blocked_write_attempts": 0, "wall_clock_seconds": 0.0}
     models: dict[str, int] = {}
+    endpoints: set[str] = set()
     for p in sorted(out_root.glob("*/approval_package.json")):
         try:
             pkg = json.loads(p.read_text(encoding="utf-8"))
@@ -125,12 +142,15 @@ def write_index(out_root: Path) -> None:
                 totals[k] += u[k]
         for m, n in (u.get("llm_models") or {}).items():
             models[m] = models.get(m, 0) + n
+        ag = pkg.get("agent") or {}
+        if ag.get("provider") and (u.get("llm_calls") or ag.get("provider") == "mcp"):
+            endpoints.add(f"{ag.get('provider') or 'llm'} -> {ag.get('endpoint') or 'unspecified'}")
     (out_root / "index.html").write_text(render_index(rows), encoding="utf-8")
     totals["wall_clock_seconds"] = round(totals["wall_clock_seconds"], 2)
     decl = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "agent_version": __version__,
             "models_used": models or {"none (offline deterministic mode)": 0}, "totals": totals,
-            "external_services": (["Anthropic Messages API (api.anthropic.com) — receives only redacted evidence"]
-                                  if models else ["none"]),
+            "external_services": ([f"{e} (receives only redacted evidence)" for e in sorted(endpoints)]
+                                  if endpoints else ["none"]),
             "per_incident": rows}
     (out_root / "usage_declaration.json").write_text(json.dumps(decl, indent=2), encoding="utf-8")
 
@@ -222,24 +242,57 @@ def cmd_serve(args) -> int:
     return 0
 
 
+def cmd_mcp(args) -> int:
+    """Serve one incident to an external agent over MCP (stdio). stdout carries the protocol only."""
+    from sentinel.mcp_server import McpBridge
+    from sentinel.pipeline import Investigation, RunOptions
+    bundle = Path(args.bundle)
+    if not (bundle / "signal.json").is_file():
+        print(f"error: {bundle} is not an incident bundle (no signal.json)", file=sys.stderr)
+        return 1
+    cfg = AgentConfig.load(Path(args.config) if args.config else None)
+    bridge = McpBridge(cfg)
+    inv = Investigation(bundle, cfg, _registry(args), llm=bridge, options=RunOptions(reviewer_note=args.note))
+    print(f"sentinel MCP server: investigating {bundle.name}; waiting for an agent on stdio", file=sys.stderr)
+    pkg = inv.run()
+    write_outputs(inv, pkg, Path(args.out), args.note, quiet=False, stream=sys.stderr)
+    write_index(Path(args.out))
+    s = pkg["summary"]
+    bridge.serve_after({"incident_id": pkg["incident_id"], "status": pkg["status"], "headline": s["headline"],
+                        "confidence": s["confidence"], "confidence_level": s["confidence_level"],
+                        "agent_result_used": pkg["agent"]["mode"] == "llm",
+                        "package": str((Path(args.out) / pkg["incident_id"] / "approval_package.html").resolve()),
+                        "next_step": "a human reviews and decides: python -m sentinel decide <id> approve|reject|more --by NAME"})
+    return 0
+
+
 def cmd_selftest_llm(args) -> int:
+    from sentinel.devtools.selftest import run_all
+    provider = args.provider
     try:
         import anthropic  # noqa: F401
     except ImportError:
-        print("the anthropic SDK is not installed: pip install -r requirements.txt", file=sys.stderr)
-        return 1
-    from sentinel.devtools.mock_api import SCENARIOS
-    from sentinel.devtools.selftest import run_all
+        if provider == "anthropic":
+            print("the anthropic SDK is not installed: pip install -r requirements.txt", file=sys.stderr)
+            return 1
+        if provider == "all":
+            print("note: anthropic SDK not installed; testing the OpenAI-compatible adapter only\n")
+            provider = "openai-compatible"
     bundle = Path(args.bundle) if args.bundle else next(iter(_bundles(Path(args.incidents))), None)
     if bundle is None:
         print("no bundle found", file=sys.stderr)
         return 1
-    print(f"LLM self-test on {bundle.name}: the real anthropic SDK and the real agent loop against a LOCAL MOCK of the")
-    print("Messages API (no key, no network, no cost). The mock checks every request against the API's rules and")
-    print("injects failure modes. It verifies plumbing and safe degradation, not diagnostic quality.\n")
-    results = run_all(bundle)
+    print(f"Agent self-test on {bundle.name}: the real agent adapters against LOCAL MOCK APIs (no key, no network,")
+    print("no cost). The mocks check every request against each API's rules (Anthropic Messages; OpenAI-compatible")
+    print("Chat Completions, which OpenAI, Gemini, Ollama, vLLM and LM Studio speak) and inject failure modes.")
+    print("This verifies plumbing and safe degradation, not diagnostic quality.\n")
+    results = run_all(bundle, provider)
+    last = None
     for r in results:
-        print(f"{'PASS' if r['ok'] else 'FAIL'}  {r['scenario']:<24} {SCENARIOS[r['scenario']]}")
+        if r.get("provider") != last:
+            last = r.get("provider")
+            print(f"[{last}]")
+        print(f"{'PASS' if r['ok'] else 'FAIL'}  {r['scenario']:<24} {r['description']}")
         print(f"      -> {r['outcome']}")
         for k, v in r["checks"].items():
             if not v:
@@ -277,7 +330,12 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--mode", choices=["offline", "auto", "llm"],
                        help="offline (default): deterministic agent, no network; auto: add the Claude investigator "
                             "when credentials work; llm: require the Claude investigator")
-        p.add_argument("--model", help="Claude model id (default claude-opus-5-5)")
+        p.add_argument("--provider", help="agent to add: anthropic (default), openai, gemini, ollama, lmstudio, vllm, "
+                                          "groq, openrouter, mistral, openai-compatible, or package.module:Class. "
+                                          "Implies --mode auto unless --mode is given")
+        p.add_argument("--base-url", dest="base_url", help="URL of an OpenAI-compatible server (overrides the preset)")
+        p.add_argument("--api-key-env", dest="api_key_env", help="NAME of the env var that holds the API key")
+        p.add_argument("--model", help="model id for the chosen provider (default claude-opus-5-5)")
         p.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
         p.add_argument("--playbooks", action="append", help="extra playbook directory (repeatable)")
 
@@ -304,9 +362,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--port", type=int, default=8765)
     common(p)
     p.set_defaults(fn=cmd_serve)
-    p = sub.add_parser("selftest-llm", help="test the Claude code path against a local mock API (no key needed)")
+    p = sub.add_parser("mcp", help="let an external agent investigate one bundle over MCP (stdio)")
+    p.add_argument("--bundle", required=True)
+    p.add_argument("--out", default="out")
+    p.add_argument("--note", help="reviewer guidance passed to the agent in the brief")
+    p.add_argument("--config", help="path to sentinel.toml")
+    p.add_argument("--playbooks", action="append", help="extra playbook directory (repeatable)")
+    p.set_defaults(fn=cmd_mcp)
+    p = sub.add_parser("selftest-llm", help="test the agent code paths against local mock APIs (no key needed)")
     p.add_argument("--bundle", help="bundle to use (default: the first one in --incidents)")
     p.add_argument("--incidents", default="incidents")
+    p.add_argument("--provider", choices=["all", "anthropic", "openai-compatible"], default="all")
     p.set_defaults(fn=cmd_selftest_llm)
     p = sub.add_parser("validate-bundle", help="check an incident bundle")
     p.add_argument("bundle")

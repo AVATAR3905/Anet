@@ -1,6 +1,6 @@
 # SEV1 SQL or transformation error — metric_anomaly on bq.analytics.daily_revenue
 
-**Package** `PKG-INC-2003-603121f4` · **Incident** `INC-2003` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T17:47:29Z
+**Package** `PKG-INC-2003-603121f4` · **Incident** `INC-2003` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:23Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -140,7 +140,7 @@ Change: `3fa91bd` · evidence `E-011`
 
 ## Usage
 
-- Tool calls: 28 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.44s
+- Tool calls: 28 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.7s
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

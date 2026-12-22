@@ -31,7 +31,9 @@
     "playbook:api_rate_limit_dependency": 2,
     "playbook:cloud_service_degradation": 2
   },
-  "wall_clock_seconds": 0.41,
+  "wall_clock_seconds": 0.62,
   "model": null,
-  "mode": "offline"
+  "mode": "offline",
+  "provider": null,
+  "endpoint": null
 }

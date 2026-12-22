@@ -18,6 +18,11 @@ class AgentConfig:
     # "auto" (add the Claude investigator if working credentials exist, else offline),
     # "llm" (require the Claude investigator; refuse to start without working credentials)
     mode: str = "offline"
+    # which agent: "anthropic" | a preset (openai, gemini, ollama, lmstudio, vllm, groq, openrouter, mistral)
+    # | "openai-compatible" (+ base_url) | "package.module:Class" (your own agent). See docs/AGENTS.md
+    provider: str = "anthropic"
+    base_url: str = ""                 # overrides the preset's URL (OpenAI-compatible providers)
+    api_key_env: str = ""              # name of the env var holding the key (never the key itself)
     model: str = "claude-opus-5-5"
     effort: str = "high"
     max_tokens: int = 16000

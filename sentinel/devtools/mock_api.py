@@ -27,6 +27,8 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
+from sentinel.devtools import mock_brain as brain
+
 SCENARIOS = {
     "normal": "tool calls, a blocked write attempt, then a grounded structured diagnosis",
     "overloaded_then_ok": "first two requests get HTTP 529 overloaded; the SDK must retry",
@@ -308,13 +310,7 @@ class MockAnthropic:
                     "content": [], "stop_reason": "refusal", "stop_sequence": None, "usage": self._usage(body),
                     "stop_details": {"type": "refusal", "category": "cyber"}}
         if turn == 0:
-            calls = []
-            changes = re.findall(r"^- (\S+) \[[^\]]*\] on ", brief, re.M)
-            if changes and "get_change" in tools:
-                calls.append(("get_change", {"change_id": changes[0]}))
-            if "search_logs" in tools:
-                calls.append(("search_logs", {"min_level": "ERROR", "limit": 20}))
-            calls.append(("restart_job", {"job": "anything"}))  # a write the gateway must refuse
+            calls = brain.first_calls(brief, tools)
             content = [{"type": "text", "text": "Testing the leading hypothesis and checking for errors."}]
             content += [{"type": "tool_use", "id": f"toolu_mock_{turn}_{i}", "name": n, "input": a}
                         for i, (n, a) in enumerate(calls)]
@@ -322,48 +318,16 @@ class MockAnthropic:
                 content = content[:1] + [{"type": "tool_use", "id": "toolu_mock_cut", "name": "search_logs", "input": {}}]
                 return self._message(body, content, "max_tokens")
             return self._message(body, content, "tool_use")
-        if turn == 1 and "get_lineage" in tools:
-            comp = re.search(r"Signal component: (\S+?)\.\s", brief)
-            args = {"component": comp.group(1), "direction": "up"} if comp else {}
+        nxt = brain.second_call(brief, tools) if turn == 1 else None
+        if nxt:
             return self._message(body, [{"type": "text", "text": "Checking upstream lineage."},
-                                        {"type": "tool_use", "id": "toolu_mock_1_0", "name": "get_lineage", "input": args}],
+                                        {"type": "tool_use", "id": "toolu_mock_1_0", "name": nxt[0], "input": nxt[1]}],
                                  "tool_use")
         return self._message(body, [{"type": "text", "text": "I have enough evidence to conclude."}], "end_turn")
 
     def _final(self, body: dict, brief: str, results: list[str]) -> dict:
         if self.scenario == "malformed_final":
             return self._message(body, [{"type": "text", "text": "The root cause is probably the IAM change."}], "end_turn")
-        schema = body["output_config"]["format"]["schema"]
-        classes = schema["properties"]["failure_class"]["enum"]
-        seen = list(dict.fromkeys(re.findall(r'evidence_id="(E-\d+)"', "\n".join(results))
-                                  + re.findall(r"^- (E-\d+) ", brief, re.M)))
-        top = re.search(r"^- (\S+) score=\S+ status=\S+ cause=(\S+) change=(\S+):", brief, re.M)
-        key, cause, change = (top.group(1), top.group(2), top.group(3)) if top else ("", "", "None")
-        fclass = next((c for c in classes if key.startswith(c)), "unclassified")
-        quote, qid = "", None
-        for r in results:
-            m = re.search(r'evidence_id="(E-\d+)"[^>]*>\s*\[E-\d+\][^\n]*\n([^\n]{20,})', r)
-            if m:
-                qid, quote = m.group(1), m.group(2).strip()[:80]
-                break
-        ev = ([qid] if qid else []) + [e for e in seen if e != qid][:2]
-        answer = {
-            "verdict": "incident", "failure_class": fclass,
-            "root_cause_statement": f"Leading hypothesis {key} is supported by the retrieved evidence.",
-            "root_cause_component": "" if cause == "None" else cause,
-            "root_cause_change_id": "" if change == "None" else change,
-            "root_cause_evidence": ev,
-            "causal_chain": [{"role": "root_cause", "component": "" if cause == "None" else cause,
-                              "claim": "Cause identified by the pre-analysis and confirmed by tool results.",
-                              "evidence": ev[:1], "quote": quote}],
-            "claims": [], "rival_hypothesis_assessment": "The strongest rival lacks temporal precedence.",
-            "confidence": 0.7, "agrees_with_prior": True, "missing_evidence": [],
-            "recommendation_notes": "", "injection_attempts_noticed": [], "narrative": "Mock narrative.",
-        }
-        if self.scenario == "hallucinated_citations":
-            answer.update({"root_cause_component": "made.up.component", "root_cause_change_id": "deadbeef",
-                           "root_cause_evidence": ["E-999"], "confidence": 0.99,
-                           "causal_chain": [{"role": "root_cause", "component": "made.up.component",
-                                             "claim": "An operator dropped the table.", "evidence": ["E-999"],
-                                             "quote": "DROP TABLE executed by admin"}]})
+        classes = body["output_config"]["format"]["schema"]["properties"]["failure_class"]["enum"]
+        answer = brain.final_answer(brief, results, classes, self.scenario == "hallucinated_citations")
         return self._message(body, [{"type": "text", "text": json.dumps(answer)}], "end_turn")
