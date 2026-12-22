@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2010-b36d3ead",
   "incident_id": "INC-2010",
-  "generated_at": "2026-12-22T15:57:04Z",
+  "generated_at": "2026-12-22T16:05:39Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -1307,6 +1307,6 @@
       "playbook:data_quality_source": 2,
       "playbook:auth_permission_connectivity": 2
     },
-    "wall_clock_seconds": 0.16
+    "wall_clock_seconds": 0.23
   }
 }

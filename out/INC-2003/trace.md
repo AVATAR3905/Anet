@@ -42,7 +42,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.2s] Stage: diagnose — score hypotheses against evidence
+## [0.3s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.66) evidence E-006, E-011
 - (H~) **schema_contract_change/upstream_schema_change** An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract — inconclusive (score 0.42) evidence E-004, E-009, E-011
@@ -61,7 +61,7 @@
 - `get_change({"change_id": "e90a3c4"})` → **E-023** change e90a3c4: Docs: clarify net_revenue definition in daily_revenue
 - `get_change({"change_id": "lk-7731"})` → **E-024** change lk-7731: Exec Revenue: add YoY comparison tile
 
-## [0.2s] Stage: investigate — loop-back 1
+## [0.3s] Stage: investigate — loop-back 1
 
 - (H+) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts
 - `list_changes({"types": ["infra", "config", "deploy"]})` → **E-025** 1 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z
@@ -72,7 +72,7 @@
 - `list_changes({"types": ["config", "deploy", "commit"]})` → **E-028** 5 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z
 - (H+) **api_rate_limit_dependency/dependency_outage_or_contract_change** An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)
 
-## [0.2s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.66) evidence E-006, E-011
 - (H~) **schema_contract_change/upstream_schema_change** An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract — inconclusive (score 0.44) evidence E-004, E-009, E-011
@@ -91,14 +91,14 @@
 - `get_change({"change_id": "e90a3c4"})` → **E-023** (cached) change e90a3c4: Docs: clarify net_revenue definition in daily_revenue
 - `get_change({"change_id": "lk-7731"})` → **E-024** (cached) change lk-7731: Exec Revenue: add YoY comparison tile
 
-## [0.3s] Stage: investigate — loop-back 2
+## [0.4s] Stage: investigate — loop-back 2
 
 - `list_changes({"types": ["infra", "config", "deploy"]})` → **E-025** (cached) 1 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z
 - `search_logs({"pattern": "memory|OOM|heap|exit code|killed|evicted|container", "min_level": "WARNING"})` → **E-026** (cached) 0 matching log line(s) ()
 - `search_logs({"pattern": "429|too many|rate.?limit|throttl|retry-after|quota", "min_level": "WARNING"})` → **E-027** (cached) 0 matching log line(s) ()
 - `list_changes({"types": ["config", "deploy", "commit"]})` → **E-028** (cached) 5 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z
 
-## [0.3s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.66) evidence E-006, E-011
 - (H~) **schema_contract_change/upstream_schema_change** An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract — inconclusive (score 0.44) evidence E-004, E-009, E-011
@@ -108,10 +108,10 @@
 - (H~) **generic/recent_change_regression** A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) — inconclusive (score 0.16) evidence E-004, E-011
 - **DECISION** top hypothesis sql_transformation_error/logic_change_wrong_results (score 0.66); evidence-derived confidence 0.57: support 0.66 for 'sql_transformation_error/logic_change_wrong_results', margin 0.30 over application_code_defect/dependency_upgrade_regression, 2 independent evidence type(s), 100% of key data sources available
 
-## [0.3s] Stage: package — assemble the evidence-backed approval package
+## [0.5s] Stage: package — assemble the evidence-backed approval package
 
 - **DECISION** first affected component revised composer.orders_cdc_load -> dbt.fct_revenue: composer.orders_cdc_load lies upstream of the located cause dbt.fct_revenue
 
-## [0.3s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

@@ -29,7 +29,7 @@
     "playbook:sql_transformation_error": 3,
     "playbook:api_rate_limit_dependency": 2
   },
-  "wall_clock_seconds": 2.42,
+  "wall_clock_seconds": 3.3,
   "model": null,
   "mode": "offline"
 }

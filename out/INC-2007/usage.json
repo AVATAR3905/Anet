@@ -28,7 +28,7 @@
     "playbook:cloud_service_degradation": 1,
     "playbook:data_pipeline_failure": 3
   },
-  "wall_clock_seconds": 0.11,
+  "wall_clock_seconds": 0.22,
   "model": null,
   "mode": "offline"
 }

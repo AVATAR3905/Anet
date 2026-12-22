@@ -50,7 +50,7 @@
 - `list_changes({"start": "2026-12-05T04:00:10Z"})` → **E-016** 0 change(s) between 2026-12-05T04:00:10Z and 2026-12-19T10:00:10Z
 - `search_logs({"min_level": "WARNING", "start": "2026-12-12T04:00:10Z", "limit": 150})` → **E-017** 2 matching log line(s) (ERROR=1, WARNING=1)
 
-## [0.1s] Stage: investigate — loop-back 1
+## [0.2s] Stage: investigate — loop-back 1
 
 - (H+) **data_quality_source/source_data_out_of_contract** The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged
 - `list_files({"subdir": "source_data"})` → **E-018** 0 file(s)
@@ -62,7 +62,7 @@
 - (H+) **auth_permission_connectivity/credential_expired_or_rotated** Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret
 - (H+) **auth_permission_connectivity/network_connectivity** Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)
 
-## [0.1s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time — supported (score 0.72) evidence E-001, E-004, E-005
 - (H~) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence — refuted (score 0.05) evidence E-004, E-005
@@ -75,14 +75,14 @@
 - `list_changes({"start": "2026-12-05T04:00:10Z"})` → **E-016** (cached) 0 change(s) between 2026-12-05T04:00:10Z and 2026-12-19T10:00:10Z
 - `search_logs({"min_level": "WARNING", "start": "2026-12-12T04:00:10Z", "limit": 150})` → **E-017** (cached) 2 matching log line(s) (ERROR=1, WARNING=1)
 
-## [0.1s] Stage: investigate — loop-back 2
+## [0.2s] Stage: investigate — loop-back 2
 
 - `list_files({"subdir": "source_data"})` → **E-018** (cached) 0 file(s)
 - `search_logs({"pattern": "null|invalid|parse|reject|quarantin|dq|expectation|format|range|malformed", "min_level": "WARNING"})` → **E-019** (cached) 0 matching log line(s) ()
 - `list_changes({"types": ["iam", "infra", "config"]})` → **E-020** (cached) 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z
 - `search_logs({"pattern": "403|denied|permission|forbidden|not authorized|unauthori", "min_level": "WARNING"})` → **E-021** (cached) 0 matching log line(s) ()
 
-## [0.1s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time — supported (score 0.72) evidence E-001, E-004, E-005
 - (H~) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence — refuted (score 0.05) evidence E-004, E-005

@@ -1,6 +1,6 @@
 # INCONCLUSIVE — completeness_check_failed on bq.curated.order_events: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2008-16e040ae` · **Incident** `INC-2008` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T15:57:03Z
+**Package** `PKG-INC-2008-16e040ae` · **Incident** `INC-2008` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T16:05:38Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -129,7 +129,7 @@ Change: `a7c41e9` · evidence `E-009`
 
 ## Usage
 
-- Tool calls: 27 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.31s
+- Tool calls: 27 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.38s
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

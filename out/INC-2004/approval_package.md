@@ -1,6 +1,6 @@
 # SEV1 API failures, rate limits, dependency issues — row_count_drop on bq.raw.carrier_rates
 
-**Package** `PKG-INC-2004-f405e9be` · **Incident** `INC-2004` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T15:57:00Z
+**Package** `PKG-INC-2004-f405e9be` · **Incident** `INC-2004` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T16:05:33Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -132,7 +132,7 @@ Change: `cf21d88` · evidence `E-011`
 
 ## Usage
 
-- Tool calls: 21 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.27s
+- Tool calls: 21 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.34s
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

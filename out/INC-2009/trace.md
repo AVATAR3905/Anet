@@ -73,7 +73,7 @@
 - (H+) **sql_transformation_error/sql_compile_or_runtime_error** A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change
 - `search_logs({"pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"], "min_level": "WARNING"})` → **E-029** 0 matching log line(s) ()
 
-## [0.3s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts — supported (score 0.64) evidence E-004, E-005, E-006, E-011
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.57) evidence E-004, E-008
@@ -92,7 +92,7 @@
 - `get_change({"change_id": "iam-6120"})` → **E-022** (cached) change iam-6120: Grant dataViewer on marketing dataset to bi-readers group
 - `get_change({"change_id": "b5e7d20"})` → **E-023** (cached) change b5e7d20: fct_marketing_attribution: document columns in schema.yml
 
-## [0.4s] Stage: investigate — loop-back 2
+## [0.5s] Stage: investigate — loop-back 2
 
 - `list_runs({"components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"]})` → **E-024** (cached) 16 run(s): failed=3, success=12, upstream_failed=1
 - `search_logs({"pattern": "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"], "min_level": "WARNING"})` → **E-025** (cached) 0 matching log line(s) ()
@@ -101,7 +101,7 @@
 - `search_logs({"pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"]})` → **E-028** (cached) 0 matching log line(s) ()
 - `search_logs({"pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid", "components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"], "min_level": "WARNING"})` → **E-029** (cached) 0 matching log line(s) ()
 
-## [0.4s] Stage: diagnose — score hypotheses against evidence
+## [0.5s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts — supported (score 0.64) evidence E-004, E-005, E-006, E-011
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.57) evidence E-004, E-008
@@ -111,9 +111,9 @@
 - (H~) **auth_permission_connectivity/network_connectivity** Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) — inconclusive (score 0.22) evidence E-004, E-008, E-011
 - **DECISION** top hypothesis infra_config_change/resource_reduction (score 0.64); evidence-derived confidence 0.41: support 0.64 for 'infra_config_change/resource_reduction', margin 0.07 over cloud_service_degradation/provider_service_incident, 4 independent evidence type(s), 100% of key data sources available
 
-## [0.5s] Stage: package — assemble the evidence-backed approval package
+## [0.6s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.6s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

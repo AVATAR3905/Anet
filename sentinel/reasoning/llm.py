@@ -41,6 +41,15 @@ class ClaudeInvestigator:
         self.model = config.model
         self._use_fallbacks = config.use_server_fallbacks
 
+    def preflight(self) -> str | None:
+        """One free, fast check (Models API) that the credentials work and the model is reachable.
+        Returns None when usable, else a short reason. Never raises."""
+        try:
+            self.client.with_options(timeout=15.0, max_retries=1).models.retrieve(self.model)
+            return None
+        except Exception as exc:  # auth, permission, network, unknown model: all mean "not usable here"
+            return f"{type(exc).__name__}: {str(exc)[:160]}"
+
     # ----------------------------------------------------------------- API
     def _create(self, trace, purpose: str, **kw) -> Any:
         params = dict(model=self.model, max_tokens=self.config.max_tokens,

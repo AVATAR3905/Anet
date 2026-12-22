@@ -1,6 +1,6 @@
 # INCONCLUSIVE — table_freshness_breach on bq.curated.customer_sessions: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2009-1d93eef9` · **Incident** `INC-2009` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T15:57:04Z
+**Package** `PKG-INC-2009-1d93eef9` · **Incident** `INC-2009` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T16:05:38Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -150,7 +150,7 @@ Change: `tf-9b21c` · evidence `E-011`
 
 ## Usage
 
-- Tool calls: 29 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.48s
+- Tool calls: 29 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.61s
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

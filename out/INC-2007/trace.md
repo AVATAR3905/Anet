@@ -16,13 +16,13 @@
 - `get_change({"change_id": "d4410ab"})` → **E-011** change d4410ab: fct_shipments_daily: cast weight_kg to numeric(10,2)
 - `search_past_incidents({"query": "table_freshness_breach Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440) 2 rows with empty carrier_id replaced with UNKNOWN (known benign, ticket LOG-310)"})` → **E-012** 1 similar past incident(s)
 
-## [0.1s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=false_alarm (incident score 0.2, false-alarm score 1.15)
 - **DECISION** triage: auth_permission_connectivity=0.237, cloud_service_degradation=0.188, data_pipeline_failure=0.167, application_code_defect=0.143, sql_transformation_error=0.143
 - **DECISION** onset 2026-12-19T02:03:44Z; first affected component job.carrier_manifest_load; 2 related alert(s) grouped, 1 unrelated
 
-## [0.1s] Stage: investigate — playbooks: auth_permission_connectivity, cloud_service_degradation, data_pipeline_failure, generic
+## [0.2s] Stage: investigate — playbooks: auth_permission_connectivity, cloud_service_degradation, data_pipeline_failure, generic
 
 - (H+) **auth_permission_connectivity/iam_permission_removed** A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied
 - `list_changes({"types": ["iam", "infra", "config"]})` → **E-013** 2 change(s) between 2026-12-13T08:00:00Z and 2026-12-20T14:00:00Z
@@ -42,7 +42,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.1s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts — refuted (score 0.15) evidence E-010
 - (H~) **auth_permission_connectivity/network_connectivity** Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) — refuted (score 0.11) evidence E-010
@@ -52,9 +52,9 @@
 - (H~) **generic/recent_change_regression** A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) — refuted (score 0.02) evidence E-010
 - **DECISION** top hypothesis infra_config_change/resource_reduction (score 0.15); evidence-derived confidence 0.09: support 0.15 for 'infra_config_change/resource_reduction', margin 0.12 over sql_transformation_error/logic_change_wrong_results, 1 independent evidence type(s), 100% of key data sources available
 
-## [0.1s] Stage: package — assemble the evidence-backed approval package
+## [0.2s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.1s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.2s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

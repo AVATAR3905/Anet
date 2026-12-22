@@ -41,15 +41,28 @@ def make_llm(config: AgentConfig, quiet: bool = False):
     if config.mode == "offline":
         return None
     from sentinel.reasoning.llm import ClaudeInvestigator, llm_available
-    if not llm_available():
-        msg = ("LLM mode unavailable (install `anthropic` and run `ant auth login` or set ANTHROPIC_API_KEY); "
-               "running the deterministic investigator only.")
+
+    def unavailable(reason: str):
         if config.mode == "llm":
-            raise SystemExit("error: --mode llm requested but " + msg)
+            raise SystemExit(f"error: --mode llm requested but the LLM is unavailable ({reason}). "
+                             "Use --mode auto or --mode offline to run the deterministic investigator.")
+        msg = f"LLM mode unavailable ({reason}); running the deterministic investigator only."
         if not quiet:
             print("note: " + msg, file=sys.stderr)
         return None
-    return ClaudeInvestigator(config)
+
+    if not llm_available():
+        return unavailable("install `anthropic` and run `ant auth login` or set ANTHROPIC_API_KEY")
+    try:
+        llm = ClaudeInvestigator(config)
+    except Exception as exc:  # e.g. no resolvable credentials
+        return unavailable(f"{type(exc).__name__}: {str(exc)[:160]}")
+    problem = llm.preflight()
+    if problem:
+        return unavailable(f"credential/model check failed: {problem}")
+    if not quiet:
+        print(f"note: LLM investigator enabled ({config.model}, effort {config.effort})", file=sys.stderr)
+    return llm
 
 
 def investigate(bundle: Path, out_root: Path, config: AgentConfig, registry: PlaybookRegistry, llm=None,

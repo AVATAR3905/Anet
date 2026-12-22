@@ -28,7 +28,7 @@
     "playbook:data_pipeline_failure": 3,
     "playbook:api_rate_limit_dependency": 2
   },
-  "wall_clock_seconds": 1.52,
+  "wall_clock_seconds": 1.81,
   "model": null,
   "mode": "offline"
 }

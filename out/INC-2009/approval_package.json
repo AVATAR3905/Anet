@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2009-1d93eef9",
   "incident_id": "INC-2009",
-  "generated_at": "2026-12-22T15:57:04Z",
+  "generated_at": "2026-12-22T16:05:38Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -2105,6 +2105,6 @@
       "playbook:data_pipeline_failure": 3,
       "playbook:sql_transformation_error": 3
     },
-    "wall_clock_seconds": 0.48
+    "wall_clock_seconds": 0.61
   }
 }

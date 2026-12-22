@@ -48,6 +48,18 @@ ant auth login        # or set ANTHROPIC_API_KEY
 python -m sentinel run-all --mode llm
 ```
 
+### Do I need an API key?
+
+No. The default mode `auto` checks once at start-up (a free Models API call) and picks for you:
+
+| Your machine | What runs |
+|---|---|
+| No `anthropic` package, or no key | Offline deterministic agent, with a one-line note. Same diagnoses, packages and approval gate. |
+| A key that's invalid, out of credit, offline, or can't access the model | Same offline agent; the note says why. |
+| A working key | Claude investigator on top of the deterministic agent. If an API call still fails mid-run, that incident falls back to offline and its package says `llm-fallback-offline`. |
+
+`--mode offline` forces the deterministic agent (fully reproducible, no network). `--mode llm` refuses to start without a working key, instead of silently falling back.
+
 ## Commands
 
 | Command | What it does |

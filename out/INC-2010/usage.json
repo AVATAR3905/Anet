@@ -29,7 +29,7 @@
     "playbook:data_quality_source": 2,
     "playbook:auth_permission_connectivity": 2
   },
-  "wall_clock_seconds": 0.16,
+  "wall_clock_seconds": 0.23,
   "model": null,
   "mode": "offline"
 }

@@ -20,13 +20,13 @@
 - `get_change({"change_id": "9ab02de"})` → **E-013** change 9ab02de: partner_txn_ingest: raise max_workers 8 -> 10 for month-end volume
 - `search_past_incidents({"query": "row_count_anomaly analytics.partner_settlement_daily row_count 31204 for business date 2026-12-17 is more than 30% below 14-day baseline (~52000) Scheduler heartbeat delayed 48s; recovered SDK harness memory usage above 70% on worker partner-txn-ingest-w-2 (transient) quarantined row txn_id=TX088017 reason=time data '17/12/2026' does not match format '%Y-%m-%d'"})` → **E-014** 3 similar past incident(s)
 
-## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.3s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 0.95, false-alarm score 0.35)
 - **DECISION** triage: data_quality_source=1.625, sql_transformation_error=0.875, application_code_defect=0.536, schema_contract_change=0.369, infra_config_change=0.362
 - **DECISION** onset 2026-12-17T14:02:00Z; first affected component composer.partner_txn_daily; 4 related alert(s) grouped, 0 unrelated
 
-## [0.2s] Stage: investigate — playbooks: data_quality_source, sql_transformation_error, application_code_defect, generic
+## [0.3s] Stage: investigate — playbooks: data_quality_source, sql_transformation_error, application_code_defect, generic
 
 - (H+) **data_quality_source/source_data_out_of_contract** The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged
 - `list_files({"subdir": "source_data"})` → **E-015** 2 file(s)
@@ -45,7 +45,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.2s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **data_quality_source/source_data_out_of_contract** The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged — supported (score 0.82) evidence E-003, E-004, E-005, E-010
 - (H~) **auth_permission_connectivity/network_connectivity** Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) — refuted (score 0.14) evidence E-011
@@ -55,9 +55,9 @@
 - (H~) **data_pipeline_failure/upstream_dependency_missing** A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited — refuted (score 0.05) evidence E-006
 - **DECISION** top hypothesis data_quality_source/source_data_out_of_contract (score 0.82); evidence-derived confidence 0.82: support 0.82 for 'data_quality_source/source_data_out_of_contract', margin 0.68 over auth_permission_connectivity/network_connectivity, 5 independent evidence type(s), 100% of key data sources available
 
-## [0.3s] Stage: package — assemble the evidence-backed approval package
+## [0.4s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.3s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.4s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.
