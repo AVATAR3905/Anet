@@ -41,6 +41,8 @@ Then open `out/index.html`, or review and decide in a browser with `python -m se
 
 **Requirements:** Python 3.11 or newer. Nothing else: no API key, no network, no database.
 
+*Windows tip:* if pip prints a "long path" error while installing the optional `anthropic` package, setup carries on and everything else works. To use the Claude agent anyway, clone into a short path such as `C:\sentinel`, or enable Windows long-path support.
+
 ## Two ways to run the agent
 
 **Offline (the default).** The core is a deterministic evidence-based agent built on the Python standard library. It does the whole job, from observing to the approval gate, with no network and no API key. Results are fully reproducible: the same bundle always gives the same package. Everything in `out/` was produced this way.
