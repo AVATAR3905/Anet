@@ -17,13 +17,13 @@
 - `get_change({"change_id": "sec-1216"})` → **E-012** change sec-1216: Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run
 - `search_past_incidents({"query": "table_freshness_breach Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500) Slow query 1564ms on tile 'OTD by carrier' Slow query 391ms on tile 'OTD by carrier' Task instance took 48s to start (queue latency)"})` → **E-013** 2 similar past incident(s)
 
-## [1.7s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 1.15, false-alarm score 0.0)
 - **DECISION** triage: auth_permission_connectivity=1.232, data_pipeline_failure=0.792, api_rate_limit_dependency=0.775, infra_config_change=0.537, sql_transformation_error=0.518
 - **DECISION** onset 2026-12-18T01:00:02Z; first affected component infra.iam.sa_bq_loader; 4 related alert(s) grouped, 0 unrelated
 
-## [1.7s] Stage: investigate — playbooks: auth_permission_connectivity, data_pipeline_failure, api_rate_limit_dependency, generic
+## [0.3s] Stage: investigate — playbooks: auth_permission_connectivity, data_pipeline_failure, api_rate_limit_dependency, generic
 
 - (H+) **auth_permission_connectivity/iam_permission_removed** A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied
 - `list_changes({"types": ["iam", "infra", "config"]})` → **E-014** 3 change(s) between 2026-12-11T05:15:00Z and 2026-12-18T11:15:00Z
@@ -43,7 +43,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [1.7s] Stage: diagnose — score hypotheses against evidence
+## [0.3s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **auth_permission_connectivity/iam_permission_removed** A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied — supported (score 0.78) evidence E-004, E-005, E-010
 - (H~) **data_pipeline_failure/upstream_dependency_missing** A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited — inconclusive (score 0.40) evidence E-004, E-005, E-006
@@ -53,9 +53,9 @@
 - (H~) **auth_permission_connectivity/credential_expired_or_rotated** Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret — refuted (score 0.13) evidence E-004, E-010
 - **DECISION** top hypothesis auth_permission_connectivity/iam_permission_removed (score 0.78); evidence-derived confidence 0.78: support 0.78 for 'auth_permission_connectivity/iam_permission_removed', margin 0.38 over data_pipeline_failure/upstream_dependency_missing, 3 independent evidence type(s), 100% of key data sources available
 
-## [1.8s] Stage: package — assemble the evidence-backed approval package
+## [0.4s] Stage: package — assemble the evidence-backed approval package
 
 
-## [1.8s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.4s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

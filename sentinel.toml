@@ -2,11 +2,14 @@
 # so a run can be reproduced exactly. Override with SENTINEL_<FIELD> env vars or CLI flags.
 
 [agent]
-mode = "auto"                 # auto: use Claude when credentials exist, else offline deterministic reasoner
+mode = "offline"              # offline (default, no network) | auto (add Claude if credentials work) | llm (require Claude)
 model = "claude-opus-5-5"     # LLM investigator model
 effort = "high"               # output_config.effort (adaptive thinking is on by default for this model)
 max_tokens = 16000
 use_server_fallbacks = true   # beta server-side-fallback-2026-07-01, fallbacks="default" (on refusals)
+llm_timeout_s = 180           # per API request
+llm_max_retries = 3           # SDK retries with backoff on 429 / 5xx / connection errors
+llm_tool_result_chars = 12000 # cap on one tool result sent to the model
 
 # budgets (about 15 minutes per incident is the hackathon limit; typical runs: <2 s offline, 1-3 min with the LLM)
 max_tool_calls = 60

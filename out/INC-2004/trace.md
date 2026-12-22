@@ -43,7 +43,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.3s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **api_rate_limit_dependency/rate_limited_by_dependency** Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded — supported (score 0.71) evidence E-004, E-006, E-011
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — refuted (score 0.30) evidence E-004, E-006
@@ -53,10 +53,10 @@
 - (H~) **generic/recent_change_regression** A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) — refuted (score 0.06) evidence E-004, E-011
 - **DECISION** top hypothesis api_rate_limit_dependency/rate_limited_by_dependency (score 0.71); evidence-derived confidence 0.71: support 0.71 for 'api_rate_limit_dependency/rate_limited_by_dependency', margin 0.41 over application_code_defect/code_regression, 3 independent evidence type(s), 100% of key data sources available
 
-## [0.4s] Stage: package — assemble the evidence-backed approval package
+## [0.3s] Stage: package — assemble the evidence-backed approval package
 
 - **DECISION** first affected component revised bq.raw.lanes -> composer.carrier_rates_ingest: bq.raw.lanes lies upstream of the located cause composer.carrier_rates_ingest
 
-## [0.4s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.3s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

@@ -227,7 +227,12 @@ class Investigation:
         # LLM investigator (optional) — explores with the same read-only tools
         if self.llm is not None:
             self.trace.set_stage("investigate", "LLM investigator (tool-using agent) tests hypotheses")
-            self.llm_result = self.llm.investigate(self, det, tri, ranked, conf)
+            try:
+                self.llm_result = self.llm.investigate(self, det, tri, ranked, conf)
+            except Exception as exc:  # the optional LLM can never break an investigation
+                self.trace.log("guardrail", {"message": f"LLM investigator failed ({type(exc).__name__}); "
+                                                        "continuing with the deterministic diagnosis"})
+                self.llm_result = {"error": type(exc).__name__}
             self._refresh()
             ranked, conf = self.diagnose()
 
@@ -257,7 +262,16 @@ class Investigation:
             ranked, conf = self.diagnose()
             self.loops[-1]["confidence_after"] = conf["score"]
 
-        pkg = self.package(det, tri, ranked, conf)
+        try:
+            pkg = self.package(det, tri, ranked, conf)
+        except Exception as exc:
+            if not (self.llm_result and not self.llm_result.get("error")):
+                raise
+            # an LLM answer the packager cannot use is discarded; the evidence-based package stands
+            self.trace.log("guardrail", {"message": f"LLM diagnosis could not be merged ({type(exc).__name__}: "
+                                                    f"{str(exc)[:160]}); using the deterministic diagnosis"})
+            self.llm_result = {"error": f"merge_failed:{type(exc).__name__}"}
+            pkg = self.package(det, tri, ranked, conf)
         pkg["usage"]["wall_clock_seconds"] = round(time.monotonic() - t0, 2)
         return pkg
 

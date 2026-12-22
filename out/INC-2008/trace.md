@@ -97,7 +97,7 @@
 - `get_service_status({})` → **E-026** (cached) 0 provider/dependency status event(s) overlapping window
 - `search_logs({"pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff", "min_level": "WARNING"})` → **E-027** (cached) 0 matching log line(s) ()
 
-## [0.3s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — supported (score 0.57) evidence E-004, E-005, E-006, E-009
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — inconclusive (score 0.33) evidence E-005, E-006

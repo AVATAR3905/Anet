@@ -14,13 +14,17 @@ from pathlib import Path
 
 @dataclass
 class AgentConfig:
-    # reasoning backend: "auto" (LLM if credentials are available, else offline),
-    # "llm" (require LLM), "offline" (deterministic evidence-scoring reasoner only)
-    mode: str = "auto"
+    # reasoning backend: "offline" (default: deterministic evidence-scoring reasoner, no network),
+    # "auto" (add the Claude investigator if working credentials exist, else offline),
+    # "llm" (require the Claude investigator; refuse to start without working credentials)
+    mode: str = "offline"
     model: str = "claude-opus-5-5"
     effort: str = "high"
     max_tokens: int = 16000
     use_server_fallbacks: bool = True
+    llm_timeout_s: int = 180           # per API request
+    llm_max_retries: int = 3           # SDK retries on 429/5xx/connection errors (with backoff)
+    llm_tool_result_chars: int = 12000  # cap on one tool result sent to the model (context hygiene)
 
     # budgets (rule 9: time and cost)
     max_tool_calls: int = 60           # hard cap across the whole investigation

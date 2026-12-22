@@ -63,8 +63,10 @@ The levels are high ≥ 0.75, medium ≥ 0.5 and low otherwise. Low produces an 
 | Briefing | The model receives the deterministic analysis as a *prior*: ranked changes, hypotheses with evidence, onset and missing sources. Key evidence is spotlighted. |
 | Tool loop | A manual Messages-API loop over **the same gateway**: same masking, injection scan, evidence IDs, budget and audit. Limits: 10 turns and 24 tool calls. Its instructions are to test the leading hypothesis *and its strongest rival* and to prefer discriminating evidence (precedence, lineage, mechanism). |
 | Output | A JSON-schema structured diagnosis: claims with evidence IDs and verbatim quotes, causal chain, rival assessment, missing evidence, noticed injections. |
-| Verification | The grounding verifier removes any claim whose IDs were not retrieved or whose quote is not in the cited evidence. |
-| Failure handling | API errors and refusals fall back to the deterministic diagnosis; the event is logged in the trace. |
+| Verification | Before merging, the answer is sanitized: unknown evidence IDs, components and change IDs are dropped, and an uncited statement cannot replace the evidence-backed one. The grounding verifier then removes any claim whose quote is not in the cited evidence. |
+| Failure handling | A start-up check (one free Models API call) disables the LLM when the credentials or model access don't work. During a run, retries with backoff cover 429/5xx/overload. Refusals, malformed answers, cut-off tool calls and any unexpected error fall back to the deterministic diagnosis. The package records `llm-fallback-offline (reason)` and the trace logs why. If the API rejects an optional feature (the fallback beta or cache_control), the request is retried without it. |
+| Testing without a key | `selftest-llm` and `tests/test_llm_contract.py` run the real SDK and loop against a local mock of the Messages API. The mock validates every request (no sampling parameters, no forced tool_choice, alternating roles ending on the user, tool calls answered first, thinking blocks returned unchanged, strict JSON schemas) and injects 10 failure modes. |
+| Default | Offline. Claude is opt-in (`--mode auto` or `llm`), so a re-run is reproducible and never spends the reviewer's credits unexpectedly. |
 | Why not a hosted agent runtime | Every tool call must pass through our read-only gateway, the run must stop at a human gate, and judges must be able to re-run locally. A manual loop gives that control. |
 | Data protection | Only redacted evidence leaves the machine. Prompts are versioned (`PROMPT_VERSION`) and hashed into each package. |
 
@@ -95,7 +97,9 @@ The generic playbook (recent-change regression, external event, unexplained inte
 
 Practice set, offline: 10/10 on detection, class, root-cause component and change. The weak-evidence case reports low confidence with a missing-evidence list, and both planted injections are flagged.
 
-Each run takes about 22 tool calls and under 1 s. With the LLM, each incident adds about 4–12 model calls; the tokens are reported per incident and in `out/usage_declaration.json`.
+Each run takes about 22 tool calls and under 1 s. A bundle with 20× the practice data (weeks of history) runs in a few seconds: change-point search computes each baseline once and scans long series on a coarse grid, then refines locally.
+
+Robustness (`tests/test_robustness.py`) covers damaged bundles (no crash, always gated, low confidence plus a missing-data list when data is thin), harmless format differences (BOM, CRLF, timestamp offsets: same diagnosis) and scale. "No errors seen" counts towards a false alarm only when logs exist. A false-alarm verdict also needs a positive, evidence-backed sign of expected behaviour. With the LLM, each incident adds about 4–12 model calls; the tokens are reported per incident and in `out/usage_declaration.json`.
 
 Limitations:
 - Calibration is fitted on only 10 bundles and is conservative.

@@ -72,7 +72,7 @@
 - `list_changes({"types": ["config", "deploy", "commit"]})` → **E-028** 5 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z
 - (H+) **api_rate_limit_dependency/dependency_outage_or_contract_change** An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)
 
-## [0.4s] Stage: diagnose — score hypotheses against evidence
+## [0.3s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.66) evidence E-006, E-011
 - (H~) **schema_contract_change/upstream_schema_change** An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract — inconclusive (score 0.44) evidence E-004, E-009, E-011
@@ -108,7 +108,7 @@
 - (H~) **generic/recent_change_regression** A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) — inconclusive (score 0.16) evidence E-004, E-011
 - **DECISION** top hypothesis sql_transformation_error/logic_change_wrong_results (score 0.66); evidence-derived confidence 0.57: support 0.66 for 'sql_transformation_error/logic_change_wrong_results', margin 0.30 over application_code_defect/dependency_upgrade_regression, 2 independent evidence type(s), 100% of key data sources available
 
-## [0.5s] Stage: package — assemble the evidence-backed approval package
+## [0.4s] Stage: package — assemble the evidence-backed approval package
 
 - **DECISION** first affected component revised composer.orders_cdc_load -> dbt.fct_revenue: composer.orders_cdc_load lies upstream of the located cause dbt.fct_revenue
 

@@ -8,12 +8,18 @@ from typing import Sequence
 from sentinel.timeutil import iso
 
 
-def robust_z(value: float, baseline: Sequence[float]) -> float:
+def baseline_stats(baseline: Sequence[float]) -> tuple[float, float] | None:
+    """(median, 1.4826*MAD) of a baseline, or None when it is too short. Compute once, reuse per value."""
     if len(baseline) < 3:
-        return 0.0
+        return None
     med = statistics.median(baseline)
-    mad = statistics.median(abs(x - med) for x in baseline)
-    scale = 1.4826 * mad
+    return med, 1.4826 * statistics.median(abs(x - med) for x in baseline)
+
+
+def z_from(value: float, stats: tuple[float, float] | None) -> float:
+    if stats is None:
+        return 0.0
+    med, scale = stats
     if scale == 0:
         # flat baseline: use relative deviation instead
         if med == 0:
@@ -23,31 +29,57 @@ def robust_z(value: float, baseline: Sequence[float]) -> float:
     return (value - med) / scale
 
 
+def robust_z(value: float, baseline: Sequence[float]) -> float:
+    return z_from(value, baseline_stats(baseline))
+
+
+EXHAUSTIVE_MAX = 400   # series up to this length: test every split; longer: coarse grid + local refinement
+GRID_POINTS = 160
+
+
+def _split_strength(vals: list[float], k: int, z_threshold: float) -> float | None:
+    right = vals[k:]
+    if len(right) < 2:
+        return None
+    st = baseline_stats(vals[:k])
+    zs = [z_from(v, st) for v in right]
+    same = [z for z in zs if abs(z) >= z_threshold]
+    if len(same) / len(zs) < 0.9:
+        return None
+    if len({z > 0 for z in same}) != 1:
+        return None
+    return statistics.median(abs(z) for z in zs)
+
+
 def change_point(pts: list[tuple[datetime, float]], z_threshold: float = 3.5, min_seg: int = 4) -> int | None:
     """Index where a sustained level shift begins (right segment consistently away from left).
 
-    Seasonal data (e.g. zero on Sundays) is protected by requiring >=70 % of the right segment
-    to be anomalous relative to the left segment (>=90 %), which periodic dips do not satisfy.
+    Seasonal data (e.g. zero on Sundays) is protected by requiring >=90 % of the right segment
+    to be anomalous relative to the left segment, which periodic dips do not satisfy.
+
+    Cost: each split needs the left segment's median/MAD once (not once per value). Long series
+    are scanned on a coarse grid and refined around the best split, so a bundle with weeks of
+    minute-level metrics stays within the time budget.
     """
     n = len(pts)
     if n < 2 * min_seg:
         return None
     vals = [v for _, v in pts]
+    ks = range(min_seg, n - 1)
+    if n > EXHAUSTIVE_MAX:
+        step = max(1, len(ks) // GRID_POINTS)
+        ks = range(min_seg, n - 1, step)
     best, best_k = 0.0, None
-    for k in range(min_seg, n - 1):
-        left, right = vals[:k], vals[k:]
-        if len(right) < 2:
-            continue
-        zs = [robust_z(v, left) for v in right]
-        same = [z for z in zs if abs(z) >= z_threshold]
-        if len(same) / len(zs) < 0.9:
-            continue
-        signs = {z > 0 for z in same}
-        if len(signs) != 1:
-            continue
-        strength = statistics.median(abs(z) for z in zs)
-        if strength > best:
-            best, best_k = strength, k
+    for k in ks:
+        s = _split_strength(vals, k, z_threshold)
+        if s is not None and s > best:
+            best, best_k = s, k
+    if n > EXHAUSTIVE_MAX and best_k is not None:
+        step = max(1, (n - 1 - min_seg) // GRID_POINTS)
+        for k in range(max(min_seg, best_k - step), min(n - 1, best_k + step + 1)):
+            s = _split_strength(vals, k, z_threshold)
+            if s is not None and s > best:
+                best, best_k = s, k
     return best_k if best >= z_threshold else None
 
 
@@ -77,7 +109,8 @@ def analyse_series(points: list[tuple[datetime, float]], onset_hint: datetime | 
         recent = pts[-1:]
         base = [v for _, v in pts[:-1]]
     latest_t, latest_v = recent[-1]
-    zs = [(t, v, robust_z(v, base)) for t, v in recent]
+    base_st = baseline_stats(base)
+    zs = [(t, v, z_from(v, base_st)) for t, v in recent]
     worst = max(zs, key=lambda x: abs(x[2]))
     # onset = first point of a *sustained* excursion (two consecutive anomalous points of the
     # same sign, or the final point) — single-point blips are not onsets

@@ -60,7 +60,7 @@
 - `get_change({"change_id": "iam-6120"})` → **E-022** change iam-6120: Grant dataViewer on marketing dataset to bi-readers group
 - `get_change({"change_id": "b5e7d20"})` → **E-023** change b5e7d20: fct_marketing_attribution: document columns in schema.yml
 
-## [0.3s] Stage: investigate — loop-back 1
+## [0.4s] Stage: investigate — loop-back 1
 
 - (H+) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time
 - `list_runs({"components": ["bq.curated.customer_sessions", "composer.sessions_daily", "dataproc.sessionize_events", "infra.dataproc.etl_cluster", "src.gcs.clickstream_raw"]})` → **E-024** 16 run(s): failed=3, success=12, upstream_failed=1

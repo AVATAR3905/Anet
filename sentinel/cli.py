@@ -6,6 +6,7 @@
   python -m sentinel decide INC-2001 approve --by NAME      record a human decision
   python -m sentinel serve                                  local review UI (approve / reject / send back)
   python -m sentinel validate-bundle incidents/INC-2001     check a bundle against docs/BUNDLE_FORMAT.md
+  python -m sentinel selftest-llm                           test the Claude code path against a local mock API
 """
 from __future__ import annotations
 
@@ -106,8 +107,13 @@ def write_index(out_root: Path) -> None:
                         "cache_read_input_tokens": 0, "blocked_write_attempts": 0, "wall_clock_seconds": 0.0}
     models: dict[str, int] = {}
     for p in sorted(out_root.glob("*/approval_package.json")):
-        pkg = json.loads(p.read_text(encoding="utf-8"))
-        u = pkg["usage"]
+        try:
+            pkg = json.loads(p.read_text(encoding="utf-8"))
+            u = pkg["usage"]
+            pkg["summary"]["headline"], pkg["approval_gate"]
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"note: skipping unreadable package {p} ({type(exc).__name__})", file=sys.stderr)
+            continue
         rows.append({"incident_id": pkg["incident_id"], "href": f"{pkg['incident_id']}/approval_package.html",
                      "headline": pkg["summary"]["headline"], "severity": pkg["summary"]["severity"],
                      "confidence": pkg["summary"]["confidence"], "level": pkg["summary"]["confidence_level"],
@@ -131,8 +137,16 @@ def write_index(out_root: Path) -> None:
 
 def cmd_run(args) -> int:
     cfg, reg = _config(args), _registry(args)
+    bundle = Path(args.bundle)
+    if not (bundle / "signal.json").is_file():
+        print(f"error: {bundle} is not an incident bundle (no signal.json). See docs/BUNDLE_FORMAT.md", file=sys.stderr)
+        return 1
     llm = make_llm(cfg)
-    investigate(Path(args.bundle), Path(args.out), cfg, reg, llm, reviewer_note=args.note)
+    try:
+        investigate(bundle, Path(args.out), cfg, reg, llm, reviewer_note=args.note)
+    except Exception as exc:
+        print(f"{bundle.name}: FAILED {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
     write_index(Path(args.out))
     return 0
 
@@ -144,17 +158,25 @@ def _bundles(root: Path) -> list[Path]:
 def cmd_run_all(args) -> int:
     cfg, reg = _config(args), _registry(args)
     llm = make_llm(cfg)
-    bundles = _bundles(Path(args.incidents))
+    root = Path(args.incidents)
+    if not root.is_dir():
+        print(f"error: incidents directory {root} not found", file=sys.stderr)
+        return 1
+    bundles = _bundles(root)
     if not bundles:
         print(f"no bundles found in {args.incidents}", file=sys.stderr)
         return 1
+    failed = []
     for b in bundles:
         try:
             investigate(b, Path(args.out), cfg, reg, llm)
         except Exception as exc:  # one bad bundle must not stop the batch
+            failed.append(b.name)
             print(f"{b.name}: FAILED {type(exc).__name__}: {exc}", file=sys.stderr)
     write_index(Path(args.out))
     print(f"\nindex: {Path(args.out) / 'index.html'}   usage declaration: {Path(args.out) / 'usage_declaration.json'}")
+    if failed:
+        print(f"{len(failed)} bundle(s) failed: {', '.join(failed)}", file=sys.stderr)
     return 0
 
 
@@ -200,6 +222,35 @@ def cmd_serve(args) -> int:
     return 0
 
 
+def cmd_selftest_llm(args) -> int:
+    try:
+        import anthropic  # noqa: F401
+    except ImportError:
+        print("the anthropic SDK is not installed: pip install -r requirements.txt", file=sys.stderr)
+        return 1
+    from sentinel.devtools.mock_api import SCENARIOS
+    from sentinel.devtools.selftest import run_all
+    bundle = Path(args.bundle) if args.bundle else next(iter(_bundles(Path(args.incidents))), None)
+    if bundle is None:
+        print("no bundle found", file=sys.stderr)
+        return 1
+    print(f"LLM self-test on {bundle.name}: the real anthropic SDK and the real agent loop against a LOCAL MOCK of the")
+    print("Messages API (no key, no network, no cost). The mock checks every request against the API's rules and")
+    print("injects failure modes. It verifies plumbing and safe degradation, not diagnostic quality.\n")
+    results = run_all(bundle)
+    for r in results:
+        print(f"{'PASS' if r['ok'] else 'FAIL'}  {r['scenario']:<24} {SCENARIOS[r['scenario']]}")
+        print(f"      -> {r['outcome']}")
+        for k, v in r["checks"].items():
+            if not v:
+                print(f"      x {k}")
+        for v in r["violations"][:5]:
+            print(f"      API contract violation: {v}")
+    bad = sum(not r["ok"] for r in results)
+    print(f"\n{len(results) - bad}/{len(results)} scenarios passed")
+    return 1 if bad else 0
+
+
 def cmd_validate(args) -> int:
     from sentinel.bundle import Bundle
     b = Bundle(Path(args.bundle))
@@ -223,7 +274,9 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--out", default="out", help="output directory (default: out)")
         p.add_argument("--incidents", default="incidents", help="directory of incident bundles")
         p.add_argument("--config", help="path to sentinel.toml (default: ./sentinel.toml if present)")
-        p.add_argument("--mode", choices=["auto", "llm", "offline"], help="auto = use Claude when credentials exist")
+        p.add_argument("--mode", choices=["offline", "auto", "llm"],
+                       help="offline (default): deterministic agent, no network; auto: add the Claude investigator "
+                            "when credentials work; llm: require the Claude investigator")
         p.add_argument("--model", help="Claude model id (default claude-opus-5-5)")
         p.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
         p.add_argument("--playbooks", action="append", help="extra playbook directory (repeatable)")
@@ -251,6 +304,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--port", type=int, default=8765)
     common(p)
     p.set_defaults(fn=cmd_serve)
+    p = sub.add_parser("selftest-llm", help="test the Claude code path against a local mock API (no key needed)")
+    p.add_argument("--bundle", help="bundle to use (default: the first one in --incidents)")
+    p.add_argument("--incidents", default="incidents")
+    p.set_defaults(fn=cmd_selftest_llm)
     p = sub.add_parser("validate-bundle", help="check an incident bundle")
     p.add_argument("bundle")
     p.set_defaults(fn=cmd_validate)

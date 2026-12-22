@@ -33,32 +33,45 @@ signal ─► OBSERVE ─► DETECT ─► INVESTIGATE ◄──┐ loop-back wh
 
 Each command:
 - creates a virtualenv;
-- installs the only optional dependency (`anthropic`, used by the LLM investigator);
+- installs the only optional dependency (`anthropic`, used only by the optional Claude investigator);
 - runs the test suite;
 - investigates every bundle in `incidents/`.
 
 Then open `out/index.html`, or review and decide in a browser with `python -m sentinel serve` (http://127.0.0.1:8765).
 
-The core runs on the **Python 3.11+ standard library only**. With no credentials it runs the deterministic evidence reasoner (offline mode).
+**Requirements:** Python 3.11 or newer. Nothing else: no API key, no network, no database.
 
-To enable the Claude investigator:
+## Two ways to run the agent
+
+**Offline (the default).** The core is a deterministic evidence-based agent built on the Python standard library. It does the whole job, from observing to the approval gate, with no network and no API key. Results are fully reproducible: the same bundle always gives the same package. Everything in `out/` was produced this way.
+
+**With Claude (optional).** Claude (`claude-opus-5-5`) becomes a second investigator. It uses the same read-only tools to test the leading hypothesis and its strongest rival. Its answer is then checked against the evidence before it is used:
+- every citation must name evidence the agent actually retrieved, and every quote must appear in it word for word;
+- an invented component, change ID or evidence ID is dropped;
+- Claude may lower confidence freely, but may raise it at most 0.15 above the evidence score.
 
 ```
 ant auth login        # or set ANTHROPIC_API_KEY
-python -m sentinel run-all --mode llm
+python -m sentinel run-all --mode auto    # Claude if the credentials work, else offline
+python -m sentinel run-all --mode llm     # require Claude; refuse to start without working credentials
 ```
 
-### Do I need an API key?
-
-No. The default mode `auto` checks once at start-up (a free Models API call) and picks for you:
+What happens with `--mode auto`:
 
 | Your machine | What runs |
 |---|---|
-| No `anthropic` package, or no key | Offline deterministic agent, with a one-line note. Same diagnoses, packages and approval gate. |
-| A key that's invalid, out of credit, offline, or can't access the model | Same offline agent; the note says why. |
-| A working key | Claude investigator on top of the deterministic agent. If an API call still fails mid-run, that incident falls back to offline and its package says `llm-fallback-offline`. |
+| No `anthropic` package, or no key | Offline agent, with a one-line note. |
+| A key that's invalid, out of credit, blocked by the network, or without access to the model | Offline agent. A free check at start-up (one Models API call) catches this before any incident runs, and the note says why. |
+| A working key | Claude on top of the offline agent. Retries with backoff on 429/5xx/overload. A refusal, a malformed answer or a failed call makes that incident fall back to the offline diagnosis, and its package says `llm-fallback-offline (reason)`. |
 
-`--mode offline` forces the deterministic agent (fully reproducible, no network). `--mode llm` refuses to start without a working key, instead of silently falling back.
+**Test the Claude path without a key:** `python -m sentinel selftest-llm`. This runs the real `anthropic` SDK and the real agent loop against a local mock of the Messages API (no network, no cost). The mock checks every request against the API's rules, such as no sampling parameters, no forced tool choice, every tool call answered, and thinking blocks passed back unchanged. It also injects 10 failure modes: overload, rate limit, a rejected beta, refusal, malformed output, invented citations, a cut-off tool call, server errors and a bad key. It proves the plumbing and the safe fallbacks, not diagnostic quality.
+
+## Robustness
+
+Hidden incidents won't look exactly like the practice set, so the test suite (`tests/test_robustness.py`) covers:
+- **Damaged bundles:** only `signal.json`, empty files, junk lines, bad bytes, odd shapes and missing timestamps. The agent never crashes and always stops at the human gate. With too little data it reports low confidence and lists what is missing.
+- **Harmless format differences:** UTF-8 BOM, CRLF line endings, `+00:00` timestamps and lowercase levels give the same diagnosis.
+- **Scale:** 20× the practice data runs in seconds. Oversized fields (more than 20,000 characters) are truncated, and the truncation is noted in the package.
 
 ## Commands
 
@@ -70,9 +83,10 @@ No. The default mode `auto` checks once at start-up (a free Models API call) and
 | `python -m sentinel serve` | local review UI with Approve / Reject / Request more investigation buttons |
 | `python -m sentinel eval` | score against `incidents/_answers/` (practice set only) |
 | `python -m sentinel validate-bundle <dir>` | check a bundle against [docs/BUNDLE_FORMAT.md](docs/BUNDLE_FORMAT.md) |
-| `python -m unittest discover -s tests -v` | guardrail and generality tests |
+| `python -m sentinel selftest-llm` | test the Claude code path against a local mock API (no key needed) |
+| `python -m unittest discover -s tests -v` | guardrail, robustness, generality and API-contract tests |
 
-Common flags: `--mode auto|llm|offline`, `--model`, `--effort`, `--playbooks <extra dir>`, `--config sentinel.toml`, `--out`, `--incidents`.
+Common flags: `--mode offline|auto|llm` (default `offline`), `--model`, `--effort`, `--playbooks <extra dir>`, `--config sentinel.toml`, `--out`, `--incidents`.
 
 ## Outputs, per incident
 

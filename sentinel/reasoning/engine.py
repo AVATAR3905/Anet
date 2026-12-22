@@ -435,7 +435,8 @@ class EvidenceReasoner:
                 + 0.20 * f("runs_succeeded_but_anomalous") + 0.25 * f("source_data_deviation")
                 + 0.20 * f("status_event_overlap") + 0.10 * min(1.0, len(sit.grouped_alerts) / 2)
                 + 0.10 * min(1.0, len(sit.tickets)))
-        false = (0.45 * f("weekly_pattern_consistent") + 0.20 * f("no_error_logs") + 0.15 * (1 - f("failed_runs"))
+        runs_seen = 0.0 if "runs" in sit.sources_missing else 1.0
+        false = (0.45 * f("weekly_pattern_consistent") + 0.20 * f("no_error_logs") + 0.15 * runs_seen * (1 - f("failed_runs"))
                  + 0.15 * f("runs_skipped") * (1 - f("failed_runs")) + 0.20 * f("recovered")
                  + 0.20 * f("monitoring_config_changed") * f("no_error_logs"))
         reasons_real = [k for k in ("error_logs", "failed_runs", "metric_anomaly", "runs_succeeded_but_anomalous",
@@ -444,7 +445,10 @@ class EvidenceReasoner:
                                      "monitoring_config_changed") if f(k) > 0]
         if real >= false + 0.10:
             verdict = "incident"
-        elif false >= real + 0.15 and f("error_logs") == 0 and f("failed_runs") == 0:
+        elif (false >= real + 0.15 and f("error_logs") == 0 and f("failed_runs") == 0
+              # "nothing looks wrong" is not enough: require a positive, evidence-backed sign of expected behaviour
+              and any(f(k) > 0 and sit.features[k].evidence
+                      for k in ("weekly_pattern_consistent", "runs_skipped", "recovered", "monitoring_config_changed"))):
             verdict = "false_alarm"
         else:
             verdict = "uncertain"

@@ -26,3 +26,5 @@ if ($LASTEXITCODE -ne 0) { throw "tests failed" }
 & $vpy -m sentinel run-all --incidents incidents --out out
 if ($LASTEXITCODE -ne 0) { throw "run-all failed" }
 Write-Host "`nOpen out\index.html, or review and decide in the browser with:  .\.venv\Scripts\python.exe -m sentinel serve"
+Write-Host "Optional Claude investigator: set ANTHROPIC_API_KEY (or run 'ant auth login'), then add --mode auto to run-all."
+Write-Host "Test that path without a key:  .\.venv\Scripts\python.exe -m sentinel selftest-llm"

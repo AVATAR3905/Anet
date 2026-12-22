@@ -30,7 +30,7 @@
     "playbook:api_rate_limit_dependency": 2,
     "playbook:data_quality_source": 2
   },
-  "wall_clock_seconds": 0.34,
+  "wall_clock_seconds": 0.31,
   "model": null,
   "mode": "offline"
 }

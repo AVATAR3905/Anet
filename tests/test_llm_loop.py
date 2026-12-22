@@ -53,6 +53,7 @@ class LLMLoop(unittest.TestCase):
         inv_llm = ClaudeInvestigator.__new__(ClaudeInvestigator)
         import anthropic
         inv_llm.anthropic, inv_llm.config, inv_llm.model, inv_llm._use_fallbacks = anthropic, cfg, cfg.model, True
+        inv_llm._use_cache_control = True
         fake = FakeMessages([tool_turn("list_changes", {}), tool_turn("restart_job", {"job": "x"}),
                              lambda kw: NS(stop_reason="end_turn", model=cfg.model, usage=usage(),
                                            content=[NS(type="text", text="done")]),

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2004-f405e9be",
   "incident_id": "INC-2004",
-  "generated_at": "2026-12-22T16:05:33Z",
+  "generated_at": "2026-12-22T17:47:30Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -1695,6 +1695,9 @@
       "effort": "high",
       "max_tokens": 16000,
       "use_server_fallbacks": true,
+      "llm_timeout_s": 180,
+      "llm_max_retries": 3,
+      "llm_tool_result_chars": 12000,
       "max_tool_calls": 60,
       "llm_max_turns": 10,
       "llm_max_tool_calls": 24,
@@ -1755,6 +1758,6 @@
       "playbook:api_rate_limit_dependency": 2,
       "playbook:data_quality_source": 2
     },
-    "wall_clock_seconds": 0.34
+    "wall_clock_seconds": 0.31
   }
 }

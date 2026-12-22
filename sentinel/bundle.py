@@ -15,6 +15,20 @@ from pathlib import Path
 from typing import Any
 
 MAX_FILE_BYTES = 5 * 1024 * 1024
+# One log message or ticket body longer than this is almost always a dump (stack trace, payload);
+# keeping the head is enough to read it and keeps every scan (masking, injection checks) fast.
+MAX_FIELD_CHARS = 20000
+
+
+def _cap_fields(obj: dict) -> tuple[dict, int]:
+    cut = 0
+    out = {}
+    for k, v in obj.items():
+        if isinstance(v, str) and len(v) > MAX_FIELD_CHARS:
+            v = v[:MAX_FIELD_CHARS] + f" ...[truncated {len(v) - MAX_FIELD_CHARS} chars]"
+            cut += 1
+        out[k] = v
+    return out, cut
 
 KNOWN_SOURCES = {
     "signal": "signal.json",
@@ -62,15 +76,22 @@ class Bundle:
         return p
 
     def has(self, source: str) -> bool:
+        """True when the source exists *and holds data*: an empty file is no evidence of anything."""
         name = KNOWN_SOURCES.get(source, source)
-        return self._safe_path(name).exists()
+        p = self._safe_path(name)
+        if p.is_file():
+            return p.stat().st_size > 3  # more than a BOM / "{}" / blank line
+        if p.is_dir():
+            return any(c.is_file() and c.stat().st_size > 0 for c in p.rglob("*"))
+        return False
 
     def available_sources(self) -> dict[str, bool]:
         return {k: self.has(k) for k in KNOWN_SOURCES}
 
     def _read_text(self, p: Path) -> str:
         size = p.stat().st_size
-        with open(p, "r", encoding="utf-8", errors="replace") as fh:  # read-only
+        # utf-8-sig: tolerate a byte-order mark (files saved by Windows editors/Excel); bad bytes are replaced
+        with open(p, "r", encoding="utf-8-sig", errors="replace") as fh:  # read-only
             text = fh.read(MAX_FILE_BYTES)
         if size > MAX_FILE_BYTES:
             self.notes.append(f"{p.name} truncated at {MAX_FILE_BYTES} bytes")
@@ -96,7 +117,7 @@ class Bundle:
         p = self._safe_path(name)
         rows: list[dict] = []
         if p.is_file():
-            bad = 0
+            bad = capped = 0
             for line in self._read_text(p).splitlines():
                 line = line.strip()
                 if not line:
@@ -104,13 +125,18 @@ class Bundle:
                 try:
                     obj = json.loads(line)
                     if isinstance(obj, dict):
+                        if len(line) > MAX_FIELD_CHARS:
+                            obj, cut = _cap_fields(obj)
+                            capped += cut
                         rows.append(obj)
                     else:
                         bad += 1
-                except json.JSONDecodeError:
+                except (json.JSONDecodeError, RecursionError):
                     bad += 1
             if bad:
                 self.notes.append(f"{name}: skipped {bad} malformed line(s)")
+            if capped:
+                self.notes.append(f"{name}: {capped} oversized field(s) truncated to {MAX_FIELD_CHARS} characters")
         self._cache[name] = rows
         return rows
 

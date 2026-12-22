@@ -499,7 +499,9 @@ def compute_features(sit: Situation, available: dict[str, bool]) -> None:
             and (e["node"] in closure or e["node"] is None)
             and (lo is None or (e["_ts"] and e["_ts"] >= lo))]
     F["error_logs"] = Fact(min(1.0, len(errs) / 3), sorted({e["evidence"] for e in errs}), f"{len(errs)} error-level log line(s)")
-    F["no_error_logs"] = Fact(1.0 if not errs else 0.0, F["error_logs"].evidence, "")
+    # absence of errors only counts when there were logs to look at (missing data is not evidence)
+    F["no_error_logs"] = Fact(1.0 if not errs and available.get("logs") else 0.0, F["error_logs"].evidence,
+                              "" if available.get("logs") else "logs unavailable")
 
     fails = [r for r in sit.run_events if r["status"] in FAILED_STATUSES and (r["node"] in closure or r["node"] is None)
              and (lo is None or (r["_ts"] and r["_ts"] >= lo - timedelta(hours=23)))]

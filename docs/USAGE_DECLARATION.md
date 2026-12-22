@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Agent | Sentinel 1.0.0 (`sentinel/__init__.py`) |
-| Reasoning modes | `offline`: deterministic evidence reasoner, no model. `llm`: Claude investigator plus the deterministic reasoner. `auto`: `llm` if credentials exist, else `offline`. |
+| Reasoning modes | `offline` (default): deterministic evidence reasoner, no model, no network. `llm`: Claude investigator plus the deterministic reasoner; refuses to start without working credentials. `auto`: `llm` if a start-up check of the credentials succeeds, else `offline`. |
 | Model | `claude-opus-5-5` (configurable via `sentinel.toml`, `--model` or `SENTINEL_MODEL`). Adaptive thinking (API default) and `output_config.effort = "high"`. |
 | Refusal fallback | Server-side, `fallbacks="default"` with beta header `server-side-fallback-2026-07-01`. The model actually used is recorded per call in `trace.jsonl` (`llm_call.model`). |
 | Prompts | `sentinel/reasoning/prompts.py`, with `PROMPT_VERSION` and a hash. The output JSON schema is in the same file. |
