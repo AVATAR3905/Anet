@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-09",
+  "platform": "kubernetes (on-prem) + kafka + clickhouse + grafana",
+  "created_at": "2026-12-18T09:20:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for delivery metrics anomaly"
+}

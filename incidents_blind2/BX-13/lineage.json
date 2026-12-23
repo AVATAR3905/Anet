@@ -1,0 +1,114 @@
+{
+  "nodes": [
+    {
+      "id": "vm:edge-ingest-01",
+      "type": "infra",
+      "owner": "edge-platform",
+      "criticality": "tier1",
+      "description": "Compute Engine VM running telemetry-edge collector (edge-ingest-01), chrony time sync",
+      "config_path": "config/chrony.conf"
+    },
+    {
+      "id": "vm:edge-ingest-02",
+      "type": "infra",
+      "owner": "edge-platform",
+      "criticality": "tier1",
+      "description": "Compute Engine VM running telemetry-edge collector (edge-ingest-02), chrony time sync",
+      "config_path": "config/chrony.conf"
+    },
+    {
+      "id": "vm:edge-ingest-03",
+      "type": "infra",
+      "owner": "edge-platform",
+      "criticality": "tier1",
+      "description": "Compute Engine VM running telemetry-edge collector (edge-ingest-03), chrony time sync",
+      "config_path": "config/chrony.conf"
+    },
+    {
+      "id": "vm:edge-ingest-04",
+      "type": "infra",
+      "owner": "edge-platform",
+      "criticality": "tier1",
+      "description": "Compute Engine VM running telemetry-edge collector (edge-ingest-04), chrony time sync",
+      "config_path": "config/chrony.conf"
+    },
+    {
+      "id": "svc:telemetry-edge",
+      "type": "service",
+      "owner": "edge-platform",
+      "criticality": "tier1",
+      "description": "Collector receiving smart-meter readings (MQTT) and producing to Kafka; stamps event_time from local clock when meter time is absent"
+    },
+    {
+      "id": "kafka:telemetry.readings",
+      "type": "ingestion",
+      "owner": "platform-streaming",
+      "criticality": "tier1",
+      "description": "Kafka topic telemetry.readings, 32 partitions, round-robin from all collectors"
+    },
+    {
+      "id": "flink:meter-aggregator",
+      "type": "pipeline",
+      "owner": "grid-data",
+      "criticality": "tier1",
+      "description": "Flink: 1-min tumbling windows, bounded out-of-orderness 120s, allowedLateness 0",
+      "repo_path": "repo/flink/meter_aggregator/job.py",
+      "config_path": "config/meter_aggregator.yaml"
+    },
+    {
+      "id": "bq:grid.meter_readings_minutely",
+      "type": "table",
+      "owner": "grid-data",
+      "criticality": "tier1",
+      "description": "Per-minute load aggregates",
+      "sla": {
+        "freshness_minutes": 5
+      },
+      "consumers": [
+        "grid ops load balancing",
+        "settlement"
+      ]
+    },
+    {
+      "id": "dash:grid-ops-load",
+      "type": "dashboard",
+      "owner": "grid-ops",
+      "criticality": "tier1",
+      "description": "Grid operations load dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vm:edge-ingest-01",
+      "to": "svc:telemetry-edge"
+    },
+    {
+      "from": "vm:edge-ingest-02",
+      "to": "svc:telemetry-edge"
+    },
+    {
+      "from": "vm:edge-ingest-03",
+      "to": "svc:telemetry-edge"
+    },
+    {
+      "from": "vm:edge-ingest-04",
+      "to": "svc:telemetry-edge"
+    },
+    {
+      "from": "svc:telemetry-edge",
+      "to": "kafka:telemetry.readings"
+    },
+    {
+      "from": "kafka:telemetry.readings",
+      "to": "flink:meter-aggregator"
+    },
+    {
+      "from": "flink:meter-aggregator",
+      "to": "bq:grid.meter_readings_minutely"
+    },
+    {
+      "from": "bq:grid.meter_readings_minutely",
+      "to": "dash:grid-ops-load"
+    }
+  ]
+}

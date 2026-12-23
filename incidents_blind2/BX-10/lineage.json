@@ -1,0 +1,79 @@
+{
+  "nodes": [
+    {
+      "id": "delta.main.raw.orders",
+      "type": "table",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Raw orders (Delta)"
+    },
+    {
+      "id": "delta.main.ref.fx_rates",
+      "type": "table",
+      "owner": "finance-data",
+      "criticality": "tier2",
+      "description": "Daily FX rates"
+    },
+    {
+      "id": "dbx.job.orders_enrich",
+      "type": "job",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Enrich orders with FX and customer attributes; daily 01:00Z, can run with date range params",
+      "repo_path": "repo/jobs/orders_enrich.py",
+      "config_path": "config/orders_enrich.job.json",
+      "sla": {
+        "expected_schedule": "0 1 * * *"
+      }
+    },
+    {
+      "id": "delta.main.sales.orders_enriched",
+      "type": "table",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Enriched orders partitioned by order_date",
+      "sla": {
+        "freshness_minutes": 1500
+      }
+    },
+    {
+      "id": "delta.main.sales.agg_orders_monthly",
+      "type": "table",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Monthly order aggregates",
+      "consumers": [
+        "Revenue Ops dashboard"
+      ]
+    },
+    {
+      "id": "dbsql.dash.revenue_ops",
+      "type": "dashboard",
+      "owner": "revenue-ops",
+      "criticality": "tier2",
+      "description": "Databricks SQL Revenue Ops"
+    }
+  ],
+  "edges": [
+    {
+      "from": "delta.main.raw.orders",
+      "to": "dbx.job.orders_enrich"
+    },
+    {
+      "from": "delta.main.ref.fx_rates",
+      "to": "dbx.job.orders_enrich"
+    },
+    {
+      "from": "dbx.job.orders_enrich",
+      "to": "delta.main.sales.orders_enriched"
+    },
+    {
+      "from": "delta.main.sales.orders_enriched",
+      "to": "delta.main.sales.agg_orders_monthly"
+    },
+    {
+      "from": "delta.main.sales.agg_orders_monthly",
+      "to": "dbsql.dash.revenue_ops"
+    }
+  ]
+}

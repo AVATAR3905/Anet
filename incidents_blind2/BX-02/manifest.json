@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-02",
+  "platform": "azure-uksouth: adf + adls gen2 + synapse dedicated pool",
+  "created_at": "2026-12-15T08:10:00.000Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for retail sales mart anomaly"
+}

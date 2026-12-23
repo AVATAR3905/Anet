@@ -1,0 +1,13 @@
+rules:
+  - name: us-orders-min
+    datasource: orders_rt
+    metric: orders_per_hour_region_us
+    condition: "< 9000"
+    active: "MON-FRI 14:00-23:00 UTC"
+    calendar_aware: false
+    severity: high
+  - name: eu-orders-min
+    metric: orders_per_hour_region_eu
+    condition: "< 6000"
+    active: "MON-FRI 08:00-17:00 UTC"
+    calendar_aware: false

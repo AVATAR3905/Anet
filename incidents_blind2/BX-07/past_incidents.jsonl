@@ -1,0 +1,1 @@
+{"incident_id": "INC-0702", "ts": "2026-05-14T09:00:00Z", "title": "Zentra 401 after password policy", "summary": "Integration user locked out", "root_cause": "Password expiry on integration user", "resolution": "Moved to OAuth client credentials", "tags": ["zentra", "auth"]}

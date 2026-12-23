@@ -1,0 +1,5 @@
+status,reason
+trial,free tier
+internal,employee and test accounts
+suspended,non-payment
+,legacy placeholder kept for parity with CRM picklist

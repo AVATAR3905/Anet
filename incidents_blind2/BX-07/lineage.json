@@ -1,0 +1,112 @@
+{
+  "nodes": [
+    {
+      "id": "api/zentra-crm",
+      "type": "api",
+      "owner": "sales-ops",
+      "criticality": "tier1",
+      "description": "Zentra CRM REST API (instance na-3); org-wide daily API call allocation",
+      "consumers": [
+        "pipeline/crm_sync/extract_opportunities",
+        "pipeline/crm_sync/extract_accounts"
+      ]
+    },
+    {
+      "id": "pipeline/crm_sync/extract_opportunities",
+      "type": "ingestion",
+      "owner": "revops-data",
+      "criticality": "tier1",
+      "description": "Prefect flow extracting opportunities (incremental by lookback window)",
+      "repo_path": "repo/crm-sync/extract.py",
+      "config_path": "config/crm_sync.yaml"
+    },
+    {
+      "id": "pipeline/crm_sync/extract_accounts",
+      "type": "ingestion",
+      "owner": "revops-data",
+      "criticality": "tier2",
+      "description": "Prefect flow extracting accounts every 6h",
+      "config_path": "config/crm_sync.yaml"
+    },
+    {
+      "id": "snowflake/RAW_ZENTRA/OPPORTUNITIES",
+      "type": "table",
+      "owner": "revops-data",
+      "criticality": "tier1",
+      "description": "Raw opportunities",
+      "sla": {
+        "freshness_minutes": 90
+      }
+    },
+    {
+      "id": "snowflake/RAW_ZENTRA/ACCOUNTS",
+      "type": "table",
+      "owner": "revops-data",
+      "criticality": "tier2",
+      "description": "Raw accounts"
+    },
+    {
+      "id": "pipeline/crm_sync/dbt_build",
+      "type": "job",
+      "owner": "revops-data",
+      "criticality": "tier2",
+      "description": "dbt build of sales marts (hourly)",
+      "repo_path": "repo/crm-sync/dbt/models/fct_pipeline_daily.sql"
+    },
+    {
+      "id": "snowflake/SALES/FCT_PIPELINE_DAILY",
+      "type": "table",
+      "owner": "revops-data",
+      "criticality": "tier1",
+      "description": "Pipeline snapshot by stage/owner",
+      "sla": {
+        "freshness_minutes": 120
+      },
+      "consumers": [
+        "Sales Pipeline Review",
+        "forecast call"
+      ]
+    },
+    {
+      "id": "tableau/Sales Pipeline Review",
+      "type": "dashboard",
+      "owner": "sales-ops",
+      "criticality": "tier2",
+      "description": "Tableau pipeline review"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api/zentra-crm",
+      "to": "pipeline/crm_sync/extract_opportunities"
+    },
+    {
+      "from": "api/zentra-crm",
+      "to": "pipeline/crm_sync/extract_accounts"
+    },
+    {
+      "from": "pipeline/crm_sync/extract_opportunities",
+      "to": "snowflake/RAW_ZENTRA/OPPORTUNITIES"
+    },
+    {
+      "from": "pipeline/crm_sync/extract_accounts",
+      "to": "snowflake/RAW_ZENTRA/ACCOUNTS"
+    },
+    {
+      "from": "snowflake/RAW_ZENTRA/OPPORTUNITIES",
+      "to": "pipeline/crm_sync/dbt_build"
+    },
+    {
+      "from": "snowflake/RAW_ZENTRA/ACCOUNTS",
+      "to": "pipeline/crm_sync/dbt_build"
+    },
+    {
+      "from": "pipeline/crm_sync/dbt_build",
+      "to": "snowflake/SALES/FCT_PIPELINE_DAILY"
+    },
+    {
+      "from": "snowflake/SALES/FCT_PIPELINE_DAILY",
+      "to": "tableau/Sales Pipeline Review"
+    }
+  ]
+}

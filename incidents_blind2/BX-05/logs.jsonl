@@ -1,0 +1,225 @@
+{"ts": "2026-12-03T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 435654140 ledger rows from 367 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261203"}
+{"ts": "2026-12-04T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 431853992 ledger rows from 368 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261204"}
+{"ts": "2026-12-05T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 434194348 ledger rows from 369 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261205"}
+{"ts": "2026-12-06T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 440619987 ledger rows from 370 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261206"}
+{"ts": "2026-12-07T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 438799741 ledger rows from 371 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261207"}
+{"ts": "2026-12-08T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 437059547 ledger rows from 372 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261208"}
+{"ts": "2026-12-09T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 443418794 ledger rows from 373 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261209"}
+{"ts": "2026-12-10T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 443741777 ledger rows from 374 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261210"}
+{"ts": "2026-12-11T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 444776126 ledger rows from 375 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261211"}
+{"ts": "2026-12-12T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 446126248 ledger rows from 376 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261212"}
+{"ts": "2026-12-13T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 441633224 ledger rows from 377 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261213"}
+{"ts": "2026-12-14T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 449032721 ledger rows from 378 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261214"}
+{"ts": "2026-12-15T00:04:33Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 52011 events in last hour, freshness 21s"}
+{"ts": "2026-12-15T00:09:57Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-15T00:17:17Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 41s"}
+{"ts": "2026-12-15T00:18:11Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 48284 events in last hour, freshness 43s"}
+{"ts": "2026-12-15T00:19:42Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 55264 events in last hour, freshness 51s"}
+{"ts": "2026-12-15T00:32:04Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-15T00:37:45Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 216608 committed (624 entries)"}
+{"ts": "2026-12-15T01:27:43Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T02:26:41Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 292049 committed (545 entries)"}
+{"ts": "2026-12-15T02:42:59Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 41256 events in last hour, freshness 32s"}
+{"ts": "2026-12-15T02:53:25Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-15T02:54:52Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 940202 committed (285 entries)"}
+{"ts": "2026-12-15T03:32:52Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 44876 events in last hour, freshness 52s"}
+{"ts": "2026-12-15T03:39:22Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 62s"}
+{"ts": "2026-12-15T03:52:48Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 261456 committed (366 entries)"}
+{"ts": "2026-12-15T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 449728632 ledger rows from 379 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261215"}
+{"ts": "2026-12-15T04:14:34Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-15T04:15:07Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 57808 events in last hour, freshness 46s"}
+{"ts": "2026-12-15T04:46:34Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 29s"}
+{"ts": "2026-12-15T04:54:41Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 40181 events in last hour, freshness 77s"}
+{"ts": "2026-12-15T05:20:06Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 42151 events in last hour, freshness 77s"}
+{"ts": "2026-12-15T05:36:42Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 35120 events in last hour, freshness 33s"}
+{"ts": "2026-12-15T05:41:01Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-15T05:44:46Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 56300 events in last hour, freshness 58s"}
+{"ts": "2026-12-15T05:52:06Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-15T05:53:52Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T05:55:12Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T06:00:45Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 39239 events in last hour, freshness 88s"}
+{"ts": "2026-12-15T06:10:13Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T06:32:01Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-15T06:58:41Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-15T07:18:23Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 61416 events in last hour, freshness 48s"}
+{"ts": "2026-12-15T07:25:33Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 41s"}
+{"ts": "2026-12-15T08:07:19Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-15T08:09:59Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 566177 committed (803 entries)"}
+{"ts": "2026-12-15T08:53:17Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 810459 committed (573 entries)"}
+{"ts": "2026-12-15T09:13:58Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T09:37:08Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 33095 events in last hour, freshness 35s"}
+{"ts": "2026-12-15T10:08:58Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 73s"}
+{"ts": "2026-12-15T10:09:04Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-15T10:19:00Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 26s"}
+{"ts": "2026-12-15T10:45:32Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 123707 committed (742 entries)"}
+{"ts": "2026-12-15T11:00:22Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-15T11:01:04Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 37962 events in last hour, freshness 62s"}
+{"ts": "2026-12-15T11:48:52Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 64s"}
+{"ts": "2026-12-15T12:18:56Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 183030 committed (849 entries)"}
+{"ts": "2026-12-15T12:21:41Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 58874 events in last hour, freshness 76s"}
+{"ts": "2026-12-15T12:23:08Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T12:34:27Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 32s"}
+{"ts": "2026-12-15T12:41:20Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T12:54:56Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 45s"}
+{"ts": "2026-12-15T13:09:01Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 60844 events in last hour, freshness 62s"}
+{"ts": "2026-12-15T13:27:36Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 73s"}
+{"ts": "2026-12-15T13:59:55Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 58s"}
+{"ts": "2026-12-15T14:12:45Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-15T14:14:31Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 515438 committed (827 entries)"}
+{"ts": "2026-12-15T15:43:10Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-15T15:49:57Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-15T15:53:01Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-15T15:56:19Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-15T16:05:30Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T16:05:53Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 328544 committed (823 entries)"}
+{"ts": "2026-12-15T16:19:28Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 44s"}
+{"ts": "2026-12-15T16:31:19Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 61s"}
+{"ts": "2026-12-15T16:42:54Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T17:01:55Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-15T17:06:52Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 47462 events in last hour, freshness 67s"}
+{"ts": "2026-12-15T17:10:12Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 149620 committed (720 entries)"}
+{"ts": "2026-12-15T17:50:30Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 45s"}
+{"ts": "2026-12-15T18:07:50Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 132586 committed (275 entries)"}
+{"ts": "2026-12-15T18:12:13Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 50211 events in last hour, freshness 85s"}
+{"ts": "2026-12-15T18:20:56Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-15T18:41:53Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T18:45:45Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-15T18:54:55Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-15T19:07:35Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-15T19:13:49Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 396477 committed (827 entries)"}
+{"ts": "2026-12-15T19:20:41Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 51s"}
+{"ts": "2026-12-15T19:29:59Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-15T19:32:27Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-15T19:46:26Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 65s"}
+{"ts": "2026-12-15T20:00:24Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-15T20:12:21Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T20:12:26Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T20:12:51Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 329360 committed (797 entries)"}
+{"ts": "2026-12-15T20:53:03Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T21:09:33Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T21:10:37Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 36302 events in last hour, freshness 32s"}
+{"ts": "2026-12-15T21:31:25Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T21:33:20Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-15T21:38:45Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-15T21:42:41Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-15T21:43:30Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 34016 events in last hour, freshness 86s"}
+{"ts": "2026-12-15T21:59:05Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-15T22:10:22Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 59969 events in last hour, freshness 38s"}
+{"ts": "2026-12-15T22:29:14Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 513356 committed (593 entries)"}
+{"ts": "2026-12-15T22:45:52Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 60s"}
+{"ts": "2026-12-15T22:46:32Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-15T23:10:13Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-15T23:10:55Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 57s"}
+{"ts": "2026-12-15T23:16:05Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 54s"}
+{"ts": "2026-12-15T23:42:56Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 287589 committed (457 entries)"}
+{"ts": "2026-12-15T23:47:42Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 54403 events in last hour, freshness 53s"}
+{"ts": "2026-12-15T23:52:30Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 296795 committed (772 entries)"}
+{"ts": "2026-12-16T00:30:21Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 43344 events in last hour, freshness 65s"}
+{"ts": "2026-12-16T00:32:45Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 42695 events in last hour, freshness 75s"}
+{"ts": "2026-12-16T00:34:47Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 57983 events in last hour, freshness 52s"}
+{"ts": "2026-12-16T00:57:47Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-16T01:19:27Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 66546 events in last hour, freshness 75s"}
+{"ts": "2026-12-16T01:20:00Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T01:55:45Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 51237 events in last hour, freshness 39s"}
+{"ts": "2026-12-16T02:58:36Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 826621 committed (407 entries)"}
+{"ts": "2026-12-16T03:06:01Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 38s"}
+{"ts": "2026-12-16T03:26:03Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-16T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 452067504 ledger rows from 380 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261216"}
+{"ts": "2026-12-16T04:25:04Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 244969 committed (403 entries)"}
+{"ts": "2026-12-16T04:32:07Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 59240 events in last hour, freshness 22s"}
+{"ts": "2026-12-16T04:35:24Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-16T04:49:54Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 587677 committed (434 entries)"}
+{"ts": "2026-12-16T04:50:09Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-16T04:58:55Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-16T05:00:37Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 78s"}
+{"ts": "2026-12-16T05:40:15Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 177569 committed (680 entries)"}
+{"ts": "2026-12-16T05:48:06Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 33s"}
+{"ts": "2026-12-16T06:52:39Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 956697 committed (764 entries)"}
+{"ts": "2026-12-16T07:19:24Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 688642 committed (604 entries)"}
+{"ts": "2026-12-16T07:23:22Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 758042 committed (782 entries)"}
+{"ts": "2026-12-16T07:26:06Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 463837 committed (216 entries)"}
+{"ts": "2026-12-16T08:34:25Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T08:45:04Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-16T09:07:11Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T09:15:04Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 44s"}
+{"ts": "2026-12-16T10:31:00Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc updated: maxConcurrentBackfillTasks 12 -> 16"}
+{"ts": "2026-12-16T10:33:11Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T10:34:51Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-16T10:40:38Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 325132 committed (393 entries)"}
+{"ts": "2026-12-16T10:42:44Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T10:52:59Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-16T11:04:12Z", "component": "tf:modules/bq_raw_tables", "level": "INFO", "message": "terraform apply (workspace prod-bq): module.bq_raw_tables.google_bigquery_table.ledger_entries: Modifying... [id=projects/halden-fin-prod/datasets/raw/tables/ledger_entries]"}
+{"ts": "2026-12-16T11:04:18Z", "component": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries", "level": "INFO", "message": "AuditLog tables.patch by tf-prod@halden-fin-prod.iam.gserviceaccount.example: labels updated; timePartitioning.expirationMs set to 2592000000"}
+{"ts": "2026-12-16T11:04:19Z", "component": "tf:modules/bq_raw_tables", "level": "INFO", "message": "terraform apply: Apply complete! Resources: 0 added, 6 changed, 0 destroyed."}
+{"ts": "2026-12-16T11:10:00Z", "component": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries", "level": "INFO", "message": "Partition expiration: deleted 50 expired partitions from raw.ledger_entries (posted_at < 2026-11-16)"}
+{"ts": "2026-12-16T11:20:00Z", "component": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries", "level": "INFO", "message": "Partition expiration: deleted 58 expired partitions from raw.ledger_entries (posted_at < 2026-11-16)"}
+{"ts": "2026-12-16T11:23:37Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 411547 committed (553 entries)"}
+{"ts": "2026-12-16T11:30:00Z", "component": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries", "level": "INFO", "message": "Partition expiration: deleted 54 expired partitions from raw.ledger_entries (posted_at < 2026-11-16)"}
+{"ts": "2026-12-16T11:40:00Z", "component": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries", "level": "INFO", "message": "Partition expiration: deleted 66 expired partitions from raw.ledger_entries (posted_at < 2026-11-16)"}
+{"ts": "2026-12-16T11:50:00Z", "component": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries", "level": "INFO", "message": "Partition expiration: deleted 58 expired partitions from raw.ledger_entries (posted_at < 2026-11-16)"}
+{"ts": "2026-12-16T12:00:30Z", "component": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries", "level": "INFO", "message": "Partition expiration complete for raw.ledger_entries: 349 partitions removed, 31 remain"}
+{"ts": "2026-12-16T12:05:51Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-16T12:08:43Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 43s"}
+{"ts": "2026-12-16T12:39:58Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 79s"}
+{"ts": "2026-12-16T13:15:42Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 39s"}
+{"ts": "2026-12-16T13:21:54Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 769648 committed (850 entries)"}
+{"ts": "2026-12-16T13:37:58Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-16T13:44:20Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T13:54:36Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T14:28:35Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 49s"}
+{"ts": "2026-12-16T14:32:22Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 35627 events in last hour, freshness 85s"}
+{"ts": "2026-12-16T14:51:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-16T15:00:46Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-16T16:32:24Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-16T16:32:44Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 47s"}
+{"ts": "2026-12-16T16:34:48Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 58123 events in last hour, freshness 56s"}
+{"ts": "2026-12-16T16:38:33Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-16T17:13:08Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 904204 committed (344 entries)"}
+{"ts": "2026-12-16T17:28:57Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 60s"}
+{"ts": "2026-12-16T17:30:49Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 56s"}
+{"ts": "2026-12-16T18:00:04Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 609889 committed (372 entries)"}
+{"ts": "2026-12-16T18:02:42Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 77s"}
+{"ts": "2026-12-16T18:13:54Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-16T18:25:36Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 56s"}
+{"ts": "2026-12-16T18:44:53Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-16T19:03:12Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 32s"}
+{"ts": "2026-12-16T19:11:24Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T19:26:21Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 970212 committed (261 entries)"}
+{"ts": "2026-12-16T20:13:12Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-16T20:27:57Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-16T21:27:26Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-16T21:28:57Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 51s"}
+{"ts": "2026-12-16T21:34:37Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 997915 committed (813 entries)"}
+{"ts": "2026-12-16T21:49:36Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 950596 committed (724 entries)"}
+{"ts": "2026-12-16T22:26:13Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 45332 events in last hour, freshness 20s"}
+{"ts": "2026-12-16T22:54:56Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 75s"}
+{"ts": "2026-12-16T23:06:12Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 49s"}
+{"ts": "2026-12-16T23:24:34Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-16T23:29:30Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 60995 events in last hour, freshness 44s"}
+{"ts": "2026-12-16T23:34:10Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-16T23:54:30Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-17T00:04:12Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 57723 events in last hour, freshness 65s"}
+{"ts": "2026-12-17T00:35:39Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-17T01:01:03Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-17T01:19:56Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 263833 committed (729 entries)"}
+{"ts": "2026-12-17T01:53:03Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 994175 committed (213 entries)"}
+{"ts": "2026-12-17T02:11:00Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 46030 events in last hour, freshness 71s"}
+{"ts": "2026-12-17T03:07:55Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-17T03:29:58Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 3"}
+{"ts": "2026-12-17T03:38:54Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-2 heartbeat ok"}
+{"ts": "2026-12-17T04:09:00Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "build_balances: scanned 36702218 ledger rows from 31 partitions, wrote ytd balances", "run_id": "fin_daily__build_balances__20261217"}
+{"ts": "2026-12-17T04:23:57Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 44027 events in last hour, freshness 34s"}
+{"ts": "2026-12-17T04:27:14Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-17T04:46:47Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 76s"}
+{"ts": "2026-12-17T05:12:44Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 937104 committed (491 entries)"}
+{"ts": "2026-12-17T05:23:31Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-1 heartbeat ok"}
+{"ts": "2026-12-17T05:25:03Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 542379 committed (865 entries)"}
+{"ts": "2026-12-17T05:26:03Z", "component": "looker/finance_close", "level": "INFO", "message": "PDT finance_close_summary rebuilt in 36s"}
+{"ts": "2026-12-17T05:29:01Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-17T05:43:40Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 54098 events in last hour, freshness 77s"}
+{"ts": "2026-12-17T05:46:18Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 1"}
+{"ts": "2026-12-17T05:51:56Z", "component": "composer/fin_daily/build_balances", "level": "INFO", "message": "Composer worker airflow-worker-0 heartbeat ok"}
+{"ts": "2026-12-17T05:59:19Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}
+{"ts": "2026-12-17T06:14:19Z", "component": "svc/ledger-core", "level": "INFO", "message": "Posting batch 931603 committed (725 entries)"}
+{"ts": "2026-12-17T06:40:13Z", "component": "datastream/ledger-core-cdc", "level": "INFO", "message": "Stream ledger-core-cdc: replicated 62952 events in last hour, freshness 28s"}
+{"ts": "2026-12-17T07:02:51Z", "component": "datastream/ledger-core-cdc", "level": "WARNING", "message": "Transient error reading WAL slot (retrying): connection reset by peer, attempt 2"}

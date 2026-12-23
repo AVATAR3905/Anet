@@ -1,0 +1,2 @@
+{"incident_id": "INC-1290", "ts": "2026-08-04T06:00:00.000Z", "title": "Lumora file late", "summary": "Lumora file arrived 5h late after partner SFTP outage.", "root_cause": "Partner SFTP outage", "resolution": "Waited; pipeline rerun manually", "tags": ["partner", "sftp", "freshness"]}
+{"incident_id": "INC-1377", "ts": "2026-10-19T07:10:00.000Z", "title": "Ecom orders duplicate", "summary": "Duplicate e-commerce orders after replay.", "root_cause": "Replay without dedup", "resolution": "Dedup in merge proc", "tags": ["synapse", "dedup"]}

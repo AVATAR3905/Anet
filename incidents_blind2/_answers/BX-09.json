@@ -1,0 +1,27 @@
+{
+  "bundle_id": "BX-09",
+  "is_incident": true,
+  "failure_class": "application_code_defect",
+  "root_cause_component": "lib/envelope",
+  "root_cause_component_aliases": [
+    "app/scan-consumer",
+    "envelope",
+    "scan-consumer"
+  ],
+  "root_cause_change_id": "e19b4c2",
+  "first_affected_component": "app/scan-consumer",
+  "root_cause_summary": "envelope 3.4.0 (e19b4c2) added ingested_at = now() to Envelope.__init__, and dedup_key() hashes the whole __dict__, so every redelivery or carrier resend gets a new key. After scan-consumer 2.9.0 picked it up (dep-sc-882, 14:00Z Dec 17) duplicates are no longer suppressed; ClickHouse stores repeated DELIVERED scans and delivered/dispatched exceeds 1.",
+  "expected_remediation": "Exclude ingested_at (and other per-delivery fields) from dedup_key - e.g. hash source+scan_id+event_ts - release envelope 3.4.1 and redeploy the consumer (or roll back to 3.3.2); add a test that two envelopes of the same payload share a key; deduplicate tracking.scan_events since 2026-12-17T14:00Z (OPTIMIZE ... DEDUPLICATE BY scan_id) and rebuild the MV.",
+  "key_evidence": [
+    "duplicates_suppressed drops to ~0 and rows_inserted = messages_in from 14:00Z Dec 17, while resend rate stays ~5%",
+    "Consumer logs after deploy: same scan_id inserted twice with different dedup_key; before deploy 'duplicate suppressed'",
+    "e19b4c2 diff adds ingested_at=now() while dedup_key hashes self.__dict__; unit test only checks the same object",
+    "Partition increase kf-cfg-301 at 13:30 caused a rebalance whose 6,214 duplicates were still suppressed (pre-deploy)",
+    "PII (recipient phone/email) present in consumer DEBUG logs"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": [
+    "dep-sc-882"
+  ]
+}

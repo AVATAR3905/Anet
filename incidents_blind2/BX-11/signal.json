@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-2611",
+  "source": "druid-alerts",
+  "name": "volume_below_threshold",
+  "severity": "high",
+  "component": "druid.datasource.orders_rt",
+  "metric": "orders_per_hour_region_us",
+  "fired_at": "2026-11-26T18:00:00Z",
+  "value": 3105,
+  "threshold": 9000,
+  "message": "US orders/hour below static minimum 9000 during business hours",
+  "labels": {
+    "team": "sales-ops",
+    "env": "prod"
+  }
+}

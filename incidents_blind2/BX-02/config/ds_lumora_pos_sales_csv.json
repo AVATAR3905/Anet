@@ -1,0 +1,27 @@
+{
+  "name": "ds_lumora_pos_sales_csv",
+  "properties": {
+    "type": "DelimitedText",
+    "typeProperties": {
+      "columnDelimiter": ",",
+      "quoteChar": "\"",
+      "firstRowAsHeader": true,
+      "encodingName": "UTF-8"
+    },
+    "schema": [
+      {
+        "name": "unit_price",
+        "type": "Decimal",
+        "precision": 18,
+        "scale": 2
+      },
+      {
+        "name": "net_amount",
+        "type": "Decimal",
+        "precision": 18,
+        "scale": 2
+      }
+    ],
+    "note": "culture not set; invariant culture ('.' decimal separator) is used"
+  }
+}

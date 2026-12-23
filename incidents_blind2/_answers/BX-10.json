@@ -1,0 +1,21 @@
+{
+  "bundle_id": "BX-10",
+  "is_incident": false,
+  "failure_class": null,
+  "root_cause_component": null,
+  "root_cause_component_aliases": [],
+  "root_cause_change_id": null,
+  "first_affected_component": null,
+  "root_cause_summary": "False alarm. The rows_written_24h spike is the announced CHG-20431 backfill (weekly replaceWhere chunks for Q3 2026, triggered manually from 22:05Z) after the FX join fix. Table row count is unchanged, the daily scheduled run wrote a normal partition, and Q3 revenue moved <1% as predicted. The suppression in MON-882 targeted mon-1123, but the monitor was recreated as mon-4471 on Dec 18, so it was not suppressed.",
+  "expected_remediation": "No pipeline fix. Acknowledge and close as expected change; apply the suppression to the recreated monitor (mon-4471) or tie suppressions to tables not monitor ids; optionally have the monitor exclude manual backfill runs.",
+  "key_evidence": [
+    "Ticket CHG-20431 announces window, expected rows rewritten and alert side effects",
+    "runs.jsonl backfill runs triggered_by manual:CHG-20431 with replaceWhere params for Jul-Sep",
+    "total_rows essentially unchanged; daily new_partition_rows normal on 2026-12-20",
+    "Revenue change -0.6..-0.9% for Q3 matches announcement; completion ticket T-9006",
+    "mon-ru-18 recreated the monitor with new id mon-4471 so MON-882 suppression (mon-1123) did not apply"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

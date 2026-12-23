@@ -114,6 +114,7 @@ class HypothesisResult:
     probes_run: int = 0
     probes_empty: int = 0
     coverage: float = 0.0
+    kind_mismatch: bool = False
 
     @property
     def signature(self) -> tuple:
@@ -306,6 +307,12 @@ class EvidenceReasoner:
         if h.cause_kind == "change" and r.change is None:
             raw -= 1.2
             r.refuting.append({"evidence": "", "reason": "no plausible change of the required type before onset", "weight": 1.2})
+        if r.kind_mismatch:
+            raw -= 0.6
+            r.refuting.append({"evidence": r.change.evidence_id,
+                               "reason": f"{r.change.change_id} does something else ("
+                                         + ", ".join(sorted(r.change.mech_names)) + "), not the mechanism this hypothesis needs",
+                               "weight": 0.6})
         if h.cause_kind == "external" and r.external is None:
             raw -= 0.8
             r.refuting.append({"evidence": "", "reason": "no external status event overlaps the onset", "weight": 0.8})
@@ -392,6 +399,8 @@ class EvidenceReasoner:
                     files = [str(f) for f in c.change.get("files", []) or []]
                     return not files or any(p.search(f) for p in h.change_file_patterns for f in files)
                 cands = [c for c in cands if touches(c)]
+            if h.required_mechanisms:
+                cands = [c for c in cands if set(h.required_mechanisms) & c.mech_names and c.lineage_score >= 0.3]
             if cands:
                 order = {id(c): i for i, c in enumerate(sit.changes)}  # deterministic tie-break (see rank_changes)
                 # a change whose *kind* is what this hypothesis describes (e.g. capacity lowered, credential
@@ -408,6 +417,9 @@ class EvidenceReasoner:
                 best = min(pool, key=lambda c: (-round(fit(c), 6), -round(c.overlap_score, 6), order.get(id(c), 0)))
                 if best.score >= 0.2:
                     r.change = best
+                    # the hypothesis names a mechanism, and the blamed change demonstrably does something else
+                    r.kind_mismatch = bool(wanted and best.mechanisms and not (wanted & best.mech_names)
+                                           and not kind_match)
                     r.cause_component = best.node or str(best.change.get("component") or "")
                     r.cause_label = f"{best.type} change {best.change_id}"
                     r.source_types.add("change history")
@@ -420,7 +432,7 @@ class EvidenceReasoner:
 
                 def rank(item):
                     s = item[0]
-                    node = self._node_for_service(sit, str(s.get("service") or ""))
+                    node = self._node_for_service(sit, str(s.get("service") or ""), s.get("region"))
                     a = parse_ts(s.get("started_at"))
                     gap = abs((a - onset).total_seconds()) if (a and onset) else 1e12
                     return (node is None, -(sit.upstream.get(node, 0) if node else 0), gap)
@@ -430,7 +442,7 @@ class EvidenceReasoner:
             if r.external:
                 provider = f"{r.external.get('provider') or 'provider'}:{r.external.get('service')}" \
                            f"{('/' + str(r.external.get('region'))) if r.external.get('region') else ''}"
-                node = self._node_for_service(sit, str(r.external.get("service") or ""))
+                node = self._node_for_service(sit, str(r.external.get("service") or ""), r.external.get("region"))
                 r.cause_component = node or provider
                 r.cause_label = f"{provider} {r.external.get('status')}" + (f" (affects {node})" if node else "")
                 r.source_types.add("provider status")
@@ -440,8 +452,8 @@ class EvidenceReasoner:
                 # the dataset with the most deviations, then by name: independent of file order
                 r.dataset, r.dataset_ev = sorted(devs, key=lambda x: (-len(x[0]["deviations"]),
                                                                       str(x[0].get("dataset"))))[0]
-                r.cause_component = self._node_for_dataset(sit, str(r.dataset.get("dataset", ""))) \
-                    or self._most_upstream_source(sit)
+                node = self._node_for_dataset(sit, str(r.dataset.get("dataset", "")))
+                r.cause_component = self._delivering_source(sit, node) if node else self._most_upstream_source(sit)
                 r.cause_label = f"source dataset {r.dataset.get('dataset')}"
                 r.source_types.add("source data")
             else:
@@ -451,6 +463,11 @@ class EvidenceReasoner:
             asset = self._node_for_asset(sit, h)
             r.cause_component = asset or sit.first_affected or sit.component
             r.cause_label = f"{'asset' if asset else 'internal fault in'} {r.cause_component}"
+        if h.cause_kind == "external" and r.external is None and not r.cause_component:
+            # an external dependency failing with no status page entry: locate it at the first component that
+            # observably failed while calling it (the caller), which is where a human starts
+            r.cause_component = sit.first_affected or sit.component
+            r.cause_label = f"external dependency of {r.cause_component} (no provider status event)"
         if h.cause_kind == "external" and r.external is not None and h.cause_asset_patterns:
             asset = self._node_for_asset(sit, h)
             if asset and not self._node_for_service(sit, str(r.external.get("service") or "")):
@@ -503,10 +520,32 @@ class EvidenceReasoner:
         return best[1] if best else None
 
     @staticmethod
-    def _node_for_service(sit: Situation, service: str) -> str | None:
+    def _node_for_service(sit: Situation, service: str, region: str | None = None) -> str | None:
         """The platform asset (upstream of / at the signal) that runs on the degraded provider service.
         Matched on node type/name tokens of the service (e.g. 'Cloud Pub/Sub' -> pubsub.*); earliest-failing wins."""
-        return node_for_service(sit, service)
+        return node_for_service(sit, service, region)
+
+    @staticmethod
+    def _delivering_source(sit: Situation, node: str) -> str:
+        """A dataset sample usually belongs to a landing/ingest node; out-of-contract data was produced by the
+        source that delivers it. Walk up (at most 3 hops) to a node typed as a source, if there is one."""
+        n = sit.graph.node(node) if node in sit.graph.nodes else {}
+        if isinstance(n, dict) and str(n.get("type", "")).lower() in ("source", "external", "vendor", "partner"):
+            return node
+        frontier, seen = [node], {node}
+        for _ in range(3):
+            nxt = []
+            for x in frontier:
+                for u in sorted(sit.graph.up.get(x, [])):
+                    if u in seen:
+                        continue
+                    seen.add(u)
+                    un = sit.graph.node(u) if u in sit.graph.nodes else {}
+                    if isinstance(un, dict) and str(un.get("type", "")).lower() in ("source", "external", "vendor", "partner"):
+                        return u
+                    nxt.append(u)
+            frontier = nxt
+        return node
 
     @staticmethod
     def _most_upstream_source(sit: Situation) -> str | None:

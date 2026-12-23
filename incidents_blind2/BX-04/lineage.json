@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "id": "s3://corvane-dl-prod/raw/clickstream/",
+      "type": "source",
+      "owner": "web-platform",
+      "criticality": "tier2",
+      "description": "Raw JSON clickstream from Kinesis Firehose (5-min objects)"
+    },
+    {
+      "id": "glue_job:clickstream_compact",
+      "type": "job",
+      "owner": "data-eng",
+      "criticality": "tier2",
+      "description": "Hourly Glue Spark job compacting raw JSON to parquet (execution class FLEX)",
+      "repo_path": "repo/glue-jobs/clickstream_compact.py",
+      "config_path": "config/clickstream_compact.job.json",
+      "sla": {
+        "expected_schedule": "15 * * * *"
+      }
+    },
+    {
+      "id": "s3://corvane-dl-prod/curated/clickstream/",
+      "type": "table",
+      "owner": "data-eng",
+      "criticality": "tier2",
+      "description": "Curated parquet clickstream partitioned dt/hr"
+    },
+    {
+      "id": "glue_crawler:curated_clickstream",
+      "type": "job",
+      "owner": "data-eng",
+      "criticality": "tier3",
+      "description": "Glue crawler for curated clickstream partitions"
+    },
+    {
+      "id": "glue_job:sessions_daily_agg",
+      "type": "job",
+      "owner": "growth-analytics",
+      "criticality": "tier1",
+      "description": "Daily Glue job building sessions from curated clickstream",
+      "repo_path": "repo/glue-jobs/sessions_daily_agg.py",
+      "sla": {
+        "expected_schedule": "30 2 * * *"
+      }
+    },
+    {
+      "id": "athena:analytics.sessions_daily",
+      "type": "table",
+      "owner": "growth-analytics",
+      "criticality": "tier1",
+      "description": "Sessions daily table (Athena / Glue catalog)",
+      "sla": {
+        "freshness_minutes": 1560
+      },
+      "consumers": [
+        "Growth KPIs",
+        "marketing attribution"
+      ]
+    },
+    {
+      "id": "quicksight:Growth KPIs",
+      "type": "dashboard",
+      "owner": "growth-analytics",
+      "criticality": "tier2",
+      "description": "QuickSight growth dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s3://corvane-dl-prod/raw/clickstream/",
+      "to": "glue_job:clickstream_compact"
+    },
+    {
+      "from": "glue_job:clickstream_compact",
+      "to": "s3://corvane-dl-prod/curated/clickstream/"
+    },
+    {
+      "from": "s3://corvane-dl-prod/curated/clickstream/",
+      "to": "glue_crawler:curated_clickstream"
+    },
+    {
+      "from": "s3://corvane-dl-prod/curated/clickstream/",
+      "to": "glue_job:sessions_daily_agg"
+    },
+    {
+      "from": "glue_job:sessions_daily_agg",
+      "to": "athena:analytics.sessions_daily"
+    },
+    {
+      "from": "athena:analytics.sessions_daily",
+      "to": "quicksight:Growth KPIs"
+    }
+  ]
+}

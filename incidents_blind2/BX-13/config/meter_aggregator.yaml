@@ -1,0 +1,6 @@
+parallelism: 12
+window: 1m
+max_out_of_orderness: 120s
+allowed_lateness: 0s
+idle_source_timeout: 30s
+event_time_field: produced_at

@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-6641",
+  "source": "dq-monitor",
+  "name": "completeness_breach",
+  "severity": "high",
+  "component": "bq:grid.meter_readings_minutely",
+  "metric": "completeness_ratio",
+  "fired_at": "2026-12-14T13:20:00.000Z",
+  "value": 0.25,
+  "threshold": 0.95,
+  "message": "meter_readings_minutely completeness 25% for the last 15 minutes (threshold 95%)",
+  "labels": {
+    "team": "grid-data",
+    "env": "prod"
+  }
+}

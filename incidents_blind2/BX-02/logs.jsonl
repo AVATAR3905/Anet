@@ -1,0 +1,261 @@
+{"ts": "2026-12-08T00:05:14.067Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 247s"}
+{"ts": "2026-12-08T00:25:36.319Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 130s"}
+{"ts": "2026-12-08T01:30:45.325Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 36362 waited 82s for resource class staticrc20"}
+{"ts": "2026-12-08T02:05:00.171Z", "component": "adls://landing/lumora/pos_sales/", "level": "INFO", "message": "Blob created landing/lumora/pos_sales/LUMORA_POS_20261208.csv size=4417451 bytes"}
+{"ts": "2026-12-08T02:36:00.334Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Copy activity 'copy_pos_csv_to_stg' succeeded: rowsRead=33721, rowsCopied=33720, rowsSkipped=1", "run_id": "adf-20261208-lps"}
+{"ts": "2026-12-08T03:34:52.993Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-08T03:54:00.357Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "sp_load_fct_store_sales merged 53299 rows (lumora=33720, ecom=19579)", "run_id": "syn-20261208-fss"}
+{"ts": "2026-12-08T04:26:19.260Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-08T07:43:33.590Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 116s"}
+{"ts": "2026-12-08T08:33:14.867Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 14937 waited 72s for resource class staticrc20"}
+{"ts": "2026-12-08T08:42:41.978Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=19721, rowsCopied=same"}
+{"ts": "2026-12-08T08:51:53.398Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-08T09:58:18.607Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-08T11:36:38.778Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 94965 waited 85s for resource class staticrc20"}
+{"ts": "2026-12-08T11:48:51.301Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-08T11:52:15.948Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 0"}
+{"ts": "2026-12-08T12:04:42.965Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=21850, rowsCopied=same"}
+{"ts": "2026-12-08T13:15:55.700Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 6"}
+{"ts": "2026-12-08T14:40:06.033Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-08T14:54:43.824Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=20966, rowsCopied=same"}
+{"ts": "2026-12-08T15:20:59.955Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 74829 waited 22s for resource class staticrc20"}
+{"ts": "2026-12-08T15:29:16.425Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (4 columns)"}
+{"ts": "2026-12-08T16:20:14.009Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 93s"}
+{"ts": "2026-12-08T17:29:10.020Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 192s"}
+{"ts": "2026-12-08T17:52:49.939Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 21305 waited 75s for resource class staticrc20"}
+{"ts": "2026-12-08T18:31:37.296Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (3 columns)"}
+{"ts": "2026-12-08T18:53:44.378Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=18310, rowsCopied=same"}
+{"ts": "2026-12-08T18:59:02.430Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=23929, rowsCopied=same"}
+{"ts": "2026-12-08T20:06:11.374Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 99s"}
+{"ts": "2026-12-08T23:06:57.911Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 111s"}
+{"ts": "2026-12-08T23:24:00.923Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 92351 waited 65s for resource class staticrc20"}
+{"ts": "2026-12-09T00:56:17.992Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 184s"}
+{"ts": "2026-12-09T01:27:20.183Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 69253 waited 75s for resource class staticrc20"}
+{"ts": "2026-12-09T02:05:00.568Z", "component": "adls://landing/lumora/pos_sales/", "level": "INFO", "message": "Blob created landing/lumora/pos_sales/LUMORA_POS_20261209.csv size=4676307 bytes"}
+{"ts": "2026-12-09T02:10:22.499Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 227s"}
+{"ts": "2026-12-09T02:36:00.982Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Copy activity 'copy_pos_csv_to_stg' succeeded: rowsRead=35697, rowsCopied=35696, rowsSkipped=1", "run_id": "adf-20261209-lps"}
+{"ts": "2026-12-09T03:54:00.594Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "sp_load_fct_store_sales merged 54840 rows (lumora=35696, ecom=19144)", "run_id": "syn-20261209-fss"}
+{"ts": "2026-12-09T03:56:23.894Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 0"}
+{"ts": "2026-12-09T05:12:44.778Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 96893 waited 79s for resource class staticrc20"}
+{"ts": "2026-12-09T05:56:15.658Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=20602, rowsCopied=same"}
+{"ts": "2026-12-09T07:35:05.530Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 5"}
+{"ts": "2026-12-09T07:52:08.594Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (2 columns)"}
+{"ts": "2026-12-09T08:10:51.915Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 103s"}
+{"ts": "2026-12-09T09:57:23.552Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 18058 waited 55s for resource class staticrc20"}
+{"ts": "2026-12-09T10:23:48.470Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (3 columns)"}
+{"ts": "2026-12-09T10:25:37.263Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-09T11:47:17.415Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-09T13:37:45.940Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (8 columns)"}
+{"ts": "2026-12-09T14:30:14.144Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (7 columns)"}
+{"ts": "2026-12-09T14:43:15.141Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=19188, rowsCopied=same"}
+{"ts": "2026-12-09T16:04:10.142Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-09T18:04:15.583Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 63123 waited 87s for resource class staticrc20"}
+{"ts": "2026-12-09T19:32:39.651Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 178s"}
+{"ts": "2026-12-09T19:36:06.570Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 289s"}
+{"ts": "2026-12-09T19:51:23.534Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 67224 waited 23s for resource class staticrc20"}
+{"ts": "2026-12-09T20:03:39.879Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 0"}
+{"ts": "2026-12-09T21:05:10.798Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-09T21:36:52.828Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-09T22:02:41.847Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 54353 waited 21s for resource class staticrc20"}
+{"ts": "2026-12-09T22:10:47.112Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=24378, rowsCopied=same"}
+{"ts": "2026-12-09T22:23:41.561Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 74s"}
+{"ts": "2026-12-09T23:51:55.941Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 212s"}
+{"ts": "2026-12-10T01:28:42.036Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=18087, rowsCopied=same"}
+{"ts": "2026-12-10T02:05:00.102Z", "component": "adls://landing/lumora/pos_sales/", "level": "INFO", "message": "Blob created landing/lumora/pos_sales/LUMORA_POS_20261210.csv size=4803770 bytes"}
+{"ts": "2026-12-10T02:29:03.817Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 224s"}
+{"ts": "2026-12-10T02:40:00.694Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Copy activity 'copy_pos_csv_to_stg' succeeded: rowsRead=36670, rowsCopied=36669, rowsSkipped=1", "run_id": "adf-20261210-lps"}
+{"ts": "2026-12-10T03:54:00.991Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "sp_load_fct_store_sales merged 57664 rows (lumora=36669, ecom=20995)", "run_id": "syn-20261210-fss"}
+{"ts": "2026-12-10T04:59:36.218Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 68s"}
+{"ts": "2026-12-10T05:10:15.077Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-10T05:53:52.406Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=22751, rowsCopied=same"}
+{"ts": "2026-12-10T06:57:43.022Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 39559 waited 69s for resource class staticrc20"}
+{"ts": "2026-12-10T09:27:18.240Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-10T10:05:16.548Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 76705 waited 42s for resource class staticrc20"}
+{"ts": "2026-12-10T10:22:26.885Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=21014, rowsCopied=same"}
+{"ts": "2026-12-10T11:40:33.417Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 78699 waited 65s for resource class staticrc20"}
+{"ts": "2026-12-10T13:51:18.262Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=21556, rowsCopied=same"}
+{"ts": "2026-12-10T15:27:58.871Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 11725 waited 33s for resource class staticrc20"}
+{"ts": "2026-12-10T17:59:09.039Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 246s"}
+{"ts": "2026-12-10T18:05:39.800Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 32503 waited 47s for resource class staticrc20"}
+{"ts": "2026-12-10T19:56:33.114Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 280s"}
+{"ts": "2026-12-10T19:58:31.586Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-10T20:08:22.557Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-10T21:30:06.258Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-10T22:24:38.415Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 41130 waited 85s for resource class staticrc20"}
+{"ts": "2026-12-10T22:45:09.881Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 83s"}
+{"ts": "2026-12-10T23:46:41.976Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-11T00:00:03.329Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (8 columns)"}
+{"ts": "2026-12-11T00:11:50.050Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 95s"}
+{"ts": "2026-12-11T02:01:35.596Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=23511, rowsCopied=same"}
+{"ts": "2026-12-11T02:02:03.811Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=24605, rowsCopied=same"}
+{"ts": "2026-12-11T02:05:00.509Z", "component": "adls://landing/lumora/pos_sales/", "level": "INFO", "message": "Blob created landing/lumora/pos_sales/LUMORA_POS_20261211.csv size=5318338 bytes"}
+{"ts": "2026-12-11T02:39:00.897Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Copy activity 'copy_pos_csv_to_stg' succeeded: rowsRead=40598, rowsCopied=40596, rowsSkipped=2", "run_id": "adf-20261211-lps"}
+{"ts": "2026-12-11T03:13:36.376Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 5"}
+{"ts": "2026-12-11T03:54:00.984Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "sp_load_fct_store_sales merged 64029 rows (lumora=40596, ecom=23433)", "run_id": "syn-20261211-fss"}
+{"ts": "2026-12-11T04:58:14.120Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=18385, rowsCopied=same"}
+{"ts": "2026-12-11T05:38:16.869Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (7 columns)"}
+{"ts": "2026-12-11T05:39:44.207Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (4 columns)"}
+{"ts": "2026-12-11T06:18:47.913Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=19804, rowsCopied=same"}
+{"ts": "2026-12-11T06:30:58.577Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 70338 waited 50s for resource class staticrc20"}
+{"ts": "2026-12-11T07:20:21.773Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 6"}
+{"ts": "2026-12-11T07:25:16.902Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-11T07:26:08.048Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (7 columns)"}
+{"ts": "2026-12-11T07:50:33.770Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (2 columns)"}
+{"ts": "2026-12-11T08:37:31.630Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-11T09:24:19.677Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 54958 waited 61s for resource class staticrc20"}
+{"ts": "2026-12-11T10:09:18.269Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 56155 waited 41s for resource class staticrc20"}
+{"ts": "2026-12-11T10:18:51.372Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 19665 waited 44s for resource class staticrc20"}
+{"ts": "2026-12-11T15:30:39.275Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 41998 waited 79s for resource class staticrc20"}
+{"ts": "2026-12-11T16:01:10.830Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (3 columns)"}
+{"ts": "2026-12-11T16:48:27.603Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 0"}
+{"ts": "2026-12-11T16:53:39.112Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 37186 waited 56s for resource class staticrc20"}
+{"ts": "2026-12-11T17:38:25.483Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-11T17:41:38.656Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-11T17:48:15.937Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 196s"}
+{"ts": "2026-12-11T18:27:30.628Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 173s"}
+{"ts": "2026-12-11T18:55:50.065Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (3 columns)"}
+{"ts": "2026-12-11T19:23:31.117Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=21763, rowsCopied=same"}
+{"ts": "2026-12-11T19:36:11.162Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 6"}
+{"ts": "2026-12-11T20:39:13.062Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=22673, rowsCopied=same"}
+{"ts": "2026-12-11T21:13:13.103Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 28791 waited 76s for resource class staticrc20"}
+{"ts": "2026-12-11T22:06:07.770Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 185s"}
+{"ts": "2026-12-11T23:55:48.789Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (7 columns)"}
+{"ts": "2026-12-12T01:27:46.848Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=22165, rowsCopied=same"}
+{"ts": "2026-12-12T01:34:38.846Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 212s"}
+{"ts": "2026-12-12T02:05:00.609Z", "component": "adls://landing/lumora/pos_sales/", "level": "INFO", "message": "Blob created landing/lumora/pos_sales/LUMORA_POS_20261212.csv size=6629648 bytes"}
+{"ts": "2026-12-12T02:37:00.571Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Copy activity 'copy_pos_csv_to_stg' succeeded: rowsRead=50608, rowsCopied=50607, rowsSkipped=1", "run_id": "adf-20261212-lps"}
+{"ts": "2026-12-12T02:49:45.563Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-12T03:00:31.149Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (9 columns)"}
+{"ts": "2026-12-12T03:42:28.592Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 0"}
+{"ts": "2026-12-12T03:54:00.814Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "sp_load_fct_store_sales merged 78790 rows (lumora=50607, ecom=28183)", "run_id": "syn-20261212-fss"}
+{"ts": "2026-12-12T04:57:57.697Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-12T06:30:12.665Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-12T06:34:58.696Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=20220, rowsCopied=same"}
+{"ts": "2026-12-12T07:51:06.712Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-12T08:16:32.019Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=23601, rowsCopied=same"}
+{"ts": "2026-12-12T08:32:46.824Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 73828 waited 42s for resource class staticrc20"}
+{"ts": "2026-12-12T08:32:57.601Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 57982 waited 41s for resource class staticrc20"}
+{"ts": "2026-12-12T10:11:28.222Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-12T10:27:26.416Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 17168 waited 44s for resource class staticrc20"}
+{"ts": "2026-12-12T12:07:37.317Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 125s"}
+{"ts": "2026-12-12T12:12:10.880Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 6"}
+{"ts": "2026-12-12T12:13:26.214Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-12T14:03:52.027Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-12T14:19:16.286Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-12T14:22:18.422Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 39381 waited 75s for resource class staticrc20"}
+{"ts": "2026-12-12T15:04:09.670Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-12T15:09:25.685Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=22711, rowsCopied=same"}
+{"ts": "2026-12-12T15:12:34.199Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 168s"}
+{"ts": "2026-12-12T15:17:12.146Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (3 columns)"}
+{"ts": "2026-12-12T15:40:48.207Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 84490 waited 47s for resource class staticrc20"}
+{"ts": "2026-12-12T17:10:32.772Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-12T17:24:55.398Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 72s"}
+{"ts": "2026-12-12T17:56:37.538Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 12343 waited 63s for resource class staticrc20"}
+{"ts": "2026-12-12T18:52:39.631Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (2 columns)"}
+{"ts": "2026-12-12T21:35:27.280Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-12T22:04:59.067Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 300s"}
+{"ts": "2026-12-12T22:50:28.179Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (2 columns)"}
+{"ts": "2026-12-12T23:17:41.344Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=24823, rowsCopied=same"}
+{"ts": "2026-12-13T00:11:47.074Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 147s"}
+{"ts": "2026-12-13T00:24:32.144Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 175s"}
+{"ts": "2026-12-13T00:31:04.568Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=21873, rowsCopied=same"}
+{"ts": "2026-12-13T00:39:51.709Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (4 columns)"}
+{"ts": "2026-12-13T02:05:00.730Z", "component": "adls://landing/lumora/pos_sales/", "level": "INFO", "message": "Blob created landing/lumora/pos_sales/LUMORA_POS_20261213.csv size=4103837 bytes"}
+{"ts": "2026-12-13T02:39:00.033Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Copy activity 'copy_pos_csv_to_stg' succeeded: rowsRead=31327, rowsCopied=31326, rowsSkipped=1", "run_id": "adf-20261213-lps"}
+{"ts": "2026-12-13T03:04:59.258Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 270s"}
+{"ts": "2026-12-13T03:54:00.958Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "sp_load_fct_store_sales merged 51423 rows (lumora=31326, ecom=20097)", "run_id": "syn-20261213-fss"}
+{"ts": "2026-12-13T03:59:14.470Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=25767, rowsCopied=same"}
+{"ts": "2026-12-13T04:34:01.200Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 218s"}
+{"ts": "2026-12-13T04:41:11.583Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 38449 waited 55s for resource class staticrc20"}
+{"ts": "2026-12-13T05:54:10.823Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 95123 waited 35s for resource class staticrc20"}
+{"ts": "2026-12-13T06:02:02.359Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-13T06:05:22.224Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 163s"}
+{"ts": "2026-12-13T06:20:42.709Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 51075 waited 41s for resource class staticrc20"}
+{"ts": "2026-12-13T06:46:04.962Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-13T07:01:44.773Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 36352 waited 50s for resource class staticrc20"}
+{"ts": "2026-12-13T09:00:45.318Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=22851, rowsCopied=same"}
+{"ts": "2026-12-13T09:41:05.671Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (4 columns)"}
+{"ts": "2026-12-13T09:45:04.062Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-13T11:52:53.446Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 22819 waited 33s for resource class staticrc20"}
+{"ts": "2026-12-13T13:38:40.140Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (9 columns)"}
+{"ts": "2026-12-13T13:54:56.407Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-13T14:13:35.895Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 268s"}
+{"ts": "2026-12-13T17:03:11.230Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-13T21:59:18.008Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (7 columns)"}
+{"ts": "2026-12-13T22:33:38.257Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 198s"}
+{"ts": "2026-12-13T22:42:42.090Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-13T22:50:04.599Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 271s"}
+{"ts": "2026-12-13T23:01:32.534Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 261s"}
+{"ts": "2026-12-13T23:02:40.714Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 4"}
+{"ts": "2026-12-13T23:13:14.739Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 112s"}
+{"ts": "2026-12-13T23:21:11.266Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=25039, rowsCopied=same"}
+{"ts": "2026-12-13T23:49:19.318Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (9 columns)"}
+{"ts": "2026-12-14T00:21:29.795Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-14T00:22:40.043Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-14T00:44:09.839Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 252s"}
+{"ts": "2026-12-14T01:05:27.763Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 5"}
+{"ts": "2026-12-14T01:10:00.719Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Linked service ls_sftp_lumora: Key Vault secret 'sftp-lumora-password' version updated (rotation)"}
+{"ts": "2026-12-14T01:20:40.888Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (2 columns)"}
+{"ts": "2026-12-14T02:05:00.120Z", "component": "adls://landing/lumora/pos_sales/", "level": "INFO", "message": "Blob created landing/lumora/pos_sales/LUMORA_POS_20261214.csv size=4771806 bytes"}
+{"ts": "2026-12-14T02:37:00.396Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Copy activity 'copy_pos_csv_to_stg' succeeded: rowsRead=36426, rowsCopied=10491, rowsSkipped=25935 (incompatible rows logged to adls://logs/adf-skipped/pl_lumora_pos_sales_ingest/2026-12-15/)", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-14T03:34:45.416Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 69s"}
+{"ts": "2026-12-14T03:54:00.757Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "sp_load_fct_store_sales merged 30557 rows (lumora=10491, ecom=20066)", "run_id": "syn-20261214-fss"}
+{"ts": "2026-12-14T05:11:28.136Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 65852 waited 58s for resource class staticrc20"}
+{"ts": "2026-12-14T06:02:01.931Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-14T06:16:44.188Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 261s"}
+{"ts": "2026-12-14T06:31:59.512Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 140s"}
+{"ts": "2026-12-14T06:34:40.914Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=18514, rowsCopied=same"}
+{"ts": "2026-12-14T06:54:56.883Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (4 columns)"}
+{"ts": "2026-12-14T09:15:46.212Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 67883 waited 65s for resource class staticrc20"}
+{"ts": "2026-12-14T09:21:48.920Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 98s"}
+{"ts": "2026-12-14T09:34:11.773Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 236s"}
+{"ts": "2026-12-14T11:24:36.160Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 6"}
+{"ts": "2026-12-14T12:41:54.020Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 83177 waited 55s for resource class staticrc20"}
+{"ts": "2026-12-14T13:23:58.144Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 0"}
+{"ts": "2026-12-14T13:31:36.703Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=19470, rowsCopied=same"}
+{"ts": "2026-12-14T14:34:00.698Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 98054 waited 49s for resource class staticrc20"}
+{"ts": "2026-12-14T14:34:05.112Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 146s"}
+{"ts": "2026-12-14T15:12:55.793Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 283s"}
+{"ts": "2026-12-14T15:29:17.499Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 89125 waited 21s for resource class staticrc20"}
+{"ts": "2026-12-14T16:16:10.141Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (9 columns)"}
+{"ts": "2026-12-14T16:18:19.292Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-14T17:39:42.947Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=20461, rowsCopied=same"}
+{"ts": "2026-12-14T18:20:55.503Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 4"}
+{"ts": "2026-12-14T18:24:09.688Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (6 columns)"}
+{"ts": "2026-12-14T20:01:56.293Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=19074, rowsCopied=same"}
+{"ts": "2026-12-14T20:08:48.645Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=21985, rowsCopied=same"}
+{"ts": "2026-12-14T20:23:30.734Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-14T20:28:46.038Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 46706 waited 64s for resource class staticrc20"}
+{"ts": "2026-12-14T20:33:31.462Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 3"}
+{"ts": "2026-12-14T21:51:13.854Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 1"}
+{"ts": "2026-12-15T01:36:43.353Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=22353, rowsCopied=same"}
+{"ts": "2026-12-15T01:52:31.171Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=18341, rowsCopied=same"}
+{"ts": "2026-12-15T01:59:53.793Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 169s"}
+{"ts": "2026-12-15T02:05:41.637Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Linked service ls_sftp_lumora: connection test succeeded"}
+{"ts": "2026-12-15T02:06:52.771Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=25186, rowsCopied=same"}
+{"ts": "2026-12-15T02:15:49.128Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "INFO", "message": "Integration runtime ir-shared-uks heartbeat ok, concurrent jobs 2"}
+{"ts": "2026-12-15T02:23:24.759Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (2 columns)"}
+{"ts": "2026-12-15T02:36:10.003Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 30388: Column 'unit_price' with value '7,50' cannot be converted to type 'Decimal(18,2)'. Row: L38976549,ST146,2026-12-14 19:43:00,SKU-15410,1,\"7,50\",\"7,50\",t.ashworth@inbox.example,+44 7700 900845", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.030Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 269: Column 'unit_price' with value '53,00' cannot be converted to type 'Decimal(18,2)'. Row: L50209645,ST150,2026-12-14 12:36:00,SKU-90821,2,\"53,00\",\"53,00\",priya.nair@mailbox.example,+44 7700 900112", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.041Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 35058: Column 'unit_price' with value '22,25' cannot be converted to type 'Decimal(18,2)'. Row: L72269491,ST103,2026-12-14 14:14:00,SKU-85588,4,\"22,25\",\"22,25\",t.ashworth@inbox.example,+44 7700 900845", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.042Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 890: Column 'unit_price' with value '51,99' cannot be converted to type 'Decimal(18,2)'. Row: L19538956,ST139,2026-12-14 19:57:00,SKU-86483,4,\"51,99\",\"51,99\",t.ashworth@inbox.example,+44 7700 900845", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.075Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 46165: Column 'unit_price' with value '23,99' cannot be converted to type 'Decimal(18,2)'. Row: L79795742,ST163,2026-12-14 10:29:00,SKU-33699,3,\"23,99\",\"23,99\",priya.nair@mailbox.example,+44 7700 900112", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.114Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 11756: Column 'unit_price' with value '1,50' cannot be converted to type 'Decimal(18,2)'. Row: L46681497,ST167,2026-12-14 17:42:00,SKU-82735,2,\"1,50\",\"1,50\",liam.d@post.example,+44 7700 900966", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.132Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 8671: Column 'unit_price' with value '60,00' cannot be converted to type 'Decimal(18,2)'. Row: L30434005,ST130,2026-12-14 13:16:00,SKU-65709,2,\"60,00\",\"60,00\",grace.ok@mailbox.example,+44 7700 900317", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.144Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 9422: Column 'unit_price' with value '25,49' cannot be converted to type 'Decimal(18,2)'. Row: L46895080,ST127,2026-12-14 13:32:00,SKU-44785,1,\"25,49\",\"25,49\",grace.ok@mailbox.example,+44 7700 900317", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.154Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 2345: Column 'unit_price' with value '16,25' cannot be converted to type 'Decimal(18,2)'. Row: L31338002,ST151,2026-12-14 10:38:00,SKU-79543,2,\"16,25\",\"16,25\",priya.nair@mailbox.example,+44 7700 900112", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.155Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 5303: Column 'unit_price' with value '22,25' cannot be converted to type 'Decimal(18,2)'. Row: L55194355,ST174,2026-12-14 19:38:00,SKU-74481,4,\"22,25\",\"22,25\",t.ashworth@inbox.example,+44 7700 900845", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.431Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 40272: Column 'unit_price' with value '10,00' cannot be converted to type 'Decimal(18,2)'. Row: L59452494,ST130,2026-12-14 13:53:00,SKU-40422,3,\"10,00\",\"10,00\",t.ashworth@inbox.example,+44 7700 900845", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.433Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 33543: Column 'unit_price' with value '24,25' cannot be converted to type 'Decimal(18,2)'. Row: L49748415,ST104,2026-12-14 13:36:00,SKU-25199,1,\"24,25\",\"24,25\",priya.nair@mailbox.example,+44 7700 900112", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.504Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 1735: Column 'unit_price' with value '36,99' cannot be converted to type 'Decimal(18,2)'. Row: L68503465,ST178,2026-12-14 10:19:00,SKU-31224,2,\"36,99\",\"36,99\",priya.nair@mailbox.example,+44 7700 900112", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.657Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 3815: Column 'unit_price' with value '52,00' cannot be converted to type 'Decimal(18,2)'. Row: L70144790,ST127,2026-12-14 11:39:00,SKU-99603,4,\"52,00\",\"52,00\",liam.d@post.example,+44 7700 900966", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.662Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 16101: Column 'unit_price' with value '15,49' cannot be converted to type 'Decimal(18,2)'. Row: L72614490,ST116,2026-12-14 11:46:00,SKU-63005,1,\"15,49\",\"15,49\",grace.ok@mailbox.example,+44 7700 900317", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.751Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 4841: Column 'unit_price' with value '39,50' cannot be converted to type 'Decimal(18,2)'. Row: L93092962,ST133,2026-12-14 11:11:00,SKU-86150,1,\"39,50\",\"39,50\",liam.d@post.example,+44 7700 900966", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.838Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 43256: Column 'unit_price' with value '1,99' cannot be converted to type 'Decimal(18,2)'. Row: L10051583,ST152,2026-12-14 13:57:00,SKU-60680,4,\"1,99\",\"1,99\",grace.ok@mailbox.example,+44 7700 900317", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T02:36:10.985Z", "component": "adf:pl_lumora_pos_sales_ingest", "level": "WARNING", "message": "Skipped incompatible row 11768: Column 'unit_price' with value '58,99' cannot be converted to type 'Decimal(18,2)'. Row: L70817424,ST163,2026-12-14 14:38:00,SKU-40581,3,\"58,99\",\"58,99\",liam.d@post.example,+44 7700 900966", "run_id": "adf-20261214-lps"}
+{"ts": "2026-12-15T03:19:52.338Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 31405 waited 23s for resource class staticrc20"}
+{"ts": "2026-12-15T03:33:54.231Z", "component": "synapse:dw.fct_store_sales", "level": "INFO", "message": "Statistics updated on dw.fct_store_sales (5 columns)"}
+{"ts": "2026-12-15T03:42:57.487Z", "component": "synapse:dw.fct_store_sales", "level": "WARNING", "message": "Query 52202 waited 25s for resource class staticrc20"}
+{"ts": "2026-12-15T05:33:36.951Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=25912, rowsCopied=same"}
+{"ts": "2026-12-15T05:56:38.413Z", "component": "adf:pl_ecom_orders_ingest", "level": "INFO", "message": "Copy activity 'copy_orders_json' succeeded: rowsRead=25096, rowsCopied=same"}
+{"ts": "2026-12-15T06:31:28.743Z", "component": "powerbi:Retail Weekly Trading", "level": "INFO", "message": "Dataset refresh 'Retail Weekly Trading' completed in 166s"}

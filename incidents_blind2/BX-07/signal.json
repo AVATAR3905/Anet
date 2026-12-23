@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-3315",
+  "source": "dbt-source-freshness",
+  "name": "table_freshness_breach",
+  "severity": "high",
+  "component": "snowflake/SALES/FCT_PIPELINE_DAILY",
+  "metric": "freshness_minutes",
+  "fired_at": "2026-12-12T13:00:00Z",
+  "value": 150,
+  "threshold": 120,
+  "message": "SALES.FCT_PIPELINE_DAILY built from opportunities last loaded 150 minutes ago (SLA 120)",
+  "labels": {
+    "team": "revops-data",
+    "env": "prod"
+  }
+}

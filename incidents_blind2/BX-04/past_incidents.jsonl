@@ -1,0 +1,1 @@
+{"incident_id": "INC-1544", "ts": "2026-11-03T03:00:00Z", "title": "sessions_daily_agg OOM", "summary": "Driver OOM on Black Friday volume", "root_cause": "Under-sized workers", "resolution": "Raised G.2X workers", "tags": ["glue", "spark"]}

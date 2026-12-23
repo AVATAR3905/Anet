@@ -1,0 +1,26 @@
+{
+  "bundle_id": "BX-02",
+  "is_incident": true,
+  "failure_class": "data_quality_source",
+  "root_cause_component": "src:sftp.lumora-retail",
+  "root_cause_component_aliases": [
+    "lumora-retail",
+    "adls://landing/lumora/pos_sales/",
+    "lumora_pos_sales"
+  ],
+  "root_cause_change_id": null,
+  "first_affected_component": "adf:pl_lumora_pos_sales_ingest",
+  "root_cause_summary": "After Lumora's ERP upgrade the 2026-12-14 POS export uses a decimal comma in quoted unit_price/net_amount values (\"12,50\"). The ADF copy (invariant culture, fault tolerance on) cannot convert them to Decimal and silently skips ~71% of rows while reporting Succeeded, so dw.fct_store_sales Lumora sales collapse.",
+  "expected_remediation": "Ask Lumora to restore '.' decimals (or agree the new locale and set the dataset culture / parse explicitly); reprocess the 2026-12-14 file from landing (or the skipped-rows log) and rerun the Synapse merge; add a skipped-row-ratio check that fails the pipeline above a small threshold. Mask the loyalty PII in the skipped-row logs.",
+  "key_evidence": [
+    "ADF copy for 2026-12-14 succeeded with rowsSkipped=~71% vs 0-3 on other days",
+    "Skipped-row warnings: value '12,50' cannot be converted to Decimal(18,2)",
+    "source_data shows 2026-12-14 rows with quoted decimal comma vs '.' on 2026-12-13; baseline decimal_separator '.'",
+    "Partner ticket: ERP upgrade 12-13 Dec ('layout unchanged') - layout same, locale changed",
+    "Key Vault rotation kv-rot-4410 refuted: SFTP connection test and file read succeeded; pbi-311 is formatting only",
+    "E-commerce pipeline volumes normal"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

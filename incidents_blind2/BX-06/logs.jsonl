@@ -1,0 +1,324 @@
+{"ts": "2026-12-06T00:00:05.232Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Credential expiry notice: password credential 'dbx-ingest-2026' of app sp-dbx-claims-ingest expires 2026-12-20T00:00:00Z (in 14 days). Owners notified: data-platform-owners@meridianhealth.example"}
+{"ts": "2026-12-13T00:00:05.326Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Credential expiry notice: password credential 'dbx-ingest-2026' of app sp-dbx-claims-ingest expires 2026-12-20T00:00:00Z (in 7 days)."}
+{"ts": "2026-12-14T00:47:34.654Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 92 files"}
+{"ts": "2026-12-14T01:02:00.803Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-210000"}
+{"ts": "2026-12-14T01:06:03.092Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 5 blobs"}
+{"ts": "2026-12-14T01:12:00.261Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 57 new files (54834 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-210000"}
+{"ts": "2026-12-14T01:13:45.864Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 7 files"}
+{"ts": "2026-12-14T01:21:50.021Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 14 blobs"}
+{"ts": "2026-12-14T01:33:49.478Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 5, replaced"}
+{"ts": "2026-12-14T02:44:43.231Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 2, replaced"}
+{"ts": "2026-12-14T02:54:36.738Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 17 files compacted"}
+{"ts": "2026-12-14T05:55:10.440Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 108 files"}
+{"ts": "2026-12-14T06:19:55.211Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 4, replaced"}
+{"ts": "2026-12-14T06:49:23.731Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-14T07:02:00.353Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-231600"}
+{"ts": "2026-12-14T07:12:00.016Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 54 new files (52542 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-231600"}
+{"ts": "2026-12-14T07:44:18.128Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 6 files compacted"}
+{"ts": "2026-12-14T07:55:18.542Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (177s)"}
+{"ts": "2026-12-14T10:01:17.320Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 20 files compacted"}
+{"ts": "2026-12-14T10:04:41.641Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-14T10:06:47.744Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 38 blobs"}
+{"ts": "2026-12-14T10:41:27.204Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (163s)"}
+{"ts": "2026-12-14T11:27:21.423Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 8 blobs"}
+{"ts": "2026-12-14T13:02:00.452Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-253200"}
+{"ts": "2026-12-14T13:12:00.901Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 56 new files (54152 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-253200"}
+{"ts": "2026-12-14T14:24:02.447Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 28 files"}
+{"ts": "2026-12-14T15:28:53.393Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-14T15:45:54.199Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 37 blobs"}
+{"ts": "2026-12-14T16:30:43.246Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 4, replaced"}
+{"ts": "2026-12-14T16:32:55.274Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 17 blobs"}
+{"ts": "2026-12-14T16:44:34.577Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-14T16:55:13.808Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.981%"}
+{"ts": "2026-12-14T17:11:31.120Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 21 blobs"}
+{"ts": "2026-12-14T17:13:30.022Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.999%"}
+{"ts": "2026-12-14T17:47:00.266Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 9 files compacted"}
+{"ts": "2026-12-14T19:02:00.638Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-274800"}
+{"ts": "2026-12-14T19:11:56.678Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-14T19:12:00.524Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 50 new files (58350 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-274800"}
+{"ts": "2026-12-14T20:24:52.921Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 91 files"}
+{"ts": "2026-12-14T20:48:55.042Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 175 files"}
+{"ts": "2026-12-14T21:55:06.868Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 8 blobs"}
+{"ts": "2026-12-14T22:10:08.902Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.976%"}
+{"ts": "2026-12-14T22:27:51.999Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 20 blobs"}
+{"ts": "2026-12-14T22:28:46.037Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.970%"}
+{"ts": "2026-12-14T23:07:38.129Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 11 files compacted"}
+{"ts": "2026-12-14T23:49:18.001Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 91 files"}
+{"ts": "2026-12-15T00:45:45.481Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (176s)"}
+{"ts": "2026-12-15T01:00:24.946Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 138 files"}
+{"ts": "2026-12-15T01:02:00.746Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-296400"}
+{"ts": "2026-12-15T01:12:00.608Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 58 new files (63104 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-296400"}
+{"ts": "2026-12-15T01:19:22.317Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 20 files compacted"}
+{"ts": "2026-12-15T02:29:52.076Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-15T02:35:28.498Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.993%"}
+{"ts": "2026-12-15T04:12:00.526Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 12 blobs"}
+{"ts": "2026-12-15T05:20:04.422Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.969%"}
+{"ts": "2026-12-15T05:56:19.743Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.983%"}
+{"ts": "2026-12-15T06:56:16.437Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.979%"}
+{"ts": "2026-12-15T06:56:31.196Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.958%"}
+{"ts": "2026-12-15T07:00:07.792Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-15T07:02:00.031Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-318000"}
+{"ts": "2026-12-15T07:12:00.292Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 38 new files (44612 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-318000"}
+{"ts": "2026-12-15T07:24:47.290Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 106 files"}
+{"ts": "2026-12-15T07:40:00.849Z", "component": "dbx:dlt/claims_silver", "level": "WARNING", "message": "Expectation valid_member_dob dropped 1 row; sample: {claim_id: 'CLM-5870168', member_name: 'Dana Whitlock', email: 'dana.whitlock@mail.example', phone: '+1-555-013-2291', dob: '2031-02-30'}"}
+{"ts": "2026-12-15T08:18:26.080Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 191 files"}
+{"ts": "2026-12-15T08:34:24.674Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-15T09:08:16.412Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 5, replaced"}
+{"ts": "2026-12-15T09:45:00.633Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 45 files"}
+{"ts": "2026-12-15T10:46:12.218Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 23 blobs"}
+{"ts": "2026-12-15T11:09:06.357Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (42s)"}
+{"ts": "2026-12-15T11:17:16.190Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 13 blobs"}
+{"ts": "2026-12-15T11:21:24.993Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (85s)"}
+{"ts": "2026-12-15T12:14:41.594Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 30 blobs"}
+{"ts": "2026-12-15T12:39:25.642Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 121 files"}
+{"ts": "2026-12-15T12:46:46.915Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 25 blobs"}
+{"ts": "2026-12-15T12:52:51.927Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.988%"}
+{"ts": "2026-12-15T13:02:00.779Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-339600"}
+{"ts": "2026-12-15T13:02:40.226Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 28 blobs"}
+{"ts": "2026-12-15T13:05:42.393Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.985%"}
+{"ts": "2026-12-15T13:12:00.947Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 52 new files (47008 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-339600"}
+{"ts": "2026-12-15T13:48:48.808Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 11 files compacted"}
+{"ts": "2026-12-15T14:29:56.275Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 18 files compacted"}
+{"ts": "2026-12-15T14:36:51.371Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 38 blobs"}
+{"ts": "2026-12-15T14:48:04.317Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (94s)"}
+{"ts": "2026-12-15T14:53:44.111Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 19 files compacted"}
+{"ts": "2026-12-15T15:16:33.847Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 11 files compacted"}
+{"ts": "2026-12-15T15:49:47.263Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 16 blobs"}
+{"ts": "2026-12-15T16:07:55.154Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (103s)"}
+{"ts": "2026-12-15T17:14:27.874Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-15T17:33:40.986Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 15 files"}
+{"ts": "2026-12-15T19:02:00.415Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-361200"}
+{"ts": "2026-12-15T19:12:00.181Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 52 new files (55172 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-361200"}
+{"ts": "2026-12-15T19:42:06.050Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-15T19:47:25.596Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 6 blobs"}
+{"ts": "2026-12-15T19:54:55.567Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 4 files"}
+{"ts": "2026-12-15T23:26:57.072Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-15T23:47:56.777Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.981%"}
+{"ts": "2026-12-15T23:56:17.485Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 39 blobs"}
+{"ts": "2026-12-16T00:51:40.905Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 16 files compacted"}
+{"ts": "2026-12-16T01:02:00.985Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-382800"}
+{"ts": "2026-12-16T01:12:00.913Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 40 new files (45920 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-382800"}
+{"ts": "2026-12-16T01:13:23.492Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 18 files compacted"}
+{"ts": "2026-12-16T01:40:00.231Z", "component": "dbx:dlt/claims_silver", "level": "WARNING", "message": "Expectation valid_member_dob dropped 1 row; sample: {claim_id: 'CLM-8800941', member_name: 'Ravi Menon', email: 'ravi.m@inbox.example', phone: '+1-555-019-4410', dob: '2031-02-30'}"}
+{"ts": "2026-12-16T02:14:51.789Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 5 blobs"}
+{"ts": "2026-12-16T03:21:27.139Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 39 blobs"}
+{"ts": "2026-12-16T03:25:23.562Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-16T03:55:43.979Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 131 files"}
+{"ts": "2026-12-16T04:05:39.684Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 16 blobs"}
+{"ts": "2026-12-16T04:58:45.551Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-16T05:11:21.674Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.986%"}
+{"ts": "2026-12-16T05:50:13.335Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (88s)"}
+{"ts": "2026-12-16T06:01:11.615Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.984%"}
+{"ts": "2026-12-16T06:34:39.656Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.976%"}
+{"ts": "2026-12-16T07:02:00.872Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-404400"}
+{"ts": "2026-12-16T07:11:40.687Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 17 blobs"}
+{"ts": "2026-12-16T07:12:00.310Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 58 new files (62640 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-404400"}
+{"ts": "2026-12-16T07:19:13.704Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 14 blobs"}
+{"ts": "2026-12-16T08:26:28.597Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (171s)"}
+{"ts": "2026-12-16T08:38:26.739Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (59s)"}
+{"ts": "2026-12-16T09:04:58.359Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-16T09:15:37.715Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 113 files"}
+{"ts": "2026-12-16T09:32:19.392Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.957%"}
+{"ts": "2026-12-16T10:44:26.385Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 73 files"}
+{"ts": "2026-12-16T11:14:54.923Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (125s)"}
+{"ts": "2026-12-16T11:21:53.080Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 2, replaced"}
+{"ts": "2026-12-16T11:55:34.888Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-16T12:04:30.139Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.956%"}
+{"ts": "2026-12-16T13:02:00.820Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-426000"}
+{"ts": "2026-12-16T13:12:00.166Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 61 new files (72041 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-426000"}
+{"ts": "2026-12-16T13:23:53.398Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-16T13:27:27.472Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (102s)"}
+{"ts": "2026-12-16T13:40:51.627Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 11 files compacted"}
+{"ts": "2026-12-16T13:57:38.229Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 19 files compacted"}
+{"ts": "2026-12-16T14:11:01.378Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 1, replaced"}
+{"ts": "2026-12-16T14:52:57.089Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 20 blobs"}
+{"ts": "2026-12-16T17:02:23.286Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 17 files compacted"}
+{"ts": "2026-12-16T17:06:26.065Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-16T17:07:37.293Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 9 files compacted"}
+{"ts": "2026-12-16T17:11:08.470Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 12 files compacted"}
+{"ts": "2026-12-16T17:43:35.283Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 43 files"}
+{"ts": "2026-12-16T18:01:50.775Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 1, replaced"}
+{"ts": "2026-12-16T18:11:29.597Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (49s)"}
+{"ts": "2026-12-16T19:02:00.575Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-447600"}
+{"ts": "2026-12-16T19:12:00.845Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 40 new files (45800 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-447600"}
+{"ts": "2026-12-16T19:40:00.140Z", "component": "dbx:dlt/claims_silver", "level": "WARNING", "message": "Expectation valid_member_dob dropped 1 row; sample: {claim_id: 'CLM-2618023', member_name: 'Carla Ruiz', email: 'c.ruiz@mail.example', phone: '+1-555-017-8842', dob: '2031-02-30'}"}
+{"ts": "2026-12-16T20:34:19.046Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.952%"}
+{"ts": "2026-12-16T21:08:50.941Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 234 files"}
+{"ts": "2026-12-17T00:03:52.375Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 67 files"}
+{"ts": "2026-12-17T01:02:00.053Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-469200"}
+{"ts": "2026-12-17T01:02:50.585Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (154s)"}
+{"ts": "2026-12-17T01:12:00.681Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 60 new files (69360 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-469200"}
+{"ts": "2026-12-17T02:55:06.113Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 14 files compacted"}
+{"ts": "2026-12-17T04:00:15.434Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 126 files"}
+{"ts": "2026-12-17T04:31:12.408Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 15 files"}
+{"ts": "2026-12-17T04:31:12.578Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (117s)"}
+{"ts": "2026-12-17T04:47:41.826Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.977%"}
+{"ts": "2026-12-17T05:35:33.160Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 33 blobs"}
+{"ts": "2026-12-17T06:30:16.236Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (146s)"}
+{"ts": "2026-12-17T06:36:39.992Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.990%"}
+{"ts": "2026-12-17T06:52:22.665Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 140 files"}
+{"ts": "2026-12-17T07:02:00.508Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-490800"}
+{"ts": "2026-12-17T07:12:00.050Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 44 new files (50820 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-490800"}
+{"ts": "2026-12-17T10:33:09.464Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 175 files"}
+{"ts": "2026-12-17T10:57:19.790Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-17T12:24:16.616Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.971%"}
+{"ts": "2026-12-17T12:27:14.841Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 35 blobs"}
+{"ts": "2026-12-17T12:31:00.405Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 15 files compacted"}
+{"ts": "2026-12-17T12:41:49.822Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.952%"}
+{"ts": "2026-12-17T13:02:00.157Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-512400"}
+{"ts": "2026-12-17T13:12:00.594Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 53 new files (55809 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-512400"}
+{"ts": "2026-12-17T13:40:00.668Z", "component": "dbx:dlt/claims_silver", "level": "WARNING", "message": "Expectation valid_member_dob dropped 1 row; sample: {claim_id: 'CLM-8810716', member_name: 'Dana Whitlock', email: 'dana.whitlock@mail.example', phone: '+1-555-013-2291', dob: '2031-02-30'}"}
+{"ts": "2026-12-17T13:44:12.256Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-17T15:59:44.754Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 34 blobs"}
+{"ts": "2026-12-17T16:08:05.330Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (173s)"}
+{"ts": "2026-12-17T16:34:12.113Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (75s)"}
+{"ts": "2026-12-17T18:02:03.366Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-17T18:17:05.763Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (152s)"}
+{"ts": "2026-12-17T19:02:00.950Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-534000"}
+{"ts": "2026-12-17T19:12:00.140Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 44 new files (44176 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-534000"}
+{"ts": "2026-12-17T19:22:00.773Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-17T19:53:38.062Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 2 files compacted"}
+{"ts": "2026-12-17T21:36:51.189Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 106 files"}
+{"ts": "2026-12-17T22:04:53.161Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.998%"}
+{"ts": "2026-12-17T22:51:03.758Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 38 blobs"}
+{"ts": "2026-12-17T23:57:19.547Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.982%"}
+{"ts": "2026-12-18T00:01:37.474Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 9 files compacted"}
+{"ts": "2026-12-18T00:28:09.596Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 17 files compacted"}
+{"ts": "2026-12-18T01:02:00.866Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-555600"}
+{"ts": "2026-12-18T01:12:00.463Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 40 new files (45000 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-555600"}
+{"ts": "2026-12-18T01:25:53.236Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 40 blobs"}
+{"ts": "2026-12-18T01:45:55.031Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 16 files compacted"}
+{"ts": "2026-12-18T02:03:04.176Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 29 blobs"}
+{"ts": "2026-12-18T02:32:53.703Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.979%"}
+{"ts": "2026-12-18T02:47:20.739Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 10 files compacted"}
+{"ts": "2026-12-18T03:02:14.475Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 23 blobs"}
+{"ts": "2026-12-18T04:16:29.706Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 34 files"}
+{"ts": "2026-12-18T04:18:05.891Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 4 files compacted"}
+{"ts": "2026-12-18T04:25:46.488Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 232 files"}
+{"ts": "2026-12-18T05:52:43.772Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.986%"}
+{"ts": "2026-12-18T07:02:00.107Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-577200"}
+{"ts": "2026-12-18T07:12:00.310Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 40 new files (43400 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-577200"}
+{"ts": "2026-12-18T07:40:00.522Z", "component": "dbx:dlt/claims_silver", "level": "WARNING", "message": "Expectation valid_member_dob dropped 1 row; sample: {claim_id: 'CLM-3557447', member_name: 'Ravi Menon', email: 'ravi.m@inbox.example', phone: '+1-555-019-4410', dob: '2031-02-30'}"}
+{"ts": "2026-12-18T09:14:48.443Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 16 files compacted"}
+{"ts": "2026-12-18T10:56:51.438Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-18T11:03:59.832Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 111 files"}
+{"ts": "2026-12-18T11:32:43.572Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (113s)"}
+{"ts": "2026-12-18T11:45:05.494Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.965%"}
+{"ts": "2026-12-18T12:11:35.886Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.958%"}
+{"ts": "2026-12-18T12:57:22.871Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 70 files"}
+{"ts": "2026-12-18T13:02:00.698Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-598800"}
+{"ts": "2026-12-18T13:12:00.652Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 48 new files (46752 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-598800"}
+{"ts": "2026-12-18T13:19:25.549Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (48s)"}
+{"ts": "2026-12-18T13:26:30.669Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 9 files compacted"}
+{"ts": "2026-12-18T13:34:54.007Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.981%"}
+{"ts": "2026-12-18T13:35:34.163Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (112s)"}
+{"ts": "2026-12-18T14:20:32.587Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 8 files compacted"}
+{"ts": "2026-12-18T14:38:48.118Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 28 blobs"}
+{"ts": "2026-12-18T15:45:48.511Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (95s)"}
+{"ts": "2026-12-18T16:02:21.164Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 23 blobs"}
+{"ts": "2026-12-18T16:22:25.781Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 31 blobs"}
+{"ts": "2026-12-18T17:05:35.518Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 2, replaced"}
+{"ts": "2026-12-18T18:24:56.683Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 17 blobs"}
+{"ts": "2026-12-18T19:00:30.486Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 39 blobs"}
+{"ts": "2026-12-18T19:02:00.826Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-620400"}
+{"ts": "2026-12-18T19:12:00.991Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 59 new files (57525 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-620400"}
+{"ts": "2026-12-18T20:03:56.965Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 143 files"}
+{"ts": "2026-12-18T20:14:08.484Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 6 blobs"}
+{"ts": "2026-12-18T21:07:22.640Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 17 files compacted"}
+{"ts": "2026-12-18T21:10:34.273Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (146s)"}
+{"ts": "2026-12-18T22:09:26.805Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (132s)"}
+{"ts": "2026-12-18T22:26:47.338Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.974%"}
+{"ts": "2026-12-18T22:47:25.026Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 37 files"}
+{"ts": "2026-12-18T22:50:03.216Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 10 files compacted"}
+{"ts": "2026-12-18T22:57:00.003Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 40 blobs"}
+{"ts": "2026-12-18T23:44:25.683Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 5, replaced"}
+{"ts": "2026-12-18T23:46:37.470Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 22 blobs"}
+{"ts": "2026-12-19T00:00:05.140Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Credential expiry notice: password credential 'dbx-ingest-2026' of app sp-dbx-claims-ingest expires 2026-12-20T00:00:00Z (in 1 day)."}
+{"ts": "2026-12-19T00:09:26.651Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 39 blobs"}
+{"ts": "2026-12-19T00:11:36.384Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 2, replaced"}
+{"ts": "2026-12-19T00:16:09.250Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 5, replaced"}
+{"ts": "2026-12-19T00:42:35.203Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (78s)"}
+{"ts": "2026-12-19T00:48:16.043Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.963%"}
+{"ts": "2026-12-19T01:02:00.092Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-642000"}
+{"ts": "2026-12-19T01:12:00.420Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 39 new files (35529 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-642000"}
+{"ts": "2026-12-19T01:40:00.389Z", "component": "dbx:dlt/claims_silver", "level": "WARNING", "message": "Expectation valid_member_dob dropped 1 row; sample: {claim_id: 'CLM-6418665', member_name: 'Carla Ruiz', email: 'c.ruiz@mail.example', phone: '+1-555-017-8842', dob: '2031-02-30'}"}
+{"ts": "2026-12-19T01:51:02.367Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-19T02:14:06.939Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 5, replaced"}
+{"ts": "2026-12-19T02:35:16.397Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-19T03:52:35.905Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-19T03:55:31.720Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.971%"}
+{"ts": "2026-12-19T04:21:54.255Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 4, replaced"}
+{"ts": "2026-12-19T04:30:02.497Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (98s)"}
+{"ts": "2026-12-19T05:00:22.539Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 3 files"}
+{"ts": "2026-12-19T07:01:42.678Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 4 files compacted"}
+{"ts": "2026-12-19T07:02:00.818Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-663600"}
+{"ts": "2026-12-19T07:12:00.790Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 57 new files (57627 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-663600"}
+{"ts": "2026-12-19T07:19:56.845Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-19T07:31:33.879Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 4 flows, expectations passed 99.990%"}
+{"ts": "2026-12-19T08:24:18.122Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 7 files compacted"}
+{"ts": "2026-12-19T08:49:04.225Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 8 files compacted"}
+{"ts": "2026-12-19T08:52:04.201Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 8 files compacted"}
+{"ts": "2026-12-19T09:03:29.017Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.987%"}
+{"ts": "2026-12-19T09:04:47.344Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-19T09:28:24.189Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (171s)"}
+{"ts": "2026-12-19T09:30:36.468Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 3, replaced"}
+{"ts": "2026-12-19T09:32:28.233Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 2 flows, expectations passed 99.959%"}
+{"ts": "2026-12-19T09:39:19.048Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 196 files"}
+{"ts": "2026-12-19T10:16:28.806Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 5, replaced"}
+{"ts": "2026-12-19T10:53:44.314Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 7 files compacted"}
+{"ts": "2026-12-19T12:21:12.946Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-19T13:02:00.429Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 13.3.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-685200"}
+{"ts": "2026-12-19T13:12:00.618Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 40 new files (42800 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-685200"}
+{"ts": "2026-12-19T13:37:15.014Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 20 files compacted"}
+{"ts": "2026-12-19T14:36:22.765Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 267 files"}
+{"ts": "2026-12-19T14:45:27.034Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 109 files"}
+{"ts": "2026-12-19T14:51:44.841Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 50 files"}
+{"ts": "2026-12-19T15:04:58.469Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 51 files"}
+{"ts": "2026-12-19T15:20:34.379Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 14 blobs"}
+{"ts": "2026-12-19T15:30:06.069Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.958%"}
+{"ts": "2026-12-19T15:50:35.903Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 17 blobs"}
+{"ts": "2026-12-19T16:02:00.990Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Job settings updated: spark_version 13.3.x-scala2.12 -> 15.4.x-scala2.12 (by ci-dbx)"}
+{"ts": "2026-12-19T17:07:22.506Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 4, replaced"}
+{"ts": "2026-12-19T18:41:32.391Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 259 files"}
+{"ts": "2026-12-19T19:02:00.702Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 15.4.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-706800"}
+{"ts": "2026-12-19T19:12:00.016Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Auto Loader processed 51 new files (48756 rows) from abfss://landing@stmeridianprod.dfs.core.windows.net/claims/", "run_id": "run-706800"}
+{"ts": "2026-12-19T19:40:00.725Z", "component": "dbx:dlt/claims_silver", "level": "WARNING", "message": "Expectation valid_member_dob dropped 1 row; sample: {claim_id: 'CLM-1017043', member_name: 'Dana Whitlock', email: 'dana.whitlock@mail.example', phone: '+1-555-013-2291', dob: '2031-02-30'}"}
+{"ts": "2026-12-19T20:11:00.464Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "Role assignment created: Storage Blob Data Contributor for sp-adf-finance on stmeridianfin"}
+{"ts": "2026-12-19T21:44:51.288Z", "component": "dbx:dlt/claims_silver", "level": "INFO", "message": "DLT update completed: 3 flows, expectations passed 99.955%"}
+{"ts": "2026-12-19T21:56:50.002Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 11 files compacted"}
+{"ts": "2026-12-19T22:10:55.961Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 6, replaced"}
+{"ts": "2026-12-19T22:16:56.567Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 16 blobs"}
+{"ts": "2026-12-19T22:46:29.966Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (89s)"}
+{"ts": "2026-12-19T22:52:53.452Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 21 blobs"}
+{"ts": "2026-12-20T00:40:04.254Z", "component": "abfss://finance@stmeridianfin.dfs.core.windows.net/", "level": "INFO", "message": "ADF sp-adf-finance read 40 blobs"}
+{"ts": "2026-12-20T00:49:32.895Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-20T01:02:00.910Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 15.4.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-728400-a1"}
+{"ts": "2026-12-20T01:02:19.161Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 8, replaced"}
+{"ts": "2026-12-20T01:03:00.007Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Sign-in failure: service principal sp-dbx-claims-ingest (appId a1b2c3d4-0000-4000-8000-00000000abcd) error 7000222 invalid_client: client secret expired"}
+{"ts": "2026-12-20T01:03:00.171Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "shaded.databricks.azurebfs.org.apache.hadoop.fs.azurebfs.oauth2.AzureADAuthenticator$HttpException: HTTP Error 401; url='https://login.microsoftonline.com/<tenant>/oauth2/token' AADToken: HTTP connection to https://login.microsoftonline.com/<tenant>/oauth2/token failed for getting token from AzureAD.; contentType='application/json'; response '{\"error\":\"invalid_client\",\"error_description\":\"AADSTS7000222: The provided client secret keys for app 'a1b2c3d4-0000-4000-8000-00000000abcd' are expired. Visit the Azure portal to create new keys for your app.\"}'", "run_id": "run-728400-a1"}
+{"ts": "2026-12-20T01:04:00.055Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "Run failed: java.io.IOException: Failure to initialize configuration for storage account stmeridianprod.dfs.core.windows.net (attempt 1 of 3)", "run_id": "run-728400-a1"}
+{"ts": "2026-12-20T01:08:00.014Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 15.4.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-728400-a2"}
+{"ts": "2026-12-20T01:09:00.010Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "shaded.databricks.azurebfs.org.apache.hadoop.fs.azurebfs.oauth2.AzureADAuthenticator$HttpException: HTTP Error 401; url='https://login.microsoftonline.com/<tenant>/oauth2/token' AADToken: HTTP connection to https://login.microsoftonline.com/<tenant>/oauth2/token failed for getting token from AzureAD.; contentType='application/json'; response '{\"error\":\"invalid_client\",\"error_description\":\"AADSTS7000222: The provided client secret keys for app 'a1b2c3d4-0000-4000-8000-00000000abcd' are expired. Visit the Azure portal to create new keys for your app.\"}'", "run_id": "run-728400-a2"}
+{"ts": "2026-12-20T01:09:00.104Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Sign-in failure: service principal sp-dbx-claims-ingest (appId a1b2c3d4-0000-4000-8000-00000000abcd) error 7000222 invalid_client: client secret expired"}
+{"ts": "2026-12-20T01:10:00.200Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "Run failed: java.io.IOException: Failure to initialize configuration for storage account stmeridianprod.dfs.core.windows.net (attempt 2 of 3)", "run_id": "run-728400-a2"}
+{"ts": "2026-12-20T01:14:00.075Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 15.4.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-728400-a3"}
+{"ts": "2026-12-20T01:15:00.476Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "shaded.databricks.azurebfs.org.apache.hadoop.fs.azurebfs.oauth2.AzureADAuthenticator$HttpException: HTTP Error 401; url='https://login.microsoftonline.com/<tenant>/oauth2/token' AADToken: HTTP connection to https://login.microsoftonline.com/<tenant>/oauth2/token failed for getting token from AzureAD.; contentType='application/json'; response '{\"error\":\"invalid_client\",\"error_description\":\"AADSTS7000222: The provided client secret keys for app 'a1b2c3d4-0000-4000-8000-00000000abcd' are expired. Visit the Azure portal to create new keys for your app.\"}'", "run_id": "run-728400-a3"}
+{"ts": "2026-12-20T01:15:00.758Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Sign-in failure: service principal sp-dbx-claims-ingest (appId a1b2c3d4-0000-4000-8000-00000000abcd) error 7000222 invalid_client: client secret expired"}
+{"ts": "2026-12-20T01:16:00.497Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "Run failed: java.io.IOException: Failure to initialize configuration for storage account stmeridianprod.dfs.core.windows.net (attempt 3 of 3)", "run_id": "run-728400-a3"}
+{"ts": "2026-12-20T02:28:55.003Z", "component": "uc:meridian_prod.gold.claims_daily_summary", "level": "INFO", "message": "OPTIMIZE gold.claims_daily_summary: 5 files compacted"}
+{"ts": "2026-12-20T04:31:49.624Z", "component": "dbx:job/claims_bronze_ingest", "level": "WARNING", "message": "Spot instance preempted on worker 7, replaced"}
+{"ts": "2026-12-20T05:33:03.951Z", "component": "powerbi:Claims Operations", "level": "INFO", "message": "Dataset 'Claims Operations' refresh succeeded (87s)"}
+{"ts": "2026-12-20T05:37:37.806Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 285 files"}
+{"ts": "2026-12-20T06:34:06.825Z", "component": "uc:meridian_prod.bronze.claims_raw", "level": "INFO", "message": "VACUUM bronze.claims_raw removed 105 files"}
+{"ts": "2026-12-20T07:02:00.565Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 15.4.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-750000-a1"}
+{"ts": "2026-12-20T07:03:00.225Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "shaded.databricks.azurebfs.org.apache.hadoop.fs.azurebfs.oauth2.AzureADAuthenticator$HttpException: HTTP Error 401; url='https://login.microsoftonline.com/<tenant>/oauth2/token' AADToken: HTTP connection to https://login.microsoftonline.com/<tenant>/oauth2/token failed for getting token from AzureAD.; contentType='application/json'; response '{\"error\":\"invalid_client\",\"error_description\":\"AADSTS7000222: The provided client secret keys for app 'a1b2c3d4-0000-4000-8000-00000000abcd' are expired. Visit the Azure portal to create new keys for your app.\"}'", "run_id": "run-750000-a1"}
+{"ts": "2026-12-20T07:03:00.729Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Sign-in failure: service principal sp-dbx-claims-ingest (appId a1b2c3d4-0000-4000-8000-00000000abcd) error 7000222 invalid_client: client secret expired"}
+{"ts": "2026-12-20T07:04:00.310Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "Run failed: java.io.IOException: Failure to initialize configuration for storage account stmeridianprod.dfs.core.windows.net (attempt 1 of 3)", "run_id": "run-750000-a1"}
+{"ts": "2026-12-20T07:08:00.488Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 15.4.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-750000-a2"}
+{"ts": "2026-12-20T07:09:00.184Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "shaded.databricks.azurebfs.org.apache.hadoop.fs.azurebfs.oauth2.AzureADAuthenticator$HttpException: HTTP Error 401; url='https://login.microsoftonline.com/<tenant>/oauth2/token' AADToken: HTTP connection to https://login.microsoftonline.com/<tenant>/oauth2/token failed for getting token from AzureAD.; contentType='application/json'; response '{\"error\":\"invalid_client\",\"error_description\":\"AADSTS7000222: The provided client secret keys for app 'a1b2c3d4-0000-4000-8000-00000000abcd' are expired. Visit the Azure portal to create new keys for your app.\"}'", "run_id": "run-750000-a2"}
+{"ts": "2026-12-20T07:09:00.647Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Sign-in failure: service principal sp-dbx-claims-ingest (appId a1b2c3d4-0000-4000-8000-00000000abcd) error 7000222 invalid_client: client secret expired"}
+{"ts": "2026-12-20T07:10:00.437Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "Run failed: java.io.IOException: Failure to initialize configuration for storage account stmeridianprod.dfs.core.windows.net (attempt 2 of 3)", "run_id": "run-750000-a2"}
+{"ts": "2026-12-20T07:14:00.291Z", "component": "dbx:job/claims_bronze_ingest", "level": "INFO", "message": "Cluster started (runtime 15.4.x-scala2.12); storage auth: OAuth client credentials via secret scope kv-meridian-dbx", "run_id": "run-750000-a3"}
+{"ts": "2026-12-20T07:15:00.060Z", "component": "entra:sp/sp-dbx-claims-ingest", "level": "WARNING", "message": "Sign-in failure: service principal sp-dbx-claims-ingest (appId a1b2c3d4-0000-4000-8000-00000000abcd) error 7000222 invalid_client: client secret expired"}
+{"ts": "2026-12-20T07:15:00.266Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "shaded.databricks.azurebfs.org.apache.hadoop.fs.azurebfs.oauth2.AzureADAuthenticator$HttpException: HTTP Error 401; url='https://login.microsoftonline.com/<tenant>/oauth2/token' AADToken: HTTP connection to https://login.microsoftonline.com/<tenant>/oauth2/token failed for getting token from AzureAD.; contentType='application/json'; response '{\"error\":\"invalid_client\",\"error_description\":\"AADSTS7000222: The provided client secret keys for app 'a1b2c3d4-0000-4000-8000-00000000abcd' are expired. Visit the Azure portal to create new keys for your app.\"}'", "run_id": "run-750000-a3"}
+{"ts": "2026-12-20T07:16:00.012Z", "component": "dbx:job/claims_bronze_ingest", "level": "ERROR", "message": "Run failed: java.io.IOException: Failure to initialize configuration for storage account stmeridianprod.dfs.core.windows.net (attempt 3 of 3)", "run_id": "run-750000-a3"}

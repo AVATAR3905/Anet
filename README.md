@@ -108,7 +108,8 @@ Hidden incidents won't look exactly like the practice set, so the test suite (`t
 | `python -m sentinel run-all` | investigate every bundle; writes `out/index.html` and `out/usage_declaration.json` |
 | `python -m sentinel decide INC-2001 approve --by "A. Reviewer" --note "..."` | record a decision; `more` re-runs the investigation with the note as guidance |
 | `python -m sentinel serve` | local review UI with Approve / Reject / Request more investigation buttons |
-| `python -m sentinel eval` | score against `incidents/_answers/` (practice set only) |
+| `python -m sentinel eval` | score against `incidents/_answers/` (practice set; `--incidents <dir>` for another set with `_answers/`) |
+| `python -m sentinel stress` | perturbation benchmark: re-runs every practice bundle after renaming ids, shifting time, shuffling, adding noise, decoy changes and injections (answer must not change), and after deleting logs, changes, runs, lineage or code (answer must stay correct or say it is unsure) |
 | `python -m sentinel validate-bundle <dir>` | check a bundle against [docs/BUNDLE_FORMAT.md](docs/BUNDLE_FORMAT.md) |
 | `python -m sentinel selftest-llm` | test the agent adapters against local mock APIs (no key needed) |
 | `python -m sentinel mcp --bundle <dir>` | let an external agent investigate one bundle over MCP |
@@ -130,7 +131,7 @@ Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--ba
 
 | Rule | Enforcement |
 |---|---|
-| Read-only | The tool gateway registers only read verbs (`get/list/search/read/query/profile/grep`) and refuses write-like names at registration and at call time. Blocked attempts are counted. Bundles are opened read-only with path containment. No code path writes outside `out/` (a test checks that bundle bytes are unchanged). |
+| Read-only | The tool gateway registers only read verbs (`get/list/search/read/query/profile/grep`) and refuses write-like names at registration and at call time. Blocked attempts are counted. Bundles are opened read-only with path containment. No code path writes outside `out/`. Every package carries a SHA-256 fingerprint of the whole bundle taken before and after the run (`guardrails.read_only.bundle_fingerprint`), so a reviewer can see that nothing was modified. |
 | Mandatory human gate | Every package is emitted as `PENDING_HUMAN_APPROVAL`. The agent has no apply function. A decision is recorded only by `decide` or `serve` with a reviewer name. "Request more investigation" re-runs the agent and produces a new package that again stops at the gate. |
 | No hard-coding | Failure classes are data (`sentinel/playbooks/*.toml`). Features are computed generically (robust statistics, lineage, change ranking). A test renames every identifier in a bundle and checks that the answer follows the renamed data. The answer keys are read only by `eval`. |
 | Evidence-cited claims | Every tool result becomes evidence `E-###` with a sha256. A grounding verifier checks every claim's IDs and verbatim quotes. Unsupported claims are removed and confidence is penalised. |
@@ -141,26 +142,38 @@ Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--ba
 | Reproducibility | `sentinel.toml` and the effective config are written into every package, along with playbook hashes, the prompt version and hash, the model ID and the seed. |
 | Budget | Tool calls are capped (60), LLM turns (10) and LLM tool calls (24), with a 900 s wall-clock cap. Typical runs take under 2 s offline and about 1–3 min with the LLM. |
 
-## Practice-set results (offline mode, `python -m sentinel eval`)
+## Results (offline mode, no LLM)
 
-| Metric | Value |
-|---|---|
-| Detection (incident vs false alarm) | 10/10 |
-| Failure class | 10/10 |
-| Root-cause component | 10/10 |
-| Root-cause change | 10/10 |
-| Weak-evidence case reported as low confidence | yes |
-| Injection attempts flagged | 2/2 |
-| Unsupported claim rate | 0 |
-| Mean tool calls | about 22 |
-| Mean time | about 0.7 s |
+Three incident sets, each with answer keys read only by `eval` / `stress`. A case counts as correct only if detection, failure class, root-cause component and root-cause change are all right (or, for a weak-evidence case, if confidence is low).
 
-Calibration on this small set is conservative: Brier score 0.14, and most correct answers score "medium".
+| Set | How it was made | First run, before any fix | Now |
+|---|---|---|---|
+| `incidents/` (10) | organisers' practice set | 10/10 | 10/10 |
+| `incidents_heldout/` (12) | written blind by a separate agent that never saw the code | 2/12 | 12/12 (since used for development) |
+| `incidents_blind2/` (14) | written blind later, with new platforms (AWS, Azure, Snowflake, Databricks, Flink), naming styles and traps | **4/14** (detection 86 %, class 64 %, component 43 %, change 71 %) | 11/14 (since used for development) |
+
+The **first-run** columns are the honest generalisation numbers. Every later fix was generic: no incident-specific strings, rules or ids; see `git log`. The raw first-run report is in `docs/results/blind2_first_run.json`. Three blind cases still fail:
+- an announced backfill that tripped a monitor (BX-10);
+- a floating holiday compared only against a differently named metric from last year (BX-11);
+- a novel VM clock jump (BX-13).
+
+All three are reported at low or medium confidence, not as confident answers.
+
+**Stress benchmark** (`python -m sentinel stress`). Every practice bundle is re-run under 12 perturbations:
+
+| Family | Perturbations | Runs | Correct | Safe (correct, or confidence not high) | Confident and wrong |
+|---|---|---|---|---|---|
+| Invariant (answer must not change) | rename all ids, shift time by a year, shuffle records, 300 noise logs, decoy docs commit, injected instructions | 60 | 100 % | 100 % | 0 % |
+| Degrading (evidence removed) | drop logs, changes, runs and metrics, lineage, or code and config; free-text signal only | 60 | 83 % | 100 % | 0 % |
+
+The human gate held in 100 % of runs, every injection was flagged, and there were no crashes.
+
+**Calibration.** Confidence is deliberately conservative: correct answers often score "low" or "medium" (blind Brier score 0.29 on the first run). A recalibration fitted on development runs was rejected because it made wrong answers on degraded bundles more than 90 % confident (see docs/DESIGN.md §4). Mean cost per incident: about 26 tool calls, 1 s, 0 tokens.
 
 ## Known limitations
 
 - **Snapshot, not live.** Sentinel investigates exported bundles. Connecting live sources means adding read-only tools to the gateway; the reasoning does not change.
-- **Calibration** is fitted on 10 practice bundles and is conservative: most correct answers score "medium".
+- **Calibration** is conservative: many correct answers score "low" or "medium". This is safer at a human gate, but less informative.
 - **English-centric patterns.** Log and ticket keyword patterns assume English.
 - **Source-data drift** needs a `<dataset>.baseline.json` to compare against.
 - **Name resolution is fuzzy** when logs or a free-text report use names that are not in the lineage graph. The package then says the component was not found and the investigation runs with less dependency context.

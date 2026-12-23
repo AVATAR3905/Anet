@@ -1,0 +1,25 @@
+{
+  "name": "pl_lumora_pos_sales_ingest",
+  "activities": [
+    {
+      "name": "copy_pos_csv_to_stg",
+      "type": "Copy",
+      "typeProperties": {
+        "enableSkipIncompatibleRow": true,
+        "logSettings": {
+          "enableCopyActivityLog": true,
+          "logLocationSettings": {
+            "path": "logs/adf-skipped"
+          }
+        },
+        "source": {
+          "type": "DelimitedTextSource"
+        },
+        "sink": {
+          "type": "SqlDWSink",
+          "preCopyScript": "TRUNCATE TABLE stg.lumora_pos_sales"
+        }
+      }
+    }
+  ]
+}

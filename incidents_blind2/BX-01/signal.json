@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-51988",
+  "source": "dq-monitor",
+  "name": "volume_drop",
+  "severity": "high",
+  "component": "snowflake:ANALYTICS.FINANCE.FCT_PAYMENTS_HOURLY",
+  "metric": "authorized_amount_usd_6h_vs_baseline",
+  "fired_at": "2026-12-09T07:00:00Z",
+  "value": 0.019,
+  "threshold": 0.6,
+  "message": "authorized_amount_usd for the last 6 hours is 1.9% of the same-hours 4-week baseline",
+  "labels": {
+    "team": "finance-analytics",
+    "env": "prod"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "tables": {
+    "BILLING.SEEDS.EXCLUDED_ACCOUNT_STATUSES": {
+      "columns": [
+        {
+          "name": "STATUS",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REASON",
+          "type": "VARCHAR"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 4,
+      "last_modified": "2026-12-03T02:01:00Z",
+      "history": []
+    },
+    "BILLING.INTERMEDIATE.INT_USAGE_BILLABLE": {
+      "columns": [
+        {
+          "name": "ACCOUNT_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "QUANTITY",
+          "type": "NUMBER"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 0,
+      "last_modified": "2026-12-03T02:05:00Z",
+      "history": []
+    }
+  }
+}

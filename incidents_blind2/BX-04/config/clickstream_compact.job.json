@@ -1,0 +1,10 @@
+{
+  "Name": "clickstream_compact",
+  "GlueVersion": "4.0",
+  "ExecutionClass": "FLEX",
+  "MaxRetries": 1,
+  "DefaultArguments": {
+    "--write_mode": "append",
+    "--conf": "spark.sql.parquet.output.committer.class=com.corvane.DirectParquetOutputCommitter"
+  }
+}

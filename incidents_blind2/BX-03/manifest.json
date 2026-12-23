@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-03",
+  "platform": "snowflake (aws eu-central-1) + dbt core + airflow",
+  "created_at": "2026-12-03T06:15:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for invoice lines volume alert"
+}

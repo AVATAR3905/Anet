@@ -1,0 +1,5 @@
+group_id: scan-consumer
+topic: carrier.scan_events
+dedup_cache_ttl_hours: 24
+log_level: DEBUG
+clickhouse_table: tracking.scan_events

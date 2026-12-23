@@ -1,0 +1,1 @@
+{"incident_id": "INC-1133", "ts": "2026-06-02T08:00:00Z", "title": "Datastream lag", "summary": "CDC lag 2h after Cloud SQL maintenance", "root_cause": "Replication slot stalled", "resolution": "Restarted stream", "tags": ["datastream", "cdc"]}

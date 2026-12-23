@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-11262",
+  "source": "uc-freshness",
+  "name": "table_freshness_breach",
+  "severity": "high",
+  "component": "uc:meridian_prod.gold.claims_daily_summary",
+  "metric": "freshness_minutes",
+  "fired_at": "2026-12-20T07:30:00.000Z",
+  "value": 702,
+  "threshold": 600,
+  "message": "gold.claims_daily_summary not updated for 702 minutes (SLA 600)",
+  "labels": {
+    "team": "claims-data",
+    "env": "prod"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-08",
+  "platform": "aws (eu-west-1 primary, us-east-1 secondary): s3 + glue catalog + athena + lambda + quicksight",
+  "created_at": "2026-12-05T10:05:00.000Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for ops dashboard refresh failure"
+}

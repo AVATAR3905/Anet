@@ -101,13 +101,28 @@ def _yearly_consistency(pts: list[tuple[datetime, float]], t: datetime, v: float
     years = []
     for back in (1, 2, 3):
         try:
-            anchor = t.replace(year=t.year - back)
+            same_date = t.replace(year=t.year - back)
         except ValueError:  # 29 Feb
-            anchor = t.replace(year=t.year - back, day=28)
-        near = [(abs((pt - anchor).total_seconds()), pt, pv) for pt, pv in pts if abs((pt - anchor).total_seconds()) <= 86400 * 1.01]
-        if not near:
+            same_date = t.replace(year=t.year - back, day=28)
+        # two calendars: the same date (fixed holidays) and the same weekday 52 weeks back (floating holidays,
+        # e.g. the fourth Thursday of November); the one whose deviation is closer to today's is used
+        best_year = None
+        for anchor in (same_date, t - timedelta(weeks=52 * back)):
+            near = [(abs((pt - anchor).total_seconds()), pt, pv) for pt, pv in pts
+                    if abs((pt - anchor).total_seconds()) <= 86400 * 0.51]
+            if not near:
+                continue
+            _, at, av = min(near)
+            local = [pv for pt, pv in pts if at - timedelta(days=15) <= pt <= at - timedelta(days=2)]
+            if len(local) < 2 or not statistics.median(local):
+                continue
+            ratio = av / statistics.median(local)
+            cand = (abs(ratio - v / base_med), at, av)
+            if best_year is None or cand[0] < best_year[0]:
+                best_year = cand
+        if best_year is None:
             continue
-        _, at, av = min(near)
+        _, at, av = best_year
         local = [pv for pt, pv in pts if at - timedelta(days=15) <= pt <= at - timedelta(days=2)]
         if len(local) < 2:
             continue

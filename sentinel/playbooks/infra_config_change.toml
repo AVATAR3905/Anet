@@ -63,3 +63,31 @@ missing_if_absent = ["Deployed configuration vs. repository configuration", "Dep
   risks = ["Other services may depend on the new value"]
   validation = ["Job starts and completes", "No configuration errors in logs"]
   rollback = ["Re-apply the change"]
+
+[[hypotheses]]
+id = "data_deleted_by_retention"
+required_mechanisms = ["retention_reduced"]
+statement = "A config/infrastructure change added or shortened a retention, expiration or TTL setting, so existing data was deleted and downstream totals dropped"
+cause_kind = "change"
+change_types = ["infra", "config", "schema", "deploy"]
+support_patterns = ["expir(ed|ation|y)", "retention", "\\bttl\\b", "(partition|row|object|file|snapshot)s? .{0,30}(deleted|dropped|expired|purged|removed)",
+                    "(deleted|dropped|expired|purged) .{0,30}(partition|row|object|file|snapshot)s?", "lifecycle"]
+refute_patterns = []
+features = { change_mech_retention_reduced = 3.5, volume_drop = 1.0, metric_anomaly = 0.5, runs_succeeded_but_anomalous = 0.5 }
+refute_features = { status_event_overlap = 1.0 }
+missing_if_absent = ["Table/bucket metadata showing partition or object counts before and after the change", "Audit log of deletions"]
+
+  [[hypotheses.probes]]
+  tool = "list_changes"
+  args = { types = ["infra", "config", "schema"] }
+
+  [hypotheses.remediation]
+  kind = "infra_change"
+  summary = "Revert the retention/expiration setting in {change_id} for {cause_component}, then restore the deleted data from time travel, snapshots or the upstream replica."
+  actions = ["Revert the expiration/TTL added or shortened in {change_id} (proposed patch, NOT applied)",
+             "Restore deleted partitions/objects from time travel, backup or a re-replication of the source (human-run)",
+             "Re-run the downstream builds once data is restored",
+             "Add a policy check that flags retention changes on raw/regulated tables in review"]
+  risks = ["Time-travel windows are short: restore before they expire", "Re-replication can create duplicates if not deduplicated"]
+  validation = ["Partition/row counts back to pre-change levels", "Downstream totals reconcile", "No further expirations scheduled"]
+  rollback = ["Re-apply the retention setting only with an explicit, reviewed value"]

@@ -1,0 +1,1 @@
+{"alert_id": "AL-77120", "source": "lakehouse-monitoring", "name": "metric_shift", "severity": "medium", "component": "delta.main.sales.agg_orders_monthly", "metric": "revenue_eur_change_pct_2026_08", "fired_at": "2026-12-20T04:04:00Z", "value": -0.9, "threshold": -0.5, "message": "agg_orders_monthly revenue for 2026-08 changed by -0.9%", "labels": {"team": "commerce-data"}}

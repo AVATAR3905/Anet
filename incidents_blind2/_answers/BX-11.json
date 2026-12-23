@@ -1,0 +1,21 @@
+{
+  "bundle_id": "BX-11",
+  "is_incident": false,
+  "failure_class": null,
+  "root_cause_component": null,
+  "root_cause_component_aliases": [],
+  "root_cause_change_id": null,
+  "first_affected_component": null,
+  "root_cause_summary": "False alarm. 2026-11-26 is US Thanksgiving (business_calendar.yaml); Paperwell's B2B US customers are closed, so US orders/hour fell to ~27% of a normal Thursday. Sessions fell in proportion, conversion and checkout success are unchanged, EU volumes are normal, there are no errors, and last year's Thanksgiving showed the same dip. The alert rule is a static, non-calendar-aware threshold. The 15:10Z checkout-us deploy passed canary and the dip started at 00:00Z, before it.",
+  "expected_remediation": "No pipeline fix. Acknowledge and close; finish the open action item from INC-0610 by making us-orders-min calendar-aware (holiday suppression or same-day-last-year / seasonal baseline).",
+  "key_evidence": [
+    "business_calendar.yaml lists 2026-11-26 as a US holiday; alert_rules calendar_aware: false",
+    "Sessions per hour down proportionally; conversion_rate and checkout_success_rate unchanged",
+    "EU orders normal; no ERROR logs; Flink lag normal",
+    "Prior year orders_daily_region_us 2025-11-27 = 39,800 vs ~150k on surrounding Thursdays; INC-0610 closed as false alarm",
+    "Deploy dep-co-us-778 passed canary and the drop is visible from the start of the day"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

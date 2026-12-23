@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-14",
+  "platform": "gcp-us-central1: cloud composer + gcs + bigquery + dataflow + looker",
+  "created_at": "2026-12-18T08:30:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for marketing spend mart completeness"
+}

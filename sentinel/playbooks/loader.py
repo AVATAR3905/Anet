@@ -59,6 +59,9 @@ class Hypothesis:
     # for a cause that is an asset rather than a change (an expired certificate, a quota): lineage nodes
     # whose id/type/description match these patterns are blamed, most upstream first
     cause_asset_patterns: list[re.Pattern] = field(default_factory=list)
+    # for a hypothesis that *is* a mechanism (e.g. "a retention setting deleted data"): the blamed change must
+    # show one of these change mechanisms (analysis/diffsem.py); otherwise it is treated as no change found
+    required_mechanisms: list[str] = field(default_factory=list)
 
     @property
     def key(self) -> str:
@@ -116,6 +119,7 @@ def load_playbook(path: Path) -> Playbook:
             playbook_id=pid,
             change_file_patterns=_compile(h.get("change_file_patterns", []), where),
             cause_asset_patterns=_compile(h.get("cause_asset_patterns", []), where),
+            required_mechanisms=[str(x) for x in h.get("required_mechanisms", [])],
         ))
     if not hyps:
         raise PlaybookError(f"{path.name}: at least one hypothesis is required")

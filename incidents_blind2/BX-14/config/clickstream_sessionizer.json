@@ -1,0 +1,6 @@
+{
+  "jobName": "clickstream-sessionizer",
+  "workerMachineType": "n2-standard-2",
+  "maxNumWorkers": 6,
+  "sessionGapMinutes": 30
+}

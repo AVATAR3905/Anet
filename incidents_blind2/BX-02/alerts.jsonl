@@ -1,0 +1,1 @@
+{"alert_id": "AL-30402", "source": "azure-monitor", "name": "ir_cpu_high", "severity": "low", "component": "adf:pl_lumora_pos_sales_ingest", "metric": "ir_cpu_percent", "fired_at": "2026-12-15T02:40:00.000Z", "value": 88, "threshold": 85, "message": "Self-hosted IR cpu 88% for 5 minutes", "labels": {"team": "data-platform"}}

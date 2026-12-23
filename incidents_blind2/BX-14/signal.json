@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-8822",
+  "source": "dq-monitor",
+  "name": "channel_missing",
+  "severity": "high",
+  "component": "bq:mkt.fct_channel_spend_daily",
+  "metric": "brightads_rows",
+  "fired_at": "2026-12-18T07:00:00Z",
+  "value": 0,
+  "threshold": 1,
+  "message": "fct_channel_spend_daily has 0 Brightads rows for 2026-12-16 and 2026-12-17",
+  "labels": {
+    "team": "marketing-data",
+    "env": "prod"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-7741",
+  "source": "airflow-sla",
+  "name": "export_empty_batch",
+  "severity": "high",
+  "component": "airflow:billing_export.push_to_ledgerly",
+  "metric": "lines_pushed",
+  "fired_at": "2026-12-03T03:40:00Z",
+  "value": 0,
+  "threshold": 1,
+  "message": "billing_export.push_to_ledgerly pushed 0 invoice lines for 2026-12-02 usage (expected > 0)",
+  "labels": {
+    "team": "billing-data",
+    "env": "prod"
+  }
+}

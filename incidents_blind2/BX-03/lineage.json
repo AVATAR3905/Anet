@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "snowflake:RAW.METERING.USAGE_EVENTS",
+      "type": "table",
+      "owner": "metering",
+      "criticality": "tier1",
+      "description": "Raw usage events from metering service (Snowpipe)",
+      "sla": {
+        "freshness_minutes": 60
+      }
+    },
+    {
+      "id": "dbt:model.billing.stg_usage_events",
+      "type": "job",
+      "owner": "billing-data",
+      "criticality": "tier2",
+      "description": "Staging over raw usage",
+      "repo_path": "repo/billing-dbt/models/staging/stg_usage_events.sql"
+    },
+    {
+      "id": "dbt:model.billing.int_account_status",
+      "type": "job",
+      "owner": "billing-data",
+      "criticality": "tier2",
+      "description": "Account status derived from CRM snapshot"
+    },
+    {
+      "id": "dbt:seed.billing.excluded_account_statuses",
+      "type": "job",
+      "owner": "billing-data",
+      "criticality": "tier3",
+      "description": "dbt seed with statuses excluded from billing",
+      "repo_path": "repo/billing-dbt/seeds/excluded_account_statuses.csv"
+    },
+    {
+      "id": "dbt:model.billing.int_usage_billable",
+      "type": "job",
+      "owner": "billing-data",
+      "criticality": "tier1",
+      "description": "Billable usage: usage joined to accounts minus excluded statuses",
+      "repo_path": "repo/billing-dbt/models/intermediate/int_usage_billable.sql"
+    },
+    {
+      "id": "dbt:model.billing.fct_invoice_lines",
+      "type": "job",
+      "owner": "billing-data",
+      "criticality": "tier1",
+      "description": "Invoice lines incremental model",
+      "repo_path": "repo/billing-dbt/models/marts/fct_invoice_lines.sql"
+    },
+    {
+      "id": "snowflake:BILLING.MARTS.FCT_INVOICE_LINES",
+      "type": "table",
+      "owner": "billing-data",
+      "criticality": "tier1",
+      "description": "Daily invoice lines",
+      "sla": {
+        "freshness_minutes": 1500,
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": [
+        "Ledgerly invoicing export",
+        "revenue recognition"
+      ]
+    },
+    {
+      "id": "airflow:billing_export.push_to_ledgerly",
+      "type": "job",
+      "owner": "billing-data",
+      "criticality": "tier1",
+      "description": "Airflow task pushing invoice lines to Ledgerly (billing SaaS)",
+      "sla": {
+        "expected_schedule": "30 3 * * *"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "snowflake:RAW.METERING.USAGE_EVENTS",
+      "to": "dbt:model.billing.stg_usage_events"
+    },
+    {
+      "from": "dbt:model.billing.stg_usage_events",
+      "to": "dbt:model.billing.int_usage_billable"
+    },
+    {
+      "from": "dbt:model.billing.int_account_status",
+      "to": "dbt:model.billing.int_usage_billable"
+    },
+    {
+      "from": "dbt:seed.billing.excluded_account_statuses",
+      "to": "dbt:model.billing.int_usage_billable"
+    },
+    {
+      "from": "dbt:model.billing.int_usage_billable",
+      "to": "dbt:model.billing.fct_invoice_lines"
+    },
+    {
+      "from": "dbt:model.billing.fct_invoice_lines",
+      "to": "snowflake:BILLING.MARTS.FCT_INVOICE_LINES"
+    },
+    {
+      "from": "snowflake:BILLING.MARTS.FCT_INVOICE_LINES",
+      "to": "airflow:billing_export.push_to_ledgerly"
+    }
+  ]
+}

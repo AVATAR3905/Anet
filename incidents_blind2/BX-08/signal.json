@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-9021",
+  "source": "quicksight",
+  "name": "spice_refresh_failed",
+  "severity": "high",
+  "component": "aws.quicksight.dataset.ops_daily",
+  "metric": "refresh_status",
+  "fired_at": "2026-12-05T09:32:00.000Z",
+  "value": 1,
+  "threshold": 0,
+  "message": "QuickSight SPICE refresh for dataset ops_daily failed (Athena error)",
+  "labels": {
+    "team": "bi-platform",
+    "env": "prod"
+  }
+}

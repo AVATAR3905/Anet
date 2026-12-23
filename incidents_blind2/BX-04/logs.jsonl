@@ -1,0 +1,263 @@
+{"ts": "2026-12-04T03:20:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Wrote 3953676 sessions for dt=2026-12-03 to analytics.sessions_daily", "run_id": "jr_sda_20261204"}
+{"ts": "2026-12-05T03:20:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Wrote 4270125 sessions for dt=2026-12-04 to analytics.sessions_daily", "run_id": "jr_sda_20261205"}
+{"ts": "2026-12-06T03:20:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Wrote 4306703 sessions for dt=2026-12-05 to analytics.sessions_daily", "run_id": "jr_sda_20261206"}
+{"ts": "2026-12-07T03:20:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Wrote 4114531 sessions for dt=2026-12-06 to analytics.sessions_daily", "run_id": "jr_sda_20261207"}
+{"ts": "2026-12-08T03:20:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Wrote 4175563 sessions for dt=2026-12-07 to analytics.sessions_daily", "run_id": "jr_sda_20261208"}
+{"ts": "2026-12-09T00:10:16Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (8 min)"}
+{"ts": "2026-12-09T00:11:23Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (8 min)"}
+{"ts": "2026-12-09T00:20:34Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 2271017 on analytics.sessions_daily scanned 29 GB"}
+{"ts": "2026-12-09T00:52:32Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 229s awaiting capacity"}
+{"ts": "2026-12-09T01:20:56Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 9680181 on analytics.sessions_daily scanned 36 GB"}
+{"ts": "2026-12-09T01:32:28Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 8914634 on analytics.sessions_daily scanned 23 GB"}
+{"ts": "2026-12-09T02:07:47Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 6190646 on analytics.sessions_daily scanned 26 GB"}
+{"ts": "2026-12-09T02:32:32Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 120 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T02:38:45Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 142 has 4x average size"}
+{"ts": "2026-12-09T03:20:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Wrote 3897143 sessions for dt=2026-12-08 to analytics.sessions_daily", "run_id": "jr_sda_20261209"}
+{"ts": "2026-12-09T03:32:45Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 95s awaiting capacity"}
+{"ts": "2026-12-09T03:37:50Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (1 min)"}
+{"ts": "2026-12-09T03:46:45Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 2738830 on analytics.sessions_daily scanned 25 GB"}
+{"ts": "2026-12-09T04:13:18Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 57s awaiting capacity"}
+{"ts": "2026-12-09T04:30:09Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 4143611 on analytics.sessions_daily scanned 14 GB"}
+{"ts": "2026-12-09T04:51:18Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T05:03:16Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (4 min)"}
+{"ts": "2026-12-09T05:34:16Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 110 has 4x average size"}
+{"ts": "2026-12-09T05:40:41Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (5 min)"}
+{"ts": "2026-12-09T05:47:38Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T05:48:29Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (4 min)"}
+{"ts": "2026-12-09T06:07:34Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 4029124 on analytics.sessions_daily scanned 13 GB"}
+{"ts": "2026-12-09T06:11:36Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 9373156 on analytics.sessions_daily scanned 33 GB"}
+{"ts": "2026-12-09T06:40:26Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T06:53:28Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 7529469 on analytics.sessions_daily scanned 17 GB"}
+{"ts": "2026-12-09T06:57:40Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (8 min)"}
+{"ts": "2026-12-09T07:42:40Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 100 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T08:03:55Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 8385338 on analytics.sessions_daily scanned 18 GB"}
+{"ts": "2026-12-09T08:09:25Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T08:42:35Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 128 has 4x average size"}
+{"ts": "2026-12-09T08:58:49Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T09:05:14Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (6 min)"}
+{"ts": "2026-12-09T09:31:52Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (1 min)"}
+{"ts": "2026-12-09T09:46:56Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 15 has 2x average size"}
+{"ts": "2026-12-09T10:01:34Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 121s awaiting capacity"}
+{"ts": "2026-12-09T10:13:24Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 159s awaiting capacity"}
+{"ts": "2026-12-09T10:15:34Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 112 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T10:52:29Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 151 has 2x average size"}
+{"ts": "2026-12-09T10:56:18Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T11:01:19Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T11:07:52Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 7209493 on analytics.sessions_daily scanned 30 GB"}
+{"ts": "2026-12-09T11:35:31Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (9 min)"}
+{"ts": "2026-12-09T12:04:09Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 108 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T12:29:58Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (5 min)"}
+{"ts": "2026-12-09T12:36:12Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 135 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T12:41:04Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 137 has 2x average size"}
+{"ts": "2026-12-09T12:53:11Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 8587804 on analytics.sessions_daily scanned 16 GB"}
+{"ts": "2026-12-09T13:05:30Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 100 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T13:17:47Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 226 has 2x average size"}
+{"ts": "2026-12-09T13:23:09Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 233 has 4x average size"}
+{"ts": "2026-12-09T14:09:17Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (3 min)"}
+{"ts": "2026-12-09T14:17:10Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 129 has 4x average size"}
+{"ts": "2026-12-09T14:17:36Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T14:22:59Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 3545032 on analytics.sessions_daily scanned 35 GB"}
+{"ts": "2026-12-09T14:37:05Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 217 has 4x average size"}
+{"ts": "2026-12-09T15:05:54Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T15:34:40Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 120 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T15:53:38Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 1090693 on analytics.sessions_daily scanned 24 GB"}
+{"ts": "2026-12-09T16:13:49Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 81 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T16:40:31Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (8 min)"}
+{"ts": "2026-12-09T16:46:39Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 1664309 on analytics.sessions_daily scanned 24 GB"}
+{"ts": "2026-12-09T16:48:53Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 190 has 3x average size"}
+{"ts": "2026-12-09T17:13:47Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 83 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T17:58:08Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 192s awaiting capacity"}
+{"ts": "2026-12-09T18:18:13Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 119s awaiting capacity"}
+{"ts": "2026-12-09T18:28:28Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (9 min)"}
+{"ts": "2026-12-09T18:59:23Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T19:13:54Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 113s awaiting capacity"}
+{"ts": "2026-12-09T19:17:46Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 44s awaiting capacity"}
+{"ts": "2026-12-09T19:29:09Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 87 has 3x average size"}
+{"ts": "2026-12-09T19:38:21Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 24 has 2x average size"}
+{"ts": "2026-12-09T19:55:44Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 102 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T20:13:27Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 146 has 3x average size"}
+{"ts": "2026-12-09T20:15:28Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 89 has 2x average size"}
+{"ts": "2026-12-09T20:40:00Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 35s awaiting capacity"}
+{"ts": "2026-12-09T21:10:10Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 247 has 2x average size"}
+{"ts": "2026-12-09T21:14:53Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T21:49:39Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 215s awaiting capacity"}
+{"ts": "2026-12-09T21:56:47Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 9422908 on analytics.sessions_daily scanned 5 GB"}
+{"ts": "2026-12-09T22:01:25Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 145 has 2x average size"}
+{"ts": "2026-12-09T22:03:08Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (8 min)"}
+{"ts": "2026-12-09T22:25:00Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 101 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T22:45:13Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (5 min)"}
+{"ts": "2026-12-09T23:16:57Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T23:19:04Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-09T23:28:16Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 123 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-09T23:48:13Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 67 has 2x average size"}
+{"ts": "2026-12-09T23:52:49Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (7 min)"}
+{"ts": "2026-12-10T00:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-09/hr=23/ (2382771 records)", "run_id": "jr_cc_2026121000"}
+{"ts": "2026-12-10T00:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-09/hr=23/, 2382771 rows", "run_id": "jr_cc_2026121000"}
+{"ts": "2026-12-10T01:00:16Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T01:02:53Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 7737932 on analytics.sessions_daily scanned 11 GB"}
+{"ts": "2026-12-10T01:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=00/ (2083858 records)", "run_id": "jr_cc_2026121001"}
+{"ts": "2026-12-10T01:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=00/, 2083858 rows", "run_id": "jr_cc_2026121001"}
+{"ts": "2026-12-10T01:34:51Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 4211940 on analytics.sessions_daily scanned 19 GB"}
+{"ts": "2026-12-10T01:35:15Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 5259462 on analytics.sessions_daily scanned 34 GB"}
+{"ts": "2026-12-10T01:42:45Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 9957898 on analytics.sessions_daily scanned 31 GB"}
+{"ts": "2026-12-10T02:03:31Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 8731601 on analytics.sessions_daily scanned 24 GB"}
+{"ts": "2026-12-10T02:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=01/ (1712278 records)", "run_id": "jr_cc_2026121002"}
+{"ts": "2026-12-10T02:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=01/, 1712278 rows", "run_id": "jr_cc_2026121002"}
+{"ts": "2026-12-10T02:46:40Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 208s awaiting capacity"}
+{"ts": "2026-12-10T03:16:21Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T03:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=02/ (1565858 records)", "run_id": "jr_cc_2026121003"}
+{"ts": "2026-12-10T03:20:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Wrote 4127178 sessions for dt=2026-12-09 to analytics.sessions_daily", "run_id": "jr_sda_20261210"}
+{"ts": "2026-12-10T03:23:25Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 56s awaiting capacity"}
+{"ts": "2026-12-10T03:27:20Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (7 min)"}
+{"ts": "2026-12-10T03:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=02/, 1565858 rows", "run_id": "jr_cc_2026121003"}
+{"ts": "2026-12-10T03:57:03Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 7717205 on analytics.sessions_daily scanned 14 GB"}
+{"ts": "2026-12-10T04:03:58Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (5 min)"}
+{"ts": "2026-12-10T04:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=03/ (1370073 records)", "run_id": "jr_cc_2026121004"}
+{"ts": "2026-12-10T04:21:31Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T04:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=03/, 1370073 rows", "run_id": "jr_cc_2026121004"}
+{"ts": "2026-12-10T05:02:28Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 55 has 3x average size"}
+{"ts": "2026-12-10T05:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=04/ (1220180 records)", "run_id": "jr_cc_2026121005"}
+{"ts": "2026-12-10T05:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=04/, 1220180 rows", "run_id": "jr_cc_2026121005"}
+{"ts": "2026-12-10T06:02:02Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 184s awaiting capacity"}
+{"ts": "2026-12-10T06:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=05/ (1095849 records)", "run_id": "jr_cc_2026121006"}
+{"ts": "2026-12-10T06:26:15Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 7947622 on analytics.sessions_daily scanned 21 GB"}
+{"ts": "2026-12-10T06:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=05/, 1095849 rows", "run_id": "jr_cc_2026121006"}
+{"ts": "2026-12-10T06:54:11Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 4965199 on analytics.sessions_daily scanned 33 GB"}
+{"ts": "2026-12-10T07:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=06/ (1077484 records)", "run_id": "jr_cc_2026121007"}
+{"ts": "2026-12-10T07:22:55Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 84 has 2x average size"}
+{"ts": "2026-12-10T07:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=06/, 1077484 rows", "run_id": "jr_cc_2026121007"}
+{"ts": "2026-12-10T07:48:25Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (7 min)"}
+{"ts": "2026-12-10T08:04:30Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 62s awaiting capacity"}
+{"ts": "2026-12-10T08:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=07/ (1093372 records)", "run_id": "jr_cc_2026121008"}
+{"ts": "2026-12-10T08:19:45Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 93 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-10T08:28:41Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 113 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-10T08:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=07/, 1093372 rows", "run_id": "jr_cc_2026121008"}
+{"ts": "2026-12-10T08:38:50Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 87 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-10T09:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=08/ (1211183 records)", "run_id": "jr_cc_2026121009"}
+{"ts": "2026-12-10T09:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=08/, 1211183 rows", "run_id": "jr_cc_2026121009"}
+{"ts": "2026-12-10T09:30:38Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (2 min)"}
+{"ts": "2026-12-10T09:59:37Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T10:16:20Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (9 min)"}
+{"ts": "2026-12-10T10:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=09/ (1426625 records)", "run_id": "jr_cc_2026121010"}
+{"ts": "2026-12-10T10:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=09/, 1426625 rows", "run_id": "jr_cc_2026121010"}
+{"ts": "2026-12-10T10:33:31Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 143 has 2x average size"}
+{"ts": "2026-12-10T11:07:11Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (2 min)"}
+{"ts": "2026-12-10T11:07:39Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T11:12:08Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (4 min)"}
+{"ts": "2026-12-10T11:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=10/ (1723904 records)", "run_id": "jr_cc_2026121011"}
+{"ts": "2026-12-10T11:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=10/, 1723904 rows", "run_id": "jr_cc_2026121011"}
+{"ts": "2026-12-10T11:29:36Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 194 has 3x average size"}
+{"ts": "2026-12-10T11:44:34Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 186s awaiting capacity"}
+{"ts": "2026-12-10T11:56:25Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (9 min)"}
+{"ts": "2026-12-10T11:59:35Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (8 min)"}
+{"ts": "2026-12-10T12:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=11/ (1741749 records)", "run_id": "jr_cc_2026121012"}
+{"ts": "2026-12-10T12:23:58Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 140 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-10T12:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=11/, 1741749 rows", "run_id": "jr_cc_2026121012"}
+{"ts": "2026-12-10T12:31:59Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 108 has 2x average size"}
+{"ts": "2026-12-10T12:39:19Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T12:39:39Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (4 min)"}
+{"ts": "2026-12-10T12:39:55Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (6 min)"}
+{"ts": "2026-12-10T12:46:42Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (7 min)"}
+{"ts": "2026-12-10T12:54:58Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 43s awaiting capacity"}
+{"ts": "2026-12-10T13:00:29Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T13:11:35Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 8013413 on analytics.sessions_daily scanned 36 GB"}
+{"ts": "2026-12-10T13:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=12/ (2075579 records)", "run_id": "jr_cc_2026121013"}
+{"ts": "2026-12-10T13:28:33Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T13:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=12/, 2075579 rows", "run_id": "jr_cc_2026121013"}
+{"ts": "2026-12-10T13:58:28Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (1 min)"}
+{"ts": "2026-12-10T14:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=13/ (2259663 records)", "run_id": "jr_cc_2026121014"}
+{"ts": "2026-12-10T14:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=13/, 2259663 rows", "run_id": "jr_cc_2026121014"}
+{"ts": "2026-12-10T14:50:51Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 133s awaiting capacity"}
+{"ts": "2026-12-10T14:51:04Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 6789894 on analytics.sessions_daily scanned 39 GB"}
+{"ts": "2026-12-10T15:10:35Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 76 has 2x average size"}
+{"ts": "2026-12-10T15:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=14/ (2640628 records)", "run_id": "jr_cc_2026121015"}
+{"ts": "2026-12-10T15:18:37Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 117 has 3x average size"}
+{"ts": "2026-12-10T15:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=14/, 2640628 rows", "run_id": "jr_cc_2026121015"}
+{"ts": "2026-12-10T15:41:20Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 74s awaiting capacity"}
+{"ts": "2026-12-10T15:53:09Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T15:56:02Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (9 min)"}
+{"ts": "2026-12-10T15:57:23Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 0 has 2x average size"}
+{"ts": "2026-12-10T16:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=15/ (2998831 records)", "run_id": "jr_cc_2026121016"}
+{"ts": "2026-12-10T16:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=15/, 2998831 rows", "run_id": "jr_cc_2026121016"}
+{"ts": "2026-12-10T16:55:25Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (3 min)"}
+{"ts": "2026-12-10T17:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=16/ (2972755 records)", "run_id": "jr_cc_2026121017"}
+{"ts": "2026-12-10T17:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=16/, 2972755 rows", "run_id": "jr_cc_2026121017"}
+{"ts": "2026-12-10T18:07:03Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 41 has 2x average size"}
+{"ts": "2026-12-10T18:11:40Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T18:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=17/ (2867457 records)", "run_id": "jr_cc_2026121018"}
+{"ts": "2026-12-10T18:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=17/, 2867457 rows", "run_id": "jr_cc_2026121018"}
+{"ts": "2026-12-10T18:44:22Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 179 has 4x average size"}
+{"ts": "2026-12-10T18:49:52Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 101 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-10T19:02:42Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 4601996 on analytics.sessions_daily scanned 37 GB"}
+{"ts": "2026-12-10T19:10:53Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 70 has 2x average size"}
+{"ts": "2026-12-10T19:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=18/ (3119312 records)", "run_id": "jr_cc_2026121019"}
+{"ts": "2026-12-10T19:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=18/, 3119312 rows", "run_id": "jr_cc_2026121019"}
+{"ts": "2026-12-10T19:33:54Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 198 has 4x average size"}
+{"ts": "2026-12-10T19:56:37Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 89 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-10T19:58:47Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 117 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-10T20:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=19/ (3355311 records)", "run_id": "jr_cc_2026121020_a1"}
+{"ts": "2026-12-10T20:36:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Task 17.0 in stage 3.0 committed output via DirectParquetOutputCommitter -> part-00017-6c1e0f4a-91d2-4b7e-a0c3-55e2d81f9b10.c000.snappy.parquet", "run_id": "jr_cc_2026121020_a1"}
+{"ts": "2026-12-10T20:42:00Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: capacity reclaimed, 6 executors decommissioned (executor 4,5,7,9,11,12)", "run_id": "jr_cc_2026121020_a1"}
+{"ts": "2026-12-10T20:43:00Z", "component": "glue_job:clickstream_compact", "level": "ERROR", "message": "Lost executor 7 on 172.31.44.18: Container decommissioned while task 17.0 writing; partial object may remain", "run_id": "jr_cc_2026121020_a1"}
+{"ts": "2026-12-10T20:44:00Z", "component": "glue_job:clickstream_compact", "level": "ERROR", "message": "Job run failed: ExecutorLostFailure (executor 7 exited caused by one of the running tasks). Job will be retried (MaxRetries=1)", "run_id": "jr_cc_2026121020_a1"}
+{"ts": "2026-12-10T20:45:23Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 30 has 3x average size"}
+{"ts": "2026-12-10T20:46:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Retry attempt 2 started for hour 2026-12-10T19 (write mode=append)", "run_id": "jr_cc_2026121020_a2"}
+{"ts": "2026-12-10T21:04:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=19/ (job uuid 0b77d2e5), 3355311 rows", "run_id": "jr_cc_2026121020_a2"}
+{"ts": "2026-12-10T21:05:00Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler curated_clickstream: 1 partition updated, schema unchanged"}
+{"ts": "2026-12-10T21:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=20/ (2713413 records)", "run_id": "jr_cc_2026121021"}
+{"ts": "2026-12-10T21:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=20/, 2713413 rows", "run_id": "jr_cc_2026121021"}
+{"ts": "2026-12-10T21:48:42Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 184s awaiting capacity"}
+{"ts": "2026-12-10T22:13:48Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 83s awaiting capacity"}
+{"ts": "2026-12-10T22:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=21/ (3055055 records)", "run_id": "jr_cc_2026121022"}
+{"ts": "2026-12-10T22:23:40Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 3801871 on analytics.sessions_daily scanned 36 GB"}
+{"ts": "2026-12-10T22:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=21/, 3055055 rows", "run_id": "jr_cc_2026121022"}
+{"ts": "2026-12-10T22:34:24Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 113 has 2x average size"}
+{"ts": "2026-12-10T23:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=22/ (2576910 records)", "run_id": "jr_cc_2026121023"}
+{"ts": "2026-12-10T23:18:25Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (6 min)"}
+{"ts": "2026-12-10T23:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=22/, 2576910 rows", "run_id": "jr_cc_2026121023"}
+{"ts": "2026-12-10T23:44:17Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 115s awaiting capacity"}
+{"ts": "2026-12-10T23:46:17Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-10T23:57:55Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (5 min)"}
+{"ts": "2026-12-11T00:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-10/hr=23/ (2194815 records)", "run_id": "jr_cc_2026121100"}
+{"ts": "2026-12-11T00:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=23/, 2194815 rows", "run_id": "jr_cc_2026121100"}
+{"ts": "2026-12-11T00:31:22Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 113 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-11T01:02:31Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-11T01:06:43Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 179 has 2x average size"}
+{"ts": "2026-12-11T01:06:54Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 6163631 on analytics.sessions_daily scanned 38 GB"}
+{"ts": "2026-12-11T01:11:58Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 8889501 on analytics.sessions_daily scanned 5 GB"}
+{"ts": "2026-12-11T01:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-11/hr=00/ (2158706 records)", "run_id": "jr_cc_2026121101"}
+{"ts": "2026-12-11T01:21:10Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 81 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-11T01:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-11/hr=00/, 2158706 rows", "run_id": "jr_cc_2026121101"}
+{"ts": "2026-12-11T01:31:13Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-11T01:39:29Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 6768260 on analytics.sessions_daily scanned 24 GB"}
+{"ts": "2026-12-11T01:43:48Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-11T01:53:24Z", "component": "s3://corvane-dl-prod/raw/clickstream/", "level": "INFO", "message": "Firehose delivered 98 objects to raw/clickstream in last 15m"}
+{"ts": "2026-12-11T02:14:48Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-11T02:16:15Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 6844319 on analytics.sessions_daily scanned 37 GB"}
+{"ts": "2026-12-11T02:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-11/hr=01/ (1932035 records)", "run_id": "jr_cc_2026121102"}
+{"ts": "2026-12-11T02:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-11/hr=01/, 1932035 rows", "run_id": "jr_cc_2026121102"}
+{"ts": "2026-12-11T02:32:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Listing s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/ : 24 hr prefixes, 579 objects", "run_id": "jr_sda_20261211_a1"}
+{"ts": "2026-12-11T02:33:10Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Partition dt=2026-12-10/hr=19 has 27 objects (expected 24)", "run_id": "jr_sda_20261211_a1"}
+{"ts": "2026-12-11T02:34:35Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 202s awaiting capacity"}
+{"ts": "2026-12-11T02:35:33Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 8213157 on analytics.sessions_daily scanned 7 GB"}
+{"ts": "2026-12-11T02:43:00Z", "component": "glue_job:sessions_daily_agg", "level": "ERROR", "message": "org.apache.spark.SparkException: Job aborted due to stage failure: Task 233 in stage 2.0 failed 4 times: java.lang.RuntimeException: s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=19/part-00017-6c1e0f4a-91d2-4b7e-a0c3-55e2d81f9b10.c000.snappy.parquet is not a Parquet file. Expected magic number at tail [80, 65, 82, 49] but found [0, 0, 64, 0]", "run_id": "jr_sda_20261211_a1"}
+{"ts": "2026-12-11T02:44:00Z", "component": "glue_job:sessions_daily_agg", "level": "ERROR", "message": "Job run failed: SparkException (see driver log)", "run_id": "jr_sda_20261211_a1"}
+{"ts": "2026-12-11T02:52:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Listing s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/ : 24 hr prefixes, 579 objects", "run_id": "jr_sda_20261211_a2"}
+{"ts": "2026-12-11T03:03:00Z", "component": "glue_job:sessions_daily_agg", "level": "ERROR", "message": "org.apache.spark.SparkException: Job aborted due to stage failure: Task 233 in stage 2.0 failed 4 times: java.lang.RuntimeException: s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=19/part-00017-6c1e0f4a-91d2-4b7e-a0c3-55e2d81f9b10.c000.snappy.parquet is not a Parquet file. Expected magic number at tail [80, 65, 82, 49] but found [0, 0, 64, 0]", "run_id": "jr_sda_20261211_a2"}
+{"ts": "2026-12-11T03:04:00Z", "component": "glue_job:sessions_daily_agg", "level": "ERROR", "message": "Job run failed: SparkException (see driver log)", "run_id": "jr_sda_20261211_a2"}
+{"ts": "2026-12-11T03:12:00Z", "component": "glue_job:sessions_daily_agg", "level": "INFO", "message": "Listing s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/ : 24 hr prefixes, 579 objects", "run_id": "jr_sda_20261211_a3"}
+{"ts": "2026-12-11T03:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-11/hr=02/ (1540209 records)", "run_id": "jr_cc_2026121103"}
+{"ts": "2026-12-11T03:22:14Z", "component": "glue_job:sessions_daily_agg", "level": "WARNING", "message": "Skew detected: partition key user_hash bucket 213 has 3x average size"}
+{"ts": "2026-12-11T03:23:00Z", "component": "glue_job:sessions_daily_agg", "level": "ERROR", "message": "org.apache.spark.SparkException: Job aborted due to stage failure: Task 233 in stage 2.0 failed 4 times: java.lang.RuntimeException: s3://corvane-dl-prod/curated/clickstream/dt=2026-12-10/hr=19/part-00017-6c1e0f4a-91d2-4b7e-a0c3-55e2d81f9b10.c000.snappy.parquet is not a Parquet file. Expected magic number at tail [80, 65, 82, 49] but found [0, 0, 64, 0]", "run_id": "jr_sda_20261211_a3"}
+{"ts": "2026-12-11T03:24:00Z", "component": "glue_job:sessions_daily_agg", "level": "ERROR", "message": "Job run failed: SparkException (see driver log)", "run_id": "jr_sda_20261211_a3"}
+{"ts": "2026-12-11T03:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-11/hr=02/, 1540209 rows", "run_id": "jr_cc_2026121103"}
+{"ts": "2026-12-11T03:36:29Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-11T03:56:20Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-11T04:09:43Z", "component": "glue_job:clickstream_compact", "level": "WARNING", "message": "Glue Flex: job start delayed 187s awaiting capacity"}
+{"ts": "2026-12-11T04:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-11/hr=03/ (1356848 records)", "run_id": "jr_cc_2026121104"}
+{"ts": "2026-12-11T04:18:01Z", "component": "quicksight:Growth KPIs", "level": "INFO", "message": "SPICE refresh for dataset growth_kpis completed (8 min)"}
+{"ts": "2026-12-11T04:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-11/hr=03/, 1356848 rows", "run_id": "jr_cc_2026121104"}
+{"ts": "2026-12-11T04:31:22Z", "component": "athena:analytics.sessions_daily", "level": "INFO", "message": "Query 2606794 on analytics.sessions_daily scanned 22 GB"}
+{"ts": "2026-12-11T05:13:57Z", "component": "glue_crawler:curated_clickstream", "level": "INFO", "message": "Crawler run completed, 0 tables changed"}
+{"ts": "2026-12-11T05:17:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Reading s3://corvane-dl-prod/raw/clickstream/dt=2026-12-11/hr=04/ (1112952 records)", "run_id": "jr_cc_2026121105"}
+{"ts": "2026-12-11T05:29:00Z", "component": "glue_job:clickstream_compact", "level": "INFO", "message": "Wrote 24 files to s3://corvane-dl-prod/curated/clickstream/dt=2026-12-11/hr=04/, 1112952 rows", "run_id": "jr_cc_2026121105"}

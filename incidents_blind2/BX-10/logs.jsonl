@@ -1,0 +1,198 @@
+{"ts": "2026-12-06T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-05: numTargetRowsInserted=1013901, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261206"}
+{"ts": "2026-12-07T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-06: numTargetRowsInserted=1159034, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261207"}
+{"ts": "2026-12-08T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-07: numTargetRowsInserted=1104690, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261208"}
+{"ts": "2026-12-09T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-08: numTargetRowsInserted=1126289, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261209"}
+{"ts": "2026-12-10T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-09: numTargetRowsInserted=1171424, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261210"}
+{"ts": "2026-12-11T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-10: numTargetRowsInserted=1135045, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261211"}
+{"ts": "2026-12-12T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-11: numTargetRowsInserted=999077, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261212"}
+{"ts": "2026-12-13T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-12: numTargetRowsInserted=996201, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261213"}
+{"ts": "2026-12-14T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-13: numTargetRowsInserted=1126668, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261214"}
+{"ts": "2026-12-15T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-14: numTargetRowsInserted=1142639, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261215"}
+{"ts": "2026-12-16T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-15: numTargetRowsInserted=1177861, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261216"}
+{"ts": "2026-12-17T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-16: numTargetRowsInserted=1093059, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261217"}
+{"ts": "2026-12-18T01:03:10Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T01:11:19Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (56ms)"}
+{"ts": "2026-12-18T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-17: numTargetRowsInserted=1159067, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261218"}
+{"ts": "2026-12-18T01:31:22Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (66ms)"}
+{"ts": "2026-12-18T01:56:43Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 17 files"}
+{"ts": "2026-12-18T02:19:45Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 5 files"}
+{"ts": "2026-12-18T02:50:47Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T03:04:05Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 17 files"}
+{"ts": "2026-12-18T03:05:21Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (169ms)"}
+{"ts": "2026-12-18T03:06:33Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 11 workers"}
+{"ts": "2026-12-18T03:35:29Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T04:46:33Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 10 workers"}
+{"ts": "2026-12-18T04:48:31Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (130ms)"}
+{"ts": "2026-12-18T04:53:53Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 14 workers"}
+{"ts": "2026-12-18T05:30:34Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T05:48:28Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T06:40:27Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T06:47:18Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (39ms)"}
+{"ts": "2026-12-18T07:18:33Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 8 workers"}
+{"ts": "2026-12-18T07:51:06Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 17 files"}
+{"ts": "2026-12-18T08:49:55Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T08:54:47Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (199ms)"}
+{"ts": "2026-12-18T08:59:51Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 6 workers"}
+{"ts": "2026-12-18T09:59:49Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 14 workers"}
+{"ts": "2026-12-18T11:09:56Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T11:44:13Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 19 files"}
+{"ts": "2026-12-18T12:12:16Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 10 workers"}
+{"ts": "2026-12-18T12:18:08Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T12:30:16Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (88ms)"}
+{"ts": "2026-12-18T12:31:12Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T12:42:37Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (62ms)"}
+{"ts": "2026-12-18T13:17:22Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (193ms)"}
+{"ts": "2026-12-18T13:29:38Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 6 files"}
+{"ts": "2026-12-18T13:37:43Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 10 files"}
+{"ts": "2026-12-18T13:54:52Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 7 files"}
+{"ts": "2026-12-18T14:11:02Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T14:11:42Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 17 files"}
+{"ts": "2026-12-18T14:39:16Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 9 files"}
+{"ts": "2026-12-18T14:54:15Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (55ms)"}
+{"ts": "2026-12-18T15:04:19Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 5 workers"}
+{"ts": "2026-12-18T15:40:16Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (61ms)"}
+{"ts": "2026-12-18T15:46:45Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T15:48:59Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T15:50:43Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T16:03:44Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T16:42:08Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (86ms)"}
+{"ts": "2026-12-18T16:44:11Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (118ms)"}
+{"ts": "2026-12-18T17:13:09Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T17:14:04Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (165ms)"}
+{"ts": "2026-12-18T17:18:25Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T17:41:04Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T17:44:33Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 7 workers"}
+{"ts": "2026-12-18T18:13:05Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T19:07:12Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 6 files"}
+{"ts": "2026-12-18T19:33:36Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (110ms)"}
+{"ts": "2026-12-18T20:01:15Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T20:18:51Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 14 files"}
+{"ts": "2026-12-18T20:26:22Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T20:45:09Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T20:45:24Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (187ms)"}
+{"ts": "2026-12-18T20:52:00Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (24ms)"}
+{"ts": "2026-12-18T20:58:21Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (74ms)"}
+{"ts": "2026-12-18T21:29:14Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T21:37:18Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T22:09:40Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 16 workers"}
+{"ts": "2026-12-18T22:12:36Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T22:51:13Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 8 files"}
+{"ts": "2026-12-18T22:59:54Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T23:04:51Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-18T23:47:05Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-18T23:51:05Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 10 workers"}
+{"ts": "2026-12-19T00:10:21Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 16 files"}
+{"ts": "2026-12-19T00:41:07Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T00:46:41Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T00:54:06Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (196ms)"}
+{"ts": "2026-12-19T01:16:57Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 20 files"}
+{"ts": "2026-12-19T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-18: numTargetRowsInserted=982411, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261219"}
+{"ts": "2026-12-19T01:50:13Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T02:19:51Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (163ms)"}
+{"ts": "2026-12-19T02:52:15Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 6 workers"}
+{"ts": "2026-12-19T03:27:40Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (134ms)"}
+{"ts": "2026-12-19T03:31:02Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 12 files"}
+{"ts": "2026-12-19T03:40:07Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T04:09:29Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 4 files"}
+{"ts": "2026-12-19T04:21:39Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T05:06:32Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (145ms)"}
+{"ts": "2026-12-19T05:17:55Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 13 files"}
+{"ts": "2026-12-19T05:27:06Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (185ms)"}
+{"ts": "2026-12-19T05:28:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 7 workers"}
+{"ts": "2026-12-19T05:32:40Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 14 files"}
+{"ts": "2026-12-19T05:44:16Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T05:46:25Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T05:56:56Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (121ms)"}
+{"ts": "2026-12-19T06:20:24Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 6 workers"}
+{"ts": "2026-12-19T07:49:46Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 5 workers"}
+{"ts": "2026-12-19T07:54:26Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 15 workers"}
+{"ts": "2026-12-19T09:10:19Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T09:12:37Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T09:15:51Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T09:17:54Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (92ms)"}
+{"ts": "2026-12-19T09:19:15Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T10:04:30Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T10:13:17Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (102ms)"}
+{"ts": "2026-12-19T11:29:02Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T11:55:16Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 15 workers"}
+{"ts": "2026-12-19T12:05:36Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 7 files"}
+{"ts": "2026-12-19T12:27:30Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T12:34:20Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T12:35:00Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T12:49:06Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-19T12:50:32Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T13:26:35Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (199ms)"}
+{"ts": "2026-12-19T13:31:52Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (157ms)"}
+{"ts": "2026-12-19T13:46:22Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T14:13:54Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T14:27:42Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (153ms)"}
+{"ts": "2026-12-19T14:35:22Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T14:41:23Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (86ms)"}
+{"ts": "2026-12-19T15:44:05Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (116ms)"}
+{"ts": "2026-12-19T15:45:09Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (93ms)"}
+{"ts": "2026-12-19T16:02:27Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (84ms)"}
+{"ts": "2026-12-19T16:45:23Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (87ms)"}
+{"ts": "2026-12-19T16:45:36Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (54ms)"}
+{"ts": "2026-12-19T17:30:35Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 5 files"}
+{"ts": "2026-12-19T17:30:36Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 10 workers"}
+{"ts": "2026-12-19T17:32:01Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (24ms)"}
+{"ts": "2026-12-19T17:51:18Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 14 files"}
+{"ts": "2026-12-19T18:44:13Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 3 files"}
+{"ts": "2026-12-19T19:06:37Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T19:12:55Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 11 files"}
+{"ts": "2026-12-19T19:41:20Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 15 workers"}
+{"ts": "2026-12-19T19:57:03Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 15 files"}
+{"ts": "2026-12-19T20:08:06Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (140ms)"}
+{"ts": "2026-12-19T20:35:30Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 15 files"}
+{"ts": "2026-12-19T20:50:25Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 8 workers"}
+{"ts": "2026-12-19T21:15:20Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-19T21:40:42Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 4 files"}
+{"ts": "2026-12-19T21:48:00Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (144ms)"}
+{"ts": "2026-12-19T22:06:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 1/14: replaceWhere order_date BETWEEN '2026-07-01' AND '2026-07-07'", "run_id": "orders_enrich-bf-00"}
+{"ts": "2026-12-19T22:20:02Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (162ms)"}
+{"ts": "2026-12-19T22:25:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 1 wrote 7467559 rows (rewritten, net row change -38); fx source fx_rates v2", "run_id": "orders_enrich-bf-00"}
+{"ts": "2026-12-19T22:29:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 2/14: replaceWhere order_date BETWEEN '2026-07-08' AND '2026-07-14'", "run_id": "orders_enrich-bf-01"}
+{"ts": "2026-12-19T22:50:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 2 wrote 7529666 rows (rewritten, net row change -22); fx source fx_rates v2", "run_id": "orders_enrich-bf-01"}
+{"ts": "2026-12-19T22:54:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 3/14: replaceWhere order_date BETWEEN '2026-07-15' AND '2026-07-21'", "run_id": "orders_enrich-bf-02"}
+{"ts": "2026-12-19T23:13:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 3 wrote 7503606 rows (rewritten, net row change -24); fx source fx_rates v2", "run_id": "orders_enrich-bf-02"}
+{"ts": "2026-12-19T23:15:30Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 11 workers"}
+{"ts": "2026-12-19T23:17:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 4/14: replaceWhere order_date BETWEEN '2026-07-22' AND '2026-07-28'", "run_id": "orders_enrich-bf-03"}
+{"ts": "2026-12-19T23:29:10Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (134ms)"}
+{"ts": "2026-12-19T23:38:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 4 wrote 7568822 rows (rewritten, net row change -11); fx source fx_rates v2", "run_id": "orders_enrich-bf-03"}
+{"ts": "2026-12-19T23:42:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 5/14: replaceWhere order_date BETWEEN '2026-07-29' AND '2026-08-04'", "run_id": "orders_enrich-bf-04"}
+{"ts": "2026-12-20T00:04:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 5 wrote 7814723 rows (rewritten, net row change 23); fx source fx_rates v2", "run_id": "orders_enrich-bf-04"}
+{"ts": "2026-12-20T00:04:37Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 14 workers"}
+{"ts": "2026-12-20T00:08:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 6/14: replaceWhere order_date BETWEEN '2026-08-05' AND '2026-08-11'", "run_id": "orders_enrich-bf-05"}
+{"ts": "2026-12-20T00:31:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 6 wrote 7684943 rows (rewritten, net row change -37); fx source fx_rates v2", "run_id": "orders_enrich-bf-05"}
+{"ts": "2026-12-20T00:35:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 7/14: replaceWhere order_date BETWEEN '2026-08-12' AND '2026-08-18'", "run_id": "orders_enrich-bf-06"}
+{"ts": "2026-12-20T00:51:23Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 11 workers"}
+{"ts": "2026-12-20T00:57:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 7 wrote 7783577 rows (rewritten, net row change 12); fx source fx_rates v2", "run_id": "orders_enrich-bf-06"}
+{"ts": "2026-12-20T01:01:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 8/14: replaceWhere order_date BETWEEN '2026-08-19' AND '2026-08-25'", "run_id": "orders_enrich-bf-07"}
+{"ts": "2026-12-20T01:09:00Z", "component": "dbx.job.orders_enrich", "level": "WARNING", "message": "Spot instance terminated (i-0fake2037), 3 tasks rescheduled", "run_id": "orders_enrich-bf-07"}
+{"ts": "2026-12-20T01:20:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "MERGE into sales.orders_enriched for order_date=2026-12-19: numTargetRowsInserted=966676, numTargetRowsUpdated=0", "run_id": "orders_enrich-20261220"}
+{"ts": "2026-12-20T01:24:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 8 wrote 7620395 rows (rewritten, net row change 9); fx source fx_rates v2", "run_id": "orders_enrich-bf-07"}
+{"ts": "2026-12-20T01:28:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 9/14: replaceWhere order_date BETWEEN '2026-08-26' AND '2026-09-01'", "run_id": "orders_enrich-bf-08"}
+{"ts": "2026-12-20T01:36:00Z", "component": "dbx.job.orders_enrich", "level": "WARNING", "message": "Spot instance terminated (i-0fake8468), 3 tasks rescheduled", "run_id": "orders_enrich-bf-08"}
+{"ts": "2026-12-20T01:39:19Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-20T01:40:08Z", "component": "delta.main.ref.fx_rates", "level": "INFO", "message": "fx_rates daily load complete (42 currencies)"}
+{"ts": "2026-12-20T01:46:09Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (161ms)"}
+{"ts": "2026-12-20T01:50:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 9 wrote 7848412 rows (rewritten, net row change -26); fx source fx_rates v2", "run_id": "orders_enrich-bf-08"}
+{"ts": "2026-12-20T01:54:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 10/14: replaceWhere order_date BETWEEN '2026-09-02' AND '2026-09-08'", "run_id": "orders_enrich-bf-09"}
+{"ts": "2026-12-20T02:12:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 10 wrote 7850039 rows (rewritten, net row change 33); fx source fx_rates v2", "run_id": "orders_enrich-bf-09"}
+{"ts": "2026-12-20T02:16:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 11/14: replaceWhere order_date BETWEEN '2026-09-09' AND '2026-09-15'", "run_id": "orders_enrich-bf-10"}
+{"ts": "2026-12-20T02:24:00Z", "component": "dbx.job.orders_enrich", "level": "WARNING", "message": "Spot instance terminated (i-0fake5088), 9 tasks rescheduled", "run_id": "orders_enrich-bf-10"}
+{"ts": "2026-12-20T02:26:07Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-20T02:34:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 11 wrote 7661205 rows (rewritten, net row change 11); fx source fx_rates v2", "run_id": "orders_enrich-bf-10"}
+{"ts": "2026-12-20T02:38:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 12/14: replaceWhere order_date BETWEEN '2026-09-16' AND '2026-09-22'", "run_id": "orders_enrich-bf-11"}
+{"ts": "2026-12-20T02:58:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 12 wrote 7826544 rows (rewritten, net row change -28); fx source fx_rates v2", "run_id": "orders_enrich-bf-11"}
+{"ts": "2026-12-20T03:02:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 13/14: replaceWhere order_date BETWEEN '2026-09-23' AND '2026-09-29'", "run_id": "orders_enrich-bf-12"}
+{"ts": "2026-12-20T03:07:08Z", "component": "delta.main.sales.orders_enriched", "level": "INFO", "message": "OPTIMIZE ZORDER BY (customer_id) on 14 files"}
+{"ts": "2026-12-20T03:10:00Z", "component": "dbx.job.orders_enrich", "level": "WARNING", "message": "Spot instance terminated (i-0fake4574), 2 tasks rescheduled", "run_id": "orders_enrich-bf-12"}
+{"ts": "2026-12-20T03:21:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 13 wrote 7502374 rows (rewritten, net row change 27); fx source fx_rates v2", "run_id": "orders_enrich-bf-12"}
+{"ts": "2026-12-20T03:25:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Backfill CHG-20431 chunk 14/14: replaceWhere order_date BETWEEN '2026-09-30' AND '2026-09-30'", "run_id": "orders_enrich-bf-13"}
+{"ts": "2026-12-20T03:33:00Z", "component": "dbx.job.orders_enrich", "level": "WARNING", "message": "Spot instance terminated (i-0fake2429), 6 tasks rescheduled", "run_id": "orders_enrich-bf-13"}
+{"ts": "2026-12-20T03:46:00Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Chunk 14 wrote 1091188 rows (rewritten, net row change 7); fx source fx_rates v2", "run_id": "orders_enrich-bf-13"}
+{"ts": "2026-12-20T03:51:43Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-20T03:56:11Z", "component": "delta.main.sales.agg_orders_monthly", "level": "INFO", "message": "agg_orders_monthly refreshed"}
+{"ts": "2026-12-20T04:19:30Z", "component": "dbx.job.orders_enrich", "level": "INFO", "message": "Cluster autoscaled to 5 workers"}
+{"ts": "2026-12-20T04:39:10Z", "component": "dbsql.dash.revenue_ops", "level": "INFO", "message": "Query revenue_by_month served from cache (85ms)"}

@@ -1,0 +1,1 @@
+{"incident_id": "INC-1400", "ts": "2026-10-05T12:00:00Z", "title": "Webhook retry storm", "summary": "Parcelnet resent 3x webhooks for 1h", "root_cause": "Carrier timeout config", "resolution": "Dedup absorbed; no data impact", "tags": ["webhook", "dedup", "kafka"]}

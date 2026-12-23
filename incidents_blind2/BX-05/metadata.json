@@ -1,0 +1,102 @@
+{
+  "tables": {
+    "raw.ledger_entries": {
+      "columns": [
+        {
+          "name": "entry_id",
+          "type": "STRING"
+        },
+        {
+          "name": "account_id",
+          "type": "STRING"
+        },
+        {
+          "name": "posted_at",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "amount",
+          "type": "NUMERIC"
+        },
+        {
+          "name": "direction",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(posted_at), partition_expiration_days=30",
+      "row_count": 36580000,
+      "partition_count": 31,
+      "last_modified": "2026-12-17T07:10:00Z",
+      "history": [
+        {
+          "ts": "2025-12-01T00:00:00Z",
+          "columns": [
+            {
+              "name": "entry_id",
+              "type": "STRING"
+            },
+            {
+              "name": "account_id",
+              "type": "STRING"
+            },
+            {
+              "name": "posted_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "direction",
+              "type": "STRING"
+            }
+          ],
+          "partitioning": "DAY(posted_at)"
+        },
+        {
+          "ts": "2026-12-16T11:04:18Z",
+          "columns": [
+            {
+              "name": "entry_id",
+              "type": "STRING"
+            },
+            {
+              "name": "account_id",
+              "type": "STRING"
+            },
+            {
+              "name": "posted_at",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "amount",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "direction",
+              "type": "STRING"
+            }
+          ],
+          "partitioning": "DAY(posted_at), partition_expiration_days=30"
+        }
+      ]
+    },
+    "finance.ledger_balances_ytd": {
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "STRING"
+        },
+        {
+          "name": "ytd_debits",
+          "type": "NUMERIC"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 11408,
+      "last_modified": "2026-12-17T04:09:00Z",
+      "history": []
+    }
+  }
+}

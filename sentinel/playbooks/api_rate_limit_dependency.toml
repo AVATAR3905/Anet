@@ -68,7 +68,7 @@ support_patterns = ["\\b429\\b", "too many requests", "rate.?limit", "throttl", 
                     "(plan|tier|quota|limit) .{0,40}(change|reduc|lower|downgrad)"]
 refute_patterns = []
 features = { status_event_overlap = 2.0, error_logs = 0.5, failed_runs = 0.5 }
-refute_features = { change_mech_rate_increase = 1.5 }
+refute_features = { change_mech_rate_increase = 2.5 }
 missing_if_absent = ["Provider's current published quota for the account", "Client request-rate metric before and after the onset"]
 
   [[hypotheses.probes]]

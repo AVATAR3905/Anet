@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-20991",
+  "source": "dq-monitor",
+  "name": "metric_drop",
+  "severity": "high",
+  "component": "projects/halden-fin-prod/datasets/finance/tables/ledger_balances_ytd",
+  "metric": "ytd_total_debits_eur",
+  "fired_at": "2026-12-17T04:20:00Z",
+  "value": 2864400000.0,
+  "threshold": 29000000000.0,
+  "message": "ledger_balances_ytd total debits fell 92% day-over-day",
+  "labels": {
+    "team": "finance-data",
+    "env": "prod"
+  }
+}

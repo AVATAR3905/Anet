@@ -16,7 +16,7 @@ support_patterns = ["null(s)?|missing value", "invalid (date|format|value|number
                     "unexpected (format|value)", "does not match (format|pattern)"]
 refute_patterns = []
 features = { source_data_deviation = 3.0, no_changes_in_window = 0.5, runs_succeeded_but_anomalous = 0.5, error_logs = 0.3 }
-refute_features = { change_identifier_overlap = 1.5, schema_change_detected = 0.5, change_mech_type_change = 2.0, change_mech_field_removed = 2.0 }
+refute_features = { change_identifier_overlap = 1.5, schema_change_detected = 0.5, change_mech_type_change = 2.0, change_mech_field_removed = 2.0, change_mech_retention_reduced = 2.0 }
 missing_if_absent = ["Raw source file/extract for the affected delivery", "Source data contract / expected profile", "Partner delivery notes"]
 
   [[hypotheses.probes]]
@@ -47,7 +47,7 @@ support_patterns = ["no (new )?(files?|data|rows|records)", "file not (found|arr
                     "late (arrival|delivery)", "not (yet )?(delivered|arrived|received)", "missing (file|delivery|extract)"]
 refute_patterns = []
 features = { volume_drop = 1.5, no_changes_in_window = 0.5 }
-refute_features = { weekly_pattern_consistent = 1.5 }
+refute_features = { weekly_pattern_consistent = 1.5, yearly_pattern_consistent = 1.5, change_mech_retention_reduced = 2.0 }
 missing_if_absent = ["Source delivery schedule and SFTP/GCS landing log", "Partner communication"]
 
   [hypotheses.remediation]

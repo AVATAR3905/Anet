@@ -1,0 +1,166 @@
+{"ts": "2026-12-05T05:01:18.854Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 14 users"}
+{"ts": "2026-12-05T05:01:57.909Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00012.parquet 41 MB"}
+{"ts": "2026-12-05T05:04:45.275Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 430ms"}
+{"ts": "2026-12-05T05:07:45.859Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00082.parquet 43 MB"}
+{"ts": "2026-12-05T05:12:52.669Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 1s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T05:15:49.928Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00071.parquet 55 MB"}
+{"ts": "2026-12-05T05:17:06.291Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 9 users"}
+{"ts": "2026-12-05T05:19:00.467Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00094.parquet 62 MB"}
+{"ts": "2026-12-05T05:20:57.151Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 13 users"}
+{"ts": "2026-12-05T05:27:56.253Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00014.parquet 55 MB"}
+{"ts": "2026-12-05T05:28:46.328Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00006.parquet 15 MB"}
+{"ts": "2026-12-05T05:31:26.643Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 28 users"}
+{"ts": "2026-12-05T05:36:24.611Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 28 users"}
+{"ts": "2026-12-05T05:37:07.815Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 396ms"}
+{"ts": "2026-12-05T05:39:26.136Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 469ms"}
+{"ts": "2026-12-05T05:40:17.498Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 17 users"}
+{"ts": "2026-12-05T05:41:14.631Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 1s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T05:48:29.532Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 1s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T05:51:04.127Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 3s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T05:53:07.695Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00076.parquet 65 MB"}
+{"ts": "2026-12-05T05:54:25.959Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00031.parquet 53 MB"}
+{"ts": "2026-12-05T05:55:35.858Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 3s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T05:56:20.246Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 25 users"}
+{"ts": "2026-12-05T05:58:23.715Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 15 users"}
+{"ts": "2026-12-05T05:59:28.253Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 436ms"}
+{"ts": "2026-12-05T06:00:00.073Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_139 SUCCEEDED in 2.6s (us-east-1)"}
+{"ts": "2026-12-05T06:01:00.576Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 6.3s, scanned 414 MB", "run_id": "lambda-0600"}
+{"ts": "2026-12-05T06:01:00.666Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 3.1s, scanned 604 MB", "run_id": "lambda-0600"}
+{"ts": "2026-12-05T06:01:00.825Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 6.9s, scanned 543 MB", "run_id": "lambda-0600"}
+{"ts": "2026-12-05T06:03:39.252Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 6s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T06:05:28.958Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00046.parquet 67 MB"}
+{"ts": "2026-12-05T06:06:05.913Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00055.parquet 28 MB"}
+{"ts": "2026-12-05T06:14:14.395Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00070.parquet 61 MB"}
+{"ts": "2026-12-05T06:14:50.267Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00067.parquet 51 MB"}
+{"ts": "2026-12-05T06:16:00.206Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 5.7s, scanned 221 MB", "run_id": "lambda-0615"}
+{"ts": "2026-12-05T06:16:00.733Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 2.8s, scanned 185 MB", "run_id": "lambda-0615"}
+{"ts": "2026-12-05T06:16:00.931Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 5.3s, scanned 607 MB", "run_id": "lambda-0615"}
+{"ts": "2026-12-05T06:20:00.711Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_928 SUCCEEDED in 2.6s (us-east-1)"}
+{"ts": "2026-12-05T06:20:13.947Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 856ms"}
+{"ts": "2026-12-05T06:22:56.268Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 448ms"}
+{"ts": "2026-12-05T06:25:52.336Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 854ms"}
+{"ts": "2026-12-05T06:31:00.492Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 6.3s, scanned 555 MB", "run_id": "lambda-0630"}
+{"ts": "2026-12-05T06:31:00.773Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 6.7s, scanned 158 MB", "run_id": "lambda-0630"}
+{"ts": "2026-12-05T06:31:00.828Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 5.7s, scanned 153 MB", "run_id": "lambda-0630"}
+{"ts": "2026-12-05T06:31:37.302Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00032.parquet 56 MB"}
+{"ts": "2026-12-05T06:32:28.416Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 396ms"}
+{"ts": "2026-12-05T06:39:39.010Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00013.parquet 21 MB"}
+{"ts": "2026-12-05T06:40:00.098Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_940 SUCCEEDED in 1.4s (us-east-1)"}
+{"ts": "2026-12-05T06:44:35.575Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 696ms"}
+{"ts": "2026-12-05T06:46:00.329Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 6.1s, scanned 62 MB", "run_id": "lambda-0645"}
+{"ts": "2026-12-05T06:46:00.776Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 8.2s, scanned 766 MB", "run_id": "lambda-0645"}
+{"ts": "2026-12-05T06:46:00.797Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 5.3s, scanned 372 MB", "run_id": "lambda-0645"}
+{"ts": "2026-12-05T06:46:51.928Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00054.parquet 42 MB"}
+{"ts": "2026-12-05T06:48:02.917Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 4s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T06:48:36.294Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 7s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T06:51:03.569Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 336ms"}
+{"ts": "2026-12-05T06:53:54.357Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00089.parquet 82 MB"}
+{"ts": "2026-12-05T06:53:54.802Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 16 users"}
+{"ts": "2026-12-05T06:56:39.236Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00009.parquet 72 MB"}
+{"ts": "2026-12-05T07:00:00.347Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_368 SUCCEEDED in 5.9s (us-east-1)"}
+{"ts": "2026-12-05T07:01:00.034Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 7.7s, scanned 606 MB", "run_id": "lambda-0700"}
+{"ts": "2026-12-05T07:01:00.116Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 6.8s, scanned 765 MB", "run_id": "lambda-0700"}
+{"ts": "2026-12-05T07:01:00.820Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 2.9s, scanned 83 MB", "run_id": "lambda-0700"}
+{"ts": "2026-12-05T07:06:43.112Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 343ms"}
+{"ts": "2026-12-05T07:09:57.500Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 420ms"}
+{"ts": "2026-12-05T07:10:28.520Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 20 users"}
+{"ts": "2026-12-05T07:15:48.122Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 1s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T07:16:00.023Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 3.1s, scanned 380 MB", "run_id": "lambda-0715"}
+{"ts": "2026-12-05T07:16:00.610Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 5.5s, scanned 81 MB", "run_id": "lambda-0715"}
+{"ts": "2026-12-05T07:16:00.644Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 7.4s, scanned 696 MB", "run_id": "lambda-0715"}
+{"ts": "2026-12-05T07:16:37.048Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 606ms"}
+{"ts": "2026-12-05T07:20:00.102Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_608 SUCCEEDED in 5.0s (us-east-1)"}
+{"ts": "2026-12-05T07:29:49.753Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 2s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T07:31:00.080Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 8.5s, scanned 194 MB", "run_id": "lambda-0730"}
+{"ts": "2026-12-05T07:31:00.418Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 6.9s, scanned 225 MB", "run_id": "lambda-0730"}
+{"ts": "2026-12-05T07:31:00.776Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 8.9s, scanned 439 MB", "run_id": "lambda-0730"}
+{"ts": "2026-12-05T07:40:00.405Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_408 SUCCEEDED in 3.7s (us-east-1)"}
+{"ts": "2026-12-05T07:40:06.069Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 457ms"}
+{"ts": "2026-12-05T07:42:39.301Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 2 users"}
+{"ts": "2026-12-05T07:43:46.935Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 2s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T07:46:00.067Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 3.5s, scanned 686 MB", "run_id": "lambda-0745"}
+{"ts": "2026-12-05T07:46:00.257Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 3.5s, scanned 585 MB", "run_id": "lambda-0745"}
+{"ts": "2026-12-05T07:46:00.547Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 8.2s, scanned 131 MB", "run_id": "lambda-0745"}
+{"ts": "2026-12-05T07:55:52.032Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 8s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T08:00:00.395Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_549 SUCCEEDED in 3.7s (us-east-1)"}
+{"ts": "2026-12-05T08:00:36.898Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 28 users"}
+{"ts": "2026-12-05T08:01:00.120Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 8.5s, scanned 497 MB", "run_id": "lambda-0800"}
+{"ts": "2026-12-05T08:01:00.365Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 6.8s, scanned 350 MB", "run_id": "lambda-0800"}
+{"ts": "2026-12-05T08:01:00.582Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 4.2s, scanned 808 MB", "run_id": "lambda-0800"}
+{"ts": "2026-12-05T08:03:03.124Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 1s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T08:07:31.426Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 14 users"}
+{"ts": "2026-12-05T08:08:12.553Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00007.parquet 40 MB"}
+{"ts": "2026-12-05T08:08:36.983Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00063.parquet 53 MB"}
+{"ts": "2026-12-05T08:11:10.189Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 590ms"}
+{"ts": "2026-12-05T08:12:43.170Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 783ms"}
+{"ts": "2026-12-05T08:14:55.863Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 21 users"}
+{"ts": "2026-12-05T08:16:00.234Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 7.3s, scanned 131 MB", "run_id": "lambda-0815"}
+{"ts": "2026-12-05T08:16:00.471Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 2.0s, scanned 309 MB", "run_id": "lambda-0815"}
+{"ts": "2026-12-05T08:16:00.937Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 9.0s, scanned 758 MB", "run_id": "lambda-0815"}
+{"ts": "2026-12-05T08:20:00.193Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_544 SUCCEEDED in 5.5s (us-east-1)"}
+{"ts": "2026-12-05T08:31:00.376Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 7.6s, scanned 484 MB", "run_id": "lambda-0830"}
+{"ts": "2026-12-05T08:31:00.739Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 7.4s, scanned 72 MB", "run_id": "lambda-0830"}
+{"ts": "2026-12-05T08:31:00.867Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 3.6s, scanned 769 MB", "run_id": "lambda-0830"}
+{"ts": "2026-12-05T08:31:02.270Z", "component": "aws.athena.workgroup.reporting", "level": "INFO", "message": "IAM policy athena-reporting-role updated (version v7): added s3:GetObject on arn:aws:s3:::tessaly-lake-partner-share/*"}
+{"ts": "2026-12-05T08:35:03.442Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 7 users"}
+{"ts": "2026-12-05T08:40:00.057Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_962 SUCCEEDED in 5.7s (us-east-1)"}
+{"ts": "2026-12-05T08:42:31.127Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 2 users"}
+{"ts": "2026-12-05T08:44:20.406Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 863ms"}
+{"ts": "2026-12-05T08:46:00.163Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 5.2s, scanned 186 MB", "run_id": "lambda-0845"}
+{"ts": "2026-12-05T08:46:00.737Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 3.8s, scanned 546 MB", "run_id": "lambda-0845"}
+{"ts": "2026-12-05T08:46:00.818Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 5.4s, scanned 438 MB", "run_id": "lambda-0845"}
+{"ts": "2026-12-05T08:47:15.170Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00064.parquet 87 MB"}
+{"ts": "2026-12-05T08:48:00.266Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=103 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T08:54:00.327Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=153 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:00:00.491Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_769 SUCCEEDED in 4.9s (us-east-1)"}
+{"ts": "2026-12-05T09:00:00.523Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=129 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:00:00.924Z", "component": "aws.glue.crawler.curated_orders", "level": "ERROR", "message": "Crawler curated_orders failed: Internal Service Exception (Service: AWSGlue; Status Code: 500)"}
+{"ts": "2026-12-05T09:00:40.033Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 22 users"}
+{"ts": "2026-12-05T09:01:00.067Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_orders SUCCEEDED in 7.2s, scanned 276 MB", "run_id": "lambda-0900"}
+{"ts": "2026-12-05T09:01:00.326Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_daily_returns FAILED: HIVE_METASTORE_ERROR: com.amazonaws.services.glue.model.InternalServiceException: Internal Service Exception (Service: AWSGlue; Status Code: 500; Error Code: InternalServiceException; Request ID: 37697067-fake)", "run_id": "lambda-0900"}
+{"ts": "2026-12-05T09:01:00.416Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_sla_breaches FAILED: HIVE_METASTORE_ERROR: com.amazonaws.services.glue.model.InternalServiceException: Internal Service Exception (Service: AWSGlue; Status Code: 500; Error Code: InternalServiceException; Request ID: 66607659-fake)", "run_id": "lambda-0900"}
+{"ts": "2026-12-05T09:04:55.968Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 10 users"}
+{"ts": "2026-12-05T09:06:00.513Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=93 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:07:10.310Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 853ms"}
+{"ts": "2026-12-05T09:08:31.220Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 9 users"}
+{"ts": "2026-12-05T09:12:00.533Z", "component": "aws.athena.workgroup.sandbox", "level": "ERROR", "message": "Access Denied (Service: Amazon S3; Status Code: 403) for principal intern-sandbox-role on s3://tessaly-finance-restricted/"}
+{"ts": "2026-12-05T09:12:00.555Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=127 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:12:00.757Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 435ms"}
+{"ts": "2026-12-05T09:12:12.203Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 514ms"}
+{"ts": "2026-12-05T09:13:55.636Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 441ms"}
+{"ts": "2026-12-05T09:14:01.780Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 2s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T09:14:31.323Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 5s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T09:15:20.951Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 7s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T09:16:00.203Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_daily_orders FAILED: HIVE_METASTORE_ERROR: com.amazonaws.services.glue.model.InternalServiceException: Internal Service Exception (Service: AWSGlue; Status Code: 500; Error Code: InternalServiceException; Request ID: 34916773-fake)", "run_id": "lambda-0915"}
+{"ts": "2026-12-05T09:16:00.371Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_daily_returns SUCCEEDED in 4.5s, scanned 281 MB", "run_id": "lambda-0915"}
+{"ts": "2026-12-05T09:16:00.425Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_sla_breaches FAILED: HIVE_METASTORE_ERROR: com.amazonaws.services.glue.model.InternalServiceException: Internal Service Exception (Service: AWSGlue; Status Code: 500; Error Code: InternalServiceException; Request ID: 62311935-fake)", "run_id": "lambda-0915"}
+{"ts": "2026-12-05T09:18:00.711Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=115 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:18:56.048Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00010.parquet 18 MB"}
+{"ts": "2026-12-05T09:20:00.109Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_872 SUCCEEDED in 2.7s (us-east-1)"}
+{"ts": "2026-12-05T09:22:00.268Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 491ms"}
+{"ts": "2026-12-05T09:23:03.265Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 27 users"}
+{"ts": "2026-12-05T09:24:00.106Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=273 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:29:40.344Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 564ms"}
+{"ts": "2026-12-05T09:30:00.327Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=130 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:31:00.025Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_daily_returns FAILED: HIVE_METASTORE_ERROR: Timed out calling GetPartitions for table curated.orders after 30000 ms", "run_id": "lambda-0930"}
+{"ts": "2026-12-05T09:31:00.037Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Athena query ops_sla_breaches SUCCEEDED in 5.9s, scanned 483 MB", "run_id": "lambda-0930"}
+{"ts": "2026-12-05T09:31:00.316Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_daily_orders FAILED: HIVE_METASTORE_ERROR: Timed out calling GetPartitions for table curated.orders after 30000 ms", "run_id": "lambda-0930"}
+{"ts": "2026-12-05T09:31:40.208Z", "component": "aws.quicksight.dataset.ops_daily", "level": "ERROR", "message": "SPICE ingestion ops_daily failed: SQL exception from Athena: HIVE_METASTORE_ERROR InternalServiceException (Status Code: 500)"}
+{"ts": "2026-12-05T09:34:51.235Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 1 users"}
+{"ts": "2026-12-05T09:36:00.529Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=188 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:37:55.813Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 19 users"}
+{"ts": "2026-12-05T09:40:00.405Z", "component": "aws.athena.workgroup.adhoc-us", "level": "INFO", "message": "Athena query adhoc_895 SUCCEEDED in 3.9s (us-east-1)"}
+{"ts": "2026-12-05T09:42:00.086Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=197 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:42:47.167Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 778ms"}
+{"ts": "2026-12-05T09:42:57.559Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00026.parquet 54 MB"}
+{"ts": "2026-12-05T09:46:00.065Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_daily_returns FAILED: HIVE_METASTORE_ERROR: Timed out calling GetPartitions for table curated.orders after 30000 ms", "run_id": "lambda-0945"}
+{"ts": "2026-12-05T09:46:00.322Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_sla_breaches FAILED: HIVE_METASTORE_ERROR: com.amazonaws.services.glue.model.InternalServiceException: Internal Service Exception (Service: AWSGlue; Status Code: 500; Error Code: InternalServiceException; Request ID: 53664421-fake)", "run_id": "lambda-0945"}
+{"ts": "2026-12-05T09:46:00.552Z", "component": "aws.lambda.report-scheduler", "level": "ERROR", "message": "Athena query ops_daily_orders FAILED: HIVE_METASTORE_ERROR: com.amazonaws.services.glue.model.InternalServiceException: Internal Service Exception (Service: AWSGlue; Status Code: 500; Error Code: InternalServiceException; Request ID: 50937022-fake)", "run_id": "lambda-0945"}
+{"ts": "2026-12-05T09:48:00.170Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=231 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:50:00.231Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00034.parquet 83 MB"}
+{"ts": "2026-12-05T09:51:13.087Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 2s in workgroup reporting (DML concurrency)"}
+{"ts": "2026-12-05T09:54:00.731Z", "component": "aws.glue.datacatalog.eu-west-1", "level": "WARNING", "message": "CloudTrail: glue:GetPartitions errorCode=InternalServiceException count=156 in last 5m (principal athena-reporting-role)"}
+{"ts": "2026-12-05T09:55:22.205Z", "component": "aws.s3.tessaly-lake-curated", "level": "INFO", "message": "S3 PUT curated/orders/dt=2026-12-05/part-00023.parquet 27 MB"}
+{"ts": "2026-12-05T09:55:54.519Z", "component": "aws.lambda.report-scheduler", "level": "INFO", "message": "Lambda cold start 641ms"}
+{"ts": "2026-12-05T09:59:10.556Z", "component": "aws.quicksight.dataset.ops_daily", "level": "INFO", "message": "Dashboard 'Ops Daily' viewed by 24 users"}
+{"ts": "2026-12-05T09:59:34.844Z", "component": "aws.athena.workgroup.reporting", "level": "WARNING", "message": "Query queued 6s in workgroup reporting (DML concurrency)"}

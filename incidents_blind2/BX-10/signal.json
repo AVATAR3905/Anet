@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-77118",
+  "source": "lakehouse-monitoring",
+  "name": "table_change_volume_anomaly",
+  "severity": "high",
+  "component": "delta.main.sales.orders_enriched",
+  "metric": "rows_written_24h",
+  "fired_at": "2026-12-20T03:40:00Z",
+  "value": 101853053,
+  "threshold": 3000000,
+  "message": "sales.orders_enriched rows written in last 24h = 101853053 (threshold 3000000, monitor mon-4471)",
+  "labels": {
+    "team": "commerce-data",
+    "env": "prod"
+  }
+}

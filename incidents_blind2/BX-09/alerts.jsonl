@@ -1,0 +1,1 @@
+{"alert_id": "AL-4420", "source": "clickhouse-dq", "name": "duplicate_ratio_high", "severity": "medium", "component": "clickhouse/tracking.scan_events", "metric": "duplicate_scan_ratio", "fired_at": "2026-12-17T16:00:00Z", "value": 0.048, "threshold": 0.01, "message": "tracking.scan_events duplicate scan ratio 4.8% (threshold 1%)", "labels": {"team": "tracking-data"}}

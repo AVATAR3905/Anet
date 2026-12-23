@@ -59,6 +59,19 @@ class ChangeSemantics(unittest.TestCase):
         d = "-  left join dim_customer c on o.customer_id = c.id\n+  left join dim_customer c on o.account_id = c.id\n"
         self.assertIn("join_change", mechanisms(_chg(d, ctype="commit", files=["models/fct.sql"])))
 
+    def test_schedule_and_paging_raise_request_rate(self):
+        from sentinel.analysis.diffsem import runs_per_day
+        self.assertEqual(24, runs_per_day('"0 * * * *"'))
+        self.assertEqual(288, runs_per_day("*/5 * * * *"))
+        self.assertEqual(288, runs_per_day("rate(5 minutes)"))
+        self.assertIn("rate_increase", mechanisms(_chg('-  schedule: "0 * * * *"\n+  schedule: "*/5 * * * *"\n')))
+        self.assertIn("rate_increase", mechanisms(_chg("-  page_size: 200\n+  page_size: 50\n")))
+
+    def test_retention_added_or_shortened(self):
+        self.assertIn("retention_reduced", mechanisms(_chg("-retention.ms: 604800000\n+retention.ms: 259200000\n")))
+        self.assertIn("retention_reduced", mechanisms(_chg("     field = \"ts\"\n+    expiration_ms = 2592000000\n", ctype="infra")))
+        self.assertNotIn("retention_reduced", mechanisms(_chg("-retention.ms: 259200000\n+retention.ms: 604800000\n")))
+
     def test_docs_only_is_additive(self):
         self.assertEqual({"additive_only"}, mechanisms(_chg("+      description: the id\n", ctype="commit", files=["models/schema.yml"])))
 

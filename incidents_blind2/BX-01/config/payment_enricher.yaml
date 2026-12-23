@@ -1,0 +1,10 @@
+job: payment-enricher
+parallelism: 24
+state_backend: rocksdb
+checkpoint_interval: 120s
+checkpoint_timeout: 10m
+max_future_skew_seconds: 300
+sources:
+  - payments.authorized.v3
+  - payments.refunds.v1
+sink: snowpipe_streaming

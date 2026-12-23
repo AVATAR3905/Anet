@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "id": "abfss://landing@stmeridianprod.dfs.core.windows.net/claims/",
+      "type": "source",
+      "owner": "payer-integrations",
+      "criticality": "tier1",
+      "description": "Claims files (EDI 837 converted to JSON) dropped by clearing house SFTP into ADLS"
+    },
+    {
+      "id": "entra:sp/sp-dbx-claims-ingest",
+      "type": "infra",
+      "owner": "identity-platform",
+      "criticality": "tier1",
+      "description": "Entra ID service principal used by Databricks jobs to read the landing storage account via OAuth client credentials",
+      "config_path": "config/sp-dbx-claims-ingest.json"
+    },
+    {
+      "id": "dbx:job/claims_bronze_ingest",
+      "type": "job",
+      "owner": "claims-data",
+      "criticality": "tier1",
+      "description": "Databricks job (Auto Loader) landing -> bronze, every 6h",
+      "repo_path": "repo/databricks/jobs/claims_bronze_ingest.py",
+      "config_path": "config/claims_bronze_ingest.job.json",
+      "sla": {
+        "expected_schedule": "0 1,7,13,19 * * *"
+      }
+    },
+    {
+      "id": "uc:meridian_prod.bronze.claims_raw",
+      "type": "table",
+      "owner": "claims-data",
+      "criticality": "tier1",
+      "description": "Bronze claims (Delta)"
+    },
+    {
+      "id": "dbx:dlt/claims_silver",
+      "type": "pipeline",
+      "owner": "claims-data",
+      "criticality": "tier1",
+      "description": "DLT pipeline bronze -> silver with expectations"
+    },
+    {
+      "id": "uc:meridian_prod.gold.claims_daily_summary",
+      "type": "table",
+      "owner": "claims-data",
+      "criticality": "tier1",
+      "description": "Daily claims summary",
+      "sla": {
+        "freshness_minutes": 600
+      },
+      "consumers": [
+        "Claims Operations",
+        "actuarial reserving"
+      ]
+    },
+    {
+      "id": "powerbi:Claims Operations",
+      "type": "dashboard",
+      "owner": "claims-ops",
+      "criticality": "tier2",
+      "description": "Power BI claims operations"
+    }
+  ],
+  "edges": [
+    {
+      "from": "abfss://landing@stmeridianprod.dfs.core.windows.net/claims/",
+      "to": "dbx:job/claims_bronze_ingest"
+    },
+    {
+      "from": "entra:sp/sp-dbx-claims-ingest",
+      "to": "dbx:job/claims_bronze_ingest"
+    },
+    {
+      "from": "dbx:job/claims_bronze_ingest",
+      "to": "uc:meridian_prod.bronze.claims_raw"
+    },
+    {
+      "from": "uc:meridian_prod.bronze.claims_raw",
+      "to": "dbx:dlt/claims_silver"
+    },
+    {
+      "from": "dbx:dlt/claims_silver",
+      "to": "uc:meridian_prod.gold.claims_daily_summary"
+    },
+    {
+      "from": "uc:meridian_prod.gold.claims_daily_summary",
+      "to": "powerbi:Claims Operations"
+    }
+  ]
+}

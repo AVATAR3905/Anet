@@ -1,0 +1,10 @@
+{
+  "name": "orders_enrich",
+  "schedule": "0 0 1 * * ?",
+  "parameters": {
+    "date": "{{yesterday}}",
+    "start": null,
+    "end": null,
+    "mode": "merge"
+  }
+}

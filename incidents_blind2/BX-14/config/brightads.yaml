@@ -1,0 +1,4 @@
+base_url: https://api.brightads.example/reporting/v13
+metrics: [spend, impressions, clicks]
+account: halcyon-main
+token: FAKE_TOKEN_123

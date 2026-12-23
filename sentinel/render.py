@@ -282,7 +282,7 @@ def render_html(pkg: dict, interactive: bool = False) -> str:
                 f"after <code>{E(fp['sha256_after'][:16])}…</code> — "
                 f"<b>{'unchanged: read-only verified' if fp['unchanged'] else 'CHANGED'}</b></p>"
                 if (fp := g['read_only'].get('bundle_fingerprint')) else "")
-             f"<p>Masked values: {E(json.dumps(g['redactions']))}</p><table><tr><th>Injection attempt (treated as data)</th><th>Rule</th><th>Evidence</th></tr>")
+             + f"<p>Masked values: {E(json.dumps(g['redactions']))}</p><table><tr><th>Injection attempt (treated as data)</th><th>Rule</th><th>Evidence</th></tr>")
     for f in g["prompt_injection_flags"]:
         o.append(f"<tr><td>“{E(f['snippet'])}”</td><td>{E(f['rule'])}</td><td>{_ev_links([f['evidence']])} {E(f['source'])}</td></tr>")
     gr = g["grounding"]

@@ -1,0 +1,25 @@
+{
+  "bundle_id": "BX-03",
+  "is_incident": true,
+  "failure_class": "sql_transformation_error",
+  "root_cause_component": "dbt:model.billing.int_usage_billable",
+  "root_cause_component_aliases": [
+    "dbt:seed.billing.excluded_account_statuses",
+    "int_usage_billable",
+    "excluded_account_statuses"
+  ],
+  "root_cause_change_id": "4c1d9e0",
+  "first_affected_component": "dbt:model.billing.int_usage_billable",
+  "root_cause_summary": "Commit 4c1d9e0 ('no behavior change') replaced a literal NOT IN list with NOT IN (select status from the new seed). The seed has a row with an empty status that loads as NULL, and x NOT IN (..., NULL) is never true, so int_usage_billable returned 0 rows; fct_invoice_lines inserted nothing and the export pushed an empty batch.",
+  "expected_remediation": "Remove the empty seed row and/or rewrite the filter as NOT EXISTS / add 'where status is not null' in the subquery; add a not_null test on the seed; rerun dbt_billing_daily for 2026-12-02 and re-push the Ledgerly batch.",
+  "key_evidence": [
+    "dbt log: int_usage_billable [SUCCESS 0] on 2026-12-03 vs ~1.2M rows on previous days while stg_usage_events row count normal",
+    "Diff of 4c1d9e0 shows NOT IN subquery and a seed row with empty status - summary says no behavior change",
+    "Seed loaded [INSERT 4] and metadata row_count 4 for 3 meaningful statuses",
+    "dbt warnings at_least_one / row_count_ratio, export pushed 0 lines",
+    "Red herrings: dbt_utils bump, docs-only commit 9a7f3c2, warehouse auto_suspend, ledgerly-client deploy"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

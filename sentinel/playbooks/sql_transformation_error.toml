@@ -9,7 +9,7 @@ patterns = ["sql", "query", "dbt", "join", "duplicate", "fan.?out", "syntax", "c
 
 [[hypotheses]]
 id = "logic_change_wrong_results"
-change_file_patterns = ["\\.sql$", "(^|/)models?/", "dbt", "\\.ya?ml$", "macros?/"]
+change_file_patterns = ["\\.sql$", "(^|/)models?/", "dbt", "(schema|sources|properties|dbt_project)\\.ya?ml$", "macros?/", "\\.(hql|sqlx|ipynb)$", "transform"]
 statement = "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)"
 cause_kind = "change"
 change_types = ["commit", "deploy"]
@@ -44,7 +44,7 @@ missing_if_absent = ["Row counts per model before/after the change", "Uniqueness
 
 [[hypotheses]]
 id = "sql_compile_or_runtime_error"
-change_file_patterns = ["\\.sql$", "(^|/)models?/", "dbt", "\\.ya?ml$", "macros?/"]
+change_file_patterns = ["\\.sql$", "(^|/)models?/", "dbt", "(schema|sources|properties|dbt_project)\\.ya?ml$", "macros?/", "\\.(hql|sqlx|ipynb)$", "transform"]
 statement = "A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change"
 cause_kind = "change"
 change_types = ["commit", "deploy"]

@@ -1,0 +1,1 @@
+{"ticket_id": "T-1202", "ts": "2026-12-18T08:55:00Z", "reporter": "carrier billing analyst", "text": "Some parcels show two DELIVERED scans with different times in the SLA export, and the on-time % jumped. Carrier invoice reconciliation is due Friday."}

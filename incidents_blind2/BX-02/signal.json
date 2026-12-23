@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-30417",
+  "source": "synapse-dq",
+  "name": "daily_sales_drop",
+  "severity": "high",
+  "component": "synapse:dw.fct_store_sales",
+  "metric": "daily_net_sales_gbp",
+  "fired_at": "2026-12-15T07:30:00.000Z",
+  "value": 1058774.91,
+  "threshold": 1387972.5,
+  "message": "dw.fct_store_sales net sales for 2026-12-14 is 39% below same-weekday 4-week average",
+  "labels": {
+    "team": "retail-analytics",
+    "env": "prod"
+  }
+}

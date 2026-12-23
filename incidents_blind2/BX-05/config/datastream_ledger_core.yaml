@@ -1,0 +1,6 @@
+stream: ledger-core-cdc
+source: cloudsql/ledger-core
+destination: bigquery/raw
+mode: merge
+max_concurrent_backfill_tasks: 16
+backfill: none

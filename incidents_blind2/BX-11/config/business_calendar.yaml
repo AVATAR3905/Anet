@@ -1,0 +1,10 @@
+# company business calendar (customers are US/EU businesses)
+us:
+  holidays:
+    - 2026-11-26  # Thanksgiving Day - most customer offices closed
+    - 2026-11-27  # day after Thanksgiving - reduced
+    - 2026-12-25
+eu:
+  holidays:
+    - 2026-12-25
+    - 2026-12-26

@@ -35,7 +35,11 @@ _UNIT = {"k": 1e3, "kb": 1e3, "ki": 1024, "m": 1e6, "mb": 1e6, "mi": 1024 ** 2, 
 CAPACITY_KEY = re.compile(r"(worker|instance|node|replica|count|max|min_|pool|slot|concurren|parallel|thread|"
                           r"memory|mem\b|_mem|ram|cpu|core|heap|quota|limit|capacity|executor|partitions?\b|shards?|"
                           r"batch_?size|buffer|disk|storage_gb|rps|qps|rate|throughput|connections?)", re.I)
-TIMEOUT_KEY = re.compile(r"(timeout|deadline|ttl|expir|retention|ack_?deadline|grace)", re.I)
+TIMEOUT_KEY = re.compile(r"(timeout|deadline|ack_?deadline|grace)", re.I)
+RETENTION_KEY = re.compile(r"(expir|\bttl\b|_ttl|ttl_|retention|time_?to_?live|lifecycle|delete_?after|max_?age|keep_?days)", re.I)
+INVERSE_RATE_KEY = re.compile(r"(page_?size|per_?page|fetch_?size|chunk_?size|records_?per_?(call|request))", re.I)
+VOLUME_KEY = re.compile(r"(lookback|look_back|window_?(hours|days|minutes)|history_?(days|hours)|backfill_?days)", re.I)
+SCHEDULE_KEY = re.compile(r"(schedule|cron|interval|frequency|cadence|every|rate)", re.I)
 RATE_KEY = re.compile(r"(concurren|parallel|rps|qps|rate|requests?_per|batch_?size|threads?|workers?)", re.I)
 TYPE_WORDS = {"int", "integer", "int64", "int32", "bigint", "long", "float", "float64", "double", "numeric", "decimal",
               "number", "string", "str", "text", "varchar", "bool", "boolean", "timestamp", "date", "datetime", "bytes",
@@ -95,6 +99,46 @@ def _kv(lines: list[str]) -> dict[str, tuple[str, str]]:
     return out
 
 
+def runs_per_day(v: str) -> float | None:
+    """Approximate executions per day of a schedule value: cron (5 fields), @hourly-style, 'rate(5 minutes)',
+    'every 10m', or a bare interval in minutes. None when it cannot be read."""
+    s = v.strip().strip("\"'").strip().lower()
+    named = {"@yearly": 1 / 365, "@annually": 1 / 365, "@monthly": 1 / 30, "@weekly": 1 / 7, "@daily": 1, "@midnight": 1,
+             "@hourly": 24}
+    if s in named:
+        return named[s]
+    m = re.match(r"(?:rate\(|every\s*)?(\d+)\s*(s|sec|seconds?|m|min|minutes?|h|hours?|d|days?)\)?$", s)
+    if m:
+        n, u = float(m.group(1)), m.group(2)[0]
+        per = {"s": 86400, "m": 1440, "h": 24, "d": 1}[u]
+        return per / n if n else None
+    f = s.split()
+    if len(f) in (5, 6):
+        def count(field: str, span: int) -> float:
+            if field in ("*", "?"):
+                return span
+            if field.startswith("*/") and field[2:].isdigit():
+                return span / int(field[2:])
+            total = 0.0
+            for part in field.split(","):
+                if "/" in part:
+                    rng, step = part.split("/", 1)
+                    lo, _, hi = rng.partition("-")
+                    if lo.isdigit() and hi.isdigit() and step.isdigit():
+                        total += (int(hi) - int(lo)) / int(step) + 1
+                    else:
+                        total += 1
+                elif "-" in part:
+                    lo, hi = part.split("-", 1)
+                    total += (int(hi) - int(lo) + 1) if lo.isdigit() and hi.isdigit() else 1
+                else:
+                    total += 1
+            return total
+        mins, hours = f[0], f[1]
+        return count(mins, 60) * count(hours, 24)
+    return None
+
+
 def _kind(v: str) -> str:
     v = v.strip().rstrip(",").strip()
     if re.fullmatch(r"-?\d+(\.\d+)?", v):
@@ -130,9 +174,26 @@ def analyse_change(change: dict) -> list[dict]:
         (ov, oline), (nv, nline) = krem[k], kadd[k]
         if ov == nv:
             continue
+        if SCHEDULE_KEY.search(k):
+            ro, rn = runs_per_day(ov), runs_per_day(nv)
+            if ro and rn and rn > ro * 1.5:
+                hit("rate_increase", f"{k}: runs/day {ro:g} -> {rn:g}", nline)
+                continue
+            if ro and rn and rn < ro / 1.5:
+                hit("frequency_decrease", f"{k}: runs/day {ro:g} -> {rn:g}", nline)
+                continue
         a, b = _num(ov), _num(nv)
         if a is not None and b is not None and a != b:
-            if TIMEOUT_KEY.search(k):
+            if RETENTION_KEY.search(k):
+                if b < a:
+                    hit("retention_reduced", f"{k}: {ov} -> {nv}", nline)
+            elif INVERSE_RATE_KEY.search(k):
+                if b < a:
+                    hit("rate_increase", f"{k}: {ov} -> {nv} (more requests for the same data)", nline)
+            elif VOLUME_KEY.search(k):
+                if b > a:
+                    hit("rate_increase", f"{k}: {ov} -> {nv} (more data per run)", nline)
+            elif TIMEOUT_KEY.search(k):
                 if b < a:
                     hit("timeout_decrease", f"{k}: {ov} -> {nv}", nline)
             elif CAPACITY_KEY.search(k):
@@ -161,6 +222,12 @@ def analyse_change(change: dict) -> list[dict]:
             continue
         if ENDPOINT_KEY.search(k):
             hit("endpoint_change", f"{k}: {ov} -> {nv}", nline)
+
+    # an expiry/TTL/retention setting that appears where there was none: old data starts being deleted
+    for k, (nv, nline) in sorted(kadd.items()):
+        if k not in krem and RETENTION_KEY.search(k) and not re.search(r"\b(null|none|0|false|never)\b", nv, re.I):
+            hit("retention_reduced", f"{k} added ({nv[:60]})", nline)
+            break
 
     # machine type shrink (n2-highmem-8 -> n2-standard-4)
     mo = [m for l in rem for m in MACHINE.finditer(l)]

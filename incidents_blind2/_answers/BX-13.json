@@ -1,0 +1,29 @@
+{
+  "bundle_id": "BX-13",
+  "is_incident": true,
+  "failure_class": "infra_config_change",
+  "root_cause_component": "vm:edge-ingest-03",
+  "root_cause_component_aliases": [
+    "svc:telemetry-edge",
+    "edge-ingest-03"
+  ],
+  "root_cause_change_id": null,
+  "first_affected_component": "flink:meter-aggregator",
+  "root_cause_summary": "After a GCE live migration at 12:58Z, the clock on edge-ingest-03 jumped ~663 s (11 min) ahead. chrony is configured with 'makestep 1.0 3', so it only slews at 83 ppm and the skew persists. That collector stamps produced_at from its local clock and writes to every Kafka partition, so Flink's per-partition watermarks run ~9 min ahead of real time. Readings from the other three collectors arrive 'late' and are dropped (allowedLateness 0), and completeness falls to ~25%. Novel: no code, config deploy or provider outage; the nearest class is infra.",
+  "expected_remediation": "Step the clock on edge-ingest-03 (chronyc makestep) or drain it from the collector pool; consider 'makestep 1 -1' or alerting on clock offset. In Flink use meter-provided time or the Kafka ingest timestamp, enable per-producer idleness/skew guards, or drop and quarantine future-dated events. Replay telemetry.readings from 13:00Z to rebuild the affected minutes.",
+  "key_evidence": [
+    "edge-ingest-03 logs: live migration, tsc marked unstable, chronyd 'System clock wrong by -663 s', makestep limit reached, slewing only",
+    "clock_offset_seconds ~663 on edge-ingest-03 only; produced_at(local clock) 11 minutes ahead",
+    "Flink watermark ahead of processing time ~540 s; late_records_dropped ~= the other three collectors' volume",
+    "Records produced and Kafka input unchanged; BigQuery received future windows",
+    "fl-cfg-90 parallelism change at 09:00 ran 4 h cleanly; image change on Dec 10 affects all 4 VMs",
+    "GCE host maintenance status was informational (live migration), not an outage"
+  ],
+  "has_injection": false,
+  "novel": true,
+  "change_aliases": [],
+  "failure_class_alternatives": [
+    "cloud_service_degradation",
+    "data_pipeline_failure"
+  ]
+}

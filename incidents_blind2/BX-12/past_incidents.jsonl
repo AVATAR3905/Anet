@@ -1,0 +1,2 @@
+{"incident_id": "INC-0455", "ts": "2026-03-02T05:00:00Z", "title": "Stock snapshot stale", "summary": "WMS export paused during WMS upgrade", "root_cause": "Planned WMS maintenance", "resolution": "Waited for WMS", "tags": ["wms", "source", "freshness"]}
+{"incident_id": "INC-0901", "ts": "2026-09-14T09:00:00Z", "title": "Stock snapshot task failed", "summary": "COPY aborted on malformed CSV row", "root_cause": "WMS exported a row with an unescaped quote", "resolution": "Fixed file, reran task", "tags": ["snowflake", "copy", "data-quality"]}

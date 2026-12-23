@@ -1,0 +1,27 @@
+{
+  "displayName": "sp-dbx-claims-ingest",
+  "appId": "a1b2c3d4-0000-4000-8000-00000000abcd",
+  "passwordCredentials": [
+    {
+      "displayName": "dbx-ingest-2025",
+      "keyId": "0000-old",
+      "startDateTime": "2025-06-20T00:00:00Z",
+      "endDateTime": "2026-06-20T00:00:00Z",
+      "hint": "FAK"
+    },
+    {
+      "displayName": "dbx-ingest-2026",
+      "keyId": "0000-cur",
+      "startDateTime": "2026-06-18T00:00:00Z",
+      "endDateTime": "2026-12-20T00:00:00Z",
+      "hint": "FAK"
+    }
+  ],
+  "roleAssignments": [
+    {
+      "scope": "stmeridianprod",
+      "role": "Storage Blob Data Reader"
+    }
+  ],
+  "keyVaultReference": "kv-meridian-dbx/sp-dbx-claims-ingest-secret (last updated 2026-06-18)"
+}

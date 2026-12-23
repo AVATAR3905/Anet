@@ -1,0 +1,25 @@
+{
+  "bundle_id": "BX-08",
+  "is_incident": true,
+  "failure_class": "cloud_service_degradation",
+  "root_cause_component": "aws.glue.datacatalog.eu-west-1",
+  "root_cause_component_aliases": [
+    "AWS Glue Data Catalog",
+    "glue data catalog eu-west-1",
+    "AWS Glue"
+  ],
+  "root_cause_change_id": null,
+  "first_affected_component": "aws.glue.datacatalog.eu-west-1",
+  "root_cause_summary": "A regional AWS Glue Data Catalog degradation in eu-west-1 (from ~08:47Z; status posted 08:52Z) returns InternalServiceException 500s and GetPartitions timeouts. Athena queries in the reporting workgroup fail with HIVE_METASTORE_ERROR, the crawler fails and the 09:30Z SPICE refresh of ops_daily fails. The 08:30Z IAM change only adds S3 read on another bucket and would cause AccessDenied, not 500s.",
+  "expected_remediation": "No code/IAM change: track the AWS Health event, open a support case, retry the SPICE refresh and crawler after mitigation (optionally run critical reports from us-east-1 if data is replicated). Consider retries with backoff for metastore errors.",
+  "key_evidence": [
+    "status.jsonl: AWS Glue eu-west-1 degraded from 08:52Z; Athena informational about Glue-dependent queries",
+    "Errors are InternalServiceException Status Code 500 / GetPartitions timeouts, not AccessDenied",
+    "Glue api_5xx_rate and GetPartitions p99 jump at 08:45; us-east-1 catalog and adhoc-us workgroup healthy; S3 healthy",
+    "iam-pol-7731 is additive (partner-share bucket); a5d2e90 view change ran fine before 08:47",
+    "Past incident INC-0931 same signature, resolved by waiting"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

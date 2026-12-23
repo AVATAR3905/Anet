@@ -86,7 +86,8 @@ statement = "A certificate, key or token reached its expiry date (no change caus
 cause_kind = "internal"
 cause_asset_patterns = ["cert|tls|ssl|x509|pki|secret|credential|keystore|truststore|token|api.?key"]
 support_patterns = ["certificate (has )?expired|cert(ificate)? .{0,30}expir|expired certificate", "notafter|not after|validity", "pkix|certpathvalidator|x509|unable to verify",
-                    "sslhandshake|handshake (failed|failure)|tls handshake", "(token|key|credential|secret)s? .{0,30}expired|expired (token|key|credential)"]
+                    "sslhandshake|handshake (failed|failure)|tls handshake", "(token|key|credential|secret)s? .{0,30}expired|expired (token|key|credential)",
+                    "expir(y|ation) (notice|warning|reminder)|will expire|expires (on|at|in) ", "invalid_client|unauthorized_client|AADSTS\\d+|invalid_grant"]
 refute_patterns = []
 features = { error_logs = 0.5, failed_runs = 0.5 }
 refute_features = { change_mech_permission_removed = 1.0, change_mech_credential_rotation = 1.0, status_event_overlap = 1.0 }

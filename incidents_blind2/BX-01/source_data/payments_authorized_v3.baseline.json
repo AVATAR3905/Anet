@@ -1,0 +1,16 @@
+{
+  "row_count": 280000,
+  "columns": {
+    "event_time": {
+      "null_rate": 0.0,
+      "type": "integer",
+      "unit": "epoch_millis",
+      "min": 1700000000000,
+      "max": 1900000000000
+    },
+    "amount_minor": {
+      "null_rate": 0.0,
+      "type": "integer"
+    }
+  }
+}

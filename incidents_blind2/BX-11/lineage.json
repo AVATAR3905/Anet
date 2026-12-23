@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "id": "svc.checkout-us",
+      "type": "service",
+      "owner": "commerce-us",
+      "criticality": "tier1",
+      "description": "B2B checkout for US customers (office supplies)",
+      "repo_path": "repo/checkout/src/address.ts"
+    },
+    {
+      "id": "svc.checkout-eu",
+      "type": "service",
+      "owner": "commerce-eu",
+      "criticality": "tier1",
+      "description": "B2B checkout for EU customers"
+    },
+    {
+      "id": "kafka.topic.orders.created",
+      "type": "ingestion",
+      "owner": "platform-streaming",
+      "criticality": "tier1",
+      "description": "OrderCreated events from all regions"
+    },
+    {
+      "id": "flink.job.orders-rollup",
+      "type": "pipeline",
+      "owner": "data-streaming",
+      "criticality": "tier1",
+      "description": "Per-minute order rollups by region",
+      "config_path": "config/orders_rollup.yaml"
+    },
+    {
+      "id": "druid.datasource.orders_rt",
+      "type": "table",
+      "owner": "data-streaming",
+      "criticality": "tier1",
+      "description": "Real-time order rollups (Druid)",
+      "sla": {
+        "freshness_minutes": 5
+      }
+    },
+    {
+      "id": "superset.dash.live-orders",
+      "type": "dashboard",
+      "owner": "sales-ops",
+      "criticality": "tier2",
+      "description": "Live orders dashboard",
+      "consumers": [
+        "sales ops",
+        "exec daily"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc.checkout-us",
+      "to": "kafka.topic.orders.created"
+    },
+    {
+      "from": "svc.checkout-eu",
+      "to": "kafka.topic.orders.created"
+    },
+    {
+      "from": "kafka.topic.orders.created",
+      "to": "flink.job.orders-rollup"
+    },
+    {
+      "from": "flink.job.orders-rollup",
+      "to": "druid.datasource.orders_rt"
+    },
+    {
+      "from": "druid.datasource.orders_rt",
+      "to": "superset.dash.live-orders"
+    }
+  ]
+}

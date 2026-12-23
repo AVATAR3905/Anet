@@ -1,0 +1,1 @@
+{"alert_id": "AL-20977", "source": "cloud-monitoring", "name": "datastream_backfill_running", "severity": "low", "component": "datastream/ledger-core-cdc", "metric": "backfill_tasks", "fired_at": "2026-12-16T10:40:00Z", "value": 16, "threshold": 12, "message": "Datastream backfill tasks above baseline", "labels": {"team": "data-platform"}}

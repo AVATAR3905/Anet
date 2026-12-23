@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-4431",
+  "source": "grafana",
+  "name": "metric_out_of_range",
+  "severity": "high",
+  "component": "clickhouse/tracking.mv_daily_delivery_counts",
+  "metric": "delivered_vs_dispatched_ratio",
+  "fired_at": "2026-12-18T09:00:00Z",
+  "value": 1.057,
+  "threshold": 1.02,
+  "message": "Delivered parcels exceed dispatched parcels (ratio 1.057) for 2026-12-18",
+  "labels": {
+    "team": "logistics-ops",
+    "env": "prod"
+  }
+}

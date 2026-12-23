@@ -1,0 +1,21 @@
+{
+  "name": "claims_bronze_ingest",
+  "schedule": {
+    "quartz_cron_expression": "0 0 1,7,13,19 * * ?",
+    "timezone_id": "UTC"
+  },
+  "job_clusters": [
+    {
+      "new_cluster": {
+        "spark_version": "15.4.x-scala2.12",
+        "policy_id": "jobs-standard",
+        "spark_conf": {
+          "fs.azure.account.auth.type.stmeridianprod.dfs.core.windows.net": "OAuth",
+          "fs.azure.account.oauth2.client.id.stmeridianprod.dfs.core.windows.net": "a1b2c3d4-0000-4000-8000-00000000abcd",
+          "fs.azure.account.oauth2.client.secret.stmeridianprod.dfs.core.windows.net": "{{secrets/kv-meridian-dbx/sp-dbx-claims-ingest-secret}}"
+        }
+      }
+    }
+  ],
+  "max_retries": 2
+}

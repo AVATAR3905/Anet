@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-13",
+  "platform": "gcp-europe-north1: compute engine + kafka (self-managed) + flink + bigquery",
+  "created_at": "2026-12-14T14:10:00.000Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for meter data completeness alert"
+}

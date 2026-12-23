@@ -1,0 +1,1 @@
+{"incident_id": "INC-0931", "ts": "2026-06-17T14:10:00.000Z", "title": "Athena HIVE_METASTORE_ERROR in eu-west-1", "summary": "Reports failed for 70 minutes", "root_cause": "Regional Glue Data Catalog degradation (AWS)", "resolution": "Waited for AWS mitigation; re-ran refreshes", "tags": ["aws", "glue", "athena", "provider"]}

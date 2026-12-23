@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "id": "svc/ledger-core",
+      "type": "service",
+      "owner": "core-banking",
+      "criticality": "tier1",
+      "description": "Ledger core (Cloud SQL Postgres)"
+    },
+    {
+      "id": "datastream/ledger-core-cdc",
+      "type": "ingestion",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "Datastream CDC from ledger-core Postgres to BigQuery raw",
+      "config_path": "config/datastream_ledger_core.yaml"
+    },
+    {
+      "id": "tf:modules/bq_raw_tables",
+      "type": "infra",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "Terraform module managing raw dataset tables (partitioning, labels, expiration)",
+      "repo_path": "repo/platform-tf/modules/bq_raw_tables/main.tf"
+    },
+    {
+      "id": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries",
+      "type": "table",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "Raw ledger entries, partitioned DAY(posted_at), full history since 2025-12-01",
+      "sla": {
+        "freshness_minutes": 30
+      }
+    },
+    {
+      "id": "composer/fin_daily/build_balances",
+      "type": "job",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Composer task computing YTD balances per account",
+      "repo_path": "repo/fin-dags/build_balances.sql",
+      "sla": {
+        "expected_schedule": "0 4 * * *"
+      }
+    },
+    {
+      "id": "projects/halden-fin-prod/datasets/finance/tables/ledger_balances_ytd",
+      "type": "table",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "YTD balances per GL account",
+      "sla": {
+        "freshness_minutes": 1500
+      },
+      "consumers": [
+        "Finance Close dashboard",
+        "regulatory reporting"
+      ]
+    },
+    {
+      "id": "looker/finance_close",
+      "type": "dashboard",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "Looker Finance Close"
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc/ledger-core",
+      "to": "datastream/ledger-core-cdc"
+    },
+    {
+      "from": "datastream/ledger-core-cdc",
+      "to": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries"
+    },
+    {
+      "from": "tf:modules/bq_raw_tables",
+      "to": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries"
+    },
+    {
+      "from": "projects/halden-fin-prod/datasets/raw/tables/ledger_entries",
+      "to": "composer/fin_daily/build_balances"
+    },
+    {
+      "from": "composer/fin_daily/build_balances",
+      "to": "projects/halden-fin-prod/datasets/finance/tables/ledger_balances_ytd"
+    },
+    {
+      "from": "projects/halden-fin-prod/datasets/finance/tables/ledger_balances_ytd",
+      "to": "looker/finance_close"
+    }
+  ]
+}

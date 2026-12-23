@@ -1,0 +1,1 @@
+{"alert_id": "AL-6630", "source": "flink-metrics", "name": "late_records_high", "severity": "medium", "component": "flink:meter-aggregator", "metric": "late_records_dropped_5m", "fired_at": "2026-12-14T13:07:00.000Z", "value": 448000, "threshold": 1000, "message": "meter-aggregator dropping late records", "labels": {"team": "grid-data"}}

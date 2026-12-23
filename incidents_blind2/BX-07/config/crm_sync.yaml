@@ -1,0 +1,12 @@
+instance: na-3
+flows:
+  extract_opportunities:
+    schedule: "*/5 * * * *"
+    page_size: 50
+    lookback_hours: 24   # avoid gaps if a run is skipped
+    max_retries: 3
+    retry_backoff: exponential
+  extract_accounts:
+    schedule: "2 */6 * * *"
+    page_size: 200
+    lookback_hours: 6

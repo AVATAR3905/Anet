@@ -102,7 +102,15 @@ The generic playbook (recent-change regression, external event, unexplained inte
 
 ## 8. Evaluation and cost
 
-Practice set, offline: 10/10 on detection, class, root-cause component and change. The weak-evidence case reports low confidence with a missing-evidence list, and both planted injections are flagged.
+Practice set, offline: 10/10 on detection, class, root-cause component and change.
+
+**Blind sets.** Separate agents that never saw the code wrote two blind sets: 12 bundles, then 14 bundles on other platforms (AWS, Azure, Snowflake, Databricks, Flink) with new naming styles and traps. First runs, before any fix:
+- first set: 2/12;
+- second set, after the generic fixes driven by the first: 4/14, with detection 86 %, class 64 %, component 43 % and change 71 %.
+
+No first-run answer was high-confidence and wrong. Each miss was then analysed and fixed only generically: change semantics, seasonality, relevance of provider events, the delivering source and required mechanisms. The sets are now at 12/12 and 11/14 and serve as development sets.
+
+**Stress benchmark** (`sentinel stress`, a generator separate from the agent, FAQ Q27). The 6 invariant perturbations (renamed ids, a one-year time shift, shuffling, noise, a decoy commit, injections) keep 100 % of answers. The 6 degrading ones (drop logs, changes, runs/metrics, lineage, code/config, or use a free-text signal) keep 83 % correct and 100 % *safe*, meaning correct or not high-confidence, with 0 % confident-wrong.
 
 Each run takes about 22 tool calls and under 1 s. A bundle with 20× the practice data (weeks of history) runs in a few seconds: change-point search computes each baseline once and scans long series on a coarse grid, then refines locally.
 

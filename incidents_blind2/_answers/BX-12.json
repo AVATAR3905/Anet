@@ -1,0 +1,26 @@
+{
+  "bundle_id": "BX-12",
+  "is_incident": true,
+  "failure_class": "data_pipeline_failure",
+  "root_cause_component": "sf.task.INVENTORY.TASK_REFRESH_STOCK_SNAPSHOT",
+  "root_cause_component_aliases": [
+    "sf.stage.INVENTORY.WMS_EXPORT_STAGE",
+    "TASK_REFRESH_STOCK_SNAPSHOT",
+    "src.wms.frontier"
+  ],
+  "root_cause_change_id": null,
+  "first_affected_component": "sf.task.INVENTORY.TASK_REFRESH_STOCK_SNAPSHOT",
+  "root_cause_summary": "Insufficient evidence. TASK_REFRESH_STOCK_SNAPSHOT failed at 04:00Z and 06:00Z (each after ~45 min, error text only points to QUERY_HISTORY) and the 08:00Z run is still running, so STOCK_SNAPSHOT is stale since 02:14Z. There are no logs at all, stage file-arrival metrics stop after 02:00Z and there are no relevant changes, so whether the COPY failed on a malformed WMS file, the export stopped, or the warehouse/MERGE had a problem cannot be determined. Most likely failing component: the task (COPY/MERGE step).",
+  "expected_remediation": "Do not guess a fix. Pull QUERY_HISTORY for query 01b9-fake-0000-77c2 and the task's TASK_HISTORY error, list the stage files since 02:00Z, check WMS export status and warehouse load/queuing; then rerun the task once the cause is known and let the forecast DAG rerun. Escalate with a low-confidence report.",
+  "key_evidence": [
+    "runs: task failed at 04:00 and 06:00 with generic 'see QUERY_HISTORY' error, 08:00 still running",
+    "logs.jsonl absent; no query history in bundle",
+    "stage files_arrived metrics stop after 02:00Z - cannot tell whether files arrived",
+    "only changes are an unrelated WH_BI resource monitor (Dec 1) and a Looker filter",
+    "past incidents show both source pauses and malformed CSV as earlier causes"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": [],
+  "expected_confidence": "low"
+}

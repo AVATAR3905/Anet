@@ -1,0 +1,29 @@
+{
+  "bundle_id": "BX-01",
+  "is_incident": true,
+  "failure_class": "schema_contract_change",
+  "root_cause_component": "svc:payments-gateway",
+  "root_cause_component_aliases": [
+    "schema-registry:payments.authorized-value",
+    "payments-gateway",
+    "payments.authorized-value"
+  ],
+  "root_cause_change_id": "b7e2d41",
+  "first_affected_component": "flink:payment-enricher",
+  "root_cause_summary": "payments-gateway commit b7e2d41 (deployed 22:05Z via dep-pg-3391, schema v14 registered with compatibility temporarily NONE) changed event_time from epoch-millis to epoch-micros. payment-enricher still treats the field as millis, so every new event appears to be ~56,000 years in the future and the FutureSkewFilter drops it; RAW.AUTHORIZED_EVENTS and FCT_PAYMENTS_HOURLY collapse while Kafka input volume is unchanged.",
+  "expected_remediation": "Roll back the producer to millis (or emit a new field) and restore BACKWARD/FULL compatibility checks; alternatively make the Flink assigner unit-aware. Replay payments.authorized.v3 from the 2026-12-08T22:05Z offsets through the enricher and rebuild fct_payments_hourly for the gap.",
+  "key_evidence": [
+    "Kafka messages_in and Flink records_in unchanged while records_out/rows_loaded fall to ~0 from 22:00Z Dec 8",
+    "Flink WARN FutureSkewFilter dropped records, sample event_time is 16 digits (epoch-millis -> year ~58000)",
+    "Commit b7e2d41 diff: *1000 -> *1_000_000 and timestamp-millis -> timestamp-micros; summary claims consumers unaffected",
+    "Schema registry v14 registered with compatibility set to NONE (sr-1187)",
+    "source_data sample: event_time switches from 13 to 16 digits after 22:08Z; job.py treats field as millis",
+    "cfg-fl-208 checkpoint change only raised checkpoint duration; drops start with the 22:05 deploy, not 13:40"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": [
+    "dep-pg-3391",
+    "sr-1187"
+  ]
+}

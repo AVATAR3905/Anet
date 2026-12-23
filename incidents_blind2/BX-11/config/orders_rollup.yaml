@@ -1,0 +1,4 @@
+job: orders-rollup
+window: 1m
+allowed_lateness: 30s
+regions: [us, eu, ca]

@@ -1,0 +1,307 @@
+{"ts": "2026-11-26T10:01:24Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (1 events)"}
+{"ts": "2026-11-26T10:03:48Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T10:06:57Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-7112551 placed (EU)"}
+{"ts": "2026-11-26T10:07:02Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 432ms"}
+{"ts": "2026-11-26T10:09:30Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 550ms"}
+{"ts": "2026-11-26T10:10:45Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 2 leader epoch stable"}
+{"ts": "2026-11-26T10:12:51Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 418ms"}
+{"ts": "2026-11-26T10:13:58Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-6839252 placed (EU)"}
+{"ts": "2026-11-26T10:18:30Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-1734059 placed (EU)"}
+{"ts": "2026-11-26T10:21:01Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1226ms"}
+{"ts": "2026-11-26T10:25:21Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 169ms"}
+{"ts": "2026-11-26T10:38:06Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-3715658 placed by account ACCT-6009 (21 lines)"}
+{"ts": "2026-11-26T10:40:04Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T10:40:19Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 927ms"}
+{"ts": "2026-11-26T10:43:05Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T10:43:25Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 925ms"}
+{"ts": "2026-11-26T10:46:23Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1230ms"}
+{"ts": "2026-11-26T10:51:33Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1216ms"}
+{"ts": "2026-11-26T10:57:22Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-6887358 placed (EU)"}
+{"ts": "2026-11-26T10:58:38Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 3 leader epoch stable"}
+{"ts": "2026-11-26T11:02:46Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-2181801 placed (EU)"}
+{"ts": "2026-11-26T11:03:39Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1016ms"}
+{"ts": "2026-11-26T11:08:23Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-1498616 placed (EU)"}
+{"ts": "2026-11-26T11:14:02Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 305ms"}
+{"ts": "2026-11-26T11:14:05Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T11:14:31Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T11:28:47Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T11:43:07Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 438ms"}
+{"ts": "2026-11-26T11:44:55Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 11 leader epoch stable"}
+{"ts": "2026-11-26T11:50:45Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-1753695 placed by account ACCT-9360 (3 lines)"}
+{"ts": "2026-11-26T11:51:46Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-4897659 placed (EU)"}
+{"ts": "2026-11-26T11:52:13Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 523ms"}
+{"ts": "2026-11-26T12:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 460915 completed in 466ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T12:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 7432 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T12:00:01Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-9948187 placed (EU)"}
+{"ts": "2026-11-26T12:02:42Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1400ms"}
+{"ts": "2026-11-26T12:04:24Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 0 leader epoch stable"}
+{"ts": "2026-11-26T12:06:12Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 2 leader epoch stable"}
+{"ts": "2026-11-26T12:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 195258 completed in 881ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T12:13:25Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T12:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 4544 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T12:18:48Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T12:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 501147 completed in 535ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T12:22:54Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 271ms"}
+{"ts": "2026-11-26T12:27:23Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T12:28:29Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1241ms"}
+{"ts": "2026-11-26T12:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 714480 completed in 863ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T12:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 8456 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T12:34:56Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 3 leader epoch stable"}
+{"ts": "2026-11-26T12:36:05Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T12:36:53Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T12:39:50Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 1 leader epoch stable"}
+{"ts": "2026-11-26T12:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 114334 completed in 405ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T12:40:05Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T12:42:31Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-1701819 placed (EU)"}
+{"ts": "2026-11-26T12:42:37Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-6624818 placed by account ACCT-7308 (12 lines)"}
+{"ts": "2026-11-26T12:43:13Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 10 leader epoch stable"}
+{"ts": "2026-11-26T12:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 5796 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T12:45:12Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 7 leader epoch stable"}
+{"ts": "2026-11-26T12:46:38Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 820ms"}
+{"ts": "2026-11-26T12:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 683767 completed in 505ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T12:51:24Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-6277140 placed (EU)"}
+{"ts": "2026-11-26T12:52:06Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 7 leader epoch stable"}
+{"ts": "2026-11-26T12:57:37Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 539ms"}
+{"ts": "2026-11-26T13:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 552051 completed in 371ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T13:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 6403 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T13:02:33Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1189ms"}
+{"ts": "2026-11-26T13:07:38Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-2330204 placed by account ACCT-9451 (21 lines)"}
+{"ts": "2026-11-26T13:08:10Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T13:09:20Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-8914260 placed by account ACCT-7248 (4 lines)"}
+{"ts": "2026-11-26T13:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 539689 completed in 807ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T13:11:43Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T13:13:31Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T13:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 3700 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T13:16:42Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (1 events)"}
+{"ts": "2026-11-26T13:19:27Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-2413810 placed (EU)"}
+{"ts": "2026-11-26T13:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 813890 completed in 430ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T13:22:49Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 315ms"}
+{"ts": "2026-11-26T13:25:39Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-8001371 placed by account ACCT-3642 (25 lines)"}
+{"ts": "2026-11-26T13:26:06Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T13:26:39Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 490ms"}
+{"ts": "2026-11-26T13:27:26Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T13:29:44Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1012ms"}
+{"ts": "2026-11-26T13:29:48Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 4 leader epoch stable"}
+{"ts": "2026-11-26T13:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 691970 completed in 693ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T13:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 7062 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T13:31:43Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 534ms"}
+{"ts": "2026-11-26T13:33:53Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-6682071 placed by account ACCT-6786 (34 lines)"}
+{"ts": "2026-11-26T13:34:55Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 10 leader epoch stable"}
+{"ts": "2026-11-26T13:36:23Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 9 leader epoch stable"}
+{"ts": "2026-11-26T13:37:17Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-3032727 placed (EU)"}
+{"ts": "2026-11-26T13:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 423905 completed in 641ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T13:40:58Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 4 leader epoch stable"}
+{"ts": "2026-11-26T13:44:54Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 9 leader epoch stable"}
+{"ts": "2026-11-26T13:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 7849 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T13:46:34Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 7 leader epoch stable"}
+{"ts": "2026-11-26T13:48:53Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-7577633 placed (EU)"}
+{"ts": "2026-11-26T13:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 458041 completed in 419ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T13:50:38Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-5871884 placed (EU)"}
+{"ts": "2026-11-26T13:51:05Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T13:52:39Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 858ms"}
+{"ts": "2026-11-26T13:58:07Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 502ms"}
+{"ts": "2026-11-26T13:58:21Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 0 leader epoch stable"}
+{"ts": "2026-11-26T14:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 413108 completed in 331ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T14:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 4171 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T14:04:40Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 347ms"}
+{"ts": "2026-11-26T14:06:33Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T14:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 293154 completed in 811ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T14:12:03Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1179ms"}
+{"ts": "2026-11-26T14:12:40Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 282ms"}
+{"ts": "2026-11-26T14:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 2549 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T14:15:33Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-2654797 placed (EU)"}
+{"ts": "2026-11-26T14:15:52Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 1 leader epoch stable"}
+{"ts": "2026-11-26T14:15:54Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 399ms"}
+{"ts": "2026-11-26T14:19:15Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-3679807 placed (EU)"}
+{"ts": "2026-11-26T14:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 682581 completed in 374ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T14:23:06Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 805ms"}
+{"ts": "2026-11-26T14:26:00Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 876ms"}
+{"ts": "2026-11-26T14:28:12Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 563ms"}
+{"ts": "2026-11-26T14:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 559842 completed in 462ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T14:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 2436 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T14:32:11Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 6 leader epoch stable"}
+{"ts": "2026-11-26T14:32:18Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T14:34:30Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T14:38:55Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T14:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 179981 completed in 539ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T14:40:38Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 4 leader epoch stable"}
+{"ts": "2026-11-26T14:41:11Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 10 leader epoch stable"}
+{"ts": "2026-11-26T14:42:44Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-2053974 placed by account ACCT-7545 (15 lines)"}
+{"ts": "2026-11-26T14:43:17Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T14:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 8750 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T14:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 684412 completed in 815ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T14:50:58Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1068ms"}
+{"ts": "2026-11-26T14:54:08Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 199ms"}
+{"ts": "2026-11-26T14:55:00Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1335ms"}
+{"ts": "2026-11-26T14:55:10Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 423ms"}
+{"ts": "2026-11-26T14:59:11Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T15:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 628555 completed in 341ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T15:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 6734 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T15:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 745588 completed in 729ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T15:10:03Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1174ms"}
+{"ts": "2026-11-26T15:10:20Z", "component": "svc.checkout-us", "level": "INFO", "message": "Deploy checkout-us 2026.11.26-1 started (canary 10%)"}
+{"ts": "2026-11-26T15:12:05Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 507ms"}
+{"ts": "2026-11-26T15:13:04Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-5128704 placed (EU)"}
+{"ts": "2026-11-26T15:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 3446 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T15:16:46Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 9 leader epoch stable"}
+{"ts": "2026-11-26T15:18:09Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 138ms"}
+{"ts": "2026-11-26T15:19:00Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1074ms"}
+{"ts": "2026-11-26T15:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 349073 completed in 464ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T15:23:24Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 356ms"}
+{"ts": "2026-11-26T15:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 394828 completed in 456ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T15:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 3680 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T15:30:01Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1317ms"}
+{"ts": "2026-11-26T15:31:52Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1204ms"}
+{"ts": "2026-11-26T15:35:32Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-4375535 placed by account ACCT-4420 (15 lines)"}
+{"ts": "2026-11-26T15:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 772274 completed in 683ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T15:40:05Z", "component": "svc.checkout-us", "level": "INFO", "message": "Canary analysis passed: error rate 0.12% vs baseline 0.14%, p95 341ms vs 352ms; promoting to 100%"}
+{"ts": "2026-11-26T15:42:30Z", "component": "svc.checkout-us", "level": "INFO", "message": "Deploy checkout-us 2026.11.26-1 complete"}
+{"ts": "2026-11-26T15:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 3048 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T15:46:44Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1373ms"}
+{"ts": "2026-11-26T15:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 115905 completed in 498ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T15:50:02Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-3707635 placed (EU)"}
+{"ts": "2026-11-26T15:50:27Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-1779965 placed by account ACCT-1143 (10 lines)"}
+{"ts": "2026-11-26T15:50:39Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-7882308 placed by account ACCT-6987 (6 lines)"}
+{"ts": "2026-11-26T15:51:46Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 10 leader epoch stable"}
+{"ts": "2026-11-26T15:58:47Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-3311863 placed by account ACCT-5094 (20 lines)"}
+{"ts": "2026-11-26T15:59:01Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T15:59:34Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-4015649 placed by account ACCT-5689 (16 lines)"}
+{"ts": "2026-11-26T16:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 664787 completed in 381ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T16:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 4290 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T16:04:07Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 386ms"}
+{"ts": "2026-11-26T16:04:57Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T16:06:15Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T16:07:23Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 430ms"}
+{"ts": "2026-11-26T16:07:37Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-5267946 placed (EU)"}
+{"ts": "2026-11-26T16:08:16Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 489ms"}
+{"ts": "2026-11-26T16:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 784549 completed in 424ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T16:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 8570 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T16:16:59Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 280ms"}
+{"ts": "2026-11-26T16:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 294247 completed in 759ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T16:23:39Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-6487449 placed by account ACCT-7760 (16 lines)"}
+{"ts": "2026-11-26T16:25:01Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1381ms"}
+{"ts": "2026-11-26T16:29:16Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 4 leader epoch stable"}
+{"ts": "2026-11-26T16:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 471025 completed in 835ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T16:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 4455 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T16:30:53Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-1145207 placed by account ACCT-9833 (6 lines)"}
+{"ts": "2026-11-26T16:31:36Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-6501763 placed by account ACCT-8289 (22 lines)"}
+{"ts": "2026-11-26T16:32:28Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-9541013 placed (EU)"}
+{"ts": "2026-11-26T16:33:52Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-2925278 placed by account ACCT-2518 (21 lines)"}
+{"ts": "2026-11-26T16:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 370879 completed in 447ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T16:42:10Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-9208313 placed by account ACCT-3800 (16 lines)"}
+{"ts": "2026-11-26T16:43:29Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T16:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 8424 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T16:46:18Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (1 events)"}
+{"ts": "2026-11-26T16:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 112667 completed in 556ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T16:51:34Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1161ms"}
+{"ts": "2026-11-26T16:52:54Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T16:53:36Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-3640408 placed (EU)"}
+{"ts": "2026-11-26T16:57:03Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-1049411 placed by account ACCT-9014 (19 lines)"}
+{"ts": "2026-11-26T16:57:50Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-3724218 placed (EU)"}
+{"ts": "2026-11-26T17:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 186120 completed in 488ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T17:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 5106 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T17:00:10Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 522ms"}
+{"ts": "2026-11-26T17:00:21Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 10 leader epoch stable"}
+{"ts": "2026-11-26T17:00:34Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1377ms"}
+{"ts": "2026-11-26T17:00:52Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 293ms"}
+{"ts": "2026-11-26T17:01:15Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 405ms"}
+{"ts": "2026-11-26T17:04:06Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1195ms"}
+{"ts": "2026-11-26T17:07:24Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-6172101 placed by account ACCT-9027 (25 lines)"}
+{"ts": "2026-11-26T17:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 904010 completed in 395ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T17:11:33Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 2 leader epoch stable"}
+{"ts": "2026-11-26T17:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 7793 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T17:16:09Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (1 events)"}
+{"ts": "2026-11-26T17:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 381951 completed in 465ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T17:21:35Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-6769631 placed (EU)"}
+{"ts": "2026-11-26T17:21:49Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (1 events)"}
+{"ts": "2026-11-26T17:23:06Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T17:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 495412 completed in 634ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T17:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 5819 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T17:31:55Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 5 leader epoch stable"}
+{"ts": "2026-11-26T17:33:34Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 382ms"}
+{"ts": "2026-11-26T17:34:44Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T17:35:20Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T17:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 305622 completed in 883ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T17:43:47Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 892ms"}
+{"ts": "2026-11-26T17:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 4492 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T17:47:07Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-9479709 placed (EU)"}
+{"ts": "2026-11-26T17:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 899246 completed in 533ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T17:55:00Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 453ms"}
+{"ts": "2026-11-26T17:55:21Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-2371421 placed by account ACCT-4504 (25 lines)"}
+{"ts": "2026-11-26T17:57:48Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1366ms"}
+{"ts": "2026-11-26T18:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 488882 completed in 352ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T18:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 7684 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T18:03:26Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T18:07:04Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-3758474 placed by account ACCT-1039 (7 lines)"}
+{"ts": "2026-11-26T18:09:21Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 527ms"}
+{"ts": "2026-11-26T18:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 231868 completed in 446ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T18:11:07Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-7867898 placed (EU)"}
+{"ts": "2026-11-26T18:14:24Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1036ms"}
+{"ts": "2026-11-26T18:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 2197 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T18:17:28Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (3 events)"}
+{"ts": "2026-11-26T18:18:47Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 7 leader epoch stable"}
+{"ts": "2026-11-26T18:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 246527 completed in 656ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T18:20:46Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-3751622 placed (EU)"}
+{"ts": "2026-11-26T18:21:07Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 111ms"}
+{"ts": "2026-11-26T18:29:34Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1015ms"}
+{"ts": "2026-11-26T18:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 354099 completed in 321ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T18:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 2591 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T18:35:28Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 6 leader epoch stable"}
+{"ts": "2026-11-26T18:36:45Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (1 events)"}
+{"ts": "2026-11-26T18:37:06Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-3025097 placed by account ACCT-5718 (15 lines)"}
+{"ts": "2026-11-26T18:38:23Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-9275340 placed by account ACCT-9501 (21 lines)"}
+{"ts": "2026-11-26T18:39:18Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T18:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 881794 completed in 840ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T18:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 3371 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T18:48:09Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-7471463 placed by account ACCT-8380 (27 lines)"}
+{"ts": "2026-11-26T18:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 574783 completed in 650ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T18:51:09Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 526ms"}
+{"ts": "2026-11-26T18:51:14Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-2288627 placed by account ACCT-9917 (2 lines)"}
+{"ts": "2026-11-26T18:53:14Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-1968636 placed (EU)"}
+{"ts": "2026-11-26T18:53:17Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T18:53:43Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-3010317 placed by account ACCT-9936 (31 lines)"}
+{"ts": "2026-11-26T18:54:33Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-5708733 placed by account ACCT-6390 (5 lines)"}
+{"ts": "2026-11-26T18:55:16Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-2101182 placed (EU)"}
+{"ts": "2026-11-26T19:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 759550 completed in 472ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T19:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 3795 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T19:01:30Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 2 leader epoch stable"}
+{"ts": "2026-11-26T19:01:36Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1332ms"}
+{"ts": "2026-11-26T19:03:36Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1083ms"}
+{"ts": "2026-11-26T19:04:11Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-5001208 placed (EU)"}
+{"ts": "2026-11-26T19:06:01Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-3320786 placed (EU)"}
+{"ts": "2026-11-26T19:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 960609 completed in 664ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T19:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 6788 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T19:15:50Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-9559787 placed (EU)"}
+{"ts": "2026-11-26T19:17:39Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-4955272 placed (EU)"}
+{"ts": "2026-11-26T19:20:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 757672 completed in 636ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T19:21:58Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 9 leader epoch stable"}
+{"ts": "2026-11-26T19:25:53Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1266ms"}
+{"ts": "2026-11-26T19:27:02Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T19:30:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 490779 completed in 350ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T19:30:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 8257 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T19:33:28Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 225ms"}
+{"ts": "2026-11-26T19:34:10Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (2 events)"}
+{"ts": "2026-11-26T19:34:30Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 4 leader epoch stable"}
+{"ts": "2026-11-26T19:34:38Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-2985793 placed (EU)"}
+{"ts": "2026-11-26T19:34:43Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-6647297 placed by account ACCT-1984 (29 lines)"}
+{"ts": "2026-11-26T19:36:05Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 238ms"}
+{"ts": "2026-11-26T19:36:18Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1002ms"}
+{"ts": "2026-11-26T19:38:47Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-4092665 placed (EU)"}
+{"ts": "2026-11-26T19:38:57Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 8 leader epoch stable"}
+{"ts": "2026-11-26T19:40:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 284904 completed in 475ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T19:41:48Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 1 leader epoch stable"}
+{"ts": "2026-11-26T19:41:57Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 181ms"}
+{"ts": "2026-11-26T19:45:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 8057 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T19:50:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 811307 completed in 363ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T19:50:53Z", "component": "superset.dash.live-orders", "level": "INFO", "message": "Chart 'US orders/hour' rendered in 556ms"}
+{"ts": "2026-11-26T20:00:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 424435 completed in 670ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T20:00:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 5499 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T20:01:26Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-1880687 placed by account ACCT-8632 (27 lines)"}
+{"ts": "2026-11-26T20:05:35Z", "component": "svc.checkout-us", "level": "INFO", "message": "Order O-5591738 placed by account ACCT-8485 (25 lines)"}
+{"ts": "2026-11-26T20:10:00Z", "component": "flink.job.orders-rollup", "level": "INFO", "message": "Checkpoint 432544 completed in 804ms; emitted region rollups us,eu,ca", "run_id": "flink-or-221"}
+{"ts": "2026-11-26T20:10:38Z", "component": "svc.checkout-us", "level": "WARNING", "message": "Address autocomplete provider slow: 1114ms"}
+{"ts": "2026-11-26T20:10:44Z", "component": "kafka.topic.orders.created", "level": "INFO", "message": "Partition 7 leader epoch stable"}
+{"ts": "2026-11-26T20:15:00Z", "component": "druid.datasource.orders_rt", "level": "INFO", "message": "Ingestion task index_kafka_orders_rt: 4170 events in last 15m, 0 unparseable", "run_id": "druid-sup-orders"}
+{"ts": "2026-11-26T20:21:39Z", "component": "flink.job.orders-rollup", "level": "WARNING", "message": "Late event for region ca dropped (4 events)"}
+{"ts": "2026-11-26T20:22:17Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-1347898 placed (EU)"}
+{"ts": "2026-11-26T20:24:24Z", "component": "svc.checkout-eu", "level": "INFO", "message": "Order O-8121837 placed (EU)"}

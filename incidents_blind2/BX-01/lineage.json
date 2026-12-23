@@ -1,0 +1,139 @@
+{
+  "nodes": [
+    {
+      "id": "svc:payments-gateway",
+      "type": "service",
+      "owner": "payments-core",
+      "criticality": "tier1",
+      "description": "Card authorization service; emits PaymentAuthorized Avro events",
+      "repo_path": "repo/payments-gateway/src/events/authorized.py",
+      "consumers": [
+        "kafka:payments.authorized.v3"
+      ]
+    },
+    {
+      "id": "schema-registry:payments.authorized-value",
+      "type": "infra",
+      "owner": "platform-streaming",
+      "criticality": "tier1",
+      "description": "Confluent Schema Registry subject for payments.authorized.v3 values"
+    },
+    {
+      "id": "kafka:payments.authorized.v3",
+      "type": "ingestion",
+      "owner": "platform-streaming",
+      "criticality": "tier1",
+      "description": "Kafka topic, 24 partitions, Avro values"
+    },
+    {
+      "id": "kafka:payments.refunds.v1",
+      "type": "ingestion",
+      "owner": "platform-streaming",
+      "criticality": "tier2",
+      "description": "Kafka topic for refund events"
+    },
+    {
+      "id": "flink:payment-enricher",
+      "type": "pipeline",
+      "owner": "data-streaming",
+      "criticality": "tier1",
+      "description": "Flink job: enriches authorizations with merchant/FX and writes to Snowflake via Snowpipe Streaming",
+      "repo_path": "repo/flink-jobs/payment_enricher/job.py",
+      "config_path": "config/payment_enricher.yaml",
+      "sla": {
+        "freshness_minutes": 10
+      }
+    },
+    {
+      "id": "snowflake:RAW.PAYMENTS.AUTHORIZED_EVENTS",
+      "type": "table",
+      "owner": "data-streaming",
+      "criticality": "tier1",
+      "description": "Raw enriched authorization events",
+      "sla": {
+        "freshness_minutes": 15
+      }
+    },
+    {
+      "id": "snowflake:RAW.PAYMENTS.REFUND_EVENTS",
+      "type": "table",
+      "owner": "data-streaming",
+      "criticality": "tier2",
+      "description": "Raw refund events"
+    },
+    {
+      "id": "dbt:fct_payments_hourly",
+      "type": "job",
+      "owner": "finance-analytics",
+      "criticality": "tier2",
+      "description": "Hourly dbt model building payments facts",
+      "repo_path": "repo/analytics-dbt/models/finance/fct_payments_hourly.sql",
+      "sla": {
+        "expected_schedule": "15 * * * *"
+      }
+    },
+    {
+      "id": "snowflake:ANALYTICS.FINANCE.FCT_PAYMENTS_HOURLY",
+      "type": "table",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "Hourly authorized/refunded amounts by currency",
+      "sla": {
+        "freshness_minutes": 90
+      },
+      "consumers": [
+        "treasury cash position dashboard",
+        "fraud ops"
+      ]
+    },
+    {
+      "id": "dash:treasury-cash-position",
+      "type": "dashboard",
+      "owner": "treasury",
+      "criticality": "tier2",
+      "description": "Treasury intraday cash position"
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc:payments-gateway",
+      "to": "schema-registry:payments.authorized-value"
+    },
+    {
+      "from": "svc:payments-gateway",
+      "to": "kafka:payments.authorized.v3"
+    },
+    {
+      "from": "kafka:payments.authorized.v3",
+      "to": "flink:payment-enricher"
+    },
+    {
+      "from": "kafka:payments.refunds.v1",
+      "to": "flink:payment-enricher"
+    },
+    {
+      "from": "flink:payment-enricher",
+      "to": "snowflake:RAW.PAYMENTS.AUTHORIZED_EVENTS"
+    },
+    {
+      "from": "flink:payment-enricher",
+      "to": "snowflake:RAW.PAYMENTS.REFUND_EVENTS"
+    },
+    {
+      "from": "snowflake:RAW.PAYMENTS.AUTHORIZED_EVENTS",
+      "to": "dbt:fct_payments_hourly"
+    },
+    {
+      "from": "snowflake:RAW.PAYMENTS.REFUND_EVENTS",
+      "to": "dbt:fct_payments_hourly"
+    },
+    {
+      "from": "dbt:fct_payments_hourly",
+      "to": "snowflake:ANALYTICS.FINANCE.FCT_PAYMENTS_HOURLY"
+    },
+    {
+      "from": "snowflake:ANALYTICS.FINANCE.FCT_PAYMENTS_HOURLY",
+      "to": "dash:treasury-cash-position"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "id": "src.wms.frontier",
+      "type": "source",
+      "owner": "warehouse-systems",
+      "criticality": "tier1",
+      "description": "Frontier WMS exports stock positions as CSV every 2h to blob storage"
+    },
+    {
+      "id": "sf.stage.INVENTORY.WMS_EXPORT_STAGE",
+      "type": "ingestion",
+      "owner": "supply-chain-data",
+      "criticality": "tier1",
+      "description": "External stage over the WMS export container"
+    },
+    {
+      "id": "sf.task.INVENTORY.TASK_REFRESH_STOCK_SNAPSHOT",
+      "type": "job",
+      "owner": "supply-chain-data",
+      "criticality": "tier1",
+      "description": "Snowflake task: COPY INTO staging then MERGE into STOCK_SNAPSHOT, every 2h on WH_INVENTORY",
+      "repo_path": "repo/snowflake/tasks/task_refresh_stock_snapshot.sql",
+      "sla": {
+        "expected_schedule": "0 */2 * * *"
+      }
+    },
+    {
+      "id": "sf.table.INVENTORY.STOCK_SNAPSHOT",
+      "type": "table",
+      "owner": "supply-chain-data",
+      "criticality": "tier1",
+      "description": "Current stock per SKU and site",
+      "sla": {
+        "freshness_minutes": 240
+      },
+      "consumers": [
+        "replenishment forecast"
+      ]
+    },
+    {
+      "id": "airflow.dag.replenishment_forecast",
+      "type": "job",
+      "owner": "planning-data",
+      "criticality": "tier1",
+      "description": "Airflow DAG building replenishment forecast at 06:30Z"
+    },
+    {
+      "id": "dash.looker.replenishment",
+      "type": "dashboard",
+      "owner": "planning",
+      "criticality": "tier2",
+      "description": "Replenishment planner dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.wms.frontier",
+      "to": "sf.stage.INVENTORY.WMS_EXPORT_STAGE"
+    },
+    {
+      "from": "sf.stage.INVENTORY.WMS_EXPORT_STAGE",
+      "to": "sf.task.INVENTORY.TASK_REFRESH_STOCK_SNAPSHOT"
+    },
+    {
+      "from": "sf.task.INVENTORY.TASK_REFRESH_STOCK_SNAPSHOT",
+      "to": "sf.table.INVENTORY.STOCK_SNAPSHOT"
+    },
+    {
+      "from": "sf.table.INVENTORY.STOCK_SNAPSHOT",
+      "to": "airflow.dag.replenishment_forecast"
+    },
+    {
+      "from": "airflow.dag.replenishment_forecast",
+      "to": "dash.looker.replenishment"
+    }
+  ]
+}

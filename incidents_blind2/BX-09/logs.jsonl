@@ -1,0 +1,399 @@
+{"ts": "2026-12-12T03:10:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Rebalance: partitions revoked/assigned (member join); 1,8xx uncommitted offsets will be redelivered", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-12T03:14:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Post-rebalance: 1804 duplicate scans suppressed by dedup cache", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-14T11:42:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Rebalance: partitions revoked/assigned (member join); 1,8xx uncommitted offsets will be redelivered", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-14T11:46:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Post-rebalance: 1826 duplicate scans suppressed by dedup cache", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-15T00:20:21Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 805 rows into tracking.scan_events in 57ms"}
+{"ts": "2026-12-15T00:20:22Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T00:23:01Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T01:09:27Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1333 rows into tracking.scan_events in 102ms"}
+{"ts": "2026-12-15T01:20:08Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 927 rows into tracking.scan_events in 55ms"}
+{"ts": "2026-12-15T01:32:55Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-15T01:35:38Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T01:49:04Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2212 rows into tracking.scan_events in 94ms"}
+{"ts": "2026-12-15T02:11:53Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 26 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T02:13:40Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-15T02:17:45Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T02:20:18Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1085 rows into tracking.scan_events in 59ms"}
+{"ts": "2026-12-15T03:41:05Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 15 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T03:41:47Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T04:07:59Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-15T04:18:10Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (7 parts)"}
+{"ts": "2026-12-15T04:24:44Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T04:34:15Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T04:51:10Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2188 rows into tracking.scan_events in 52ms"}
+{"ts": "2026-12-15T05:50:24Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1540 rows into tracking.scan_events in 48ms"}
+{"ts": "2026-12-15T05:54:23Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T06:04:51Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T06:07:09Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 15 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T06:23:37Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 32 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T06:33:31Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 22 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T06:38:06Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T06:41:06Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T06:47:50Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 20 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T06:50:52Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-15T07:19:04Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 166 scans accepted"}
+{"ts": "2026-12-15T07:23:44Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T07:34:51Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T07:35:21Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T08:01:19Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 95 scans accepted"}
+{"ts": "2026-12-15T08:37:09Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 32 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T08:41:13Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 228 scans accepted"}
+{"ts": "2026-12-15T08:50:06Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-15T09:01:16Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-15T09:07:03Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (7 parts)"}
+{"ts": "2026-12-15T09:13:49Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 125 scans accepted"}
+{"ts": "2026-12-15T09:15:44Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T09:16:53Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T09:47:34Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-15T10:01:30Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-15T10:41:56Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-15T10:45:27Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2143 rows into tracking.scan_events in 73ms"}
+{"ts": "2026-12-15T10:48:51Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 20 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T11:03:33Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1553 rows into tracking.scan_events in 52ms"}
+{"ts": "2026-12-15T12:10:44Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 24 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T12:50:17Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T13:08:52Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 67 scans accepted"}
+{"ts": "2026-12-15T13:23:03Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 27 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T13:37:37Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 971 rows into tracking.scan_events in 103ms"}
+{"ts": "2026-12-15T13:42:58Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T13:46:21Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T13:54:21Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T14:40:40Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T14:52:56Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 32 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T14:59:51Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 32 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T15:00:19Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T15:20:35Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 983 rows into tracking.scan_events in 47ms"}
+{"ts": "2026-12-15T15:33:11Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 26 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T15:38:16Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T15:44:51Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T15:47:58Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 8 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T16:04:33Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T16:13:58Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T17:14:07Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 19 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T17:14:39Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 280 scans accepted"}
+{"ts": "2026-12-15T18:06:32Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1690 rows into tracking.scan_events in 80ms"}
+{"ts": "2026-12-15T18:21:18Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 205 scans accepted"}
+{"ts": "2026-12-15T18:40:29Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2232 rows into tracking.scan_events in 61ms"}
+{"ts": "2026-12-15T18:47:48Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 18 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T18:50:39Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 222 scans accepted"}
+{"ts": "2026-12-15T18:54:28Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-15T19:00:42Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 166 scans accepted"}
+{"ts": "2026-12-15T19:11:50Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-15T19:12:50Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-15T19:14:06Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-15T19:18:15Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T19:19:37Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 142 scans accepted"}
+{"ts": "2026-12-15T19:29:23Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 927 rows into tracking.scan_events in 30ms"}
+{"ts": "2026-12-15T19:40:53Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T19:47:30Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 25 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T20:15:12Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2043 rows into tracking.scan_events in 114ms"}
+{"ts": "2026-12-15T20:26:41Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (7 parts)"}
+{"ts": "2026-12-15T20:27:25Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-15T20:39:16Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T20:53:02Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 15 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T21:04:23Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1549 rows into tracking.scan_events in 89ms"}
+{"ts": "2026-12-15T21:12:29Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1769 rows into tracking.scan_events in 59ms"}
+{"ts": "2026-12-15T21:39:08Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T21:48:47Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T21:59:48Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T22:27:21Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 22 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-15T22:46:44Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 133 scans accepted"}
+{"ts": "2026-12-15T22:48:02Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-15T22:50:18Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1354 rows into tracking.scan_events in 67ms"}
+{"ts": "2026-12-15T23:20:25Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1013 rows into tracking.scan_events in 32ms"}
+{"ts": "2026-12-15T23:40:57Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 210 scans accepted"}
+{"ts": "2026-12-15T23:50:27Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-15T23:56:54Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T00:03:32Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T00:04:12Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1305 rows into tracking.scan_events in 89ms"}
+{"ts": "2026-12-16T00:07:51Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T00:13:31Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T00:22:02Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 21 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T00:23:49Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-16T00:43:57Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-16T01:06:48Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T01:15:56Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-16T01:31:56Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 5 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T01:34:22Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2461 rows into tracking.scan_events in 118ms"}
+{"ts": "2026-12-16T01:35:18Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T01:50:53Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 25 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T02:02:25Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-16T02:22:57Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T02:45:07Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T02:49:58Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (6 parts)"}
+{"ts": "2026-12-16T03:16:55Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-16T03:31:40Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (7 parts)"}
+{"ts": "2026-12-16T03:46:23Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T04:07:33Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T04:25:35Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-16T05:12:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2351 rows into tracking.scan_events in 46ms"}
+{"ts": "2026-12-16T05:17:11Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 903 rows into tracking.scan_events in 35ms"}
+{"ts": "2026-12-16T05:31:23Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 83 scans accepted"}
+{"ts": "2026-12-16T05:40:40Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 32 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T05:49:34Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T06:10:09Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T06:38:52Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (3 parts)"}
+{"ts": "2026-12-16T06:44:45Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 15 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T07:17:36Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-16T07:23:43Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 273 scans accepted"}
+{"ts": "2026-12-16T07:25:10Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 28 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T07:28:19Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 8 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T08:05:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Rebalance: partitions revoked/assigned (member join); 1,8xx uncommitted offsets will be redelivered", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T08:09:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Post-rebalance: 1875 duplicate scans suppressed by dedup cache", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T08:10:36Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 202 scans accepted"}
+{"ts": "2026-12-16T08:15:36Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 28 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T08:21:56Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T08:27:42Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 990 rows into tracking.scan_events in 84ms"}
+{"ts": "2026-12-16T08:38:09Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-16T08:56:56Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T09:00:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-52271801 status=DELIVERED dedup_key=dbe71f63e6550ae2 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T09:02:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-52271801 dedup_key=dbe71f63e6550ae2 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T09:07:24Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1877 rows into tracking.scan_events in 74ms"}
+{"ts": "2026-12-16T09:17:03Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T09:24:05Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-16T09:37:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-97119523 status=DELIVERED dedup_key=51b9f23e2301fc6e recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T09:39:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-97119523 dedup_key=51b9f23e2301fc6e (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T09:41:49Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T09:44:40Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T10:00:52Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 212 scans accepted"}
+{"ts": "2026-12-16T10:06:17Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 38 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T10:14:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-87650001 status=DELIVERED dedup_key=f27622bae4983c0e recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T10:15:00Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T10:16:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-87650001 dedup_key=f27622bae4983c0e (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T10:33:05Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 39 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T10:49:21Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 252 scans accepted"}
+{"ts": "2026-12-16T10:51:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-99567217 status=DELIVERED dedup_key=2f344c1b286a43b9 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T10:53:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-99567217 dedup_key=2f344c1b286a43b9 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T11:04:44Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2055 rows into tracking.scan_events in 52ms"}
+{"ts": "2026-12-16T11:28:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-49426692 status=DELIVERED dedup_key=9d751337779d563b recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T11:30:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-49426692 dedup_key=9d751337779d563b (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T11:32:38Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 10 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T11:45:36Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-16T11:50:53Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1178 rows into tracking.scan_events in 33ms"}
+{"ts": "2026-12-16T11:55:08Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 84 scans accepted"}
+{"ts": "2026-12-16T12:05:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-16258024 status=DELIVERED dedup_key=297ec72f20341d16 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T12:07:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-16258024 dedup_key=297ec72f20341d16 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T12:19:32Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T12:22:10Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 39 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T12:42:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-12566240 status=DELIVERED dedup_key=b8136cea1e0fd802 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T12:44:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-12566240 dedup_key=b8136cea1e0fd802 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T12:45:02Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 189 scans accepted"}
+{"ts": "2026-12-16T12:47:45Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-16T13:19:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-10232068 status=DELIVERED dedup_key=93aa54514ed9cb34 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T13:21:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-10232068 dedup_key=93aa54514ed9cb34 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T13:38:56Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T13:41:22Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-16T13:56:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-15470527 status=DELIVERED dedup_key=d80606cecbc3642d recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T13:58:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-15470527 dedup_key=d80606cecbc3642d (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T14:33:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-99525274 status=DELIVERED dedup_key=0890c7c5a6f8692e recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T14:35:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-99525274 dedup_key=0890c7c5a6f8692e (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T14:36:45Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T14:56:45Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 180 scans accepted"}
+{"ts": "2026-12-16T15:10:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-59662956 status=DELIVERED dedup_key=c38deb41efa69c82 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T15:12:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-59662956 dedup_key=c38deb41efa69c82 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T15:42:28Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 13 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T15:44:13Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T15:47:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-70281885 status=DELIVERED dedup_key=8694088fbc1e6388 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T15:48:16Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T15:49:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-70281885 dedup_key=8694088fbc1e6388 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T16:17:57Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T16:24:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-46963575 status=DELIVERED dedup_key=d450d73ac25a9b72 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T16:26:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-46963575 dedup_key=d450d73ac25a9b72 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T16:38:28Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T17:00:14Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 26 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T17:01:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-99080413 status=DELIVERED dedup_key=9383923f790292b0 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T17:03:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "duplicate suppressed scan_id=SCN-99080413 dedup_key=9383923f790292b0 (seen 1 time, source=carrier-retry)", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-16T17:03:54Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 40 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T17:21:53Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T17:32:46Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 34 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T17:32:56Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 30 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T17:44:28Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 257 scans accepted"}
+{"ts": "2026-12-16T17:50:41Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T18:03:46Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 123 scans accepted"}
+{"ts": "2026-12-16T18:13:52Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2474 rows into tracking.scan_events in 54ms"}
+{"ts": "2026-12-16T18:24:54Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 15 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T18:50:55Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 149 scans accepted"}
+{"ts": "2026-12-16T19:22:53Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T19:23:43Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 175 scans accepted"}
+{"ts": "2026-12-16T19:25:48Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (7 parts)"}
+{"ts": "2026-12-16T19:42:40Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-16T19:48:58Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 21 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T20:03:02Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 28 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T20:23:48Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (6 parts)"}
+{"ts": "2026-12-16T20:27:49Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-16T20:29:17Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 271 scans accepted"}
+{"ts": "2026-12-16T20:47:33Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 259 scans accepted"}
+{"ts": "2026-12-16T21:02:27Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1440 rows into tracking.scan_events in 116ms"}
+{"ts": "2026-12-16T21:14:47Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-16T21:23:40Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2024 rows into tracking.scan_events in 43ms"}
+{"ts": "2026-12-16T21:35:11Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 21 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T21:53:32Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1634 rows into tracking.scan_events in 46ms"}
+{"ts": "2026-12-16T22:08:14Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T22:10:52Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-16T22:27:30Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 16 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T22:38:05Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 26 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-16T23:02:48Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (6 parts)"}
+{"ts": "2026-12-16T23:39:14Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 252 scans accepted"}
+{"ts": "2026-12-17T00:36:43Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1140 rows into tracking.scan_events in 32ms"}
+{"ts": "2026-12-17T00:48:15Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 33 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T00:54:43Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T01:12:17Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-17T01:16:03Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 25 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T01:47:55Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 129 scans accepted"}
+{"ts": "2026-12-17T01:49:17Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 131 scans accepted"}
+{"ts": "2026-12-17T01:58:31Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-17T01:59:49Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-17T02:00:26Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 37 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T02:33:09Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 10 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T03:13:14Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T03:15:34Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (7 parts)"}
+{"ts": "2026-12-17T03:23:20Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 234 scans accepted"}
+{"ts": "2026-12-17T03:29:39Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-17T04:39:02Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-17T04:39:57Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2356 rows into tracking.scan_events in 52ms"}
+{"ts": "2026-12-17T04:49:17Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1769 rows into tracking.scan_events in 90ms"}
+{"ts": "2026-12-17T06:14:27Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 281 scans accepted"}
+{"ts": "2026-12-17T06:25:31Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 58 scans accepted"}
+{"ts": "2026-12-17T06:52:04Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T07:07:51Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-17T07:09:21Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-17T07:09:21Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2223 rows into tracking.scan_events in 113ms"}
+{"ts": "2026-12-17T07:56:06Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 38 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T08:20:01Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 146 scans accepted"}
+{"ts": "2026-12-17T08:26:41Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 197 scans accepted"}
+{"ts": "2026-12-17T09:19:27Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T09:24:02Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-17T09:43:23Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2416 rows into tracking.scan_events in 75ms"}
+{"ts": "2026-12-17T09:50:30Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-17T10:05:20Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (6 parts)"}
+{"ts": "2026-12-17T10:08:30Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T10:18:18Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-17T10:56:42Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 266 scans accepted"}
+{"ts": "2026-12-17T11:05:47Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 11 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T11:42:37Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 18 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T11:52:24Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T12:14:11Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2458 rows into tracking.scan_events in 79ms"}
+{"ts": "2026-12-17T12:32:56Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-17T12:41:23Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-17T12:42:46Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1100 rows into tracking.scan_events in 40ms"}
+{"ts": "2026-12-17T12:43:40Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T12:46:19Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 26 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T13:16:04Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 23 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T13:22:26Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 24 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T13:30:20Z", "component": "kafka/topic/carrier.scan_events", "level": "INFO", "message": "Topic carrier.scan_events partition count increased 12 -> 24"}
+{"ts": "2026-12-17T13:30:40Z", "component": "app/scan-consumer", "level": "INFO", "message": "Rebalance: revoked 12 partitions, assigned 24; 6,2xx uncommitted offsets will be redelivered", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T13:30:49Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 919 rows into tracking.scan_events in 71ms"}
+{"ts": "2026-12-17T13:36:00Z", "component": "app/scan-consumer", "level": "INFO", "message": "Post-rebalance: 6214 duplicate scans suppressed by dedup cache", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T13:48:29Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 122 scans accepted"}
+{"ts": "2026-12-17T14:01:10Z", "component": "app/scan-consumer", "level": "INFO", "message": "Starting scan-consumer 2.9.0 (envelope==3.4.0)", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T14:01:12Z", "component": "app/scan-consumer", "level": "INFO", "message": "Dedup cache warm-up: loaded 1,204,330 keys from last 24h", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T14:02:11Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T14:03:03Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-17T14:20:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-43927205 status=DELIVERED dedup_key=80bd1433932b03d7 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T14:20:03Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T14:22:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-43927205 status=DELIVERED dedup_key=8d8ba2a4a0753972 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T14:23:48Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 6 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T14:37:33Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-17T14:51:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-41216059 status=DELIVERED dedup_key=bf104ae52ed02ce7 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T14:53:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-41216059 status=DELIVERED dedup_key=fdfe05344f1ff106 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T14:56:44Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-17T15:03:29Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-17T15:04:32Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-17T15:16:56Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-17T15:22:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-54771681 status=DELIVERED dedup_key=6702fed753965e70 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T15:24:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-54771681 status=DELIVERED dedup_key=29ef1bf062827f8f recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T15:32:19Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T15:32:57Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-17T15:36:09Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 10 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T15:43:11Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T15:53:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-68800649 status=DELIVERED dedup_key=ee4118b8de1da34e recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T15:55:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-68800649 status=DELIVERED dedup_key=ad201e9bec8c8f5a recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T15:59:51Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T16:01:53Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 202 scans accepted"}
+{"ts": "2026-12-17T16:05:05Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 15 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T16:24:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-16887878 status=DELIVERED dedup_key=d5ac871716e07ec3 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T16:26:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-16887878 status=DELIVERED dedup_key=69b47aef4c875026 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T16:55:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-99211969 status=DELIVERED dedup_key=e46a27c3398c6174 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T16:57:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-99211969 status=DELIVERED dedup_key=57d713c75674f7d3 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T16:57:09Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 288 scans accepted"}
+{"ts": "2026-12-17T17:02:19Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-17T17:26:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-34779283 status=DELIVERED dedup_key=e7887e9720978807 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T17:28:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-34779283 status=DELIVERED dedup_key=77b535402f6d7825 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T17:34:02Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 169 scans accepted"}
+{"ts": "2026-12-17T17:54:48Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1609 rows into tracking.scan_events in 42ms"}
+{"ts": "2026-12-17T17:57:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-14701561 status=DELIVERED dedup_key=3467e3854efdc6ea recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T17:59:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-14701561 status=DELIVERED dedup_key=9ec57011de5a2be3 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T18:17:50Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 36 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T18:18:22Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-17T18:28:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-78882314 status=DELIVERED dedup_key=4304afd0915dd3dd recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T18:30:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-78882314 status=DELIVERED dedup_key=0a9393eb6d8cd127 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T18:59:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-20180097 status=DELIVERED dedup_key=63b8300a5bd36b1a recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T19:01:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-20180097 status=DELIVERED dedup_key=9c2ff6b45a794d3b recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T19:04:10Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T19:30:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-33543712 status=DELIVERED dedup_key=fc50d254651f30ae recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T19:32:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-33543712 status=DELIVERED dedup_key=6b36edf93d2a14bb recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T20:01:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-14618077 status=DELIVERED dedup_key=84bdea2f37ae2da2 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T20:03:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-14618077 status=DELIVERED dedup_key=c8c8035c63610757 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T20:04:06Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-17T20:04:53Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T20:15:40Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (6 parts)"}
+{"ts": "2026-12-17T20:16:01Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 157 scans accepted"}
+{"ts": "2026-12-17T20:22:12Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-17T20:32:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-74558261 status=DELIVERED dedup_key=2a4c9c42511af6c6 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T20:34:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-74558261 status=DELIVERED dedup_key=414b87e5c3bfed56 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T21:03:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-42001001 status=DELIVERED dedup_key=8295fca0150c27e8 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T21:05:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-42001001 status=DELIVERED dedup_key=ab1a8d412829b6c1 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T21:16:17Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 21 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T21:34:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-87660856 status=DELIVERED dedup_key=84dd8794ba966e15 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T21:36:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-87660856 status=DELIVERED dedup_key=5ed50741913e1552 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T21:39:42Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 26 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T21:40:58Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 167 scans accepted"}
+{"ts": "2026-12-17T21:45:19Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T22:00:37Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-17T22:05:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-88449955 status=DELIVERED dedup_key=02af22c26d6927eb recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T22:07:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-88449955 status=DELIVERED dedup_key=5742b5113afe8cb2 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T22:36:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-55320396 status=DELIVERED dedup_key=b19d3d37ff2fe68f recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T22:37:50Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 31 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T22:38:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-55320396 status=DELIVERED dedup_key=6238b9652e556d77 recipient_phone=+1-415-555-0123 recipient_email=orders@acme-gadgets.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T22:43:10Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-17T22:49:08Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 21 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T23:07:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-51793712 status=DELIVERED dedup_key=04919a270d606b97 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T23:07:45Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 78 scans accepted"}
+{"ts": "2026-12-17T23:09:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-51793712 status=DELIVERED dedup_key=7d1f0f4f8476f0f1 recipient_phone=+1-312-555-0168 recipient_email=noor.h@inbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T23:09:11Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (8 parts)"}
+{"ts": "2026-12-17T23:11:57Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-17T23:38:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-30218119 status=DELIVERED dedup_key=cd04d08e947d045c recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-17T23:40:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-30218119 status=DELIVERED dedup_key=2c549f5a32ead529 recipient_phone=+1-202-555-0147 recipient_email=j.alvarez@mailbox.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-17T23:43:32Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 24 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-17T23:50:48Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-18T00:09:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-20536002 status=DELIVERED dedup_key=2c8fb5c4e03bbbf4 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-7d9f"}
+{"ts": "2026-12-18T00:11:00Z", "component": "app/scan-consumer", "level": "DEBUG", "message": "inserted scan scan_id=SCN-20536002 status=DELIVERED dedup_key=91e35ca683db51f7 recipient_phone=+1-202-555-0199 recipient_email=kim.p@post.example", "run_id": "scan-consumer-8c21"}
+{"ts": "2026-12-18T00:18:04Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (9 parts)"}
+{"ts": "2026-12-18T00:43:11Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 8 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-18T00:50:23Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 2241 rows into tracking.scan_events in 118ms"}
+{"ts": "2026-12-18T01:14:36Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-18T01:23:19Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-18T02:07:02Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 210 scans accepted"}
+{"ts": "2026-12-18T02:18:45Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-18T02:30:31Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Ostrel: 189 scans accepted"}
+{"ts": "2026-12-18T02:39:44Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-18T02:41:15Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 23 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-18T02:55:54Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier SwiftRoute: 299 scans accepted"}
+{"ts": "2026-12-18T03:10:34Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-18T03:20:44Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1980 rows into tracking.scan_events in 69ms"}
+{"ts": "2026-12-18T03:44:41Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-3 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-18T03:49:35Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 12 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-18T04:01:20Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-18T04:35:23Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 1613 rows into tracking.scan_events in 66ms"}
+{"ts": "2026-12-18T04:41:26Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (2 parts)"}
+{"ts": "2026-12-18T04:53:35Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-18T05:25:19Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 29 webhook deliveries (our 202 exceeded their 2s timeout)"}
+{"ts": "2026-12-18T05:38:30Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-18T05:55:17Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (4 parts)"}
+{"ts": "2026-12-18T06:03:03Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-1 under-replicated partitions=1 (transient)"}
+{"ts": "2026-12-18T06:04:11Z", "component": "grafana/Delivery SLA", "level": "INFO", "message": "Dashboard Delivery SLA rendered"}
+{"ts": "2026-12-18T06:43:17Z", "component": "clickhouse/tracking.scan_events", "level": "INFO", "message": "Merge of parts in tracking.scan_events finished (5 parts)"}
+{"ts": "2026-12-18T07:18:38Z", "component": "svc/carrier-webhooks", "level": "INFO", "message": "Webhook from carrier Parcelnet: 136 scans accepted"}
+{"ts": "2026-12-18T07:47:03Z", "component": "app/scan-consumer", "level": "INFO", "message": "Batch insert 868 rows into tracking.scan_events in 36ms"}
+{"ts": "2026-12-18T08:25:17Z", "component": "kafka/topic/carrier.scan_events", "level": "WARNING", "message": "Broker kafka-2 under-replicated partitions=2 (transient)"}
+{"ts": "2026-12-18T09:00:27Z", "component": "svc/carrier-webhooks", "level": "WARNING", "message": "Carrier Parcelnet retried 16 webhook deliveries (our 202 exceeded their 2s timeout)"}

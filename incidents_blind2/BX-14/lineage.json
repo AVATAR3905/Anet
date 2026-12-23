@@ -1,0 +1,158 @@
+{
+  "nodes": [
+    {
+      "id": "api:brightads-reporting",
+      "type": "api",
+      "owner": "marketing-ops",
+      "criticality": "tier2",
+      "description": "Brightads Reporting API (external ad network)"
+    },
+    {
+      "id": "airflow:marketing_spend_daily.extract_brightads",
+      "type": "ingestion",
+      "owner": "marketing-data",
+      "criticality": "tier1",
+      "description": "Airflow task pulling previous-day Brightads spend",
+      "repo_path": "repo/dags/marketing_spend_daily.py",
+      "config_path": "config/brightads.yaml",
+      "sla": {
+        "expected_schedule": "0 5 * * *"
+      }
+    },
+    {
+      "id": "airflow:marketing_spend_daily.extract_searchly",
+      "type": "ingestion",
+      "owner": "marketing-data",
+      "criticality": "tier2",
+      "description": "Airflow task pulling Searchly spend"
+    },
+    {
+      "id": "gcs:halcyon-mkt-landing/brightads/",
+      "type": "ingestion",
+      "owner": "marketing-data",
+      "criticality": "tier2",
+      "description": "Landing bucket for Brightads JSON"
+    },
+    {
+      "id": "bq:mkt.raw_brightads_spend",
+      "type": "table",
+      "owner": "marketing-data",
+      "criticality": "tier2",
+      "description": "Raw Brightads spend"
+    },
+    {
+      "id": "bq:mkt.raw_searchly_spend",
+      "type": "table",
+      "owner": "marketing-data",
+      "criticality": "tier2",
+      "description": "Raw Searchly spend"
+    },
+    {
+      "id": "airflow:marketing_spend_daily.build_channel_spend",
+      "type": "job",
+      "owner": "marketing-data",
+      "criticality": "tier1",
+      "description": "Builds channel spend (trigger_rule=all_done)",
+      "repo_path": "repo/dags/marketing_spend_daily.py"
+    },
+    {
+      "id": "bq:mkt.fct_channel_spend_daily",
+      "type": "table",
+      "owner": "marketing-data",
+      "criticality": "tier1",
+      "description": "Daily spend by channel",
+      "sla": {
+        "freshness_minutes": 1500
+      },
+      "consumers": [
+        "Channel ROI",
+        "budget pacing"
+      ]
+    },
+    {
+      "id": "looker:Channel ROI",
+      "type": "dashboard",
+      "owner": "marketing",
+      "criticality": "tier2",
+      "description": "Looker Channel ROI"
+    },
+    {
+      "id": "pubsub:web-events",
+      "type": "ingestion",
+      "owner": "web-platform",
+      "criticality": "tier1",
+      "description": "Web clickstream events"
+    },
+    {
+      "id": "dataflow:clickstream-sessionizer",
+      "type": "pipeline",
+      "owner": "web-data",
+      "criticality": "tier1",
+      "description": "Streaming Dataflow sessionizer",
+      "config_path": "config/clickstream_sessionizer.json"
+    },
+    {
+      "id": "bq:web.sessions",
+      "type": "table",
+      "owner": "web-data",
+      "criticality": "tier1",
+      "description": "Web sessions",
+      "sla": {
+        "freshness_minutes": 30
+      }
+    },
+    {
+      "id": "looker:Web Engagement",
+      "type": "dashboard",
+      "owner": "web-analytics",
+      "criticality": "tier2",
+      "description": "Looker Web Engagement"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api:brightads-reporting",
+      "to": "airflow:marketing_spend_daily.extract_brightads"
+    },
+    {
+      "from": "airflow:marketing_spend_daily.extract_brightads",
+      "to": "gcs:halcyon-mkt-landing/brightads/"
+    },
+    {
+      "from": "gcs:halcyon-mkt-landing/brightads/",
+      "to": "bq:mkt.raw_brightads_spend"
+    },
+    {
+      "from": "bq:mkt.raw_brightads_spend",
+      "to": "airflow:marketing_spend_daily.build_channel_spend"
+    },
+    {
+      "from": "airflow:marketing_spend_daily.extract_searchly",
+      "to": "bq:mkt.raw_searchly_spend"
+    },
+    {
+      "from": "bq:mkt.raw_searchly_spend",
+      "to": "airflow:marketing_spend_daily.build_channel_spend"
+    },
+    {
+      "from": "airflow:marketing_spend_daily.build_channel_spend",
+      "to": "bq:mkt.fct_channel_spend_daily"
+    },
+    {
+      "from": "bq:mkt.fct_channel_spend_daily",
+      "to": "looker:Channel ROI"
+    },
+    {
+      "from": "pubsub:web-events",
+      "to": "dataflow:clickstream-sessionizer"
+    },
+    {
+      "from": "dataflow:clickstream-sessionizer",
+      "to": "bq:web.sessions"
+    },
+    {
+      "from": "bq:web.sessions",
+      "to": "looker:Web Engagement"
+    }
+  ]
+}

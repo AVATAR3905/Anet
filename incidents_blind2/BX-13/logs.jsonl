@@ -1,0 +1,268 @@
+{"ts": "2026-12-14T09:01:00.143Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Job meter-aggregator restarted from savepoint with parallelism 12 (was 8)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T09:01:12.060Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.14 on operator window-agg"}
+{"ts": "2026-12-14T09:02:09.603Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 7"}
+{"ts": "2026-12-14T09:03:03.044Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T09:03:13.655Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-307"}
+{"ts": "2026-12-14T09:05:47.839Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3860 rows"}
+{"ts": "2026-12-14T09:05:56.355Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3489 rows"}
+{"ts": "2026-12-14T09:08:44.782Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3709 rows"}
+{"ts": "2026-12-14T09:10:48.858Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3844 rows"}
+{"ts": "2026-12-14T09:12:13.641Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T09:15:38.960Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 14"}
+{"ts": "2026-12-14T09:15:44.481Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-218"}
+{"ts": "2026-12-14T09:18:12.397Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 21"}
+{"ts": "2026-12-14T09:21:44.502Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-684"}
+{"ts": "2026-12-14T09:27:19.094Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T09:29:10.738Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T09:29:38.412Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-265"}
+{"ts": "2026-12-14T09:31:36.323Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-391"}
+{"ts": "2026-12-14T09:32:40.097Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 16"}
+{"ts": "2026-12-14T09:34:33.010Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 23"}
+{"ts": "2026-12-14T09:36:31.374Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.22 on operator window-agg"}
+{"ts": "2026-12-14T09:38:40.169Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-508"}
+{"ts": "2026-12-14T09:40:56.078Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-613"}
+{"ts": "2026-12-14T09:43:37.272Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.25 on operator window-agg"}
+{"ts": "2026-12-14T09:43:37.778Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-177"}
+{"ts": "2026-12-14T09:44:19.132Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3582 rows"}
+{"ts": "2026-12-14T09:44:19.591Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T09:45:31.911Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-524"}
+{"ts": "2026-12-14T09:46:56.236Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.21 on operator window-agg"}
+{"ts": "2026-12-14T09:48:33.006Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.13 on operator window-agg"}
+{"ts": "2026-12-14T09:50:32.961Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-717"}
+{"ts": "2026-12-14T09:51:43.340Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-230"}
+{"ts": "2026-12-14T09:52:13.138Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3845 rows"}
+{"ts": "2026-12-14T09:52:37.303Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-509"}
+{"ts": "2026-12-14T10:00:00.544Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 86926 completed (751 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T10:01:53.152Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-183"}
+{"ts": "2026-12-14T10:05:19.211Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.28 on operator window-agg"}
+{"ts": "2026-12-14T10:05:54.791Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 19"}
+{"ts": "2026-12-14T10:10:00.744Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 44271 completed (521 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T10:10:15.316Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.18 on operator window-agg"}
+{"ts": "2026-12-14T10:10:17.841Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.21 on operator window-agg"}
+{"ts": "2026-12-14T10:12:45.377Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 23"}
+{"ts": "2026-12-14T10:13:11.930Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.22 on operator window-agg"}
+{"ts": "2026-12-14T10:15:00.848Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T10:20:00.777Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 45670 completed (872 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T10:23:43.852Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3570 rows"}
+{"ts": "2026-12-14T10:24:58.764Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-108"}
+{"ts": "2026-12-14T10:25:42.864Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.15 on operator window-agg"}
+{"ts": "2026-12-14T10:26:17.966Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3207 rows"}
+{"ts": "2026-12-14T10:27:13.531Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 22"}
+{"ts": "2026-12-14T10:30:00.723Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 55400 completed (930 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T10:32:39.411Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T10:33:20.441Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 28"}
+{"ts": "2026-12-14T10:33:29.506Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-280"}
+{"ts": "2026-12-14T10:34:09.044Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T10:34:18.579Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T10:34:53.151Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3732 rows"}
+{"ts": "2026-12-14T10:35:12.487Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-856"}
+{"ts": "2026-12-14T10:35:31.144Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.20 on operator window-agg"}
+{"ts": "2026-12-14T10:35:41.323Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-684"}
+{"ts": "2026-12-14T10:36:37.475Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.23 on operator window-agg"}
+{"ts": "2026-12-14T10:36:57.889Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-178"}
+{"ts": "2026-12-14T10:37:23.803Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3888 rows"}
+{"ts": "2026-12-14T10:37:34.904Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3217 rows"}
+{"ts": "2026-12-14T10:37:48.118Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3395 rows"}
+{"ts": "2026-12-14T10:37:48.313Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.26 on operator window-agg"}
+{"ts": "2026-12-14T10:37:59.640Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.25 on operator window-agg"}
+{"ts": "2026-12-14T10:39:40.268Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-383"}
+{"ts": "2026-12-14T10:39:40.497Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.21 on operator window-agg"}
+{"ts": "2026-12-14T10:40:00.706Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 96908 completed (910 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T10:41:13.764Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3345 rows"}
+{"ts": "2026-12-14T10:41:49.428Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3417 rows"}
+{"ts": "2026-12-14T10:42:19.204Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.11 on operator window-agg"}
+{"ts": "2026-12-14T10:44:01.121Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3336 rows"}
+{"ts": "2026-12-14T10:46:00.830Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3652 rows"}
+{"ts": "2026-12-14T10:50:00.460Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 42105 completed (745 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T10:52:21.265Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3896 rows"}
+{"ts": "2026-12-14T10:52:34.411Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 15"}
+{"ts": "2026-12-14T10:52:45.378Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.16 on operator window-agg"}
+{"ts": "2026-12-14T10:55:44.627Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.22 on operator window-agg"}
+{"ts": "2026-12-14T10:57:27.848Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-833"}
+{"ts": "2026-12-14T10:58:52.506Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T10:59:23.361Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-670"}
+{"ts": "2026-12-14T10:59:34.158Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3575 rows"}
+{"ts": "2026-12-14T11:00:00.675Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 39196 completed (801 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T11:00:30.352Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-839"}
+{"ts": "2026-12-14T11:02:32.232Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 10"}
+{"ts": "2026-12-14T11:03:04.010Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.10 on operator window-agg"}
+{"ts": "2026-12-14T11:09:19.650Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T11:10:00.711Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 47034 completed (1010 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T11:13:04.684Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-252"}
+{"ts": "2026-12-14T11:14:46.711Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T11:17:11.875Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3180 rows"}
+{"ts": "2026-12-14T11:17:16.326Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 6"}
+{"ts": "2026-12-14T11:18:05.185Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-528"}
+{"ts": "2026-12-14T11:18:54.541Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3291 rows"}
+{"ts": "2026-12-14T11:20:00.586Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 69961 completed (848 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T11:20:57.095Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.14 on operator window-agg"}
+{"ts": "2026-12-14T11:24:45.881Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 28"}
+{"ts": "2026-12-14T11:26:04.197Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3677 rows"}
+{"ts": "2026-12-14T11:26:39.985Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 0"}
+{"ts": "2026-12-14T11:30:00.354Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 96303 completed (1071 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T11:33:11.893Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 25"}
+{"ts": "2026-12-14T11:36:03.196Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3769 rows"}
+{"ts": "2026-12-14T11:39:19.865Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 0"}
+{"ts": "2026-12-14T11:39:30.371Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-439"}
+{"ts": "2026-12-14T11:40:00.350Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 37121 completed (1086 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T11:40:16.132Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-120"}
+{"ts": "2026-12-14T11:40:57.812Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T11:40:58.662Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 17"}
+{"ts": "2026-12-14T11:45:01.050Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 20"}
+{"ts": "2026-12-14T11:45:56.038Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.14 on operator window-agg"}
+{"ts": "2026-12-14T11:48:00.429Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3332 rows"}
+{"ts": "2026-12-14T11:49:11.225Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 25"}
+{"ts": "2026-12-14T11:49:32.154Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.11 on operator window-agg"}
+{"ts": "2026-12-14T11:50:00.531Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 49878 completed (956 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T11:51:36.077Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3296 rows"}
+{"ts": "2026-12-14T11:54:03.002Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-702"}
+{"ts": "2026-12-14T11:57:16.019Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.13 on operator window-agg"}
+{"ts": "2026-12-14T11:57:48.819Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 31"}
+{"ts": "2026-12-14T11:59:54.648Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T12:00:00.161Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 30018 readings, produced_at(local clock)=2026-12-14T12:00:00Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T12:00:00.177Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 96988 completed (714 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T12:00:00.250Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 28279 readings, produced_at(local clock)=2026-12-14T12:00:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T12:00:00.283Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 30823 readings, produced_at(local clock)=2026-12-14T12:00:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T12:00:00.485Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 29766 readings, produced_at(local clock)=2026-12-14T12:00:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T12:02:26.401Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 19"}
+{"ts": "2026-12-14T12:02:57.417Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 29"}
+{"ts": "2026-12-14T12:06:18.938Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-515"}
+{"ts": "2026-12-14T12:09:08.634Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-818"}
+{"ts": "2026-12-14T12:10:00.245Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 30227 readings, produced_at(local clock)=2026-12-14T12:10:00Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T12:10:00.415Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 34999 completed (845 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T12:10:00.844Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 28207 readings, produced_at(local clock)=2026-12-14T12:10:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T12:10:00.886Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 29191 readings, produced_at(local clock)=2026-12-14T12:10:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T12:10:00.897Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 29624 readings, produced_at(local clock)=2026-12-14T12:10:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T12:11:33.922Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-04] MQTT client reconnect: meter gateway gw-449"}
+{"ts": "2026-12-14T12:11:34.822Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.16 on operator window-agg"}
+{"ts": "2026-12-14T12:13:37.139Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 19"}
+{"ts": "2026-12-14T12:15:30.393Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 11"}
+{"ts": "2026-12-14T12:15:30.414Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.16 on operator window-agg"}
+{"ts": "2026-12-14T12:16:28.429Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 5"}
+{"ts": "2026-12-14T12:17:52.085Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3638 rows"}
+{"ts": "2026-12-14T12:19:29.622Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.28 on operator window-agg"}
+{"ts": "2026-12-14T12:20:00.088Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 30718 readings, produced_at(local clock)=2026-12-14T12:20:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T12:20:00.150Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 29389 readings, produced_at(local clock)=2026-12-14T12:20:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T12:20:00.357Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 29425 readings, produced_at(local clock)=2026-12-14T12:20:00Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T12:20:00.545Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 50278 completed (1058 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T12:20:00.920Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 29949 readings, produced_at(local clock)=2026-12-14T12:20:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T12:23:22.928Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 2"}
+{"ts": "2026-12-14T12:27:24.831Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T12:28:50.046Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T12:29:30.988Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.28 on operator window-agg"}
+{"ts": "2026-12-14T12:30:00.172Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 29307 readings, produced_at(local clock)=2026-12-14T12:30:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T12:30:00.208Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 30036 readings, produced_at(local clock)=2026-12-14T12:30:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T12:30:00.653Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 28646 readings, produced_at(local clock)=2026-12-14T12:30:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T12:30:00.751Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 29476 readings, produced_at(local clock)=2026-12-14T12:30:00Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T12:30:00.994Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 52434 completed (424 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T12:30:40.851Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T12:33:28.391Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3441 rows"}
+{"ts": "2026-12-14T12:39:29.186Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 17"}
+{"ts": "2026-12-14T12:40:00.141Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 30709 readings, produced_at(local clock)=2026-12-14T12:40:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T12:40:00.343Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 29382 readings, produced_at(local clock)=2026-12-14T12:40:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T12:40:00.521Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 25189 completed (682 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T12:40:00.668Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 30333 readings, produced_at(local clock)=2026-12-14T12:40:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T12:40:00.941Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 29376 readings, produced_at(local clock)=2026-12-14T12:40:00Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T12:46:42.750Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3594 rows"}
+{"ts": "2026-12-14T12:50:00.175Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 28070 readings, produced_at(local clock)=2026-12-14T12:50:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T12:50:00.276Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 30597 readings, produced_at(local clock)=2026-12-14T12:50:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T12:50:00.347Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 28969 readings, produced_at(local clock)=2026-12-14T12:50:00Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T12:50:00.495Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 30883 readings, produced_at(local clock)=2026-12-14T12:50:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T12:50:00.585Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 10356 completed (870 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T12:50:46.933Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-415"}
+{"ts": "2026-12-14T12:52:50.257Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T12:53:58.609Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 30"}
+{"ts": "2026-12-14T12:58:00.542Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-463"}
+{"ts": "2026-12-14T12:58:41.332Z", "component": "vm:edge-ingest-03", "level": "INFO", "message": "GCE maintenance event: instance live-migrated to new host (onHostMaintenance=MIGRATE)"}
+{"ts": "2026-12-14T12:59:03.701Z", "component": "vm:edge-ingest-03", "level": "WARNING", "message": "kernel: clocksource: timekeeping watchdog on CPU1: Marking clocksource 'tsc' as unstable because the skew is too large"}
+{"ts": "2026-12-14T12:59:04.194Z", "component": "vm:edge-ingest-03", "level": "INFO", "message": "kernel: clocksource: Switched to clocksource kvm-clock"}
+{"ts": "2026-12-14T13:00:00.121Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 30490 readings, produced_at(local clock)=2026-12-14T13:00:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T13:00:00.177Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 29074 readings, produced_at(local clock)=2026-12-14T13:00:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T13:00:00.569Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 30489 readings, produced_at(local clock)=2026-12-14T13:00:00Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T13:00:00.837Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 28633 readings, produced_at(local clock)=2026-12-14T13:00:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T13:00:00.861Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 59572 completed (547 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:00:52.864Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T13:01:10.288Z", "component": "vm:edge-ingest-03", "level": "WARNING", "message": "chronyd[812]: System clock wrong by -663.214 seconds, adjustment started"}
+{"ts": "2026-12-14T13:01:10.343Z", "component": "vm:edge-ingest-03", "level": "INFO", "message": "chronyd[812]: makestep limit reached (1.0s, 3 updates), slewing only at maxslewrate 83.3 ppm"}
+{"ts": "2026-12-14T13:01:27.651Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T13:02:00.755Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26468 late records for windows ending before 13:11:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:04:52.824Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-671"}
+{"ts": "2026-12-14T13:05:00.170Z", "component": "bq:grid.meter_readings_minutely", "level": "WARNING", "message": "Storage Write API: received rows for window_start 2026-12-14T13:15:00Z which is in the future (accepted)"}
+{"ts": "2026-12-14T13:05:00.180Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26497 late records for windows ending before 13:14:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:08:00.862Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27819 late records for windows ending before 13:17:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:09:31.200Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.10 on operator window-agg"}
+{"ts": "2026-12-14T13:10:00.167Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 30789 readings, produced_at(local clock)=2026-12-14T13:10:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T13:10:00.260Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 30771 readings, produced_at(local clock)=2026-12-14T13:10:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T13:10:00.394Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 29466 readings, produced_at(local clock)=2026-12-14T13:21:03Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T13:10:00.403Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 30299 readings, produced_at(local clock)=2026-12-14T13:10:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T13:10:00.616Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 45837 completed (486 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:11:00.090Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26406 late records for windows ending before 13:20:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:11:57.090Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T13:12:25.150Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3412 rows"}
+{"ts": "2026-12-14T13:13:10.196Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 18"}
+{"ts": "2026-12-14T13:13:30.167Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.13 on operator window-agg"}
+{"ts": "2026-12-14T13:14:00.445Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26484 late records for windows ending before 13:23:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:14:56.732Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-229"}
+{"ts": "2026-12-14T13:17:00.153Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26476 late records for windows ending before 13:26:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:17:06.476Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3981 rows"}
+{"ts": "2026-12-14T13:17:22.470Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T13:17:34.636Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.23 on operator window-agg"}
+{"ts": "2026-12-14T13:20:00.193Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 29305 readings, produced_at(local clock)=2026-12-14T13:20:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T13:20:00.295Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 30399 readings, produced_at(local clock)=2026-12-14T13:20:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T13:20:00.417Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 30849 readings, produced_at(local clock)=2026-12-14T13:20:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T13:20:00.458Z", "component": "vm:edge-ingest-03", "level": "WARNING", "message": "chronyd[812]: System clock wrong by -662.630 seconds, adjustment started"}
+{"ts": "2026-12-14T13:20:00.477Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27681 late records for windows ending before 13:29:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:20:00.624Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 28889 readings, produced_at(local clock)=2026-12-14T13:31:03Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T13:20:00.941Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 10538 completed (977 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:23:00.700Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27671 late records for windows ending before 13:32:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:26:00.792Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27272 late records for windows ending before 13:35:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:27:19.084Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T13:29:00.842Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26415 late records for windows ending before 13:38:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:30:00.246Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 28784 readings, produced_at(local clock)=2026-12-14T13:30:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T13:30:00.524Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 30047 readings, produced_at(local clock)=2026-12-14T13:30:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T13:30:00.549Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 86590 completed (1131 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:30:00.604Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 30962 readings, produced_at(local clock)=2026-12-14T13:41:03Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T13:30:00.678Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 28227 readings, produced_at(local clock)=2026-12-14T13:30:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T13:32:00.251Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26157 late records for windows ending before 13:41:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:32:38.986Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 12"}
+{"ts": "2026-12-14T13:33:39.408Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.16 on operator window-agg"}
+{"ts": "2026-12-14T13:35:00.546Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26045 late records for windows ending before 13:44:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:35:00.921Z", "component": "vm:edge-ingest-03", "level": "WARNING", "message": "chronyd[812]: System clock wrong by -662.180 seconds, adjustment started"}
+{"ts": "2026-12-14T13:38:00.230Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27118 late records for windows ending before 13:47:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:40:00.113Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 85811 completed (667 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:40:00.325Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 28610 readings, produced_at(local clock)=2026-12-14T13:40:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T13:40:00.680Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 29801 readings, produced_at(local clock)=2026-12-14T13:40:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T13:40:00.755Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 29464 readings, produced_at(local clock)=2026-12-14T13:51:03Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T13:40:00.775Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 28407 readings, produced_at(local clock)=2026-12-14T13:40:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T13:40:12.284Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.12 on operator window-agg"}
+{"ts": "2026-12-14T13:40:25.183Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-150"}
+{"ts": "2026-12-14T13:41:00.520Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27987 late records for windows ending before 13:50:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:41:17.639Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 24"}
+{"ts": "2026-12-14T13:41:57.708Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 4"}
+{"ts": "2026-12-14T13:43:32.181Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Backpressure ratio 0.11 on operator window-agg"}
+{"ts": "2026-12-14T13:43:57.122Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-466"}
+{"ts": "2026-12-14T13:44:00.422Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26627 late records for windows ending before 13:53:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:45:23.620Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-995"}
+{"ts": "2026-12-14T13:47:00.611Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26961 late records for windows ending before 13:56:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:49:02.660Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-03] MQTT client reconnect: meter gateway gw-772"}
+{"ts": "2026-12-14T13:50:00.028Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27948 late records for windows ending before 13:59:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:50:00.257Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 30503 readings, produced_at(local clock)=2026-12-14T13:50:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T13:50:00.357Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 13643 completed (814 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:50:00.363Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 30694 readings, produced_at(local clock)=2026-12-14T13:50:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T13:50:00.373Z", "component": "vm:edge-ingest-03", "level": "WARNING", "message": "chronyd[812]: System clock wrong by -661.730 seconds, adjustment started"}
+{"ts": "2026-12-14T13:50:00.516Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 29951 readings, produced_at(local clock)=2026-12-14T13:50:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T13:50:00.817Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 28258 readings, produced_at(local clock)=2026-12-14T14:01:03Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T13:53:00.596Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27922 late records for windows ending before 14:02:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:56:00.888Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27919 late records for windows ending before 14:05:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:57:59.005Z", "component": "kafka:telemetry.readings", "level": "INFO", "message": "Log segment rolled for partition 2"}
+{"ts": "2026-12-14T13:58:54.090Z", "component": "bq:grid.meter_readings_minutely", "level": "INFO", "message": "Storage Write API appended 3247 rows"}
+{"ts": "2026-12-14T13:59:00.739Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 26644 late records for windows ending before 14:08:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T13:59:39.896Z", "component": "dash:grid-ops-load", "level": "INFO", "message": "Panel 'Load by region' refreshed"}
+{"ts": "2026-12-14T14:00:00.457Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-02] flushed batch to telemetry.readings: 28889 readings, produced_at(local clock)=2026-12-14T14:00:00Z", "host": "edge-ingest-02"}
+{"ts": "2026-12-14T14:00:00.500Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-04] flushed batch to telemetry.readings: 30105 readings, produced_at(local clock)=2026-12-14T14:00:00Z", "host": "edge-ingest-04"}
+{"ts": "2026-12-14T14:00:00.514Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-03] flushed batch to telemetry.readings: 28230 readings, produced_at(local clock)=2026-12-14T14:11:03Z", "host": "edge-ingest-03"}
+{"ts": "2026-12-14T14:00:00.874Z", "component": "svc:telemetry-edge", "level": "INFO", "message": "[edge-ingest-01] flushed batch to telemetry.readings: 30096 readings, produced_at(local clock)=2026-12-14T14:00:00Z", "host": "edge-ingest-01"}
+{"ts": "2026-12-14T14:00:00.980Z", "component": "flink:meter-aggregator", "level": "INFO", "message": "Checkpoint 59159 completed (625 ms)", "run_id": "flink-ma-0912"}
+{"ts": "2026-12-14T14:00:04.382Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-01] MQTT client reconnect: meter gateway gw-383"}
+{"ts": "2026-12-14T14:01:07.875Z", "component": "svc:telemetry-edge", "level": "WARNING", "message": "[edge-ingest-02] MQTT client reconnect: meter gateway gw-890"}
+{"ts": "2026-12-14T14:02:00.915Z", "component": "flink:meter-aggregator", "level": "WARNING", "message": "Dropped 27007 late records for windows ending before 14:11:00Z (watermark ahead of wall clock by ~9m); per-source watermark max from producer edge-ingest-03", "run_id": "flink-ma-0912"}

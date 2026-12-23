@@ -1,0 +1,1 @@
+{"alert_id": "AL-7738", "source": "dbt", "name": "dbt_test_warning", "severity": "medium", "component": "dbt:model.billing.fct_invoice_lines", "metric": "test_warnings", "fired_at": "2026-12-03T02:10:00Z", "value": 2, "threshold": 0, "message": "dbt_billing_daily completed with 2 warnings", "labels": {"team": "billing-data"}}

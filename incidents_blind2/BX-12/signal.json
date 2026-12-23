@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-5509",
+  "source": "freshness-monitor",
+  "name": "table_freshness_breach",
+  "severity": "high",
+  "component": "sf.table.INVENTORY.STOCK_SNAPSHOT",
+  "metric": "freshness_minutes",
+  "fired_at": "2026-12-21T08:30:00Z",
+  "value": 376,
+  "threshold": 240,
+  "message": "INVENTORY.STOCK_SNAPSHOT last updated 02:14Z (376 minutes ago, SLA 240)",
+  "labels": {
+    "team": "supply-chain-data",
+    "env": "prod"
+  }
+}

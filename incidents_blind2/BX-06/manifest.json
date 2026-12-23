@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-06",
+  "platform": "azure-eastus2: adls gen2 + azure databricks (unity catalog) + power bi",
+  "created_at": "2026-12-20T07:45:00.000Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for claims gold table freshness"
+}

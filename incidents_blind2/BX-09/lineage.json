@@ -1,0 +1,85 @@
+{
+  "nodes": [
+    {
+      "id": "svc/carrier-webhooks",
+      "type": "service",
+      "owner": "logistics-integrations",
+      "criticality": "tier1",
+      "description": "Receives carrier scan webhooks (at-least-once; carriers retry on timeout) and publishes to Kafka"
+    },
+    {
+      "id": "kafka/topic/carrier.scan_events",
+      "type": "ingestion",
+      "owner": "platform-streaming",
+      "criticality": "tier1",
+      "description": "Kafka topic carrier.scan_events"
+    },
+    {
+      "id": "lib/envelope",
+      "type": "service",
+      "owner": "platform-libs",
+      "criticality": "tier2",
+      "description": "Shared Python library providing the Envelope type and dedup_key() used by consumers",
+      "repo_path": "repo/envelope/envelope.py"
+    },
+    {
+      "id": "app/scan-consumer",
+      "type": "pipeline",
+      "owner": "tracking-data",
+      "criticality": "tier1",
+      "description": "Python consumer: dedups scans (keyed by envelope.dedup_key()) and inserts into ClickHouse",
+      "repo_path": "repo/scan-consumer/consumer.py",
+      "config_path": "config/scan-consumer.yaml"
+    },
+    {
+      "id": "clickhouse/tracking.scan_events",
+      "type": "table",
+      "owner": "tracking-data",
+      "criticality": "tier1",
+      "description": "ReplacingMergeTree ORDER BY dedup_key"
+    },
+    {
+      "id": "clickhouse/tracking.mv_daily_delivery_counts",
+      "type": "view",
+      "owner": "tracking-data",
+      "criticality": "tier1",
+      "description": "Daily delivered/dispatched counts"
+    },
+    {
+      "id": "grafana/Delivery SLA",
+      "type": "dashboard",
+      "owner": "logistics-ops",
+      "criticality": "tier2",
+      "description": "Grafana delivery SLA",
+      "consumers": [
+        "carrier SLA billing"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc/carrier-webhooks",
+      "to": "kafka/topic/carrier.scan_events"
+    },
+    {
+      "from": "kafka/topic/carrier.scan_events",
+      "to": "app/scan-consumer"
+    },
+    {
+      "from": "lib/envelope",
+      "to": "app/scan-consumer"
+    },
+    {
+      "from": "app/scan-consumer",
+      "to": "clickhouse/tracking.scan_events"
+    },
+    {
+      "from": "clickhouse/tracking.scan_events",
+      "to": "clickhouse/tracking.mv_daily_delivery_counts"
+    },
+    {
+      "from": "clickhouse/tracking.mv_daily_delivery_counts",
+      "to": "grafana/Delivery SLA"
+    }
+  ]
+}

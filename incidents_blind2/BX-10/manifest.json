@@ -1,0 +1,7 @@
+{
+  "bundle_id": "BX-10",
+  "platform": "databricks (aws) + delta lake + databricks sql",
+  "created_at": "2026-12-20T05:30:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router for table change-volume anomaly"
+}

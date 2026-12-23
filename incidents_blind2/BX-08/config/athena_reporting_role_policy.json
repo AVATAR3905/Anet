@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::tessaly-lake-curated/*",
+        "arn:aws:s3:::tessaly-lake-partner-share/*",
+        "arn:aws:s3:::tessaly-lake-curated"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetTable",
+        "glue:GetPartitions",
+        "glue:GetDatabase"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "athena:*"
+      ],
+      "Resource": "arn:aws:athena:eu-west-1:000000000000:workgroup/reporting"
+    }
+  ]
+}

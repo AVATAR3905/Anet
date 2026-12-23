@@ -1,0 +1,1 @@
+{"incident_id": "INC-0820", "ts": "2026-08-21T09:00:00Z", "title": "Searchly token expired", "summary": "Searchly extract 401 for 1 day", "root_cause": "Expired OAuth refresh token", "resolution": "Re-authorized connector", "tags": ["auth", "marketing"]}

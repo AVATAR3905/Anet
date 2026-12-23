@@ -1,0 +1,103 @@
+{
+  "tables": {
+    "schema-registry/payments.authorized-value": {
+      "columns": [
+        {
+          "name": "auth_id",
+          "type": "string"
+        },
+        {
+          "name": "merchant_id",
+          "type": "string"
+        },
+        {
+          "name": "event_time",
+          "type": "long(timestamp-micros)"
+        },
+        {
+          "name": "amount_minor",
+          "type": "long"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        }
+      ],
+      "partitioning": null,
+      "row_count": null,
+      "last_modified": "2026-12-08T15:20:14Z",
+      "history": [
+        {
+          "ts": "2026-10-14T09:00:00Z",
+          "columns": [
+            {
+              "name": "auth_id",
+              "type": "string"
+            },
+            {
+              "name": "merchant_id",
+              "type": "string"
+            },
+            {
+              "name": "event_time",
+              "type": "long(timestamp-millis)"
+            },
+            {
+              "name": "amount_minor",
+              "type": "long"
+            },
+            {
+              "name": "currency",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "ts": "2026-12-08T15:20:14Z",
+          "columns": [
+            {
+              "name": "auth_id",
+              "type": "string"
+            },
+            {
+              "name": "merchant_id",
+              "type": "string"
+            },
+            {
+              "name": "event_time",
+              "type": "long(timestamp-micros)"
+            },
+            {
+              "name": "amount_minor",
+              "type": "long"
+            },
+            {
+              "name": "currency",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "RAW.PAYMENTS.AUTHORIZED_EVENTS": {
+      "columns": [
+        {
+          "name": "AUTH_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "EVENT_TIME",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "AMOUNT_USD",
+          "type": "NUMBER(18,2)"
+        }
+      ],
+      "partitioning": "CLUSTER BY (TO_DATE(EVENT_TIME))",
+      "row_count": 61022918,
+      "last_modified": "2026-12-09T07:03:00Z",
+      "history": []
+    }
+  }
+}

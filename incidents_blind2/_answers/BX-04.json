@@ -1,0 +1,26 @@
+{
+  "bundle_id": "BX-04",
+  "is_incident": true,
+  "failure_class": "data_pipeline_failure",
+  "root_cause_component": "glue_job:clickstream_compact",
+  "root_cause_component_aliases": [
+    "s3://corvane-dl-prod/curated/clickstream/",
+    "clickstream_compact",
+    "dt=2026-12-10/hr=19"
+  ],
+  "root_cause_change_id": null,
+  "first_affected_component": "glue_job:clickstream_compact",
+  "root_cause_summary": "clickstream_compact attempt 1 for hour 2026-12-10T19 was interrupted when Glue Flex capacity was reclaimed; with a direct committer and append mode it left 3 committed files plus a truncated part-00017 (4 MiB, no parquet footer). The retry appended 24 new files without cleanup, so the partition has 27 objects including a corrupt one, and sessions_daily_agg fails on every attempt reading dt=2026-12-10, leaving sessions_daily stale.",
+  "expected_remediation": "Remove (after backing up) the attempt-1 objects with uuid 6c1e0f4a from dt=2026-12-10/hr=19 (or rerun compaction for that hour in overwrite mode), then rerun sessions_daily_agg for dt=2026-12-10 and refresh SPICE. Make the compaction idempotent (overwrite partition / staging + atomic commit) or run it on STANDARD capacity.",
+  "key_evidence": [
+    "sessions_daily_agg error: part-00017-6c1e0f4a...parquet is not a Parquet file (bad magic number)",
+    "clickstream_compact run 2026-12-10T20:15 attempt 1 failed with Flex capacity reclaimed; attempt 2 append wrote 24 files with a different uuid",
+    "S3 listing: 27 objects for hr=19, part-00017 from uuid 6c1e0f4a exactly 4194304 bytes",
+    "Agg warning: partition hr=19 has 27 objects (expected 24)",
+    "c3e9b01 utm_campaign commit ran successfully on Dec 10 for dt=2026-12-09; IAM grant is on another bucket",
+    "metrics.jsonl is not present in the bundle"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

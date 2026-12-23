@@ -1,0 +1,18 @@
+{
+  "row_count": 36000,
+  "columns": {
+    "unit_price": {
+      "null_rate": 0.0,
+      "type": "decimal",
+      "decimal_separator": "."
+    },
+    "net_amount": {
+      "null_rate": 0.0,
+      "type": "decimal",
+      "decimal_separator": "."
+    },
+    "txn_ts": {
+      "format": "%Y-%m-%d %H:%M:%S"
+    }
+  }
+}

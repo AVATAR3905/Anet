@@ -1,0 +1,1 @@
+{"alert_id": "AL-5501", "source": "snowflake-alerts", "name": "task_failed", "severity": "medium", "component": "sf.task.INVENTORY.TASK_REFRESH_STOCK_SNAPSHOT", "metric": "state", "fired_at": "2026-12-21T04:47:00Z", "value": 1, "threshold": 0, "message": "TASK_REFRESH_STOCK_SNAPSHOT failed", "labels": {"team": "supply-chain-data"}}

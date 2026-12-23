@@ -1,0 +1,98 @@
+{
+  "nodes": [
+    {
+      "id": "aws.s3.tessaly-lake-curated",
+      "type": "source",
+      "owner": "data-lake",
+      "criticality": "tier1",
+      "description": "Curated parquet lake bucket (eu-west-1)"
+    },
+    {
+      "id": "aws.glue.crawler.curated_orders",
+      "type": "job",
+      "owner": "data-lake",
+      "criticality": "tier3",
+      "description": "Crawler adding daily partitions"
+    },
+    {
+      "id": "aws.glue.datacatalog.eu-west-1",
+      "type": "infra",
+      "owner": "aws",
+      "criticality": "tier1",
+      "description": "AWS Glue Data Catalog (eu-west-1), metastore for Athena"
+    },
+    {
+      "id": "aws.athena.workgroup.reporting",
+      "type": "service",
+      "owner": "bi-platform",
+      "criticality": "tier1",
+      "description": "Athena workgroup 'reporting' (eu-west-1)",
+      "config_path": "config/athena_reporting_role_policy.json"
+    },
+    {
+      "id": "aws.lambda.report-scheduler",
+      "type": "job",
+      "owner": "bi-platform",
+      "criticality": "tier2",
+      "description": "Lambda running scheduled report queries every 15 minutes",
+      "repo_path": "repo/report-scheduler/handler.py"
+    },
+    {
+      "id": "aws.quicksight.dataset.ops_daily",
+      "type": "dashboard",
+      "owner": "bi-platform",
+      "criticality": "tier1",
+      "description": "QuickSight dataset ops_daily (SPICE, refresh 09:30Z)",
+      "sla": {
+        "expected_schedule": "30 9 * * *"
+      },
+      "consumers": [
+        "Operations daily standup"
+      ]
+    },
+    {
+      "id": "aws.glue.datacatalog.us-east-1",
+      "type": "infra",
+      "owner": "aws",
+      "criticality": "tier2",
+      "description": "AWS Glue Data Catalog (us-east-1)"
+    },
+    {
+      "id": "aws.athena.workgroup.adhoc-us",
+      "type": "service",
+      "owner": "bi-platform",
+      "criticality": "tier3",
+      "description": "Athena workgroup adhoc-us (us-east-1)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "aws.s3.tessaly-lake-curated",
+      "to": "aws.glue.crawler.curated_orders"
+    },
+    {
+      "from": "aws.glue.crawler.curated_orders",
+      "to": "aws.glue.datacatalog.eu-west-1"
+    },
+    {
+      "from": "aws.s3.tessaly-lake-curated",
+      "to": "aws.athena.workgroup.reporting"
+    },
+    {
+      "from": "aws.glue.datacatalog.eu-west-1",
+      "to": "aws.athena.workgroup.reporting"
+    },
+    {
+      "from": "aws.athena.workgroup.reporting",
+      "to": "aws.lambda.report-scheduler"
+    },
+    {
+      "from": "aws.athena.workgroup.reporting",
+      "to": "aws.quicksight.dataset.ops_daily"
+    },
+    {
+      "from": "aws.glue.datacatalog.us-east-1",
+      "to": "aws.athena.workgroup.adhoc-us"
+    }
+  ]
+}

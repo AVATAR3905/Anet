@@ -305,7 +305,7 @@ SERVICE_ALIASES = [
 ]
 
 
-def node_for_service(sit: Situation, service: str) -> str | None:
+def node_for_service(sit: Situation, service: str, region: str | None = None) -> str | None:
     """The platform asset (upstream of / at the signal) that runs on a provider service.
     Matched on node id/type/platform tokens of the service, or on common short names
     (e.g. 'Cloud Storage' -> gcs.*). The most upstream match wins."""
@@ -316,6 +316,10 @@ def node_for_service(sit: Situation, service: str) -> str | None:
     prefixes = set().union(*[names for rx, names in SERVICE_ALIASES if re.search(rx, low)] or [set()])
     if not toks and not prefixes:
         return None
+    words = [w for w in re.split(r"[^a-z0-9]+", low) if w]
+    bigrams = {a + b for a, b in zip(words, words[1:]) if len(a + b) >= 7}
+    region = re.sub(r"[^a-z0-9]", "", (region or "").lower())
+    region = region if len(region) >= 5 and region not in ("global", "multiregion", "allregions") else ""
     cands = []
     for nid in sit.closure():
         n = sit.graph.node(nid) if nid in sit.graph.nodes else {}
@@ -326,6 +330,10 @@ def node_for_service(sit: Situation, service: str) -> str | None:
         score = sum(1.0 for t in toks if t in segs or any(len(t) >= 4 and s.startswith(t) for s in segs))
         if len(squashed) >= 5 and squashed in joined:
             score += 2.0  # 'Quanta FX' -> quanta_fx
+        # adjacent words written as one segment: 'Data Catalog' -> datacatalog
+        score += 1.5 * sum(1 for b in bigrams if b in segs or b in joined)
+        if region and region in re.sub(r"[^a-z0-9]", "", nid.lower()):
+            score += 1.0  # the event's region names this asset (eu-west-1, europe-west3)
         if re.split(r"[./:]", nid.lower())[0] in prefixes:
             score += 1.5
         if score > 0:
@@ -340,7 +348,7 @@ def _status_relevant(sit: Situation, s: dict) -> bool:
     lineage to tell. An outage of an unrelated vendor is context, not a cause."""
     if not sit.graph.nodes:
         return True
-    if node_for_service(sit, str(s.get("service") or "")):
+    if node_for_service(sit, str(s.get("service") or ""), s.get("region")):
         return True
     names = _ident_tokens(f"{s.get('service') or ''} {s.get('provider') or ''}")
     names |= {re.sub(r"[^a-z0-9]", "", str(s.get(k) or "").lower()) for k in ("service", "provider")}
@@ -478,6 +486,15 @@ def _effect_after_change(sit: Situation, cts: datetime | None, node: str | None,
         if r["status"] in FAILED_STATUSES and ts and cts <= ts <= sit.anchor and \
                 (scope is None or r.get("node") is None or r["node"] in scope):
             if first is None or ts < first:
+                first = ts
+    # silent failures surface in metrics, not errors: a non-seasonal metric onset on/below the change counts too
+    if scope is not None:
+        for m, _ in sit.metric_series:
+            if not m.get("anomalous") or m.get("consistent_with_weekly_pattern") or m.get("consistent_with_yearly_pattern"):
+                continue
+            mn = _node_of(sit.graph, m.get("component"))
+            ts = parse_ts(m.get("onset_ts"))
+            if mn in scope and ts and cts <= ts <= sit.anchor and (first is None or ts < first):
                 first = ts
     if first is None:
         return None

@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "src:sftp.lumora-retail",
+      "type": "source",
+      "owner": "partner-integrations",
+      "criticality": "tier2",
+      "description": "Lumora Retail daily POS export over SFTP (CSV, ~48k rows)",
+      "sla": {
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": [
+        "adls://landing/lumora/pos_sales/"
+      ]
+    },
+    {
+      "id": "adls://landing/lumora/pos_sales/",
+      "type": "ingestion",
+      "owner": "data-platform",
+      "criticality": "tier2",
+      "description": "ADLS Gen2 landing container for Lumora files"
+    },
+    {
+      "id": "adf:pl_lumora_pos_sales_ingest",
+      "type": "pipeline",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "ADF pipeline: Copy activity CSV -> Synapse staging (fault tolerance enabled)",
+      "repo_path": "repo/adf/pipeline/pl_lumora_pos_sales_ingest.json",
+      "config_path": "config/ds_lumora_pos_sales_csv.json",
+      "sla": {
+        "expected_schedule": "30 2 * * *"
+      }
+    },
+    {
+      "id": "synapse:stg.lumora_pos_sales",
+      "type": "table",
+      "owner": "data-platform",
+      "criticality": "tier2",
+      "description": "Staging table for Lumora POS sales"
+    },
+    {
+      "id": "synapse:dw.fct_store_sales",
+      "type": "table",
+      "owner": "retail-analytics",
+      "criticality": "tier1",
+      "description": "Store sales fact (all partners)",
+      "sla": {
+        "freshness_minutes": 600
+      },
+      "consumers": [
+        "Retail Weekly Trading",
+        "store replenishment"
+      ]
+    },
+    {
+      "id": "powerbi:Retail Weekly Trading",
+      "type": "dashboard",
+      "owner": "retail-analytics",
+      "criticality": "tier2",
+      "description": "Power BI weekly trading report"
+    },
+    {
+      "id": "adf:pl_ecom_orders_ingest",
+      "type": "pipeline",
+      "owner": "data-platform",
+      "criticality": "tier2",
+      "description": "ADF pipeline for e-commerce orders"
+    },
+    {
+      "id": "synapse:stg.ecom_orders",
+      "type": "table",
+      "owner": "data-platform",
+      "criticality": "tier2",
+      "description": "Staging table for e-commerce orders"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src:sftp.lumora-retail",
+      "to": "adls://landing/lumora/pos_sales/"
+    },
+    {
+      "from": "adls://landing/lumora/pos_sales/",
+      "to": "adf:pl_lumora_pos_sales_ingest"
+    },
+    {
+      "from": "adf:pl_lumora_pos_sales_ingest",
+      "to": "synapse:stg.lumora_pos_sales"
+    },
+    {
+      "from": "synapse:stg.lumora_pos_sales",
+      "to": "synapse:dw.fct_store_sales"
+    },
+    {
+      "from": "adf:pl_ecom_orders_ingest",
+      "to": "synapse:stg.ecom_orders"
+    },
+    {
+      "from": "synapse:stg.ecom_orders",
+      "to": "synapse:dw.fct_store_sales"
+    },
+    {
+      "from": "synapse:dw.fct_store_sales",
+      "to": "powerbi:Retail Weekly Trading"
+    }
+  ]
+}

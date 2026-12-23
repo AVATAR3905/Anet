@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-60311",
+  "source": "athena-freshness",
+  "name": "table_freshness_breach",
+  "severity": "high",
+  "component": "athena:analytics.sessions_daily",
+  "metric": "freshness_minutes",
+  "fired_at": "2026-12-11T06:00:00Z",
+  "value": 1650,
+  "threshold": 1560,
+  "message": "analytics.sessions_daily latest dt=2026-12-09, not updated for 1650 minutes (SLA 1560)",
+  "labels": {
+    "team": "growth-analytics",
+    "env": "prod"
+  }
+}
