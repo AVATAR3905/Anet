@@ -1,0 +1,6 @@
+crm_base_url: https://api.halcyoncrm.example/v3
+token_url: https://login.halcyoncrm.example/oauth2/token
+client_id: revops-sync
+client_secret_ref: projects/revops-prod/secrets/crm-oauth-client/versions/7
+export_bucket: gs://revops-landing/crm_accounts/
+max_auth_retries: 3

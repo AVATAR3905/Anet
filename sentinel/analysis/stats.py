@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import statistics
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Sequence
 
 from sentinel.timeutil import iso
@@ -13,7 +13,15 @@ def baseline_stats(baseline: Sequence[float]) -> tuple[float, float] | None:
     if len(baseline) < 3:
         return None
     med = statistics.median(baseline)
-    return med, 1.4826 * statistics.median(abs(x - med) for x in baseline)
+    scale = 1.4826 * statistics.median(abs(x - med) for x in baseline)
+    if scale > 0:
+        # a very steady series has a tiny MAD, which would turn a 0.3 % wiggle into a "3.5-sigma" anomaly;
+        # floor the scale at 2 % of the level so only material shifts (about 7 % or more) count
+        scale = max(scale, REL_SCALE_FLOOR * abs(med))
+    return med, scale
+
+
+REL_SCALE_FLOOR = 0.02
 
 
 def z_from(value: float, stats: tuple[float, float] | None) -> float:
@@ -83,6 +91,38 @@ def change_point(pts: list[tuple[datetime, float]], z_threshold: float = 3.5, mi
     return best_k if best >= z_threshold else None
 
 
+def _yearly_consistency(pts: list[tuple[datetime, float]], t: datetime, v: float, base_med: float) -> dict | None:
+    """Compare a deviation with the same calendar date in earlier years (holidays, year-end, seasonal peaks).
+
+    For each earlier year that has a point on the same date (+-1 day) and some normal points in the two
+    weeks before it, compute that year's ratio to its own local baseline. The current deviation is
+    'consistent with the yearly pattern' when every such year deviated in the same direction by a similar
+    factor (within 1.5x). Returns None when no earlier year is available (absence is not evidence)."""
+    years = []
+    for back in (1, 2, 3):
+        try:
+            anchor = t.replace(year=t.year - back)
+        except ValueError:  # 29 Feb
+            anchor = t.replace(year=t.year - back, day=28)
+        near = [(abs((pt - anchor).total_seconds()), pt, pv) for pt, pv in pts if abs((pt - anchor).total_seconds()) <= 86400 * 1.01]
+        if not near:
+            continue
+        _, at, av = min(near)
+        local = [pv for pt, pv in pts if at - timedelta(days=15) <= pt <= at - timedelta(days=2)]
+        if len(local) < 2:
+            continue
+        lm = statistics.median(local)
+        if not lm:
+            continue
+        years.append({"date": iso(at), "value": av, "local_median": round(lm, 3), "ratio": round(av / lm, 3)})
+    if not years:
+        return None
+    cur = v / base_med
+    ok = all(((y["ratio"] < 0.8 and cur < 0.8) or (y["ratio"] > 1.25 and cur > 1.25))
+             and 1 / 1.5 <= (cur / y["ratio"] if y["ratio"] else 0) <= 1.5 for y in years)
+    return {"current_ratio": round(cur, 3), "years": years, "consistent": ok}
+
+
 def analyse_series(points: list[tuple[datetime, float]], onset_hint: datetime | None = None,
                    z_threshold: float = 3.5) -> dict:
     """Describe a metric series: baseline, latest value, anomaly score and onset.
@@ -136,7 +176,18 @@ def analyse_series(points: list[tuple[datetime, float]], onset_hint: datetime | 
         seasonal_ok = abs(seasonal_z) < z_threshold or rel <= 0.25
 
     anomalous = abs(worst[2]) >= z_threshold
+    yearly = _yearly_consistency(pts, worst[0], worst[1], med) if anomalous and med else None
+    # gradual trend over the whole history (steady growth is not a step anomaly, but it matters for capacity)
+    vals = [v for _, v in pts]
+    trend_pct, rising = None, None
+    if len(vals) >= 6:
+        head, tail = statistics.median(vals[:3]), statistics.median(vals[-3:])
+        trend_pct = round(100.0 * (tail - head) / abs(head), 1) if head else None
+        steps = [b - a for a, b in zip(vals, vals[1:])]
+        rising = round(sum(1 for s in steps if s > 0) / len(steps), 2) if steps else None
     return {
+        "trend_pct": trend_pct,
+        "rising_fraction": rising,
         "points": len(pts),
         "baseline_median": round(med, 3) if med is not None else None,
         "baseline_n": len(base),
@@ -151,5 +202,7 @@ def analyse_series(points: list[tuple[datetime, float]], onset_hint: datetime | 
         "same_weekday_n": len(same_wd),
         "same_weekday_z": round(seasonal_z, 2) if seasonal_z is not None else None,
         "consistent_with_weekly_pattern": bool(seasonal_ok),
+        "yearly": yearly,
+        "consistent_with_yearly_pattern": bool(yearly and yearly["consistent"]),
         "recovered": anomalous and abs(zs[-1][2]) < z_threshold,
     }

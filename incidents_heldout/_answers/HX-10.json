@@ -1,0 +1,21 @@
+{
+  "bundle_id": "HX-10",
+  "is_incident": false,
+  "failure_class": null,
+  "root_cause_component": null,
+  "root_cause_change_id": null,
+  "first_affected_component": null,
+  "root_cause_summary": "False alarm. 25 Dec is Christmas Day: 412 of 538 stores were closed per the store calendar, and only the 126 calendar-open stores reported. Volume (~62k, -75%) matches the same date in 2025 (~58k) and 2024 (~55k). The pipeline is healthy: zero sink failures, no lag, dbt success. The 7-day rolling-median monitor (change mon-412) has no holiday awareness.",
+  "expected_remediation": "No data fix needed. Close as expected and add holiday/calendar-aware suppression, or a same-day-last-year baseline, to the volume monitor.",
+  "key_evidence": [
+    "store calendar: 2026-12-25 closed except 126 travel/hub stores",
+    "stores_reporting 126 = calendar_open_stores",
+    "2025-12-25 and 2024-12-25 show the same ~75% drop",
+    "past incident INC-2512 same false positive last year",
+    "kafka sink lag ~0, task_failures 0, dbt success"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "root_cause_component_aliases": [],
+  "change_aliases": []
+}

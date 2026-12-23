@@ -1,0 +1,107 @@
+{
+  "nodes": [
+    {
+      "id": "infra.tls.feature_store_cert",
+      "type": "infra",
+      "owner": "platform-security",
+      "criticality": "tier1",
+      "description": "TLS server certificate for feature-store.internal.corp.example (issued by corp internal CA)",
+      "config_path": "config/cert_inventory.yaml"
+    },
+    {
+      "id": "svc.feature_store_grpc",
+      "type": "service",
+      "owner": "ml-platform",
+      "criticality": "tier1",
+      "description": "Online feature store gRPC endpoint feature-store.internal.corp.example:8443"
+    },
+    {
+      "id": "pubsub.card_authorizations",
+      "type": "ingestion",
+      "owner": "payments-risk",
+      "criticality": "tier1",
+      "description": "Pub/Sub topic card-authorizations"
+    },
+    {
+      "id": "dataflow.fraud_scoring_stream",
+      "type": "pipeline",
+      "owner": "risk-ml",
+      "criticality": "tier1",
+      "description": "Dataflow streaming job: enrich authorizations with online features and score",
+      "config_path": "config/fraud_scoring.yaml"
+    },
+    {
+      "id": "bq.risk.txn_scores",
+      "type": "table",
+      "owner": "risk-ml",
+      "criticality": "tier1",
+      "description": "Per-transaction fraud scores",
+      "consumers": [
+        "Case manager",
+        "Chargeback forecasting"
+      ]
+    },
+    {
+      "id": "svc.case_manager",
+      "type": "service",
+      "owner": "fraud-ops",
+      "criticality": "tier1",
+      "description": "Fraud analyst case queue"
+    },
+    {
+      "id": "dbt.risk_daily_exposure",
+      "type": "job",
+      "owner": "risk-analytics",
+      "criticality": "tier2",
+      "description": "Daily exposure model"
+    },
+    {
+      "id": "bq.risk.chargeback_exposure",
+      "type": "table",
+      "owner": "risk-analytics",
+      "criticality": "tier2",
+      "description": "Projected chargeback exposure"
+    },
+    {
+      "id": "dash.fraud_ops",
+      "type": "dashboard",
+      "owner": "fraud-ops",
+      "criticality": "tier2",
+      "description": "Fraud operations dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "infra.tls.feature_store_cert",
+      "to": "svc.feature_store_grpc"
+    },
+    {
+      "from": "svc.feature_store_grpc",
+      "to": "dataflow.fraud_scoring_stream"
+    },
+    {
+      "from": "pubsub.card_authorizations",
+      "to": "dataflow.fraud_scoring_stream"
+    },
+    {
+      "from": "dataflow.fraud_scoring_stream",
+      "to": "bq.risk.txn_scores"
+    },
+    {
+      "from": "bq.risk.txn_scores",
+      "to": "svc.case_manager"
+    },
+    {
+      "from": "bq.risk.txn_scores",
+      "to": "dbt.risk_daily_exposure"
+    },
+    {
+      "from": "dbt.risk_daily_exposure",
+      "to": "bq.risk.chargeback_exposure"
+    },
+    {
+      "from": "bq.risk.chargeback_exposure",
+      "to": "dash.fraud_ops"
+    }
+  ]
+}

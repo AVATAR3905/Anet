@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-23011",
+  "source": "cloud-monitoring",
+  "name": "table_staleness",
+  "severity": "high",
+  "component": "bq.iot.fleet_health_daily",
+  "metric": "minutes_since_update",
+  "fired_at": "2026-12-21T05:30:00Z",
+  "value": 1650,
+  "threshold": 1620,
+  "message": "iot.fleet_health_daily stale for 1650 minutes (SLA 1620)",
+  "labels": {
+    "team": "fleet-analytics",
+    "env": "prod"
+  }
+}

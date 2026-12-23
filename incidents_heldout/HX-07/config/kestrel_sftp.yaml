@@ -1,0 +1,9 @@
+host: sftp.kestrel-mobility.example
+port: 22
+username: corp_ingest
+auth: password=hunter2-example
+remote_dir: /outbound/trips/
+file_pattern: kestrel_trips_{yyyymmdd}.csv
+timestamp_columns: [pickup_ts, dropoff_ts]
+default_timezone: UTC
+load_partition_field: pickup_ts

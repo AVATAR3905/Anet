@@ -1,0 +1,2 @@
+{"ticket_id": "T-6600", "ts": "2026-12-20T09:00:00Z", "reporter": "retail operations", "text": "Reminder: 412 of 538 stores closed on 25 Dec; 126 travel/hub stores open with reduced hours. 24 Dec early close 16:00."}
+{"ticket_id": "T-6688", "ts": "2026-12-26T02:40:00Z", "reporter": "data on-call (Jonas)", "text": "Volume alert on pos_sales_daily for Christmas Day again. Looks like last year's INC-2512. Checking before I page anyone."}

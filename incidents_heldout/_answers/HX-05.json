@@ -1,0 +1,21 @@
+{
+  "bundle_id": "HX-05",
+  "is_incident": true,
+  "failure_class": "infra_config_change",
+  "root_cause_component": "composer.env_dataplat_prod",
+  "root_cause_component_aliases": [],
+  "root_cause_change_id": "tf-8c21d0e",
+  "first_affected_component": "airflow.ad_spend_ingest",
+  "root_cause_summary": "Terraform change tf-8c21d0e lowered the Composer worker max_count from 12 to 3. During the 01:00 batch only 3 workers (36 slots) were available, so 40-60 tasks queued. 9 ad_spend_ingest tasks hit task_queued_timeout (1800s), attribution_model was upstream_failed and channel_attribution breached its freshness SLA. finance_close was also slowed.",
+  "expected_remediation": "Revert max_count to 12, or size it to the peak (e.g. 8-12), via Terraform. Clear and re-run the failed ad_spend_ingest tasks and then attribution_model. Use schedule staggering or pools if cost is the concern, and alert on queued_tasks vs worker cap.",
+  "key_evidence": [
+    "change tf-8c21d0e: worker max_count 12 -> 3",
+    "active_workers capped at 3 vs 9-12 on previous nights; queued_tasks 41-63 vs 0-4",
+    "scheduler logs: task_queued_timeout=1800s; autoscaler at max_count",
+    "attribution_model upstream_failed; finance_close also delayed (shared env)",
+    "a91f3c2 lookback change is a red herring"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

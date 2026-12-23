@@ -1,0 +1,12 @@
+{
+  "row_count": 11,
+  "columns": {
+    "plan_price_id": {
+      "null_rate": 0.0
+    },
+    "unit_price": {
+      "type": "decimal",
+      "null_rate": 0.0
+    }
+  }
+}

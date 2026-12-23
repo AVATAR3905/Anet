@@ -1,0 +1,81 @@
+{
+  "tables": {
+    "raw.kestrel_trips": {
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "STRING"
+        },
+        {
+          "name": "driver_id",
+          "type": "STRING"
+        },
+        {
+          "name": "city",
+          "type": "STRING"
+        },
+        {
+          "name": "pickup_ts",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "dropoff_ts",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "fare_inr",
+          "type": "NUMERIC"
+        },
+        {
+          "name": "status",
+          "type": "STRING"
+        }
+      ],
+      "partitioning": "DAY(pickup_ts)",
+      "row_count": 15500322,
+      "last_modified": "2026-12-17T02:20:44Z",
+      "partitions": {
+        "2026-12-13": 42210,
+        "2026-12-14": 41877,
+        "2026-12-15": 31870,
+        "2026-12-16": 51920,
+        "2026-12-17": 9930
+      },
+      "history": [
+        {
+          "ts": "2025-03-01T00:00:00Z",
+          "columns": [
+            {
+              "name": "trip_id",
+              "type": "STRING"
+            },
+            {
+              "name": "driver_id",
+              "type": "STRING"
+            },
+            {
+              "name": "city",
+              "type": "STRING"
+            },
+            {
+              "name": "pickup_ts",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "dropoff_ts",
+              "type": "TIMESTAMP"
+            },
+            {
+              "name": "fare_inr",
+              "type": "NUMERIC"
+            },
+            {
+              "name": "status",
+              "type": "STRING"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

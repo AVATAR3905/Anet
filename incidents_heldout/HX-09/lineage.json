@@ -1,0 +1,109 @@
+{
+  "nodes": [
+    {
+      "id": "pubsub.device_telemetry",
+      "type": "ingestion",
+      "owner": "iot-platform",
+      "criticality": "tier1",
+      "description": "Pub/Sub topic truck-telemetry"
+    },
+    {
+      "id": "dataflow.telemetry_ingest",
+      "type": "pipeline",
+      "owner": "iot-platform",
+      "criticality": "tier1",
+      "description": "Dataflow streaming job writing hourly Parquet to GCS"
+    },
+    {
+      "id": "gcs.telemetry_parquet",
+      "type": "table",
+      "owner": "iot-platform",
+      "criticality": "tier2",
+      "description": "gs://fleet-telemetry-parquet/ hourly Parquet"
+    },
+    {
+      "id": "dataproc.telemetry_rollup",
+      "type": "job",
+      "owner": "fleet-analytics",
+      "criticality": "tier1",
+      "description": "Dataproc Spark job (01:00) rolling telemetry up to device-hour",
+      "config_path": "config/telemetry_rollup.properties",
+      "sla": {
+        "expected_schedule": "0 1 * * *"
+      }
+    },
+    {
+      "id": "bq.iot.device_hourly",
+      "type": "table",
+      "owner": "fleet-analytics",
+      "criticality": "tier1",
+      "description": "Device-hour aggregates"
+    },
+    {
+      "id": "dbt.fleet_health",
+      "type": "job",
+      "owner": "fleet-analytics",
+      "criticality": "tier2",
+      "description": "dbt fleet health model (03:00)"
+    },
+    {
+      "id": "bq.iot.fleet_health_daily",
+      "type": "table",
+      "owner": "fleet-analytics",
+      "criticality": "tier1",
+      "description": "Fleet health KPIs",
+      "sla": {
+        "freshness_minutes": 1620,
+        "expected_schedule": "0 3 * * *"
+      },
+      "consumers": [
+        "Fleet ops dashboard",
+        "Maintenance scheduler"
+      ]
+    },
+    {
+      "id": "dash.fleet_ops",
+      "type": "dashboard",
+      "owner": "fleet-analytics",
+      "criticality": "tier2",
+      "description": "Fleet operations dashboard"
+    },
+    {
+      "id": "dataproc.adhoc_cluster",
+      "type": "infra",
+      "owner": "fleet-analytics",
+      "criticality": "tier3",
+      "description": "Interactive Dataproc cluster for analysts"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pubsub.device_telemetry",
+      "to": "dataflow.telemetry_ingest"
+    },
+    {
+      "from": "dataflow.telemetry_ingest",
+      "to": "gcs.telemetry_parquet"
+    },
+    {
+      "from": "gcs.telemetry_parquet",
+      "to": "dataproc.telemetry_rollup"
+    },
+    {
+      "from": "dataproc.telemetry_rollup",
+      "to": "bq.iot.device_hourly"
+    },
+    {
+      "from": "bq.iot.device_hourly",
+      "to": "dbt.fleet_health"
+    },
+    {
+      "from": "dbt.fleet_health",
+      "to": "bq.iot.fleet_health_daily"
+    },
+    {
+      "from": "bq.iot.fleet_health_daily",
+      "to": "dash.fleet_ops"
+    }
+  ]
+}

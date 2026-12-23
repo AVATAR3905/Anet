@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-60218",
+  "source": "cloud-monitoring",
+  "name": "table_staleness",
+  "severity": "high",
+  "component": "bq.staging.crm_accounts",
+  "metric": "minutes_since_update",
+  "fired_at": "2026-12-16T13:25:00Z",
+  "value": 302,
+  "threshold": 240,
+  "message": "staging.crm_accounts last updated 302 minutes ago (SLA 240)",
+  "labels": {
+    "team": "revops-engineering",
+    "env": "prod"
+  }
+}

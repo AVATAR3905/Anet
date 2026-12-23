@@ -1,0 +1,1 @@
+{"alert_id": "AL-90310", "source": "cloud-monitoring", "name": "table_staleness", "severity": "medium", "component": "bq.hr.headcount_daily", "metric": "minutes_since_update", "fired_at": "2026-12-21T07:00:00Z", "value": 1570, "threshold": 1560, "message": "hr.headcount_daily stale 1570 min", "labels": {"team": "people-analytics", "env": "prod"}}

@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-12081",
+  "source": "cloud-monitoring",
+  "name": "kpi_anomaly",
+  "severity": "high",
+  "component": "dash.board_mrr",
+  "metric": "mrr_total_usd",
+  "fired_at": "2026-12-18T06:05:00Z",
+  "value": 9541880.12,
+  "threshold": 4950000,
+  "message": "Board MRR total 9.54M USD vs 7-day median 4.13M (+131%)",
+  "labels": {
+    "team": "finance-analytics",
+    "env": "prod"
+  }
+}

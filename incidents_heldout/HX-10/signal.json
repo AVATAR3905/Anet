@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-55190",
+  "source": "cloud-monitoring",
+  "name": "row_volume_anomaly",
+  "severity": "high",
+  "component": "bq.retail.pos_sales_daily",
+  "metric": "transactions_for_business_date",
+  "fired_at": "2026-12-26T02:15:00Z",
+  "value": 61980,
+  "threshold": 186000,
+  "message": "pos_sales_daily for 2026-12-25: 61,980 transactions vs 7-day median 247,400 (-75%)",
+  "labels": {
+    "team": "retail-data",
+    "env": "prod"
+  }
+}

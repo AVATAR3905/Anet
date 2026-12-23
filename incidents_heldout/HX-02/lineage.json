@@ -1,0 +1,133 @@
+{
+  "nodes": [
+    {
+      "id": "secret.crm_oauth_client",
+      "type": "infra",
+      "owner": "platform-security",
+      "criticality": "tier1",
+      "description": "Secret Manager secret crm-oauth-client (OAuth client secret for Halcyon CRM)",
+      "config_path": "config/secrets/crm_oauth_client.tf"
+    },
+    {
+      "id": "src.api.halcyon_crm",
+      "type": "source",
+      "owner": "revops-engineering",
+      "criticality": "tier2",
+      "description": "Halcyon CRM REST API (accounts, opportunities)"
+    },
+    {
+      "id": "cloudrun.crm_sync_worker",
+      "type": "service",
+      "owner": "revops-engineering",
+      "criticality": "tier1",
+      "description": "Cloud Run job exporting CRM accounts every 2h to GCS",
+      "config_path": "config/crm_sync_worker.yaml",
+      "repo_path": "repo/crm-sync/worker/auth.py",
+      "sla": {
+        "expected_schedule": "0 */2 * * *"
+      }
+    },
+    {
+      "id": "cloudrun.lead_router",
+      "type": "service",
+      "owner": "revops-engineering",
+      "criticality": "tier2",
+      "description": "Routes inbound web leads into CRM; also reads crm-oauth-client"
+    },
+    {
+      "id": "gcs.landing.crm_exports",
+      "type": "source",
+      "owner": "revops-engineering",
+      "criticality": "tier2",
+      "description": "gs://revops-landing/crm_accounts/ NDJSON drops"
+    },
+    {
+      "id": "airflow.crm_ingest",
+      "type": "pipeline",
+      "owner": "revops-engineering",
+      "criticality": "tier1",
+      "description": "Composer DAG loading CRM exports into staging (runs at :20 every 2h)",
+      "config_path": "config/crm_ingest.yaml",
+      "sla": {
+        "expected_schedule": "20 */2 * * *"
+      }
+    },
+    {
+      "id": "bq.staging.crm_accounts",
+      "type": "table",
+      "owner": "revops-engineering",
+      "criticality": "tier1",
+      "description": "Staging accounts table",
+      "sla": {
+        "freshness_minutes": 240
+      }
+    },
+    {
+      "id": "dbt.dim_account",
+      "type": "job",
+      "owner": "revops-analytics",
+      "criticality": "tier2",
+      "description": "dbt model dim_account, hourly"
+    },
+    {
+      "id": "bq.core.dim_account",
+      "type": "table",
+      "owner": "revops-analytics",
+      "criticality": "tier1",
+      "description": "Conformed account dimension",
+      "consumers": [
+        "Revenue Ops dashboard",
+        "Territory planning"
+      ]
+    },
+    {
+      "id": "dash.revenue_ops",
+      "type": "dashboard",
+      "owner": "revops-analytics",
+      "criticality": "tier2",
+      "description": "Revenue Ops pipeline dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "secret.crm_oauth_client",
+      "to": "cloudrun.crm_sync_worker"
+    },
+    {
+      "from": "secret.crm_oauth_client",
+      "to": "cloudrun.lead_router"
+    },
+    {
+      "from": "src.api.halcyon_crm",
+      "to": "cloudrun.crm_sync_worker"
+    },
+    {
+      "from": "cloudrun.crm_sync_worker",
+      "to": "gcs.landing.crm_exports"
+    },
+    {
+      "from": "gcs.landing.crm_exports",
+      "to": "airflow.crm_ingest"
+    },
+    {
+      "from": "airflow.crm_ingest",
+      "to": "bq.staging.crm_accounts"
+    },
+    {
+      "from": "bq.staging.crm_accounts",
+      "to": "dbt.dim_account"
+    },
+    {
+      "from": "dbt.dim_account",
+      "to": "bq.core.dim_account"
+    },
+    {
+      "from": "bq.core.dim_account",
+      "to": "dash.revenue_ops"
+    },
+    {
+      "from": "cloudrun.lead_router",
+      "to": "src.api.halcyon_crm"
+    }
+  ]
+}

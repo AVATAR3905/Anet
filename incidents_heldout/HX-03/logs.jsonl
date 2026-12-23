@@ -1,0 +1,39 @@
+{"ts": "2026-12-10T05:04:10Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 410,180 in 38.7s]", "run_id": "run-4119"}
+{"ts": "2026-12-10T05:05:10Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4119"}
+{"ts": "2026-12-11T04:48:23Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Sync slower than usual: 13m (p50 9m)"}
+{"ts": "2026-12-11T05:04:37Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 410,500 in 42.9s]", "run_id": "run-4147"}
+{"ts": "2026-12-11T05:05:37Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4147"}
+{"ts": "2026-12-11T05:37:20Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Warehouse TRANSFORM_WH queued query for 3.1s"}
+{"ts": "2026-12-12T04:50:24Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Schema change detected in source: new nullable column subscriptions.promo_code (auto-synced)"}
+{"ts": "2026-12-12T05:04:21Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 410,791 in 38.9s]", "run_id": "run-4164"}
+{"ts": "2026-12-12T05:05:21Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4164"}
+{"ts": "2026-12-12T05:39:37Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Warehouse TRANSFORM_WH queued query for 3.1s"}
+{"ts": "2026-12-13T04:36:43Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Schema change detected in source: new nullable column subscriptions.promo_code (auto-synced)"}
+{"ts": "2026-12-13T05:04:04Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 410,993 in 33.9s]", "run_id": "run-4190"}
+{"ts": "2026-12-13T05:05:04Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4190"}
+{"ts": "2026-12-13T05:40:40Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Snowflake warning: column COMMENT truncated to 256 chars"}
+{"ts": "2026-12-14T04:32:14Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Sync slower than usual: 13m (p50 9m)"}
+{"ts": "2026-12-14T05:04:39Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 411,249 in 35.1s]", "run_id": "run-4215"}
+{"ts": "2026-12-14T05:05:39Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4215"}
+{"ts": "2026-12-14T05:22:43Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Snowflake warning: column COMMENT truncated to 256 chars"}
+{"ts": "2026-12-14T06:21:47Z", "component": "dash.board_mrr", "level": "WARNING", "message": "Cache warm-up took 22s"}
+{"ts": "2026-12-15T04:20:11Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Sync slower than usual: 13m (p50 9m)"}
+{"ts": "2026-12-15T05:04:20Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 411,474 in 42.8s]", "run_id": "run-4228"}
+{"ts": "2026-12-15T05:05:20Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4228"}
+{"ts": "2026-12-15T05:47:31Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Warehouse TRANSFORM_WH queued query for 3.1s"}
+{"ts": "2026-12-15T07:17:14Z", "component": "dash.board_mrr", "level": "WARNING", "message": "Cache warm-up took 22s"}
+{"ts": "2026-12-16T04:06:38Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Sync slower than usual: 13m (p50 9m)"}
+{"ts": "2026-12-16T05:04:04Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 411,786 in 38.8s]", "run_id": "run-4245"}
+{"ts": "2026-12-16T05:05:04Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4245"}
+{"ts": "2026-12-16T05:43:01Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Snowflake warning: column COMMENT truncated to 256 chars"}
+{"ts": "2026-12-16T06:33:12Z", "component": "dash.board_mrr", "level": "WARNING", "message": "Cache warm-up took 22s"}
+{"ts": "2026-12-17T04:43:53Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Schema change detected in source: new nullable column subscriptions.promo_code (auto-synced)"}
+{"ts": "2026-12-17T05:04:04Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 412,093 in 39.2s]", "run_id": "run-4263"}
+{"ts": "2026-12-17T05:05:04Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4263"}
+{"ts": "2026-12-17T05:40:29Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Snowflake warning: column COMMENT truncated to 256 chars"}
+{"ts": "2026-12-17T06:55:17Z", "component": "dash.board_mrr", "level": "WARNING", "message": "Cache warm-up took 22s"}
+{"ts": "2026-12-18T04:51:54Z", "component": "fivetran.billing_connector", "level": "WARNING", "message": "Schema change detected in source: new nullable column subscriptions.promo_code (auto-synced)"}
+{"ts": "2026-12-18T05:04:26Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "1 of 9 OK created sql table model marts.fct_subscription_revenue [SUCCESS 964,821 in 36.5s]", "run_id": "run-4291"}
+{"ts": "2026-12-18T05:05:26Z", "component": "dbt.fct_subscription_revenue", "level": "INFO", "message": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9", "run_id": "run-4291"}
+{"ts": "2026-12-18T05:11:23Z", "component": "dbt.stg_billing", "level": "WARNING", "message": "Warehouse TRANSFORM_WH queued query for 3.1s"}
+{"ts": "2026-12-18T06:33:00Z", "component": "reverse_etl.mrr_to_crm", "level": "WARNING", "message": "Sync completed: 18440 records updated, 4120 records changed MRR by >50%"}

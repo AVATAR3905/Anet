@@ -1,0 +1,4 @@
+source_prefix: gs://revops-landing/crm_accounts/
+sensor_timeout_s: 3600
+target: staging.crm_accounts
+pool: crm_pool

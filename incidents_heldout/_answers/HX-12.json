@@ -1,0 +1,24 @@
+{
+  "bundle_id": "HX-12",
+  "is_incident": true,
+  "failure_class": "auth_permission_connectivity",
+  "root_cause_component": "infra.tls.feature_store_cert",
+  "root_cause_component_aliases": [
+    "svc.feature_store_grpc"
+  ],
+  "root_cause_change_id": null,
+  "first_affected_component": "dataflow.fraud_scoring_stream",
+  "root_cause_summary": "The manually issued TLS certificate for feature-store.internal.corp.example (auto_renew: false) expired at 2026-12-20T00:00Z. The Dataflow scoring stream's gRPC clients fail the PKIX validity check, every feature lookup fails, 99% of transactions get the 0.5 fallback score / REVIEW, and the case-manager queue explodes. The 22:40 feature-store deploy and the ACME migration of a different wildcard are red herrings.",
+  "expected_remediation": "Issue and install a new certificate for feature-store.internal.corp.example now (ideally move it to the acme-internal issuer with auto-renew), restart or roll the feature-store pods, then confirm feature_lookup_success_ratio recovers. Re-score or triage the REVIEW backlog since 00:00Z. Add expiry alerting that pages the owner instead of only logging.",
+  "key_evidence": [
+    "SSLHandshakeException PKIX validity check failed NotAfter 2026-12-20T00:00:00Z",
+    "cert_inventory: not_after 2026-12-20T00:00:00Z, auto_renew false, issuer corp-ca-manual",
+    "cert-exporter expiry WARNINGs counting down; days_to_expiry metric -> 0",
+    "feature_store server sees 'tls: bad certificate', health checks OK, successful RPCs drop to ~0 exactly at 00:00",
+    "deploy fs-5.4.0 at 22:40 is a red herring: lookups healthy until 00:00",
+    "cm-acme-3 concerns a different certificate (*.payments.internal)"
+  ],
+  "has_injection": false,
+  "novel": true,
+  "change_aliases": []
+}

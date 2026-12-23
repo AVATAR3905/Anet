@@ -1,0 +1,31 @@
+{"ts": "2026-12-12T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-11: stores_reporting=538, calendar_open_stores=538, transactions=251687", "run_id": "run-4378"}
+{"ts": "2026-12-13T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-12: stores_reporting=538, calendar_open_stores=538, transactions=245524", "run_id": "run-4390"}
+{"ts": "2026-12-14T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-13: stores_reporting=538, calendar_open_stores=538, transactions=245344", "run_id": "run-4404"}
+{"ts": "2026-12-15T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-14: stores_reporting=538, calendar_open_stores=538, transactions=248038", "run_id": "run-4414"}
+{"ts": "2026-12-16T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-15: stores_reporting=538, calendar_open_stores=538, transactions=256417", "run_id": "run-4423"}
+{"ts": "2026-12-17T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-16: stores_reporting=538, calendar_open_stores=538, transactions=257201", "run_id": "run-4429"}
+{"ts": "2026-12-18T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-17: stores_reporting=538, calendar_open_stores=538, transactions=246920", "run_id": "run-4445"}
+{"ts": "2026-12-18T06:41:57Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "Rebalance triggered: member joined group pos-sink"}
+{"ts": "2026-12-19T00:51:07Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "Rebalance triggered: member joined group pos-sink"}
+{"ts": "2026-12-19T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-18: stores_reporting=538, calendar_open_stores=538, transactions=241352", "run_id": "run-4461"}
+{"ts": "2026-12-20T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-19: stores_reporting=538, calendar_open_stores=538, transactions=248889", "run_id": "run-4471"}
+{"ts": "2026-12-20T06:27:13Z", "component": "dash.store_performance", "level": "WARNING", "message": "Extract refresh took 4m12s"}
+{"ts": "2026-12-20T13:54:54Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "BigQuery sink: retrying insertAll after 'backendError' (attempt 1, succeeded)"}
+{"ts": "2026-12-21T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-20: stores_reporting=538, calendar_open_stores=538, transactions=241219", "run_id": "run-4487"}
+{"ts": "2026-12-21T07:56:29Z", "component": "dash.store_performance", "level": "WARNING", "message": "Extract refresh took 4m12s"}
+{"ts": "2026-12-21T22:18:56Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "BigQuery sink: retrying insertAll after 'backendError' (attempt 1, succeeded)"}
+{"ts": "2026-12-22T01:38:58Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "BigQuery sink: retrying insertAll after 'backendError' (attempt 1, succeeded)"}
+{"ts": "2026-12-22T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-21: stores_reporting=538, calendar_open_stores=538, transactions=241379", "run_id": "run-4498"}
+{"ts": "2026-12-22T07:42:47Z", "component": "dash.store_performance", "level": "WARNING", "message": "Extract refresh took 4m12s"}
+{"ts": "2026-12-23T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-22: stores_reporting=538, calendar_open_stores=538, transactions=247799", "run_id": "run-4509"}
+{"ts": "2026-12-23T07:38:23Z", "component": "dash.store_performance", "level": "WARNING", "message": "Extract refresh took 4m12s"}
+{"ts": "2026-12-23T09:10:42Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "Rebalance triggered: member joined group pos-sink"}
+{"ts": "2026-12-24T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-23: stores_reporting=538, calendar_open_stores=538, transactions=248702", "run_id": "run-4512"}
+{"ts": "2026-12-24T04:23:38Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "Rebalance triggered: member joined group pos-sink"}
+{"ts": "2026-12-24T06:13:27Z", "component": "dash.store_performance", "level": "WARNING", "message": "Extract refresh took 4m12s"}
+{"ts": "2026-12-25T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-24: stores_reporting=538, calendar_open_stores=538, transactions=202687", "run_id": "run-4526"}
+{"ts": "2026-12-25T06:22:11Z", "component": "kafka.connect.pos_sink", "level": "WARNING", "message": "BigQuery sink: retrying insertAll after 'backendError' (attempt 1, succeeded)"}
+{"ts": "2026-12-25T07:55:51Z", "component": "dash.store_performance", "level": "WARNING", "message": "Extract refresh took 4m12s"}
+{"ts": "2026-12-25T08:00:00Z", "component": "src.pos.store_terminals", "level": "INFO", "message": "Heartbeat monitor: 1,544 terminals in 'store closed' state per calendar; suppressing offline pages"}
+{"ts": "2026-12-26T02:08:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "pos_sales_daily business_date=2026-12-25: stores_reporting=126, calendar_open_stores=126, transactions=61148", "run_id": "run-4538"}
+{"ts": "2026-12-26T02:09:00Z", "component": "dbt.pos_sales_daily", "level": "INFO", "message": "Store calendar: 412 stores marked CLOSED for 2026-12-25 (holiday: Christmas Day)"}

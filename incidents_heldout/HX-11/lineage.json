@@ -1,0 +1,85 @@
+{
+  "nodes": [
+    {
+      "id": "bq.crm.loyalty_ledger",
+      "type": "table",
+      "owner": "loyalty-engineering",
+      "criticality": "tier1",
+      "description": "Loyalty points ledger"
+    },
+    {
+      "id": "dbt.loyalty_balances",
+      "type": "job",
+      "owner": "loyalty-analytics",
+      "criticality": "tier2",
+      "description": "dbt balances model (00:30)"
+    },
+    {
+      "id": "bq.crm.loyalty_balances",
+      "type": "table",
+      "owner": "loyalty-analytics",
+      "criticality": "tier1",
+      "description": "Member point balances"
+    },
+    {
+      "id": "airflow.loyalty_partner_export",
+      "type": "pipeline",
+      "owner": "loyalty-engineering",
+      "criticality": "tier1",
+      "description": "DAG loyalty_partner_export (01:30): KubernetesPodOperator runs export image, writes CSV to GCS"
+    },
+    {
+      "id": "gcs.outbound.loyalty_feed",
+      "type": "table",
+      "owner": "loyalty-engineering",
+      "criticality": "tier2",
+      "description": "gs://outbound-partner-feeds/loyalty/"
+    },
+    {
+      "id": "sftp.out.airline_partner",
+      "type": "service",
+      "owner": "partner-integrations",
+      "criticality": "tier1",
+      "description": "Push of loyalty feed to airline partner SFTP (03:00)",
+      "sla": {
+        "expected_schedule": "0 3 * * *"
+      },
+      "consumers": [
+        "Airline partner miles conversion"
+      ]
+    },
+    {
+      "id": "dash.loyalty_kpis",
+      "type": "dashboard",
+      "owner": "loyalty-analytics",
+      "criticality": "tier3",
+      "description": "Loyalty KPIs"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bq.crm.loyalty_ledger",
+      "to": "dbt.loyalty_balances"
+    },
+    {
+      "from": "dbt.loyalty_balances",
+      "to": "bq.crm.loyalty_balances"
+    },
+    {
+      "from": "bq.crm.loyalty_balances",
+      "to": "airflow.loyalty_partner_export"
+    },
+    {
+      "from": "bq.crm.loyalty_balances",
+      "to": "dash.loyalty_kpis"
+    },
+    {
+      "from": "airflow.loyalty_partner_export",
+      "to": "gcs.outbound.loyalty_feed"
+    },
+    {
+      "from": "gcs.outbound.loyalty_feed",
+      "to": "sftp.out.airline_partner"
+    }
+  ]
+}

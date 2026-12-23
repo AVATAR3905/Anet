@@ -1,0 +1,32 @@
+{"ts": "2026-12-14T01:36:58Z", "component": "airflow.ad_spend_ingest", "level": "WARNING", "message": "Ad network API returned partial report; retrying page 3"}
+{"ts": "2026-12-14T03:26:01Z", "component": "airflow.attribution_model", "level": "WARNING", "message": "Late-arriving conversions: 214 rows outside window"}
+{"ts": "2026-12-15T01:40:56Z", "component": "airflow.ad_spend_ingest", "level": "WARNING", "message": "Deprecated field 'avg_cpc' in API v17 response"}
+{"ts": "2026-12-15T03:31:59Z", "component": "airflow.attribution_model", "level": "WARNING", "message": "Late-arriving conversions: 214 rows outside window"}
+{"ts": "2026-12-15T07:59:30Z", "component": "looker.cmo_weekly", "level": "WARNING", "message": "PDT rebuild skipped: trigger unchanged"}
+{"ts": "2026-12-16T01:27:14Z", "component": "airflow.ad_spend_ingest", "level": "WARNING", "message": "Deprecated field 'avg_cpc' in API v17 response"}
+{"ts": "2026-12-16T03:30:01Z", "component": "airflow.attribution_model", "level": "WARNING", "message": "Late-arriving conversions: 214 rows outside window"}
+{"ts": "2026-12-16T07:31:17Z", "component": "looker.cmo_weekly", "level": "WARNING", "message": "PDT rebuild skipped: trigger unchanged"}
+{"ts": "2026-12-17T01:30:45Z", "component": "airflow.ad_spend_ingest", "level": "WARNING", "message": "Deprecated field 'avg_cpc' in API v17 response"}
+{"ts": "2026-12-17T03:15:18Z", "component": "airflow.attribution_model", "level": "WARNING", "message": "Late-arriving conversions: 214 rows outside window"}
+{"ts": "2026-12-17T08:18:31Z", "component": "looker.cmo_weekly", "level": "WARNING", "message": "PDT rebuild skipped: trigger unchanged"}
+{"ts": "2026-12-18T01:54:58Z", "component": "airflow.ad_spend_ingest", "level": "WARNING", "message": "Ad network API returned partial report; retrying page 3"}
+{"ts": "2026-12-18T03:52:25Z", "component": "airflow.attribution_model", "level": "WARNING", "message": "Late-arriving conversions: 214 rows outside window"}
+{"ts": "2026-12-18T07:01:48Z", "component": "looker.cmo_weekly", "level": "WARNING", "message": "PDT rebuild skipped: trigger unchanged"}
+{"ts": "2026-12-19T01:47:19Z", "component": "airflow.ad_spend_ingest", "level": "WARNING", "message": "Deprecated field 'avg_cpc' in API v17 response"}
+{"ts": "2026-12-19T03:34:35Z", "component": "airflow.attribution_model", "level": "WARNING", "message": "Late-arriving conversions: 214 rows outside window"}
+{"ts": "2026-12-19T08:18:34Z", "component": "looker.cmo_weekly", "level": "WARNING", "message": "PDT rebuild skipped: trigger unchanged"}
+{"ts": "2026-12-19T17:42:00Z", "component": "composer.env_dataplat_prod", "level": "INFO", "message": "Environment update completed: workloads_config.worker.max_count=3"}
+{"ts": "2026-12-20T01:05:00Z", "component": "composer.env_dataplat_prod", "level": "WARNING", "message": "Executor: 59 tasks queued, 36 slots running across 3 workers; autoscaler at max_count", "logger": "airflow.executor"}
+{"ts": "2026-12-20T01:18:00Z", "component": "composer.env_dataplat_prod", "level": "WARNING", "message": "Executor: 38 tasks queued, 36 slots running across 3 workers; autoscaler at max_count", "logger": "airflow.executor"}
+{"ts": "2026-12-20T01:30:00Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_00: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4314", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:01Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_01: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4320", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:02Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_02: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4325", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:03Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_03: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4328", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:04Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_04: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4335", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:05Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_05: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4344", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:06Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_06: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4352", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:07Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_07: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4355", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:30:08Z", "component": "composer.env_dataplat_prod", "level": "ERROR", "message": "Marking task as FAILED. dag_id=ad_spend_ingest, task_id=pull_network_08: queued for longer than task_queued_timeout=1800.0s", "run_id": "run-4362", "logger": "airflow.scheduler"}
+{"ts": "2026-12-20T01:33:00Z", "component": "composer.env_dataplat_prod", "level": "WARNING", "message": "Executor: 50 tasks queued, 36 slots running across 3 workers; autoscaler at max_count", "logger": "airflow.executor"}
+{"ts": "2026-12-20T01:47:00Z", "component": "composer.env_dataplat_prod", "level": "WARNING", "message": "Executor: 41 tasks queued, 36 slots running across 3 workers; autoscaler at max_count", "logger": "airflow.executor"}
+{"ts": "2026-12-20T02:05:00Z", "component": "airflow.finance_close", "level": "WARNING", "message": "Task gl_extract waited 31m in queue before start"}

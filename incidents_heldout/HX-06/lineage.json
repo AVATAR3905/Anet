@@ -1,0 +1,102 @@
+{
+  "nodes": [
+    {
+      "id": "api.vendor.quanta_fx",
+      "type": "api",
+      "owner": "treasury-engineering",
+      "criticality": "tier1",
+      "description": "Quanta FX rates REST API (third party, Standard plan)"
+    },
+    {
+      "id": "cloudrun.fx_rates_fetcher",
+      "type": "job",
+      "owner": "treasury-engineering",
+      "criticality": "tier1",
+      "description": "Cloud Run job fetching daily FX rates for 170 currencies (00:30)",
+      "config_path": "config/fx_fetcher.yaml",
+      "repo_path": "repo/fx-fetcher/fetch.py",
+      "sla": {
+        "expected_schedule": "30 0 * * *"
+      }
+    },
+    {
+      "id": "bq.ref.fx_rates_daily",
+      "type": "table",
+      "owner": "treasury-engineering",
+      "criticality": "tier1",
+      "description": "Reference FX rates per day",
+      "sla": {
+        "freshness_minutes": 1500
+      }
+    },
+    {
+      "id": "bq.sales.orders",
+      "type": "table",
+      "owner": "commerce-data",
+      "criticality": "tier1",
+      "description": "Orders in local currency"
+    },
+    {
+      "id": "dbt.fct_orders_usd",
+      "type": "job",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "dbt model converting order amounts to USD (02:30)"
+    },
+    {
+      "id": "bq.finance.gmv_usd",
+      "type": "table",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "GMV in USD per day/market",
+      "consumers": [
+        "Daily GMV email",
+        "Investor KPI pack"
+      ]
+    },
+    {
+      "id": "dash.gmv_daily",
+      "type": "dashboard",
+      "owner": "finance-analytics",
+      "criticality": "tier2",
+      "description": "GMV daily dashboard"
+    },
+    {
+      "id": "cloudrun.price_localizer",
+      "type": "service",
+      "owner": "commerce-engineering",
+      "criticality": "tier2",
+      "description": "Storefront price localisation API (uses cached FX)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api.vendor.quanta_fx",
+      "to": "cloudrun.fx_rates_fetcher"
+    },
+    {
+      "from": "cloudrun.fx_rates_fetcher",
+      "to": "bq.ref.fx_rates_daily"
+    },
+    {
+      "from": "bq.ref.fx_rates_daily",
+      "to": "dbt.fct_orders_usd"
+    },
+    {
+      "from": "bq.sales.orders",
+      "to": "dbt.fct_orders_usd"
+    },
+    {
+      "from": "dbt.fct_orders_usd",
+      "to": "bq.finance.gmv_usd"
+    },
+    {
+      "from": "bq.finance.gmv_usd",
+      "to": "dash.gmv_daily"
+    },
+    {
+      "from": "bq.ref.fx_rates_daily",
+      "to": "cloudrun.price_localizer"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+certificates:
+  - cn: feature-store.internal.corp.example
+    issuer: corp-ca-manual
+    not_before: 2025-12-20T00:00:00Z
+    not_after: 2026-12-20T00:00:00Z
+    auto_renew: false
+    owner: ml-platform
+  - cn: "*.payments.internal.corp.example"
+    issuer: acme-internal
+    not_after: 2027-03-19T16:05:00Z
+    auto_renew: true
+    owner: payments-core

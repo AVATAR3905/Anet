@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-44150",
+  "source": "cloud-monitoring",
+  "name": "table_staleness",
+  "severity": "high",
+  "component": "bq.web.engagement_daily",
+  "metric": "minutes_since_update",
+  "fired_at": "2026-12-19T06:15:00Z",
+  "value": 1605,
+  "threshold": 1560,
+  "message": "web.engagement_daily is 1605 min old; partition 2026-12-18 missing (SLA 1560 min)",
+  "labels": {
+    "team": "growth-data",
+    "env": "prod"
+  }
+}

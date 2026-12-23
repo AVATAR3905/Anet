@@ -239,6 +239,16 @@ def cmd_eval(args) -> int:
     return 0
 
 
+def cmd_stress(args) -> int:
+    from sentinel.devtools.stress import render_table, run_stress
+    cfg, reg = _config(args), _registry(args)
+    only = [x.strip() for x in args.only.split(",")] if args.only else None
+    report = run_stress(Path(args.incidents), cfg, reg, make_llm(cfg), only=only, seed=args.seed, out_root=Path(args.out))
+    print(render_table(report))
+    print(f"written: {Path(args.out) / 'stress_report.json'}, {Path(args.out) / 'stress_report.md'}")
+    return 0
+
+
 def cmd_decide(args) -> int:
     from sentinel.gate import record_decision
     out = Path(args.out) / args.incident
@@ -395,6 +405,11 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("eval", help="score packages against incidents/_answers (practice set only)")
     common(p)
     p.set_defaults(fn=cmd_eval)
+    p = sub.add_parser("stress", help="perturbation benchmark: modify bundles the way judges might and re-score")
+    common(p)
+    p.add_argument("--only", help="comma-separated perturbation names (default: all)")
+    p.add_argument("--seed", type=int, default=7)
+    p.set_defaults(fn=cmd_stress)
     p = sub.add_parser("decide", help="record a human decision at the approval gate")
     p.add_argument("incident")
     p.add_argument("decision", choices=["approve", "reject", "more"])

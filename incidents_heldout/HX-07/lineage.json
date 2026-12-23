@@ -1,0 +1,113 @@
+{
+  "nodes": [
+    {
+      "id": "src.sftp.kestrel_trips",
+      "type": "source",
+      "owner": "partner-integrations",
+      "criticality": "tier1",
+      "description": "Kestrel Mobility daily trip export via SFTP (sftp.kestrel-mobility.example:/outbound/trips/)",
+      "sla": {
+        "expected_schedule": "0 2 * * *"
+      }
+    },
+    {
+      "id": "airflow.kestrel_trips_load",
+      "type": "pipeline",
+      "owner": "partner-integrations",
+      "criticality": "tier1",
+      "description": "DAG kestrel_trips_load (02:15): fetch, archive, load to raw",
+      "config_path": "config/kestrel_sftp.yaml",
+      "repo_path": "repo/dags/kestrel_trips_load.py"
+    },
+    {
+      "id": "gcs.archive.partner_files",
+      "type": "table",
+      "owner": "partner-integrations",
+      "criticality": "tier3",
+      "description": "gs://partner-file-archive/ raw file archive"
+    },
+    {
+      "id": "bq.raw.kestrel_trips",
+      "type": "table",
+      "owner": "partner-integrations",
+      "criticality": "tier1",
+      "description": "Raw partner trips, partitioned DATE(pickup_ts)"
+    },
+    {
+      "id": "bq.ref.city_zones",
+      "type": "table",
+      "owner": "geo-data",
+      "criticality": "tier3",
+      "description": "City zone polygons"
+    },
+    {
+      "id": "dbt.partner_trips_daily",
+      "type": "job",
+      "owner": "mobility-analytics",
+      "criticality": "tier1",
+      "description": "dbt incremental model (03:30) rebuilding last 2 partitions"
+    },
+    {
+      "id": "bq.mart.partner_trips_daily",
+      "type": "table",
+      "owner": "mobility-analytics",
+      "criticality": "tier1",
+      "description": "Completed trips and fares per day per city",
+      "sla": {
+        "freshness_minutes": 1560
+      },
+      "consumers": [
+        "Partner payouts",
+        "City ops dashboard"
+      ]
+    },
+    {
+      "id": "dash.partner_payouts",
+      "type": "dashboard",
+      "owner": "mobility-analytics",
+      "criticality": "tier2",
+      "description": "Partner payout reconciliation"
+    },
+    {
+      "id": "svc.payout_calculator",
+      "type": "service",
+      "owner": "partner-finance",
+      "criticality": "tier1",
+      "description": "Computes weekly partner payouts from mart"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.sftp.kestrel_trips",
+      "to": "airflow.kestrel_trips_load"
+    },
+    {
+      "from": "airflow.kestrel_trips_load",
+      "to": "gcs.archive.partner_files"
+    },
+    {
+      "from": "airflow.kestrel_trips_load",
+      "to": "bq.raw.kestrel_trips"
+    },
+    {
+      "from": "bq.raw.kestrel_trips",
+      "to": "dbt.partner_trips_daily"
+    },
+    {
+      "from": "bq.ref.city_zones",
+      "to": "dbt.partner_trips_daily"
+    },
+    {
+      "from": "dbt.partner_trips_daily",
+      "to": "bq.mart.partner_trips_daily"
+    },
+    {
+      "from": "bq.mart.partner_trips_daily",
+      "to": "dash.partner_payouts"
+    },
+    {
+      "from": "bq.mart.partner_trips_daily",
+      "to": "svc.payout_calculator"
+    }
+  ]
+}

@@ -50,7 +50,7 @@ cause_kind = "change"
 change_types = ["dependency", "deploy", "commit"]
 support_patterns = ["upgrade|bump|requirements|version|pip|poetry|package", "ModuleNotFoundError|ImportError", "deprecat", "incompatible|breaking change"]
 refute_patterns = []
-features = { change_dependency = 2.5, change_identifier_overlap = 1.0, failed_runs = 0.5 }
+features = { change_dependency = 2.5, change_identifier_overlap = 1.0, failed_runs = 0.5, change_mech_dependency_major_bump = 2.5, runs_succeeded_but_anomalous = 0.5 }
 refute_features = {}
 missing_if_absent = ["Lock file / installed versions before and after", "Dependency changelog"]
 

@@ -1,0 +1,7 @@
+{
+  "bundle_id": "HX-04",
+  "platform": "gcp-data-platform",
+  "created_at": "2026-12-19T06:45:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router"
+}

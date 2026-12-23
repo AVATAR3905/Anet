@@ -1,0 +1,32 @@
+{
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "STRING"
+    },
+    {
+      "name": "payment_id",
+      "type": "STRING"
+    },
+    {
+      "name": "merchant_id",
+      "type": "STRING"
+    },
+    {
+      "name": "amount_minor",
+      "type": "INT64"
+    },
+    {
+      "name": "currency",
+      "type": "STRING"
+    },
+    {
+      "name": "status",
+      "type": "STRING"
+    },
+    {
+      "name": "event_ts",
+      "type": "TIMESTAMP"
+    }
+  ]
+}

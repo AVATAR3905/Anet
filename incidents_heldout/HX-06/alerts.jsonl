@@ -1,0 +1,1 @@
+{"alert_id": "AL-70033", "source": "cloud-monitoring", "name": "job_failed", "severity": "medium", "component": "cloudrun.fx_rates_fetcher", "metric": "status", "fired_at": "2026-12-10T00:37:00Z", "value": 1, "threshold": 0, "message": "fx_rates_daily fetch_rates failed", "labels": {"team": "treasury-engineering", "env": "prod"}}

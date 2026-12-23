@@ -17,7 +17,7 @@ support_patterns = ["duplicat", "fan.?out", "cartesian", "join", "qualify|row_nu
                     "row count .{0,40}(increase|spike|grew|jump)", "distinct", "group by", "reconcil", "does not match|mismatch",
                     "inflated|overstated|too high"]
 refute_patterns = []
-features = { runs_succeeded_but_anomalous = 2.0, change_identifier_overlap = 2.0, change_commit = 1.0, volume_spike = 1.0, metric_anomaly = 0.5 }
+features = { runs_succeeded_but_anomalous = 2.0, change_identifier_overlap = 2.0, change_commit = 1.0, volume_spike = 1.0, metric_anomaly = 0.5, change_mech_join_change = 2.0, change_mech_filter_change = 1.5 }
 refute_features = { status_event_overlap = 1.0, source_data_deviation = 1.0 }
 missing_if_absent = ["Row counts per model before/after the change", "Uniqueness test results for the join keys",
                      "Compiled SQL of the model before and after the change"]

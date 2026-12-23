@@ -1,0 +1,24 @@
+{
+  "bundle_id": "HX-02",
+  "is_incident": true,
+  "failure_class": "auth_permission_connectivity",
+  "root_cause_component": "secret.crm_oauth_client",
+  "root_cause_component_aliases": [
+    "cloudrun.crm_sync_worker"
+  ],
+  "root_cause_change_id": "tf-sec-2207",
+  "first_affected_component": "cloudrun.crm_sync_worker",
+  "root_cause_summary": "Change tf-sec-2207 enabled automatic rotation of crm-oauth-client with revoke_previous_on_rotate=true. At 09:30 the rotator created version 8 and revoked the old CRM credential, but crm_sync_worker pins secret version 7, so every token request returns 401 invalid_client. No exports land, the Airflow sensor times out and staging.crm_accounts goes stale. lead_router uses 'latest' and is unaffected.",
+  "expected_remediation": "Point crm_sync_worker at versions/latest (or v8) and redeploy, or temporarily re-enable the previous credential. Re-run the missed exports and ingests. Long term, subscribe consumers to rotation events, or add a grace period before revoking the old credential.",
+  "key_evidence": [
+    "worker logs: 'Loaded credential crm-oauth-client version=7 (pinned)' then 401 invalid_client",
+    "rotator log at 09:30: created version 8, previous credential revoked",
+    "change tf-sec-2207 adds rotation with revoke_previous_on_rotate=true",
+    "config crm_sync_worker.yaml client_secret_ref .../versions/7",
+    "lead_router on version=latest keeps working",
+    "iam-0939 is a decoy (metricWriter grant, no 403s)"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-70041",
+  "source": "cloud-monitoring",
+  "name": "column_null_rate_anomaly",
+  "severity": "high",
+  "component": "bq.finance.gmv_usd",
+  "metric": "null_usd_amount_ratio",
+  "fired_at": "2026-12-10T03:10:00Z",
+  "value": 0.84,
+  "threshold": 0.01,
+  "message": "finance.gmv_usd usd_amount null for 84% of rows on 2026-12-10",
+  "labels": {
+    "team": "finance-analytics",
+    "env": "prod"
+  }
+}

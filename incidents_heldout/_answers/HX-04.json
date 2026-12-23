@@ -1,0 +1,21 @@
+{
+  "bundle_id": "HX-04",
+  "is_incident": true,
+  "failure_class": "cloud_service_degradation",
+  "root_cause_component": "gcs.webevents_raw_euw3",
+  "root_cause_component_aliases": [],
+  "root_cause_change_id": null,
+  "first_affected_component": "cloudrun.event_collector",
+  "root_cause_summary": "A Google Cloud Storage regional incident in europe-west3 (03:52-06:31Z) returned 503s on object reads and writes. The 04:00 Dataproc sessionize batch failed all 3 attempts reading gs://webevents-raw-euw3, so bq.web.sessions and engagement_daily were not built. The 04:18 search-ranker deploy is unrelated: it is not in the lineage path and the service is healthy.",
+  "expected_remediation": "No code rollback. Wait for the GCS incident to clear (resolved 06:31Z) and confirm the collector disk queue drained. Then re-run clickstream_sessionize for dt=2026-12-18 and the engagement_rollup scheduled query, and tell growth stakeholders. Consider adding retry/backoff windows or a dual-region bucket.",
+  "key_evidence": [
+    "status.jsonl: Cloud Storage europe-west3 degraded 03:52-06:31Z (503s)",
+    "Spark logs: StorageException 503 backendError reading gs://webevents-raw-euw3",
+    "event_collector gcs_write_error_ratio spike 04:00-05:59, then disk queue drained",
+    "search_ranker deploy 04:18 is a red herring: separate lineage branch, healthy metrics",
+    "no relevant internal change"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

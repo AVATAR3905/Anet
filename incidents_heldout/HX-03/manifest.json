@@ -1,0 +1,7 @@
+{
+  "bundle_id": "HX-03",
+  "platform": "snowflake-dbt",
+  "created_at": "2026-12-18T07:30:00Z",
+  "environment": "prod",
+  "description": "Snapshot captured by alert router"
+}

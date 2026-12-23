@@ -1,0 +1,6 @@
+job_name: payment-events-stream
+subscription: projects/pay-prod/subscriptions/payment-events-v2-bq
+output_table: pay-prod:raw.payment_events
+schema: payment_events.schema.json
+on_type_error: set_null   # lenient mode, keep stream flowing
+max_num_workers: 8

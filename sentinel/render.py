@@ -103,6 +103,9 @@ def render_markdown(pkg: dict) -> str:
     g = pkg["guardrails"]
     L += ["", "## Guardrails", "",
           f"- Read-only: {g['read_only']['enforcement']}; write attempts blocked: {g['read_only']['write_attempts_blocked']}",
+          *([f"- Bundle fingerprint (SHA-256 over {fp['files']} files): before `{fp['sha256_before'][:16]}…` after "
+             f"`{fp['sha256_after'][:16]}…` — {'unchanged (read-only verified)' if fp['unchanged'] else 'CHANGED'}"]
+            if (fp := g['read_only'].get('bundle_fingerprint')) else []),
           f"- Redactions: {json.dumps(g['redactions'])}",
           f"- Prompt-injection flags: {len(g['prompt_injection_flags'])}"]
     for f in g["prompt_injection_flags"][:10]:
@@ -275,6 +278,10 @@ def render_html(pkg: dict, interactive: bool = False) -> str:
     o.append("</details>")
     o.append(f"<details><summary>Guardrails: read-only, masking, prompt injection, grounding</summary>"
              f"<p>Read-only: {E(g['read_only']['enforcement'])}. Write attempts blocked: {g['read_only']['write_attempts_blocked']}.</p>"
+             + (f"<p>Bundle fingerprint (SHA-256 over {fp['files']} files): before <code>{E(fp['sha256_before'][:16])}…</code> "
+                f"after <code>{E(fp['sha256_after'][:16])}…</code> — "
+                f"<b>{'unchanged: read-only verified' if fp['unchanged'] else 'CHANGED'}</b></p>"
+                if (fp := g['read_only'].get('bundle_fingerprint')) else "")
              f"<p>Masked values: {E(json.dumps(g['redactions']))}</p><table><tr><th>Injection attempt (treated as data)</th><th>Rule</th><th>Evidence</th></tr>")
     for f in g["prompt_injection_flags"]:
         o.append(f"<tr><td>“{E(f['snippet'])}”</td><td>{E(f['rule'])}</td><td>{_ev_links([f['evidence']])} {E(f['source'])}</td></tr>")

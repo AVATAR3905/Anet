@@ -1,0 +1,59 @@
+{
+  "tables": {
+    "RAW.BILLING.PLAN_PRICES": {
+      "columns": [
+        {
+          "name": "PLAN_PRICE_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "PLAN_CODE",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "UNIT_PRICE",
+          "type": "NUMBER(12,2)"
+        },
+        {
+          "name": "EFFECTIVE_FROM",
+          "type": "DATE"
+        },
+        {
+          "name": "EFFECTIVE_TO",
+          "type": "DATE"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 1964,
+      "last_modified": "2026-12-18T04:11:02Z",
+      "primary_key": [
+        "PLAN_PRICE_ID"
+      ],
+      "history": []
+    },
+    "ANALYTICS.MARTS.FCT_SUBSCRIPTION_REVENUE": {
+      "columns": [
+        {
+          "name": "SUBSCRIPTION_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ACCOUNT_ID",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "REVENUE_MONTH",
+          "type": "DATE"
+        },
+        {
+          "name": "MRR_USD",
+          "type": "NUMBER(14,2)"
+        }
+      ],
+      "partitioning": null,
+      "row_count": 962208,
+      "last_modified": "2026-12-18T05:04:51Z",
+      "history": []
+    }
+  }
+}

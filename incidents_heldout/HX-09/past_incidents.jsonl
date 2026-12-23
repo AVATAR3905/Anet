@@ -1,0 +1,3 @@
+{"incident_id": "INC-1650", "ts": "2026-02-20T01:30:00Z", "title": "Telemetry ingest lag", "summary": "Dataflow lag 2h", "root_cause": "Pub/Sub backlog after outage", "resolution": "Scaled workers", "tags": ["dataflow", "lag"]}
+{"incident_id": "INC-1777", "ts": "2026-04-11T03:00:00Z", "title": "fleet_health late", "summary": "dbt failed", "root_cause": "Warehouse slot quota", "resolution": "Reservation", "tags": ["dbt"]}
+{"incident_id": "INC-1903", "ts": "2026-08-09T02:30:00Z", "title": "telemetry_rollup OOM", "summary": "Executors killed by YARN", "root_cause": "Single misconfigured device flooded 40M duplicate messages (key skew on device_id)", "resolution": "Blocked device, salted key", "tags": ["dataproc", "oom", "skew"]}

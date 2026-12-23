@@ -1,0 +1,24 @@
+{"ts": "2026-12-14T06:03:06Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2316 invoices from 31 supplier files; 0 rejected", "run_id": "run-4299"}
+{"ts": "2026-12-15T06:03:07Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2298 invoices from 31 supplier files; 0 rejected", "run_id": "run-4323"}
+{"ts": "2026-12-15T06:14:03Z", "component": "dbt.ap_aging", "level": "WARNING", "message": "Model ap_aging: 2 invoices with currency NULL defaulted to EUR"}
+{"ts": "2026-12-15T06:56:55Z", "component": "cloudrun.ap_invoice_parser", "level": "WARNING", "message": "Supplier file NL-0042 has trailing empty column; ignored"}
+{"ts": "2026-12-16T06:03:06Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2229 invoices from 31 supplier files; 0 rejected", "run_id": "run-4339"}
+{"ts": "2026-12-16T06:21:27Z", "component": "cloudrun.ap_invoice_parser", "level": "WARNING", "message": "Encoding fallback cp1252 for supplier FR-0117"}
+{"ts": "2026-12-16T06:28:07Z", "component": "dbt.ap_aging", "level": "WARNING", "message": "Model ap_aging: 2 invoices with currency NULL defaulted to EUR"}
+{"ts": "2026-12-17T06:03:07Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2382 invoices from 31 supplier files; 0 rejected", "run_id": "run-4359"}
+{"ts": "2026-12-17T06:05:12Z", "component": "cloudrun.ap_invoice_parser", "level": "WARNING", "message": "Supplier file NL-0042 has trailing empty column; ignored"}
+{"ts": "2026-12-17T06:46:00Z", "component": "dbt.ap_aging", "level": "WARNING", "message": "Model ap_aging: 2 invoices with currency NULL defaulted to EUR"}
+{"ts": "2026-12-18T06:03:09Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2345 invoices from 31 supplier files; 0 rejected", "run_id": "run-4370"}
+{"ts": "2026-12-18T06:51:30Z", "component": "cloudrun.ap_invoice_parser", "level": "WARNING", "message": "Supplier file NL-0042 has trailing empty column; ignored"}
+{"ts": "2026-12-18T06:53:27Z", "component": "dbt.ap_aging", "level": "WARNING", "message": "Model ap_aging: 2 invoices with currency NULL defaulted to EUR"}
+{"ts": "2026-12-19T06:03:02Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2402 invoices from 31 supplier files; 0 rejected", "run_id": "run-4384"}
+{"ts": "2026-12-19T06:07:06Z", "component": "cloudrun.ap_invoice_parser", "level": "WARNING", "message": "Encoding fallback cp1252 for supplier FR-0117"}
+{"ts": "2026-12-19T06:32:14Z", "component": "dbt.ap_aging", "level": "WARNING", "message": "Model ap_aging: 2 invoices with currency NULL defaulted to EUR"}
+{"ts": "2026-12-20T06:03:07Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2408 invoices from 31 supplier files; 0 rejected", "run_id": "run-4400"}
+{"ts": "2026-12-20T06:46:28Z", "component": "cloudrun.ap_invoice_parser", "level": "WARNING", "message": "Supplier file NL-0042 has trailing empty column; ignored"}
+{"ts": "2026-12-20T06:47:33Z", "component": "dbt.ap_aging", "level": "WARNING", "message": "Model ap_aging: 2 invoices with currency NULL defaulted to EUR"}
+{"ts": "2026-12-20T13:22:00Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Image built: ap-invoice-parser@sha256:5e0a9b2 (python 3.12, dateparse-lite 2.0.1)"}
+{"ts": "2026-12-21T05:01:01Z", "component": "cloudrun.hris_sync", "level": "ERROR", "message": "GET https://api.hris-vendor.example/v1/workers -> 503 Service Unavailable (maintenance)"}
+{"ts": "2026-12-21T06:03:01Z", "component": "cloudrun.ap_invoice_parser", "level": "INFO", "message": "Parsed 2297 invoices from 31 supplier files; 0 rejected", "run_id": "run-4418"}
+{"ts": "2026-12-21T06:18:39Z", "component": "dbt.ap_aging", "level": "WARNING", "message": "Model ap_aging: 2 invoices with currency NULL defaulted to EUR"}
+{"ts": "2026-12-21T06:36:25Z", "component": "cloudrun.ap_invoice_parser", "level": "WARNING", "message": "Encoding fallback cp1252 for supplier FR-0117"}

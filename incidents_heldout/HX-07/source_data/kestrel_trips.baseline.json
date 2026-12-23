@@ -1,0 +1,17 @@
+{
+  "row_count": 42000,
+  "columns": {
+    "pickup_ts": {
+      "format": "%Y-%m-%dT%H:%M:%SZ",
+      "null_rate": 0.0
+    },
+    "dropoff_ts": {
+      "format": "%Y-%m-%dT%H:%M:%SZ",
+      "null_rate": 0.0
+    },
+    "fare_inr": {
+      "type": "decimal",
+      "null_rate": 0.0
+    }
+  }
+}

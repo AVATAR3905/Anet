@@ -1,0 +1,10 @@
+year: 2026
+holidays:
+  - date: 2026-12-24
+    type: early_close
+    close_time_local: "16:00"
+  - date: 2026-12-25
+    type: closed
+    exceptions: travel_and_hub_stores   # 126 stores open, reduced hours
+  - date: 2026-12-26
+    type: open

@@ -12,6 +12,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
+from sentinel.analysis.diffsem import analyse_change
 from sentinel.analysis.lineage import LineageGraph
 from sentinel.evidence import Evidence, EvidenceStore
 from sentinel.timeutil import iso, parse_ts
@@ -87,6 +88,11 @@ class RankedChange:
     overlap: list[str]
     node: str | None
     hours_before_onset: float | None
+    mechanisms: list[dict] = field(default_factory=list)  # what kind of change it is (diffsem.py)
+
+    @property
+    def mech_names(self) -> set[str]:
+        return {m["mechanism"] for m in self.mechanisms}
 
     @property
     def change_id(self) -> str:
@@ -105,7 +111,8 @@ class RankedChange:
                 "prior": self.prior, "shared_identifiers": self.overlap[:12],
                 "hours_before_onset": None if self.hours_before_onset is None else round(self.hours_before_onset, 1),
                 "evidence_id": self.evidence_id, "shipped_by": getattr(self, "shipped_by", None),
-                "ships": getattr(self, "ships", None)}
+                "ships": getattr(self, "ships", None),
+                "mechanisms": [{"mechanism": m["mechanism"], "detail": m["detail"]} for m in self.mechanisms]}
 
 
 @dataclass
@@ -142,6 +149,22 @@ class Situation:
         if self.component:
             c.add(self.component)
         return c
+
+    def in_scope(self, node: str | None, raw=None, closure: set[str] | None = None) -> bool:
+        """Is a record connected to the incident? A record that maps to a lineage node counts when that
+        node is in ``closure``. A record whose component does not map to any node counts only when the
+        bundle's records cannot be mapped to the lineage at all (no graph, or naming that never resolves),
+        so unrelated services outside the lineage cannot pull the onset or the blame towards them."""
+        if node is not None:
+            return node in (closure if closure is not None else self.closure())
+        if raw in (None, "", "?"):
+            return True
+        return not self._records_map_to_lineage()
+
+    def _records_map_to_lineage(self) -> bool:
+        if not self.graph.nodes:
+            return False
+        return any(e.get("node") for e in self.error_events) or any(r.get("node") for r in self.run_events)
 
     def feature(self, name: str) -> float:
         f = self.features.get(name)
@@ -264,6 +287,92 @@ def mark_noise(sit: Situation) -> None:
             i["signature"] = sig
 
 
+HEALTHY_STATUS = {"operational", "ok", "healthy", "resolved_before", "normal", "available"}
+
+# provider service name -> id prefixes platforms commonly use for assets on that service
+SERVICE_ALIASES = [
+    (r"cloud storage|\bgcs\b|object storage|\bs3\b|blob storage", {"gcs", "s3", "blob", "storage", "bucket", "adls"}),
+    (r"bigquery", {"bq", "bigquery"}),
+    (r"pub/?sub", {"pubsub", "ps", "topic"}),
+    (r"dataflow|apache beam", {"dataflow", "df", "beam"}),
+    (r"dataproc|emr|spark", {"dataproc", "spark", "emr"}),
+    (r"composer|airflow|mwaa", {"composer", "airflow", "dag", "mwaa"}),
+    (r"cloud run|app engine|cloud functions", {"run", "cloudrun", "gcf"}),
+    (r"cloud sql|alloydb|spanner|\brds\b", {"cloudsql", "spanner", "alloydb", "rds"}),
+    (r"kafka|confluent|kinesis|event hubs", {"kafka", "kinesis", "eventhub"}),
+    (r"snowflake", {"sf", "snowflake"}),
+    (r"gke|kubernetes|\beks\b|\baks\b", {"gke", "k8s", "eks", "aks"}),
+]
+
+
+def node_for_service(sit: Situation, service: str) -> str | None:
+    """The platform asset (upstream of / at the signal) that runs on a provider service.
+    Matched on node id/type/platform tokens of the service, or on common short names
+    (e.g. 'Cloud Storage' -> gcs.*). The most upstream match wins."""
+    low = service.lower()
+    generic = {"api", "apis", "service", "services", "cloud", "global", "the", "and", "platform", "data", "status"}
+    toks = {t for t in re.split(r"[^a-z0-9]+", low) if len(t) > 2 and t not in generic}
+    squashed = re.sub(r"[^a-z0-9]", "", low.replace("cloud", "").replace("api", ""))
+    prefixes = set().union(*[names for rx, names in SERVICE_ALIASES if re.search(rx, low)] or [set()])
+    if not toks and not prefixes:
+        return None
+    cands = []
+    for nid in sit.closure():
+        n = sit.graph.node(nid) if nid in sit.graph.nodes else {}
+        n = n if isinstance(n, dict) else {}
+        # whole id segments (and type/platform words), never substrings across segments: "bq.ap.invoices" is not "api"
+        segs = [s for s in re.split(r"[^a-z0-9]+", f"{nid} {n.get('type', '')} {n.get('platform', '')}".lower()) if s]
+        joined = re.sub(r"[^a-z0-9]", "", nid.lower().split(".", 1)[-1])
+        score = sum(1.0 for t in toks if t in segs or any(len(t) >= 4 and s.startswith(t) for s in segs))
+        if len(squashed) >= 5 and squashed in joined:
+            score += 2.0  # 'Quanta FX' -> quanta_fx
+        if re.split(r"[./:]", nid.lower())[0] in prefixes:
+            score += 1.5
+        if score > 0:
+            dist = sit.upstream.get(nid, 0 if nid == sit.component else 99)
+            cands.append((score, dist, nid))
+    return max(cands)[2] if cands else None
+
+
+def _status_relevant(sit: Situation, s: dict) -> bool:
+    """A provider event matters only if it plausibly touches this incident: its service runs a component
+    in the affected lineage, or the in-scope failures mention the provider/service, or there is no
+    lineage to tell. An outage of an unrelated vendor is context, not a cause."""
+    if not sit.graph.nodes:
+        return True
+    if node_for_service(sit, str(s.get("service") or "")):
+        return True
+    names = _ident_tokens(f"{s.get('service') or ''} {s.get('provider') or ''}")
+    names |= {re.sub(r"[^a-z0-9]", "", str(s.get(k) or "").lower()) for k in ("service", "provider")}
+    names = {n for n in names if len(n) >= 4 and n not in {"cloud", "service", "status", "global", "google", "rates"}}
+    if not names:
+        return False
+    closure = sit.closure()
+    texts = [e["message"] for e in sit.error_events if sit.in_scope(e.get("node"), e.get("component"), closure)]
+    texts += [str(r.get("error") or "") for r in sit.run_events if sit.in_scope(r.get("node"), r.get("component"), closure)]
+    blob = " ".join(texts).lower()
+    squashed = re.sub(r"[^a-z0-9]", "", blob)
+    return any(n in blob or n in squashed for n in names)
+
+
+def overlapping_status_events(sit: Situation) -> list[tuple[dict, str]]:
+    """Non-healthy, relevant provider/dependency status events whose window overlaps the incident
+    (from 1 h before the onset to 30 min after the signal). Order-independent: sorted by start time."""
+    onset = sit.onset or sit.anchor
+    hi = (sit.anchor or onset) + timedelta(minutes=30) if (sit.anchor or onset) else None
+    out = []
+    for s, eid in sit.status_events:
+        if str(s.get("status", "")).lower() in HEALTHY_STATUS:
+            continue
+        a, b = parse_ts(s.get("started_at")), parse_ts(s.get("ended_at"))
+        if (onset is None or ((a is None or a <= hi) and (b is None or b >= onset - timedelta(hours=1)))) \
+                and _status_relevant(sit, s):
+            out.append((s, eid))
+    out.sort(key=lambda x: (parse_ts(x[0].get("started_at")) is None, str(x[0].get("started_at")),
+                            str(x[0].get("service")), str(x[0].get("region"))))
+    return out
+
+
 def compute_onset(sit: Situation) -> None:
     """Earliest abnormal event connected to the signal (earliest-onset criterion)."""
     mark_noise(sit)
@@ -272,7 +381,7 @@ def compute_onset(sit: Situation) -> None:
     hi = sit.anchor + timedelta(minutes=5) if sit.anchor else None
     cands: list[tuple[datetime, str | None, str, str]] = []  # ts, node, kind, evidence
     for e in sit.error_events:
-        if e.get("noise") or not e["_ts"] or not (e["node"] in closure or e["node"] is None):
+        if e.get("noise") or not e["_ts"] or not sit.in_scope(e["node"], e.get("component"), closure):
             continue
         if lo is not None and not (lo <= e["_ts"] <= hi):
             continue
@@ -281,13 +390,13 @@ def compute_onset(sit: Situation) -> None:
             cands.append((e["_ts"], e["node"], "error log" if e["level"] in ERROR_LEVELS else "novel warning",
                           e["evidence"]))
     for r in sit.run_events:
-        if r["status"] in FAILED_STATUSES and r["_ts"] and (r["node"] in closure or r["node"] is None) \
+        if r["status"] in FAILED_STATUSES and r["_ts"] and sit.in_scope(r["node"], r.get("component"), closure) \
                 and (lo is None or lo <= r["_ts"] <= hi):
             cands.append((r["_ts"], r["node"], f"run {r['status']}", r["evidence"]))
     for m, eid in sit.metric_series:
         node = _node_of(sit.graph, m.get("component"))
         if m.get("anomalous") and not m.get("consistent_with_weekly_pattern") and m.get("onset_ts") \
-                and (node in closure or node is None):
+                and sit.in_scope(node, m.get("component"), closure):
             ts = parse_ts(m.get("onset_ts"))
             if ts and (lo is None or lo <= ts <= hi):
                 cands.append((ts, node, f"metric {m.get('metric')} anomaly", eid))
@@ -319,8 +428,11 @@ def compute_onset(sit: Situation) -> None:
 
 def collect_identifiers(sit: Situation, store: EvidenceStore) -> None:
     texts = [str(sit.signal.get("message", "")), str(sit.signal.get("component", "")), str(sit.signal.get("metric", ""))]
-    texts += [e["message"] + " " + str(e.get("component", "")) for e in sit.error_events]
-    texts += [str(r.get("error") or "") for r in sit.run_events if r["status"] in FAILED_STATUSES]
+    closure = sit.closure()
+    texts += [e["message"] + " " + str(e.get("component", "")) for e in sit.error_events
+              if sit.in_scope(e.get("node"), e.get("component"), closure)]
+    texts += [str(r.get("error") or "") for r in sit.run_events if r["status"] in FAILED_STATUSES
+              and sit.in_scope(r.get("node"), r.get("component"), closure)]
     texts += [str(a.get("message", "")) + " " + str(a.get("component", "")) for a, _ in sit.grouped_alerts]
     texts += [str(t.get("text", "")) for t, _ in sit.tickets]
     for p, _ in sit.source_profiles:
@@ -335,11 +447,13 @@ def collect_identifiers(sit: Situation, store: EvidenceStore) -> None:
     sit.identifiers = ids
 
 
-def _effect_after_change(sit: Situation, cts: datetime | None, node: str | None) -> float | None:
+def _effect_after_change(sit: Situation, cts: datetime | None, node: str | None, raw_component=None) -> float | None:
     """Hours from a change to the first abnormal event with a *new* signature on the change's
     component or downstream of it (None if no such event before the signal)."""
     if cts is None or sit.anchor is None or cts > sit.anchor:
         return None
+    if node is None and not sit.in_scope(None, raw_component):
+        return None  # a change on a service outside the lineage cannot claim effects inside it
     scope = None
     if node is not None:
         scope = set(sit.graph.downstream(node)) | {node}
@@ -428,11 +542,12 @@ def rank_changes(sit: Situation, change_evidence: list[Evidence]) -> None:
         elif node is not None and node in sit.downstream:
             l_score = 0.25
         elif node is None:
-            l_score = 0.35
+            # unmapped: neutral when naming cannot be mapped at all, weak when everything else maps
+            l_score = 0.35 if (not c.get("component") or not sit._records_map_to_lineage()) else 0.15
         else:
             l_score = 0.1
         # effect-based timing: did *new* failure signatures appear on/downstream of this change soon after it?
-        effect = _effect_after_change(sit, cts, node)
+        effect = _effect_after_change(sit, cts, node, c.get("component"))
         if effect is not None:
             e_score = math.exp(-max(effect, 0.0) / 12.0)
             if e_score > t_score:
@@ -440,7 +555,12 @@ def rank_changes(sit: Situation, change_evidence: list[Evidence]) -> None:
                 if hours is not None and hours < 0:
                     hours = -effect  # report the lag between change and first new failure instead
         idents = sit.identifiers - node_tokens
-        shared = sorted(token_sets[cid] & idents)
+        # the change's own component and repo name are lineage facts, not shared identifiers
+        own = _ident_tokens(f"{c.get('component') or ''} {c.get('repo') or ''}")
+        own |= {p for p in re.split(r"[./:]", str(c.get("component") or "").lower()) if p}
+        own_names = {x for x in (_node_names(sit, node) if node else set()) | own if len(x) >= 4}
+        idents = {t for t in idents - own if not any(t in nm for nm in own_names)}
+        shared = sorted((token_sets[cid] - own) & idents)
         # substring matches (e.g. identifier 'cust_id' inside a longer changed token)
         if len(shared) < 8:
             for ident in idents:
@@ -453,10 +573,32 @@ def rank_changes(sit: Situation, change_evidence: list[Evidence]) -> None:
         score = prior * (0.30 * t_score + 0.25 * l_score + 0.45 * o_score)
         if t_score == 0.0:
             score *= 0.2
-        ranked.append(RankedChange(c, eid, score, t_score, l_score, o_score, prior, shared, node, hours))
+        ranked.append(RankedChange(c, eid, score, t_score, l_score, o_score, prior, shared, node, hours,
+                                   analyse_change(c)))
     _link_vehicles(sit, ranked)
-    ranked.sort(key=lambda r: (-r.score, r.change_id))
+    # ties: the origin commit beats the deploy/bump that shipped it; then earlier change; id last
+    ranked.sort(key=lambda r: (-round(r.score, 6), 0 if getattr(r, "shipped_by", None) else 1,
+                               1 if getattr(r, "ships", None) else 0, str(r.change.get("ts") or ""), r.change_id))
     sit.changes = ranked
+
+
+_GENERIC_PATH_PARTS = {"repo", "src", "config", "configs", "lib", "libs", "app", "apps", "main", "jobs", "job",
+                       "models", "dags", "services", "service", "pipelines", "pipeline", "init", "__init__", "py",
+                       "yaml", "yml", "sql", "staging", "marts", "tests"}
+
+
+def _node_names(sit: Situation, nid: str) -> set[str]:
+    """Names a component is known by: the last id segment, its `name`, and distinctive repo/config path parts."""
+    n = sit.graph.nodes.get(nid) if isinstance(sit.graph.nodes, dict) else None
+    n = n if isinstance(n, dict) else {}
+    names = {re.split(r"[./:]", nid)[-1].lower()}
+    if n.get("name"):
+        names.add(str(n["name"]).lower())
+    for k in ("repo_path", "config_path"):
+        for part in re.split(r"[/\\.]", str(n.get(k) or "").lower()):
+            if part and part not in _GENERIC_PATH_PARTS:
+                names.add(part)
+    return names
 
 
 def _link_vehicles(sit: Situation, ranked: list[RankedChange]) -> None:
@@ -472,8 +614,7 @@ def _link_vehicles(sit: Situation, ranked: list[RankedChange]) -> None:
         vts = parse_ts(v.change.get("ts"))
         text = (_changed_text(v.change) + " " + str(v.change.get("summary", ""))).lower()
         for parent in sit.graph.up.get(v.node, ()):
-            short = re.split(r"[./:]", parent)[-1].lower()
-            if len(short) < 4 or short not in text:
+            if not any(len(nm) >= 4 and nm in text for nm in _node_names(sit, parent)):
                 continue
             for o in by_node.get(parent, []):
                 ots = parse_ts(o.change.get("ts"))
@@ -496,18 +637,20 @@ def compute_features(sit: Situation, available: dict[str, bool]) -> None:
     lo = onset - timedelta(hours=1) if onset else None
 
     errs = [e for e in sit.error_events if e["level"] in ERROR_LEVELS and not e.get("noise")
-            and (e["node"] in closure or e["node"] is None)
+            and sit.in_scope(e["node"], e.get("component"), closure)
             and (lo is None or (e["_ts"] and e["_ts"] >= lo))]
     F["error_logs"] = Fact(min(1.0, len(errs) / 3), sorted({e["evidence"] for e in errs}), f"{len(errs)} error-level log line(s)")
     # absence of errors only counts when there were logs to look at (missing data is not evidence)
     F["no_error_logs"] = Fact(1.0 if not errs and available.get("logs") else 0.0, F["error_logs"].evidence,
                               "" if available.get("logs") else "logs unavailable")
 
-    fails = [r for r in sit.run_events if r["status"] in FAILED_STATUSES and (r["node"] in closure or r["node"] is None)
+    fails = [r for r in sit.run_events if r["status"] in FAILED_STATUSES and sit.in_scope(r["node"], r.get("component"), closure)
              and (lo is None or (r["_ts"] and r["_ts"] >= lo - timedelta(hours=23)))]
     F["failed_runs"] = Fact(min(1.0, len(fails) / 2), sorted({r["evidence"] for r in fails}), f"{len(fails)} failed run(s)")
 
-    anom = [(m, e) for m, e in sit.metric_series if m.get("anomalous") and not m.get("consistent_with_weekly_pattern")]
+    anom = [(m, e) for m, e in sit.metric_series if m.get("anomalous") and not m.get("consistent_with_weekly_pattern")
+            and not m.get("consistent_with_yearly_pattern")
+            and sit.in_scope(_node_of(sit.graph, m.get("component")), m.get("component"), closure)]
     F["metric_anomaly"] = Fact(1.0 if anom else 0.0, sorted({e for _, e in anom}),
                                "; ".join(f"{m.get('component')}/{m.get('metric')} z={m.get('worst_z')}" for m, _ in anom[:4]))
     drops = [(m, e) for m, e in anom if VOLUME_RX.search(str(m.get("metric"))) and (m.get("worst_z") or 0) < 0]
@@ -518,15 +661,46 @@ def compute_features(sit: Situation, available: dict[str, bool]) -> None:
     F["weekly_pattern_consistent"] = Fact(1.0 if seasonal and not anom else 0.0, sorted({e for _, e in seasonal}),
                                           "; ".join(f"{m.get('component')}/{m.get('metric')} same-weekday z={m.get('same_weekday_z')}"
                                                     for m, _ in seasonal[:4]))
+    yearly = [(m, e) for m, e in sit.metric_series if m.get("anomalous") and m.get("consistent_with_yearly_pattern")
+              and sit.in_scope(_node_of(sit.graph, m.get("component")), m.get("component"), closure)]
+    # anomalies that have no earlier year to compare with are "unknown", not "unexplained": the feature is the share
+    # of anomalous series that the yearly pattern explains, and 0 if any series *contradicts* it (had history, differed)
+    contradicted = [m for m, _ in anom if m.get("yearly") and not m["yearly"]["consistent"]]
+    yr_val = 0.0 if (contradicted or not yearly) else len(yearly) / (len(yearly) + len(anom))
+    if yearly and not contradicted and anom:
+        F["metric_anomaly"] = Fact(round(1.0 - yr_val, 3), F["metric_anomaly"].evidence, F["metric_anomaly"].detail
+                                   + " (other anomalous series on the path follow the same-date pattern of earlier years)")
+    F["yearly_pattern_consistent"] = Fact(round(yr_val, 3), sorted({e for _, e in yearly}),
+                                          "; ".join(f"{m.get('component')}/{m.get('metric')} now x{m['yearly']['current_ratio']} of baseline; "
+                                                    + ", ".join(f"{y['date'][:10]}: x{y['ratio']}" for y in m["yearly"]["years"])
+                                                    for m, _ in yearly[:3]))
+    # steady input growth on the affected path (e.g. +3 %/day for weeks): capacity eventually runs out
+    grow = [(m, e) for m, e in sit.metric_series
+            if VOLUME_RX.search(str(m.get("metric"))) and (m.get("trend_pct") or 0) >= 30
+            and (m.get("rising_fraction") or 0) >= 0.6
+            and sit.in_scope(_node_of(sit.graph, m.get("component")), m.get("component"), closure)]
+    F["input_volume_growth"] = Fact(min(1.0, max((m["trend_pct"] for m, _ in grow), default=0) / 60), sorted({e for _, e in grow}),
+                                    "; ".join(f"{m.get('component')}/{m.get('metric')} +{m.get('trend_pct')}% over the history "
+                                              f"({int(100 * m.get('rising_fraction'))}% of steps rising)" for m, _ in grow[:3]))
     rec = [(m, e) for m, e in anom if m.get("recovered")]
     F["recovered"] = Fact(1.0 if anom and len(rec) == len(anom) else 0.0, sorted({e for _, e in rec}))
 
     dq_warn = [e for e in sit.error_events if e["level"] in {"WARNING", "WARN"} and not e.get("noise")
-               and (e["node"] in closure or e["node"] is None)
+               and sit.in_scope(e["node"], e.get("component"), closure)
                and re.search(r"reconcil|mismatch|dq|quality|reject|quarantin|null|duplicate|unexpected|expect", e["message"], re.I)]
     silent = (anom or dq_warn) and not fails
     F["runs_succeeded_but_anomalous"] = Fact(1.0 if silent else 0.0,
                                              sorted({e for _, e in anom} | {w["evidence"] for w in dq_warn}) if silent else [])
+
+    # change mechanisms (diffsem): strongest plausible change of each kind on the affected path
+    for c in sit.changes:
+        if c.time_score <= 0 or c.prior < 0.5 or not sit.in_scope(c.node, c.change.get("component"), closure):
+            continue
+        for m in c.mechanisms:
+            key = "change_mech_" + m["mechanism"]
+            val = min(1.0, c.score * 1.6) * min(1.0, 2 * c.time_score)
+            if key not in F or val > F[key].value:
+                F[key] = Fact(round(val, 3), [c.evidence_id], f"{c.change_id}: {m['detail']}")
 
     best = sit.changes[0] if sit.changes else None
     F["change_in_window"] = Fact(best.score if best and best.score >= 0.3 else 0.0, [best.evidence_id] if best else [],
@@ -554,14 +728,7 @@ def compute_features(sit: Situation, available: dict[str, bool]) -> None:
             details.append(f"{t}: -{ch.get('removed')} +{ch.get('added')} ~{ch.get('type_changed')}")
     F["schema_change_detected"] = Fact((1.0 if breaking else 0.3) if sc else 0.0, sorted(set(sc)), "; ".join(details[:3]))
 
-    st = []
-    for s, eid in sit.status_events:
-        if str(s.get("status", "")).lower() in {"operational", "ok", "healthy", "resolved_before"}:
-            continue
-        a, b = parse_ts(s.get("started_at")), parse_ts(s.get("ended_at"))
-        hi = (sit.anchor or onset) + timedelta(minutes=30) if (sit.anchor or onset) else None
-        if onset is None or ((a is None or a <= hi) and (b is None or b >= onset - timedelta(hours=1))):
-            st.append(eid)
+    st = [eid for _, eid in overlapping_status_events(sit)]
     F["status_event_overlap"] = Fact(1.0 if st else 0.0, sorted(set(st)))
 
     devs = [(p, e) for p, e in sit.source_profiles if p.get("deviations")]

@@ -38,6 +38,9 @@ OBSERVE ─► DETECT ─► INVESTIGATE (playbook probes) ⇄ DIAGNOSE ─► G
 | Earliest-onset criterion | The onset is the earliest non-noise abnormal event (errors, novel warnings, failed runs, non-seasonal metric onsets, grouped alerts) over the upstream closure of the signal. The first affected component is the most upstream node within 15 min of it. It is re-aligned so it never sits upstream of the located cause. | |
 | Change ranking | score = prior × (0.30·time + 0.25·lineage + 0.45·identifier-overlap), where: <br>• time is exp-decay before the onset, or **effect-based**: hours until *new* failure signatures appear on or below the change; <br>• lineage is distance to the first affected component; <br>• overlap is IDF-weighted identifiers (columns, tables, keys, machine types) shared between the diff and the failure evidence, excluding platform words and node names; <br>• prior discounts docs-only changes. <br>An origin commit inherits the timing and lineage of the deploy that ships it (vehicle linkage). | Library bug (2008); decoy commits (2005). |
 | Source-data profiling | Nulls, formats, negatives, missing or extra columns and duplicates versus `<dataset>.baseline.json`. Free-text cells are scanned for injection. | |
+| Change semantics | `analysis/diffsem.py` reads each diff and names its *mechanism*: capacity or timeout lowered, rate raised, a value retyped or now formatted as text, a field removed, a join or filter changed, a dependency major bump, a credential rotated, a permission removed or only added, a network or endpoint change, additive-only. Playbooks weight these (`change_mech_*`), and a hypothesis blames a plausible change *of its kind* before a better-correlated change of the wrong kind. | "Workers 12 → 3" and "3 → 4" share every word. |
+| Seasonality | Weekly: same-weekday comparison. Yearly: the same calendar date in earlier years, each compared with its own two-week baseline. A drop counts as expected only if every earlier year dipped the same way (within 1.5×). No history means "unknown", not "explained". | Holidays look like outages. |
+| Provider-event relevance | A status event counts only if its service runs a node on the affected path (whole-segment and alias matching: "Cloud Storage" → `gcs.*`), or in-scope failures name the provider. | A vendor's maintenance elsewhere is context, not cause. |
 
 ## 4. Hypothesis scoring and confidence
 
@@ -49,11 +52,13 @@ It then collects support from four places:
 - specific features;
 - generic features, which are gated so that circumstantial evidence cannot saturate a score.
 
+Patterns are matched with dates and times masked, so "UTC" in a timestamp does not suggest a timezone bug. Catch-all patterns (ones that also match a neutral generic error sentence) carry 0.4 weight and never count as explaining a failure.
+
 Refutations (refute patterns and features), "no plausible change before onset" and missing localisation subtract from the score. Hypotheses that explain few observed failures are discounted. The result is squashed to a score between 0 and 1, and each hypothesis is marked supported, refuted or inconclusive.
 
 **Confidence** follows a PACE-style approach: support × margin over the strongest *rival* × evidence sufficiency (independent evidence types, data sources present) × localisation. When the LLM runs, its self-assessment is blended in with weight 0.55. It may lower confidence freely but raise it by at most +0.15. Disagreement with the evidence reasoner multiplies confidence by 0.8. Grounding failures subtract up to 0.3.
 
-The levels are high ≥ 0.75, medium ≥ 0.5 and low otherwise. Low produces an "INCONCLUSIVE" headline, a missing-evidence list and an escalation in which candidate actions are only conditional.
+The levels are high ≥ 0.75, medium ≥ 0.5 and low otherwise. Without a lineage graph the origin cannot be checked against topology, so confidence is capped below high. We fitted a Platt recalibration on development runs and **rejected it**: it lowered the dev Brier score but pushed wrong answers on degraded bundles to above 0.9. For a human gate, a conservative score is the safer error. Low produces an "INCONCLUSIVE" headline, a missing-evidence list and an escalation in which candidate actions are only conditional.
 
 ## 5. LLM investigator (optional, `--mode llm|auto`)
 
@@ -80,6 +85,7 @@ The levels are high ≥ 0.75, medium ≥ 0.5 and low otherwise. Low produces an 
 | **Masking** | Typed placeholders `[REDACTED:kind#fp]` with a fingerprint, so equal values stay correlatable without being revealed. Masking happens before storage, rendering or the LLM. |
 | **Grounding** | Every causal step, root-cause claim and LLM claim needs at least one retrieved evidence ID, and quotes must match verbatim (after whitespace normalisation). |
 | **Gate** | No apply function exists. Decisions require a named reviewer and are appended to `decisions.jsonl`. |
+| **Proof of read-only** | A SHA-256 over every bundle file (path and bytes) is taken before and after each run and written into the package (`guardrails.read_only.bundle_fingerprint`). |
 
 ## 7. Generality: adding a failure class
 

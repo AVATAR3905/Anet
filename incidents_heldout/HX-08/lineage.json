@@ -1,0 +1,106 @@
+{
+  "nodes": [
+    {
+      "id": "src.gcs.supplier_invoices",
+      "type": "source",
+      "owner": "procurement-systems",
+      "criticality": "tier2",
+      "description": "gs://ap-supplier-drop/ EU supplier invoice CSVs (dd/mm/yyyy dates)"
+    },
+    {
+      "id": "cloudrun.ap_invoice_parser",
+      "type": "job",
+      "owner": "finance-engineering",
+      "criticality": "tier1",
+      "description": "Cloud Run job parsing supplier invoice CSVs (06:00)",
+      "repo_path": "repo/ap-invoice-parser/src/parse.py",
+      "config_path": "config/ap_invoice_parser.yaml"
+    },
+    {
+      "id": "bq.ap.invoices",
+      "type": "table",
+      "owner": "finance-engineering",
+      "criticality": "tier1",
+      "description": "Parsed AP invoices"
+    },
+    {
+      "id": "dbt.ap_aging",
+      "type": "job",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "dbt payables aging model (06:45)"
+    },
+    {
+      "id": "bq.ap.payables_aging",
+      "type": "table",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "AP aging buckets and overdue totals",
+      "consumers": [
+        "Treasury cash plan",
+        "Supplier payment run"
+      ]
+    },
+    {
+      "id": "dash.ap_cashplan",
+      "type": "dashboard",
+      "owner": "finance-analytics",
+      "criticality": "tier2",
+      "description": "AP cash plan dashboard"
+    },
+    {
+      "id": "src.api.hris",
+      "type": "source",
+      "owner": "people-systems",
+      "criticality": "tier2",
+      "description": "HRIS vendor API"
+    },
+    {
+      "id": "cloudrun.hris_sync",
+      "type": "job",
+      "owner": "people-systems",
+      "criticality": "tier2",
+      "description": "HRIS sync job (05:00)"
+    },
+    {
+      "id": "bq.hr.headcount_daily",
+      "type": "table",
+      "owner": "people-analytics",
+      "criticality": "tier2",
+      "description": "Headcount snapshot",
+      "sla": {
+        "freshness_minutes": 1560
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.gcs.supplier_invoices",
+      "to": "cloudrun.ap_invoice_parser"
+    },
+    {
+      "from": "cloudrun.ap_invoice_parser",
+      "to": "bq.ap.invoices"
+    },
+    {
+      "from": "bq.ap.invoices",
+      "to": "dbt.ap_aging"
+    },
+    {
+      "from": "dbt.ap_aging",
+      "to": "bq.ap.payables_aging"
+    },
+    {
+      "from": "bq.ap.payables_aging",
+      "to": "dash.ap_cashplan"
+    },
+    {
+      "from": "src.api.hris",
+      "to": "cloudrun.hris_sync"
+    },
+    {
+      "from": "cloudrun.hris_sync",
+      "to": "bq.hr.headcount_daily"
+    }
+  ]
+}

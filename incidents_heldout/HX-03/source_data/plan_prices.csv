@@ -1,0 +1,12 @@
+plan_price_id,plan_code,unit_price,currency,effective_from,effective_to
+pp_team_m_1,TEAM_M,18.00,USD,2024-01-01,2025-01-01
+pp_team_m_2,TEAM_M,20.00,USD,2025-01-01,2026-01-01
+pp_team_m_3,TEAM_M,22.00,USD,2026-01-01,
+pp_pro_m_1,PRO_M,39.00,USD,2024-01-01,2025-01-01
+pp_pro_m_2,PRO_M,45.00,USD,2025-01-01,
+pp_ent_y_1,ENT_Y,80.00,USD,2024-01-01,2025-01-01
+pp_ent_y_2,ENT_Y,84.00,USD,2025-01-01,2026-01-01
+pp_ent_y_3,ENT_Y,90.00,USD,2026-01-01,
+pp_starter_m_1,STARTER_M,9.00,USD,2024-01-01,
+pp_pro_y_1,PRO_Y,33.00,USD,2024-01-01,2025-01-01
+pp_pro_y_2,PRO_Y,36.00,USD,2025-01-01,

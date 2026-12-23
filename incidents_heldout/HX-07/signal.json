@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-82177",
+  "source": "cloud-monitoring",
+  "name": "partition_row_count_anomaly",
+  "severity": "high",
+  "component": "bq.mart.partner_trips_daily",
+  "metric": "trips_completed_for_business_date",
+  "fired_at": "2026-12-17T03:40:00Z",
+  "value": 51920,
+  "threshold": 48500,
+  "message": "partner_trips_daily for 2026-12-16 is 23% above 7-day median",
+  "labels": {
+    "team": "mobility-analytics",
+    "env": "prod"
+  }
+}

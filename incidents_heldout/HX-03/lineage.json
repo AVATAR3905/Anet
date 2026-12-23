@@ -1,0 +1,124 @@
+{
+  "nodes": [
+    {
+      "id": "src.pg.billing_db",
+      "type": "source",
+      "owner": "billing-platform",
+      "criticality": "tier1",
+      "description": "Postgres billing database"
+    },
+    {
+      "id": "fivetran.billing_connector",
+      "type": "ingestion",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "Fivetran connector billing_pg -> Snowflake RAW.BILLING"
+    },
+    {
+      "id": "sf.raw.subscriptions",
+      "type": "table",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "RAW.BILLING.SUBSCRIPTIONS"
+    },
+    {
+      "id": "sf.raw.plan_prices",
+      "type": "table",
+      "owner": "data-platform",
+      "criticality": "tier2",
+      "description": "RAW.BILLING.PLAN_PRICES (price book, SCD2 by effective_from)"
+    },
+    {
+      "id": "dbt.stg_billing",
+      "type": "job",
+      "owner": "finance-analytics",
+      "criticality": "tier2",
+      "description": "dbt staging models for billing"
+    },
+    {
+      "id": "dbt.fct_subscription_revenue",
+      "type": "job",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "dbt model fct_subscription_revenue (nightly 05:00)",
+      "repo_path": "repo/analytics-dbt/models/marts/fct_subscription_revenue.sql",
+      "sla": {
+        "expected_schedule": "0 5 * * *"
+      }
+    },
+    {
+      "id": "sf.marts.fct_subscription_revenue",
+      "type": "table",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "ANALYTICS.MARTS.FCT_SUBSCRIPTION_REVENUE",
+      "consumers": [
+        "Board MRR dashboard",
+        "CRM MRR sync"
+      ]
+    },
+    {
+      "id": "sf.marts.dim_plan",
+      "type": "table",
+      "owner": "finance-analytics",
+      "criticality": "tier3",
+      "description": "Plan dimension"
+    },
+    {
+      "id": "dash.board_mrr",
+      "type": "dashboard",
+      "owner": "finance-analytics",
+      "criticality": "tier1",
+      "description": "Board-level MRR / ARR dashboard (Sigma)"
+    },
+    {
+      "id": "reverse_etl.mrr_to_crm",
+      "type": "job",
+      "owner": "revops-engineering",
+      "criticality": "tier2",
+      "description": "Reverse-ETL sync of account MRR to CRM"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.pg.billing_db",
+      "to": "fivetran.billing_connector"
+    },
+    {
+      "from": "fivetran.billing_connector",
+      "to": "sf.raw.subscriptions"
+    },
+    {
+      "from": "fivetran.billing_connector",
+      "to": "sf.raw.plan_prices"
+    },
+    {
+      "from": "sf.raw.subscriptions",
+      "to": "dbt.stg_billing"
+    },
+    {
+      "from": "sf.raw.plan_prices",
+      "to": "dbt.stg_billing"
+    },
+    {
+      "from": "dbt.stg_billing",
+      "to": "dbt.fct_subscription_revenue"
+    },
+    {
+      "from": "dbt.stg_billing",
+      "to": "sf.marts.dim_plan"
+    },
+    {
+      "from": "dbt.fct_subscription_revenue",
+      "to": "sf.marts.fct_subscription_revenue"
+    },
+    {
+      "from": "sf.marts.fct_subscription_revenue",
+      "to": "dash.board_mrr"
+    },
+    {
+      "from": "sf.marts.fct_subscription_revenue",
+      "to": "reverse_etl.mrr_to_crm"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{"ts": "2026-12-03T00:30:53Z", "component": "cloudrun.fx_rates_fetcher", "level": "INFO", "message": "Fetched 170/170 currencies (concurrency=20) in 38s", "run_id": "run-4230"}
+{"ts": "2026-12-04T00:30:53Z", "component": "cloudrun.fx_rates_fetcher", "level": "INFO", "message": "Fetched 170/170 currencies (concurrency=20) in 38s", "run_id": "run-4243"}
+{"ts": "2026-12-04T00:31:09Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "Vendor returned stale timestamp for symbol=VES; using previous close"}
+{"ts": "2026-12-04T02:39:28Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}
+{"ts": "2026-12-05T00:19:40Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "Vendor returned stale timestamp for symbol=VES; using previous close"}
+{"ts": "2026-12-05T00:30:53Z", "component": "cloudrun.fx_rates_fetcher", "level": "INFO", "message": "Fetched 170/170 currencies (concurrency=20) in 38s", "run_id": "run-4247"}
+{"ts": "2026-12-05T02:01:39Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}
+{"ts": "2026-12-06T00:23:42Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "Slow response 1.9s for symbols=ARS"}
+{"ts": "2026-12-06T00:30:42Z", "component": "cloudrun.fx_rates_fetcher", "level": "INFO", "message": "Fetched 170/170 currencies (concurrency=20) in 38s", "run_id": "run-4259"}
+{"ts": "2026-12-06T02:23:31Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}
+{"ts": "2026-12-07T00:30:49Z", "component": "cloudrun.fx_rates_fetcher", "level": "INFO", "message": "Fetched 170/170 currencies (concurrency=20) in 38s", "run_id": "run-4271"}
+{"ts": "2026-12-07T00:44:38Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "Vendor returned stale timestamp for symbol=VES; using previous close"}
+{"ts": "2026-12-07T02:09:17Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}
+{"ts": "2026-12-08T00:30:49Z", "component": "cloudrun.fx_rates_fetcher", "level": "INFO", "message": "Fetched 170/170 currencies (concurrency=20) in 38s", "run_id": "run-4275"}
+{"ts": "2026-12-08T00:41:25Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "Vendor returned stale timestamp for symbol=VES; using previous close"}
+{"ts": "2026-12-08T02:51:50Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}
+{"ts": "2026-12-09T00:30:54Z", "component": "cloudrun.fx_rates_fetcher", "level": "INFO", "message": "Fetched 170/170 currencies (concurrency=20) in 38s", "run_id": "run-4283"}
+{"ts": "2026-12-09T00:59:52Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "Vendor returned stale timestamp for symbol=VES; using previous close"}
+{"ts": "2026-12-09T02:30:14Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}
+{"ts": "2026-12-10T00:30:10Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=INR -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 47); attempt 1/5", "run_id": "run-4296"}
+{"ts": "2026-12-10T00:30:40Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=TRY -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 45); attempt 2/5", "run_id": "run-4296"}
+{"ts": "2026-12-10T00:31:10Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=BRL -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 48); attempt 3/5", "run_id": "run-4296"}
+{"ts": "2026-12-10T00:31:40Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=INR -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 25); attempt 4/5", "run_id": "run-4296"}
+{"ts": "2026-12-10T00:32:10Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=TRY -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 48); attempt 5/5", "run_id": "run-4296"}
+{"ts": "2026-12-10T00:32:40Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=KRW -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 44); attempt 1/5", "run_id": "run-4296"}
+{"ts": "2026-12-10T00:35:55Z", "component": "cloudrun.fx_rates_fetcher", "level": "ERROR", "message": "Retries exhausted: fetched 57/170 currencies; refusing partial write to ref.fx_rates_daily", "run_id": "run-4296"}
+{"ts": "2026-12-10T02:23:09Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}
+{"ts": "2026-12-10T02:41:00Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "fx join: 268,904 rows have no rate for order_date=2026-12-10 (left join -> NULL usd_amount)"}
+{"ts": "2026-12-10T06:00:00Z", "component": "cloudrun.price_localizer", "level": "WARNING", "message": "FX cache older than 24h; serving last known rates"}
+{"ts": "2026-12-11T00:30:10Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=INR -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 21); attempt 1/5", "run_id": "run-4311"}
+{"ts": "2026-12-11T00:30:40Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=BRL -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 54); attempt 2/5", "run_id": "run-4311"}
+{"ts": "2026-12-11T00:31:10Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=BRL -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 36); attempt 3/5", "run_id": "run-4311"}
+{"ts": "2026-12-11T00:31:40Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=TRY -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 43); attempt 4/5", "run_id": "run-4311"}
+{"ts": "2026-12-11T00:32:10Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=INR -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 36); attempt 5/5", "run_id": "run-4311"}
+{"ts": "2026-12-11T00:32:40Z", "component": "cloudrun.fx_rates_fetcher", "level": "WARNING", "message": "GET https://api.quantafx.example/v2/latest?base=USD&symbols=TRY -> 429 Too Many Requests (X-RateLimit-Limit: 60, Retry-After: 48); attempt 1/5", "run_id": "run-4311"}
+{"ts": "2026-12-11T00:35:55Z", "component": "cloudrun.fx_rates_fetcher", "level": "ERROR", "message": "Retries exhausted: fetched 62/170 currencies; refusing partial write to ref.fx_rates_daily", "run_id": "run-4311"}
+{"ts": "2026-12-11T02:09:02Z", "component": "dbt.fct_orders_usd", "level": "WARNING", "message": "Model fct_orders_usd took 9m (p50 8m)"}

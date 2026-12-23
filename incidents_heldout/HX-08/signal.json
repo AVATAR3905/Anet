@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-90322",
+  "source": "cloud-monitoring",
+  "name": "metric_anomaly",
+  "severity": "high",
+  "component": "bq.ap.payables_aging",
+  "metric": "overdue_amount_eur",
+  "fired_at": "2026-12-21T07:05:00Z",
+  "value": 3918440.17,
+  "threshold": 1000000,
+  "message": "AP overdue amount 3.92M EUR vs 7-day median 0.61M (+542%)",
+  "labels": {
+    "team": "finance-analytics",
+    "env": "prod"
+  }
+}

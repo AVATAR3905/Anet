@@ -1,0 +1,6 @@
+feature_store_endpoint: feature-store.internal.corp.example:8443
+tls: true
+lookup_timeout_ms: 60
+on_lookup_failure: fallback_score
+fallback_score: 0.5
+fallback_decision: REVIEW

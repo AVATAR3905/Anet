@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-31950",
+  "source": "dbt-cloud",
+  "name": "dbt_test_failure",
+  "severity": "high",
+  "component": "dbt.fct_settlements",
+  "metric": "failed_tests",
+  "fired_at": "2026-12-15T02:32:00Z",
+  "value": 1,
+  "threshold": 0,
+  "message": "dbt build treasury_dbt_daily: 1 test failed (not_null_fct_settlements_amount_minor)",
+  "labels": {
+    "team": "treasury-analytics",
+    "env": "prod"
+  }
+}

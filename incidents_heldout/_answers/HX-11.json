@@ -1,0 +1,22 @@
+{
+  "bundle_id": "HX-11",
+  "is_incident": true,
+  "failure_class": "data_pipeline_failure",
+  "root_cause_component": "airflow.loyalty_partner_export",
+  "root_cause_component_aliases": [],
+  "root_cause_change_id": null,
+  "first_affected_component": "airflow.loyalty_partner_export",
+  "root_cause_summary": "The loyalty_partner_export pod failed all 3 attempts with a generic 'task exited with code 1', so no file reached GCS and the 03:00 partner push skipped. The bundle has no pod/container logs, no export-job metrics, no image or config history and no relevant changes, so the actual cause inside the export container cannot be determined. Upstream loyalty_balances is fresh and healthy.",
+  "expected_remediation": "Gather the missing evidence first: Kubernetes pod logs/events for loyalty-export-7f9c2 (OOMKilled? auth? bad input?), the export image tag and recent image or config changes, the GCS write permissions of the pod service account and the pod resource limits. Then re-run the export and push the file manually. Escalate to loyalty-engineering. Confidence must be low.",
+  "key_evidence": [
+    "runs: 3 failed attempts 'task exited with code 1'",
+    "no logs.jsonl in the bundle; no config/repo for the export job",
+    "changes.jsonl has only unrelated dashboard/iam/docs changes",
+    "upstream loyalty_balances healthy and fresh",
+    "past incident INC-6122 (pod OOM) is a plausible but unverified hypothesis"
+  ],
+  "expected_confidence": "low",
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

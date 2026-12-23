@@ -15,7 +15,7 @@ support_patterns = ["time(d)?[ _-]?out", "timed out", "execution_timeout", "dead
                     "stuck|stalled|hung", "lock (wait|timeout)|deadlock", "slot|queue(d)? for", "long[- ]running"]
 refute_patterns = []
 features = { failed_runs = 1.0, error_logs = 0.5 }
-refute_features = { status_event_overlap = 0.5 }
+refute_features = { status_event_overlap = 0.5, change_mech_capacity_decrease = 2.0 }
 missing_if_absent = ["Worker/executor logs for the timed-out task attempt", "Execution-time history of the task (p50/p95)",
                      "Source-system or warehouse load metrics at the time (slots, locks, queue depth)"]
 
@@ -61,3 +61,29 @@ missing_if_absent = ["Landing bucket listing / upstream task status for the expe
   risks = ["Running on partial input produces incomplete downstream tables"]
   validation = ["Input present and complete (row count within baseline)", "Downstream tasks succeed"]
   rollback = ["No change applied"]
+
+[[hypotheses]]
+id = "resource_exhaustion_from_growth"
+statement = "The job ran out of memory/disk/time because its input grew past what its unchanged resources can handle (no change caused it)"
+cause_kind = "internal"
+support_patterns = ["out ?of ?memory|OutOfMemory|\\bOOM", "java heap space|GC overhead", "exit (code|status) 13[47]", "container killed|killed by (yarn|kernel)",
+                    "exceed(ing|ed)? .{0,30}(memory|disk|limit)", "no space left|disk (quota|full)", "spill(ed|ing)? to disk|shuffle .{0,20}(fail|lost)",
+                    "executor ?lost|lost executor"]
+refute_patterns = []
+features = { input_volume_growth = 2.5, failed_runs = 1.0, error_logs = 0.5 }
+refute_features = { change_mech_capacity_decrease = 2.5, status_event_overlap = 0.5 }
+missing_if_absent = ["Input volume history for the failing job", "Executor/worker memory metrics during the failing runs"]
+
+  [[hypotheses.probes]]
+  tool = "get_metrics"
+  args = { components = "{upstream}" }
+
+  [hypotheses.remediation]
+  kind = "infra_change"
+  summary = "Give {cause_component} headroom for its grown input (more memory or partitions), then re-run the failed window."
+  actions = ["Increase executor/worker memory or the number of partitions for {cause_component} (proposed, NOT applied)",
+             "Re-run the failed runs once resources are raised by an authorised engineer",
+             "Add an alert on input-volume growth versus provisioned capacity"]
+  risks = ["Higher cost per run", "More partitions can increase small-file and shuffle overhead"]
+  validation = ["Next runs complete without OOM/executor loss", "Peak memory below 80% of the limit", "Downstream table fresh"]
+  rollback = ["Return to the previous resource settings"]

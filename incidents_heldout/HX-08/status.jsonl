@@ -1,0 +1,1 @@
+{"service": "HRIS vendor API", "region": "global", "status": "maintenance", "started_at": "2026-12-21T04:30:00Z", "ended_at": "2026-12-21T08:00:00Z", "description": "Planned maintenance; API returns 503", "provider": "hris-vendor"}

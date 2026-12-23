@@ -1,0 +1,109 @@
+{
+  "nodes": [
+    {
+      "id": "cloudrun.event_collector",
+      "type": "service",
+      "owner": "web-platform",
+      "criticality": "tier1",
+      "description": "Collects browser beacons and writes hourly NDJSON to GCS (europe-west3)"
+    },
+    {
+      "id": "gcs.webevents_raw_euw3",
+      "type": "source",
+      "owner": "web-platform",
+      "criticality": "tier1",
+      "description": "gs://webevents-raw-euw3 regional bucket (europe-west3)"
+    },
+    {
+      "id": "dataproc.clickstream_sessionize",
+      "type": "job",
+      "owner": "growth-data",
+      "criticality": "tier1",
+      "description": "Dataproc Serverless Spark batch: sessionize previous day's clickstream (04:00)",
+      "config_path": "config/sessionize_batch.yaml",
+      "sla": {
+        "expected_schedule": "0 4 * * *"
+      }
+    },
+    {
+      "id": "bq.web.sessions",
+      "type": "table",
+      "owner": "growth-data",
+      "criticality": "tier1",
+      "description": "Sessionized web visits"
+    },
+    {
+      "id": "bq.sq.engagement_rollup",
+      "type": "job",
+      "owner": "growth-data",
+      "criticality": "tier2",
+      "description": "BigQuery scheduled query building engagement_daily at 05:30"
+    },
+    {
+      "id": "bq.web.engagement_daily",
+      "type": "table",
+      "owner": "growth-data",
+      "criticality": "tier1",
+      "description": "Daily engagement KPIs",
+      "sla": {
+        "freshness_minutes": 1560,
+        "expected_schedule": "30 5 * * *"
+      },
+      "consumers": [
+        "Growth KPI dashboard",
+        "Experimentation platform"
+      ]
+    },
+    {
+      "id": "dash.growth_kpis",
+      "type": "dashboard",
+      "owner": "growth-data",
+      "criticality": "tier2",
+      "description": "Growth KPI dashboard"
+    },
+    {
+      "id": "cloudrun.search_ranker",
+      "type": "service",
+      "owner": "search-team",
+      "criticality": "tier1",
+      "description": "Search ranking API (us-central1)"
+    },
+    {
+      "id": "bq.web.search_impressions",
+      "type": "table",
+      "owner": "search-team",
+      "criticality": "tier2",
+      "description": "Search impressions log"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cloudrun.event_collector",
+      "to": "gcs.webevents_raw_euw3"
+    },
+    {
+      "from": "gcs.webevents_raw_euw3",
+      "to": "dataproc.clickstream_sessionize"
+    },
+    {
+      "from": "dataproc.clickstream_sessionize",
+      "to": "bq.web.sessions"
+    },
+    {
+      "from": "bq.web.sessions",
+      "to": "bq.sq.engagement_rollup"
+    },
+    {
+      "from": "bq.sq.engagement_rollup",
+      "to": "bq.web.engagement_daily"
+    },
+    {
+      "from": "bq.web.engagement_daily",
+      "to": "dash.growth_kpis"
+    },
+    {
+      "from": "cloudrun.search_ranker",
+      "to": "bq.web.search_impressions"
+    }
+  ]
+}

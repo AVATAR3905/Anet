@@ -1,0 +1,7 @@
+models:
+  - name: fct_subscription_revenue
+    columns:
+      - name: subscription_id
+        tests: [not_null]
+      - name: mrr_usd
+        tests: [not_null]

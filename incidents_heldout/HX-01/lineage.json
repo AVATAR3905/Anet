@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "run.payments_gateway",
+      "type": "service",
+      "owner": "payments-core",
+      "criticality": "tier1",
+      "description": "Cloud Run service handling card/APM payment capture; publishes payment events",
+      "repo_path": "repo/payments-gateway/src/events/serializer.py",
+      "config_path": "config/payments_gateway.env"
+    },
+    {
+      "id": "pubsub.payment_events",
+      "type": "ingestion",
+      "owner": "payments-core",
+      "criticality": "tier1",
+      "description": "Pub/Sub topic payment-events-v2 (JSON payloads)"
+    },
+    {
+      "id": "dataflow.payment_events_stream",
+      "type": "pipeline",
+      "owner": "streaming-platform",
+      "criticality": "tier1",
+      "description": "Dataflow streaming job: Pub/Sub -> BigQuery raw.payment_events",
+      "config_path": "config/payment_events_stream.yaml",
+      "sla": {
+        "freshness_minutes": 15
+      }
+    },
+    {
+      "id": "bq.raw.payment_events",
+      "type": "table",
+      "owner": "streaming-platform",
+      "criticality": "tier1",
+      "description": "Raw payment events, partitioned by DAY(event_ts)",
+      "sla": {
+        "freshness_minutes": 15
+      }
+    },
+    {
+      "id": "bq.raw.merchant_registry",
+      "type": "table",
+      "owner": "merchant-ops",
+      "criticality": "tier3",
+      "description": "Merchant master data, daily snapshot"
+    },
+    {
+      "id": "dbt.fct_settlements",
+      "type": "job",
+      "owner": "treasury-analytics",
+      "criticality": "tier1",
+      "description": "dbt build of fct_settlements + tests, 02:00 daily",
+      "repo_path": "repo/treasury-dbt/models/marts/fct_settlements.sql",
+      "sla": {
+        "expected_schedule": "0 2 * * *"
+      }
+    },
+    {
+      "id": "bq.mart.settlements_daily",
+      "type": "table",
+      "owner": "treasury-analytics",
+      "criticality": "tier1",
+      "description": "Daily settled amount per merchant and currency",
+      "sla": {
+        "freshness_minutes": 1560,
+        "expected_schedule": "0 2 * * *"
+      },
+      "consumers": [
+        "Treasury cash-flow dashboard",
+        "Merchant payout scheduler"
+      ]
+    },
+    {
+      "id": "dash.treasury_cashflow",
+      "type": "dashboard",
+      "owner": "treasury-analytics",
+      "criticality": "tier2",
+      "description": "Treasury liquidity dashboard"
+    },
+    {
+      "id": "svc.payouts_scheduler",
+      "type": "service",
+      "owner": "merchant-ops",
+      "criticality": "tier1",
+      "description": "Schedules merchant payouts from settlements_daily"
+    }
+  ],
+  "edges": [
+    {
+      "from": "run.payments_gateway",
+      "to": "pubsub.payment_events"
+    },
+    {
+      "from": "pubsub.payment_events",
+      "to": "dataflow.payment_events_stream"
+    },
+    {
+      "from": "dataflow.payment_events_stream",
+      "to": "bq.raw.payment_events"
+    },
+    {
+      "from": "bq.raw.payment_events",
+      "to": "dbt.fct_settlements"
+    },
+    {
+      "from": "bq.raw.merchant_registry",
+      "to": "dbt.fct_settlements"
+    },
+    {
+      "from": "dbt.fct_settlements",
+      "to": "bq.mart.settlements_daily"
+    },
+    {
+      "from": "bq.mart.settlements_daily",
+      "to": "dash.treasury_cashflow"
+    },
+    {
+      "from": "bq.mart.settlements_daily",
+      "to": "svc.payouts_scheduler"
+    }
+  ]
+}

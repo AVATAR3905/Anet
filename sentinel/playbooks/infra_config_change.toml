@@ -15,9 +15,11 @@ cause_kind = "change"
 change_types = ["infra", "config", "deploy"]
 support_patterns = ["out ?of ?memory|OutOfMemory|\\bOOM", "java heap space|GC overhead", "exit (code|status) 13[47]", "container killed|killed by (yarn|kernel)",
                     "exceed(ing|ed)? .{0,30}memory", "memory limit", "evicted", "machine.?type|n[12]d?-(standard|highmem|highcpu)|memory(Gb|_gb|Mb)?\\s*[:=]",
-                    "executor.memory|worker.?(count|machine)|num_workers|max_workers"]
+                    "executor.memory|worker.?(count|machine)|num_workers|max_workers",
+                    "queued (for|longer|too long)|stuck in (the )?queued|queue(d)?[ _-]?timeout|waiting for (a )?(free )?(slot|worker|executor)",
+                    "insufficient (resources|capacity|cpu|memory)|no (available|free) (workers?|slots?|nodes?)|pending pods?|unschedulable"]
 refute_patterns = []
-features = { change_infra = 2.0, change_config = 1.5, change_identifier_overlap = 1.5, failed_runs = 1.0, error_logs = 0.5 }
+features = { change_infra = 2.0, change_config = 1.5, change_identifier_overlap = 1.5, failed_runs = 1.0, error_logs = 0.5, change_mech_capacity_decrease = 3.0, change_mech_timeout_decrease = 1.0 }
 refute_features = { status_event_overlap = 1.0, source_data_deviation = 0.5 }
 missing_if_absent = ["Cluster/worker resource metrics (memory, CPU) during the failing runs", "Input data volume for the failing runs",
                      "Applied infrastructure state (terraform plan/apply log)"]

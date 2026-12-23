@@ -1,0 +1,45 @@
+{"ts": "2026-12-08T02:16:01Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261207.csv (41826 rows)", "run_id": "run-4260"}
+{"ts": "2026-12-08T02:19:01Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 41826 rows into raw.kestrel_trips", "run_id": "run-4260"}
+{"ts": "2026-12-09T02:05:11Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "SFTP server banner changed; host key unchanged"}
+{"ts": "2026-12-09T02:16:01Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261208.csv (40786 rows)", "run_id": "run-4285"}
+{"ts": "2026-12-09T02:19:01Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 40786 rows into raw.kestrel_trips", "run_id": "run-4285"}
+{"ts": "2026-12-09T03:12:04Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-10T02:16:04Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261209.csv (40690 rows)", "run_id": "run-4292"}
+{"ts": "2026-12-10T02:19:04Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 40690 rows into raw.kestrel_trips", "run_id": "run-4292"}
+{"ts": "2026-12-10T02:42:14Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "SFTP server banner changed; host key unchanged"}
+{"ts": "2026-12-10T03:10:07Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-11T02:16:04Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261210.csv (42882 rows)", "run_id": "run-4306"}
+{"ts": "2026-12-11T02:19:04Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 42882 rows into raw.kestrel_trips", "run_id": "run-4306"}
+{"ts": "2026-12-11T02:53:37Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "SFTP server banner changed; host key unchanged"}
+{"ts": "2026-12-11T03:06:00Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-12T02:16:03Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261211.csv (41786 rows)", "run_id": "run-4323"}
+{"ts": "2026-12-12T02:18:00Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "SFTP server banner changed; host key unchanged"}
+{"ts": "2026-12-12T02:19:03Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 41786 rows into raw.kestrel_trips", "run_id": "run-4323"}
+{"ts": "2026-12-12T03:23:39Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-12T23:21:47Z", "component": "svc.payout_calculator", "level": "WARNING", "message": "Payout preview cache miss"}
+{"ts": "2026-12-13T02:16:05Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261212.csv (41906 rows)", "run_id": "run-4341"}
+{"ts": "2026-12-13T02:19:05Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 41906 rows into raw.kestrel_trips", "run_id": "run-4341"}
+{"ts": "2026-12-13T02:34:23Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "Archive copy took 41s"}
+{"ts": "2026-12-13T03:55:13Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-13T15:53:44Z", "component": "svc.payout_calculator", "level": "WARNING", "message": "Payout preview cache miss"}
+{"ts": "2026-12-14T02:08:44Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "Archive copy took 41s"}
+{"ts": "2026-12-14T02:16:05Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261213.csv (40660 rows)", "run_id": "run-4361"}
+{"ts": "2026-12-14T02:19:05Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 40660 rows into raw.kestrel_trips", "run_id": "run-4361"}
+{"ts": "2026-12-14T03:40:16Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-14T16:01:13Z", "component": "svc.payout_calculator", "level": "WARNING", "message": "Payout preview cache miss"}
+{"ts": "2026-12-15T02:16:02Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261214.csv (40883 rows)", "run_id": "run-4373"}
+{"ts": "2026-12-15T02:19:02Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 40883 rows into raw.kestrel_trips", "run_id": "run-4373"}
+{"ts": "2026-12-15T02:29:57Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "Archive copy took 41s"}
+{"ts": "2026-12-15T03:30:07Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-15T04:44:34Z", "component": "svc.payout_calculator", "level": "WARNING", "message": "Payout preview cache miss"}
+{"ts": "2026-12-16T02:16:02Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261215.csv (42391 rows)", "run_id": "run-4389"}
+{"ts": "2026-12-16T02:17:02Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "pickup_ts/dropoff_ts have no UTC offset in 42391/42391 rows of kestrel_trips_20261215.csv; parsing with loader default timezone=UTC", "run_id": "run-4389"}
+{"ts": "2026-12-16T02:19:02Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 42391 rows into raw.kestrel_trips", "run_id": "run-4389"}
+{"ts": "2026-12-16T02:25:25Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "paramiko: Unknown exception: Error reading SSH protocol banner (retrying)"}
+{"ts": "2026-12-16T03:29:30Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}
+{"ts": "2026-12-16T16:19:41Z", "component": "svc.payout_calculator", "level": "WARNING", "message": "Payout preview cache miss"}
+{"ts": "2026-12-17T02:16:03Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Downloaded /outbound/trips/kestrel_trips_20261216.csv (41181 rows)", "run_id": "run-4410"}
+{"ts": "2026-12-17T02:17:03Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "pickup_ts/dropoff_ts have no UTC offset in 41181/41181 rows of kestrel_trips_20261216.csv; parsing with loader default timezone=UTC", "run_id": "run-4410"}
+{"ts": "2026-12-17T02:19:03Z", "component": "airflow.kestrel_trips_load", "level": "INFO", "message": "Loaded 41181 rows into raw.kestrel_trips", "run_id": "run-4410"}
+{"ts": "2026-12-17T02:30:40Z", "component": "airflow.kestrel_trips_load", "level": "WARNING", "message": "paramiko: Unknown exception: Error reading SSH protocol banner (retrying)"}
+{"ts": "2026-12-17T03:05:09Z", "component": "dbt.partner_trips_daily", "level": "WARNING", "message": "3 trips with zone_id NULL (outside polygons)"}

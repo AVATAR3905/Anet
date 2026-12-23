@@ -1,0 +1,8 @@
+runtime: dataproc-serverless-2.2
+input: gs://webevents-raw-euw3/dt={{ds}}/
+output: web.sessions${{ds_nodash}}
+region: europe-west3
+properties:
+  spark.sql.shuffle.partitions: 512
+  spark.executor.memory: 12g
+retries: 2

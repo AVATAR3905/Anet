@@ -54,7 +54,7 @@ def recommend(top: HypothesisResult | None, sit: Situation, verdict: str, confid
         mon = sit.features.get("monitoring_config_changed")
         actions = ["Close the alert as a false alarm after reviewer confirmation (no platform change needed)",
                    "Make the alert rule seasonality/calendar-aware (compare against the same weekday or the delivery schedule)"]
-        ev = sorted({e for k in ("weekly_pattern_consistent", "runs_skipped", "no_error_logs", "monitoring_config_changed")
+        ev = sorted({e for k in ("weekly_pattern_consistent", "yearly_pattern_consistent", "runs_skipped", "no_error_logs", "monitoring_config_changed")
                      for e in (sit.features.get(k).evidence if sit.features.get(k) else [])})
         if mon and mon.value:
             actions.append(f"Review the recent monitoring change ({mon.detail}) that introduced or tightened this rule")

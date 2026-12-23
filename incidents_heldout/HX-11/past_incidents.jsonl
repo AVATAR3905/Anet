@@ -1,0 +1,2 @@
+{"incident_id": "INC-6122", "ts": "2026-06-18T01:50:00Z", "title": "loyalty export pod OOMKilled", "summary": "Export pod killed", "root_cause": "Balances table grew; pod memory limit too low", "resolution": "Raised limit to 4Gi", "tags": ["gke", "oom"]}
+{"incident_id": "INC-6401", "ts": "2026-09-30T02:30:00Z", "title": "Loyalty feed missing", "summary": "Export failed", "root_cause": "Partner SFTP host unreachable (partner firewall change)", "resolution": "Partner fixed firewall; re-pushed", "tags": ["sftp", "partner"]}

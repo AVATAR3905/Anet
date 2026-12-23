@@ -15,7 +15,8 @@ import re
 from dataclasses import dataclass, field
 from datetime import timedelta
 
-from sentinel.analysis.situation import (ERROR_LEVELS, FAILED_STATUSES, RankedChange, Situation, _changed_text)
+from sentinel.analysis.situation import (ERROR_LEVELS, FAILED_STATUSES, RankedChange, Situation, _changed_text,
+                                         node_for_service, overlapping_status_events)
 from sentinel.config import AgentConfig
 from sentinel.evidence import Evidence, EvidenceStore
 from sentinel.playbooks import Hypothesis, PlaybookRegistry
@@ -37,6 +38,26 @@ PATTERN_WEIGHT = {
     "get_service_status": 0.9, "list_tickets": 0.5, "read_file": 0.3, "grep_files": 0.3,
     "query_source_data": 0.15, "get_lineage": 0.0, "search_past_incidents": 0.0, "list_files": 0.0,
 }
+
+_TIME_RX = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?(?:\s*(?:Z|UTC|GMT|[+-]\d{2}:?\d{2}))?\b"
+    r"|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+(?:\d{1,2}\s+)?[A-Z][a-z]{2,8}\s+\d{1,2}?\s*\d{2}:\d{2}(?::\d{2})?\s*(?:UTC|GMT|Z)?(?:\s+\d{4})?"
+    r"|\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:UTC|GMT|Z)\b")
+_GENERIC_PROBE = "[ERROR] RuntimeError: Exception raised: request failed with error; job failed. Traceback (most recent call last)"
+_CATCH_ALL: dict[str, bool] = {}
+
+
+def mask_times(text: str) -> str:
+    """Replace date/time expressions with a neutral token (pattern matching only; evidence quotes stay verbatim)."""
+    return _TIME_RX.sub("<time>", text or "")
+
+
+def is_catch_all(p: re.Pattern) -> bool:
+    """A support pattern that matches a generic error sentence says nothing about *which* failure this is."""
+    if p.pattern not in _CATCH_ALL:
+        _CATCH_ALL[p.pattern] = bool(p.search(_GENERIC_PROBE))
+    return _CATCH_ALL[p.pattern]
+
 
 # ------------------------------------------------------------------ text views
 
@@ -183,6 +204,10 @@ class EvidenceReasoner:
     def _score(self, h: Hypothesis, sit: Situation, texts: dict[str, tuple[Evidence, str]]) -> HypothesisResult:
         r = HypothesisResult(hyp=h)
         raw = 0.0
+        if getattr(self, "_masked_for", None) is not texts:
+            # patterns are matched on text with dates/times masked, so "UTC" in a timestamp is not "a timezone bug"
+            self._masked_for, self._masked = texts, {eid: mask_times(t) for eid, (_, t) in texts.items()}
+        masked = self._masked
         # 0) locate the cause first: change-related evidence is judged per hypothesis
         self._locate(h, r, sit)
         change_text = _changed_text(r.change.change) if r.change and "diff" in r.change.change else \
@@ -197,12 +222,14 @@ class EvidenceReasoner:
                 w = PATTERN_WEIGHT.get(ev.tool, 0.3)
                 if not t or w <= 0:
                     continue
-                m = p.search(t)
+                m = p.search(masked.get(eid, t))
                 if not m:
                     continue
                 if ev.injection_flags:
                     w *= 0.5
-                lines = [l for l in t.splitlines() if p.search(l)] or [m.group(0)]
+                if is_catch_all(p):
+                    w *= 0.4  # matches any error text at all: barely discriminates between hypotheses
+                lines = [l for l in t.splitlines() if p.search(mask_times(l))] or [m.group(0)]
                 if ev.tool == "search_logs":
                     # error-level evidence outweighs warnings
                     err = [l for l in lines if re.match(r"\[(ERROR|CRITICAL|FATAL|SEVERE)\]", l)]
@@ -250,7 +277,7 @@ class EvidenceReasoner:
         sigs = self._failure_signatures(sit, r.cause_component if h.cause_kind != "external" else None)
         cov = 0.0
         if sigs and h.support_patterns:
-            hit = [s for s in sigs if any(p.search(s[1]) for p in h.support_patterns)]
+            hit = [s for s in sigs if any(p.search(mask_times(s[1])) for p in h.support_patterns if not is_catch_all(p))]
             cov = len(hit) / len(sigs)
             if hit:
                 r.supporting.append({"evidence": hit[0][2], "reason": f"explains {len(hit)}/{len(sigs)} distinct failure "
@@ -344,6 +371,13 @@ class EvidenceReasoner:
             return val, [c.evidence_id], f"{c.change_id} shares {', '.join(c.overlap[:5])}"
         if f == "change_in_window":
             return c.score, [c.evidence_id], f"{c.change_id} rank score {c.score:.2f}"
+        if f.startswith("change_mech_"):
+            mech = f[len("change_mech_"):]
+            m = next((x for x in c.mechanisms if x["mechanism"] == mech), None)
+            if m is None:
+                return 0.0, [], ""
+            return (min(1.0, c.score * 1.6) * min(1.0, 2 * c.time_score), [c.evidence_id],
+                    f"{c.change_id}: {m['detail']}")
         t = f[len("change_"):]
         if c.type == t:
             return c.score, [c.evidence_id], f"{c.type} {c.change_id} rank score {c.score:.2f}"
@@ -359,7 +393,19 @@ class EvidenceReasoner:
                     return not files or any(p.search(f) for p in h.change_file_patterns for f in files)
                 cands = [c for c in cands if touches(c)]
             if cands:
-                best = max(cands, key=lambda c: (c.score, c.overlap_score))
+                order = {id(c): i for i, c in enumerate(sit.changes)}  # deterministic tie-break (see rank_changes)
+                # a change whose *kind* is what this hypothesis describes (e.g. capacity lowered, credential
+                # rotated) is preferred over a better-correlated change of the wrong kind
+                wanted = {f[len("change_mech_"):] for f in h.features if f.startswith("change_mech_")}
+
+                def fit(c):
+                    return c.score + (0.3 if wanted & c.mech_names else 0.0)
+                # a plausible change (in time, on the affected path) whose kind is what this hypothesis describes is
+                # preferred over a better-correlated change of the wrong kind
+                kind_match = [c for c in cands if wanted & c.mech_names and c.time_score > 0 and c.score >= 0.25
+                              and c.lineage_score >= 0.3]
+                pool = kind_match or cands
+                best = min(pool, key=lambda c: (-round(fit(c), 6), -round(c.overlap_score, 6), order.get(id(c), 0)))
                 if best.score >= 0.2:
                     r.change = best
                     r.cause_component = best.node or str(best.change.get("component") or "")
@@ -368,10 +414,19 @@ class EvidenceReasoner:
         elif h.cause_kind == "external":
             fact = sit.features.get("status_event_overlap")
             if fact and fact.value > 0:
-                for s, eid in sit.status_events:
-                    if eid in fact.evidence and str(s.get("status", "")).lower() not in {"operational", "ok", "healthy"}:
-                        r.external, r.external_ev = s, eid
-                        break
+                # several events can overlap: prefer one whose service runs a component in the affected
+                # lineage (the most upstream), then the one that started closest to the onset
+                onset = sit.onset or sit.anchor
+
+                def rank(item):
+                    s = item[0]
+                    node = self._node_for_service(sit, str(s.get("service") or ""))
+                    a = parse_ts(s.get("started_at"))
+                    gap = abs((a - onset).total_seconds()) if (a and onset) else 1e12
+                    return (node is None, -(sit.upstream.get(node, 0) if node else 0), gap)
+                ov = sorted(overlapping_status_events(sit), key=rank)
+                if ov:
+                    r.external, r.external_ev = ov[0]
             if r.external:
                 provider = f"{r.external.get('provider') or 'provider'}:{r.external.get('service')}" \
                            f"{('/' + str(r.external.get('region'))) if r.external.get('region') else ''}"
@@ -382,43 +437,76 @@ class EvidenceReasoner:
         elif h.cause_kind == "source_data":
             devs = [(p, e) for p, e in sit.source_profiles if p.get("deviations")]
             if devs:
-                r.dataset, r.dataset_ev = devs[0]
-                stem = re.sub(r"\.(csv|tsv)$", "", str(r.dataset.get("dataset", "")).split("/")[-1]).lower()
-                node = None
-                for nid, n in sit.graph.nodes.items():
-                    blob = (nid + " " + str(n.get("description", ""))).lower()
-                    if stem and (stem in blob or any(tok in nid.lower() for tok in stem.split("_") if len(tok) > 4)):
-                        if not sit.graph.up.get(nid):
-                            node = nid
-                            break
-                        node = node or nid
-                r.cause_component = node or self._most_upstream_source(sit)
+                # the dataset with the most deviations, then by name: independent of file order
+                r.dataset, r.dataset_ev = sorted(devs, key=lambda x: (-len(x[0]["deviations"]),
+                                                                      str(x[0].get("dataset"))))[0]
+                r.cause_component = self._node_for_dataset(sit, str(r.dataset.get("dataset", ""))) \
+                    or self._most_upstream_source(sit)
                 r.cause_label = f"source dataset {r.dataset.get('dataset')}"
                 r.source_types.add("source data")
             else:
                 r.cause_component = self._most_upstream_source(sit)
                 r.cause_label = "source delivery"
         else:
-            r.cause_component = sit.first_affected or sit.component
-            r.cause_label = f"internal fault in {r.cause_component}"
+            asset = self._node_for_asset(sit, h)
+            r.cause_component = asset or sit.first_affected or sit.component
+            r.cause_label = f"{'asset' if asset else 'internal fault in'} {r.cause_component}"
+        if h.cause_kind == "external" and r.external is not None and h.cause_asset_patterns:
+            asset = self._node_for_asset(sit, h)
+            if asset and not self._node_for_service(sit, str(r.external.get("service") or "")):
+                r.cause_component = asset  # e.g. the vendor API node whose provider announced the change
+
+    @staticmethod
+    def _node_for_asset(sit: Situation, h: Hypothesis) -> str | None:
+        """For causes that are assets (a certificate, a credential, a vendor API): the matching lineage node
+        on the affected path, most upstream first."""
+        if not h.cause_asset_patterns:
+            return None
+        best = None
+        for nid in sit.upstream.keys() | ({sit.component} if sit.component else set()):
+            n = sit.graph.node(nid) if nid in sit.graph.nodes else {}
+            n = n if isinstance(n, dict) else {}
+            blob = f"{nid} {n.get('type', '')} {n.get('description', '')}"
+            if any(p.search(blob) for p in h.cause_asset_patterns):
+                key = (sit.upstream.get(nid, 0), nid)
+                if best is None or key > best[0]:
+                    best = (key, nid)
+        return best[1] if best else None
+
+    @staticmethod
+    def _node_for_dataset(sit: Situation, dataset: str) -> str | None:
+        """The lineage node a source-data sample belongs to. Scored, not first-match, so the answer does not
+        depend on node order: the full dataset name in the id beats the name in the description or path, which
+        beats a shared long token. Ties prefer source-type nodes, then roots, then nodes upstream of the alert."""
+        stem = re.sub(r"\.(csv|tsv|json|jsonl|parquet)$", "", dataset.split("/")[-1]).lower()
+        stem = re.sub(r"\.baseline$", "", stem)
+        if not stem:
+            return None
+        toks = [t for t in re.split(r"[^a-z0-9]+", stem) if len(t) > 4]
+        best = None
+        for nid, n in sit.graph.nodes.items():
+            n = n if isinstance(n, dict) else {}
+            idl = nid.lower()
+            other = " ".join(str(n.get(k, "")) for k in ("description", "name", "repo_path", "config_path", "path")).lower()
+            if stem in idl:
+                m = 3
+            elif stem in other:
+                m = 2
+            elif toks and any(t in idl for t in toks):
+                m = 1
+            else:
+                continue
+            key = (m, str(n.get("type", "")).lower() == "source", not sit.graph.up.get(nid),
+                   sit.upstream.get(nid, -1), nid)
+            if best is None or key > best[0]:
+                best = (key, nid)
+        return best[1] if best else None
 
     @staticmethod
     def _node_for_service(sit: Situation, service: str) -> str | None:
         """The platform asset (upstream of / at the signal) that runs on the degraded provider service.
         Matched on node type/name tokens of the service (e.g. 'Cloud Pub/Sub' -> pubsub.*); earliest-failing wins."""
-        toks = {t for t in re.split(r"[^a-z0-9]+", service.lower().replace("cloud ", "")) if len(t) > 2}
-        squashed = re.sub(r"[^a-z0-9]", "", service.lower().replace("cloud", ""))
-        if not toks and not squashed:
-            return None
-        cands = []
-        closure = sit.closure()
-        for nid in closure:
-            n = sit.graph.node(nid) if nid in sit.graph.nodes else {}
-            blob = re.sub(r"[^a-z0-9]", "", (nid + str(n.get("type", "")) + str(n.get("platform", ""))).lower())
-            if (squashed and squashed in blob) or any(t in blob for t in toks):
-                dist = sit.upstream.get(nid, 0 if nid == sit.component else 99)
-                cands.append((-dist, nid))
-        return max(cands)[1] if cands else None
+        return node_for_service(sit, service)
 
     @staticmethod
     def _most_upstream_source(sit: Situation) -> str | None:
@@ -436,19 +524,20 @@ class EvidenceReasoner:
                 + 0.20 * f("status_event_overlap") + 0.10 * min(1.0, len(sit.grouped_alerts) / 2)
                 + 0.10 * min(1.0, len(sit.tickets)))
         runs_seen = 0.0 if "runs" in sit.sources_missing else 1.0
-        false = (0.45 * f("weekly_pattern_consistent") + 0.20 * f("no_error_logs") + 0.15 * runs_seen * (1 - f("failed_runs"))
+        false = (0.45 * max(f("weekly_pattern_consistent"), f("yearly_pattern_consistent")) + 0.20 * f("no_error_logs") + 0.15 * runs_seen * (1 - f("failed_runs"))
                  + 0.15 * f("runs_skipped") * (1 - f("failed_runs")) + 0.20 * f("recovered")
                  + 0.20 * f("monitoring_config_changed") * f("no_error_logs"))
         reasons_real = [k for k in ("error_logs", "failed_runs", "metric_anomaly", "runs_succeeded_but_anomalous",
                                     "source_data_deviation", "status_event_overlap") if f(k) > 0]
-        reasons_false = [k for k in ("weekly_pattern_consistent", "no_error_logs", "runs_skipped", "recovered",
+        reasons_false = [k for k in ("weekly_pattern_consistent", "yearly_pattern_consistent", "no_error_logs", "runs_skipped", "recovered",
                                      "monitoring_config_changed") if f(k) > 0]
         if real >= false + 0.10:
             verdict = "incident"
         elif (false >= real + 0.15 and f("error_logs") == 0 and f("failed_runs") == 0
               # "nothing looks wrong" is not enough: require a positive, evidence-backed sign of expected behaviour
               and any(f(k) > 0 and sit.features[k].evidence
-                      for k in ("weekly_pattern_consistent", "runs_skipped", "recovered", "monitoring_config_changed"))):
+                      for k in ("weekly_pattern_consistent", "yearly_pattern_consistent", "runs_skipped", "recovered",
+                                "monitoring_config_changed"))):
             verdict = "false_alarm"
         else:
             verdict = "uncertain"

@@ -1,0 +1,1 @@
+{"alert_id": "AL-23004", "source": "cloud-monitoring", "name": "job_failed", "severity": "medium", "component": "dataproc.telemetry_rollup", "metric": "failed_attempts", "fired_at": "2026-12-21T04:45:00Z", "value": 3, "threshold": 1, "message": "telemetry_rollup failed 3 attempts", "labels": {"team": "fleet-analytics", "env": "prod"}}

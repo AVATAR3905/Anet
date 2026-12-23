@@ -1,0 +1,3 @@
+{"incident_id": "INC-3980", "ts": "2026-01-20T02:45:00Z", "title": "fct_orders_usd slow", "summary": "dbt model 40m", "root_cause": "Slot contention", "resolution": "Reservation increase", "tags": ["dbt", "bigquery"]}
+{"incident_id": "INC-4133", "ts": "2026-03-15T03:00:00Z", "title": "GMV USD nulls for ARS", "summary": "Single currency missing", "root_cause": "Vendor delisted ARS feed temporarily", "resolution": "Manual rate", "tags": ["fx", "data-quality"]}
+{"incident_id": "INC-4410", "ts": "2026-07-01T01:00:00Z", "title": "FX rates missing for a day", "summary": "fetch_rates failing", "root_cause": "Vendor API key expired (HTTP 401)", "resolution": "Renewed key in Secret Manager", "tags": ["fx", "vendor", "auth"]}

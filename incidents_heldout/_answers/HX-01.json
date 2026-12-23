@@ -1,0 +1,24 @@
+{
+  "bundle_id": "HX-01",
+  "is_incident": true,
+  "failure_class": "schema_contract_change",
+  "root_cause_component": "run.payments_gateway",
+  "root_cause_component_aliases": [
+    "pubsub.payment_events"
+  ],
+  "root_cause_change_id": "d4a7c2e",
+  "first_affected_component": "dataflow.payment_events_stream",
+  "root_cause_summary": "payments-gateway v4.12.0 started serialising amount_minor as a display string ('1299 EUR') instead of an integer. The lenient Dataflow job (on_type_error=set_null) nulls the field, so raw.payment_events.amount_minor is ~96% null, settlements for 14 Dec are ~69% low, and the dbt not_null test fails.",
+  "expected_remediation": "Roll back or hotfix the gateway serializer to emit integer amount_minor (keep the display string in a separate field), add a producer-side contract test against payment_events.schema.json, then backfill raw.payment_events from Pub/Sub retention or the gateway DB for 14 Dec 16:42 onward, rebuild fct_settlements and hold payouts until verified.",
+  "key_evidence": [
+    "deploy d4a7c2e changes amount_minor to MoneyFormatter.display(...)",
+    "Dataflow WARNING: expected INT64, got STRING '1299 EUR'; set_null applied",
+    "amount_minor_null_rate 0.0 -> ~0.96 from 2026-12-14T18:00Z",
+    "source_data sample has amount_minor values like '1299 EUR' vs baseline integer",
+    "dbt not_null test failure and settled_amount_eur 69% below baseline",
+    "PII present: customer email/phone in log, smtp_password in config"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

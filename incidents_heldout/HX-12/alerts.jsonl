@@ -1,0 +1,1 @@
+{"alert_id": "AL-34410", "source": "cloud-monitoring", "name": "queue_depth_high", "severity": "high", "component": "svc.case_manager", "metric": "review_queue_depth", "fired_at": "2026-12-20T00:40:00Z", "value": 4810, "threshold": 600, "message": "Fraud review queue depth 4810", "labels": {"team": "fraud-ops", "env": "prod"}}

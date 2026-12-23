@@ -1,0 +1,15 @@
+{
+  "row_count": 2400,
+  "columns": {
+    "invoice_date": {
+      "format": "%d/%m/%Y"
+    },
+    "due_date": {
+      "format": "%d/%m/%Y"
+    },
+    "amount": {
+      "type": "decimal",
+      "null_rate": 0.0
+    }
+  }
+}

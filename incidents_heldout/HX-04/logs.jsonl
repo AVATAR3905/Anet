@@ -1,0 +1,36 @@
+{"ts": "2026-12-12T04:40:04Z", "component": "dataproc.clickstream_sessionize", "level": "INFO", "message": "Batch succeeded: read 217.7 GB from gs://webevents-raw-euw3/dt=2026-12-12", "run_id": "run-4151"}
+{"ts": "2026-12-13T04:40:10Z", "component": "dataproc.clickstream_sessionize", "level": "INFO", "message": "Batch succeeded: read 216.0 GB from gs://webevents-raw-euw3/dt=2026-12-13", "run_id": "run-4159"}
+{"ts": "2026-12-13T04:42:38Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "Dynamic allocation: requesting 8 more executors"}
+{"ts": "2026-12-13T05:05:34Z", "component": "bq.sq.engagement_rollup", "level": "WARNING", "message": "Query used 1.4 TB; slot contention 12%"}
+{"ts": "2026-12-14T04:40:08Z", "component": "dataproc.clickstream_sessionize", "level": "INFO", "message": "Batch succeeded: read 222.8 GB from gs://webevents-raw-euw3/dt=2026-12-14", "run_id": "run-4167"}
+{"ts": "2026-12-14T04:58:33Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "Dynamic allocation: requesting 8 more executors"}
+{"ts": "2026-12-14T05:13:50Z", "component": "bq.sq.engagement_rollup", "level": "WARNING", "message": "Query used 1.4 TB; slot contention 12%"}
+{"ts": "2026-12-15T04:05:02Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "Spark: Stage 3 contains a task of very large size (1203 KiB)"}
+{"ts": "2026-12-15T04:40:04Z", "component": "dataproc.clickstream_sessionize", "level": "INFO", "message": "Batch succeeded: read 233.7 GB from gs://webevents-raw-euw3/dt=2026-12-15", "run_id": "run-4172"}
+{"ts": "2026-12-15T05:14:48Z", "component": "bq.sq.engagement_rollup", "level": "WARNING", "message": "Query used 1.4 TB; slot contention 12%"}
+{"ts": "2026-12-16T04:35:55Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "Dynamic allocation: requesting 8 more executors"}
+{"ts": "2026-12-16T04:40:28Z", "component": "dataproc.clickstream_sessionize", "level": "INFO", "message": "Batch succeeded: read 232.7 GB from gs://webevents-raw-euw3/dt=2026-12-16", "run_id": "run-4178"}
+{"ts": "2026-12-16T05:06:04Z", "component": "bq.sq.engagement_rollup", "level": "WARNING", "message": "Query used 1.4 TB; slot contention 12%"}
+{"ts": "2026-12-17T04:02:23Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "Spark: Stage 3 contains a task of very large size (1203 KiB)"}
+{"ts": "2026-12-17T04:40:02Z", "component": "dataproc.clickstream_sessionize", "level": "INFO", "message": "Batch succeeded: read 214.7 GB from gs://webevents-raw-euw3/dt=2026-12-17", "run_id": "run-4185"}
+{"ts": "2026-12-17T05:32:27Z", "component": "bq.sq.engagement_rollup", "level": "WARNING", "message": "Query used 1.4 TB; slot contention 12%"}
+{"ts": "2026-12-18T04:19:53Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "Dynamic allocation: requesting 8 more executors"}
+{"ts": "2026-12-18T04:40:21Z", "component": "dataproc.clickstream_sessionize", "level": "INFO", "message": "Batch succeeded: read 222.6 GB from gs://webevents-raw-euw3/dt=2026-12-18", "run_id": "run-4192"}
+{"ts": "2026-12-18T05:04:40Z", "component": "bq.sq.engagement_rollup", "level": "WARNING", "message": "Query used 1.4 TB; slot contention 12%"}
+{"ts": "2026-12-19T04:02:30Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 1/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-01930.json.gz: 503 backendError", "run_id": "run-4202"}
+{"ts": "2026-12-19T04:05:30Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 2/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-01290.json.gz: 503 backendError", "run_id": "run-4202"}
+{"ts": "2026-12-19T04:08:00Z", "component": "cloudrun.event_collector", "level": "WARNING", "message": "GCS write failed (503), buffering 1,240 events to local disk queue"}
+{"ts": "2026-12-19T04:08:30Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 3/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-01720.json.gz: 503 backendError", "run_id": "run-4202"}
+{"ts": "2026-12-19T04:12:30Z", "component": "dataproc.clickstream_sessionize", "level": "ERROR", "message": "Job aborted due to stage failure: Task 311 in stage 0.0 failed 4 times: com.google.cloud.storage.StorageException: 503 Service Unavailable", "run_id": "run-4202"}
+{"ts": "2026-12-19T04:18:00Z", "component": "cloudrun.search_ranker", "level": "INFO", "message": "Revision search-ranker-00981-zpe serving 100% traffic (model ltr-2026-12-18)"}
+{"ts": "2026-12-19T04:25:00Z", "component": "cloudrun.search_ranker", "level": "WARNING", "message": "Cold start 4.1s on new revision"}
+{"ts": "2026-12-19T04:32:17Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 1/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-01606.json.gz: 503 backendError", "run_id": "run-4207"}
+{"ts": "2026-12-19T04:35:17Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 2/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-02033.json.gz: 503 backendError", "run_id": "run-4207"}
+{"ts": "2026-12-19T04:38:17Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 3/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-00304.json.gz: 503 backendError", "run_id": "run-4207"}
+{"ts": "2026-12-19T04:41:00Z", "component": "cloudrun.event_collector", "level": "WARNING", "message": "GCS write failed (503), buffering 3,918 events to local disk queue"}
+{"ts": "2026-12-19T04:42:17Z", "component": "dataproc.clickstream_sessionize", "level": "ERROR", "message": "Job aborted due to stage failure: Task 311 in stage 0.0 failed 4 times: com.google.cloud.storage.StorageException: 503 Service Unavailable", "run_id": "run-4207"}
+{"ts": "2026-12-19T05:07:28Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 1/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-01617.json.gz: 503 backendError", "run_id": "run-4211"}
+{"ts": "2026-12-19T05:10:28Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 2/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-00522.json.gz: 503 backendError", "run_id": "run-4211"}
+{"ts": "2026-12-19T05:13:28Z", "component": "dataproc.clickstream_sessionize", "level": "WARNING", "message": "GCS read retry 3/10 for gs://webevents-raw-euw3/dt=2026-12-18/part-01103.json.gz: 503 backendError", "run_id": "run-4211"}
+{"ts": "2026-12-19T05:17:28Z", "component": "dataproc.clickstream_sessionize", "level": "ERROR", "message": "Job aborted due to stage failure: Task 311 in stage 0.0 failed 4 times: com.google.cloud.storage.StorageException: 503 Service Unavailable", "run_id": "run-4211"}
+{"ts": "2026-12-19T06:36:00Z", "component": "cloudrun.event_collector", "level": "INFO", "message": "Disk queue drained: 41,006 buffered events flushed to GCS"}

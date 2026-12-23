@@ -1,0 +1,98 @@
+{
+  "tables": {
+    "raw.payment_events": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "STRING"
+        },
+        {
+          "name": "payment_id",
+          "type": "STRING"
+        },
+        {
+          "name": "merchant_id",
+          "type": "STRING"
+        },
+        {
+          "name": "amount_minor",
+          "type": "INT64"
+        },
+        {
+          "name": "currency",
+          "type": "STRING"
+        },
+        {
+          "name": "status",
+          "type": "STRING"
+        },
+        {
+          "name": "event_ts",
+          "type": "TIMESTAMP"
+        }
+      ],
+      "partitioning": "DAY(event_ts)",
+      "row_count": 88412093,
+      "last_modified": "2026-12-15T02:49:51Z",
+      "history": [
+        {
+          "ts": "2026-06-01T00:00:00Z",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "STRING"
+            },
+            {
+              "name": "payment_id",
+              "type": "STRING"
+            },
+            {
+              "name": "merchant_id",
+              "type": "STRING"
+            },
+            {
+              "name": "amount_minor",
+              "type": "INT64"
+            },
+            {
+              "name": "currency",
+              "type": "STRING"
+            },
+            {
+              "name": "status",
+              "type": "STRING"
+            },
+            {
+              "name": "event_ts",
+              "type": "TIMESTAMP"
+            }
+          ]
+        }
+      ]
+    },
+    "mart.settlements_daily": {
+      "columns": [
+        {
+          "name": "settlement_date",
+          "type": "DATE"
+        },
+        {
+          "name": "merchant_id",
+          "type": "STRING"
+        },
+        {
+          "name": "currency",
+          "type": "STRING"
+        },
+        {
+          "name": "settled_amount_minor",
+          "type": "INT64"
+        }
+      ],
+      "partitioning": "DAY(settlement_date)",
+      "row_count": 2210554,
+      "last_modified": "2026-12-15T02:24:40Z",
+      "history": []
+    }
+  }
+}

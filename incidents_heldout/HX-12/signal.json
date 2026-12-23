@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-34402",
+  "source": "cloud-monitoring",
+  "name": "metric_anomaly",
+  "severity": "critical",
+  "component": "bq.risk.txn_scores",
+  "metric": "fallback_score_ratio",
+  "fired_at": "2026-12-20T00:15:00Z",
+  "value": 0.99,
+  "threshold": 0.02,
+  "message": "99% of transactions scored with fallback score (threshold 2%)",
+  "labels": {
+    "team": "risk-ml",
+    "env": "prod"
+  }
+}

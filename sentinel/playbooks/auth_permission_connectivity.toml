@@ -16,7 +16,7 @@ change_types = ["iam", "infra", "config"]
 support_patterns = ["\\b403\\b", "access denied", "PERMISSION_DENIED", "permission .{0,60}denied", "does not have .{0,60}(permission|access)",
                     "not authorized", "forbidden", "missing .{0,20}permission", "iam\\.", "roles/"]
 refute_patterns = []
-features = { change_iam = 2.5, change_infra = 1.0, change_identifier_overlap = 2.0, error_logs = 0.5, failed_runs = 0.5 }
+features = { change_iam = 2.5, change_infra = 1.0, change_identifier_overlap = 2.0, error_logs = 0.5, failed_runs = 0.5, change_mech_permission_removed = 2.5 }
 refute_features = { status_event_overlap = 1.0 }
 missing_if_absent = ["IAM policy / audit log (SetIamPolicy) for the affected project and dataset", "Identity used by the failing job"]
 
@@ -48,7 +48,7 @@ change_types = ["config", "iam", "infra", "deploy"]
 support_patterns = ["\\b401\\b", "unauthenticated", "invalid_grant", "(token|credential|key|secret|certificate)s? .{0,40}(expired|invalid|revoked|disabled|rotated|not found)",
                     "secret version", "key .{0,20}(disabled|deleted)", "authentication failed", "login failed"]
 refute_patterns = []
-features = { change_config = 1.0, change_iam = 1.0, change_identifier_overlap = 1.5, error_logs = 0.5 }
+features = { change_config = 1.0, change_iam = 1.0, change_identifier_overlap = 1.5, error_logs = 0.5, change_mech_credential_rotation = 2.5 }
 refute_features = {}
 missing_if_absent = ["Secret Manager version history / key rotation log", "Credential expiry metadata"]
 
@@ -79,3 +79,29 @@ missing_if_absent = ["VPC flow logs / firewall rule history", "DNS resolution fr
   risks = ["Opening network paths wider than needed"]
   validation = ["Connectivity test passes", "Job succeeds"]
   rollback = ["Re-apply the previous rule set"]
+
+[[hypotheses]]
+id = "certificate_or_credential_expired"
+statement = "A certificate, key or token reached its expiry date (no change caused it), so TLS handshakes or authentication fail"
+cause_kind = "internal"
+cause_asset_patterns = ["cert|tls|ssl|x509|pki|secret|credential|keystore|truststore|token|api.?key"]
+support_patterns = ["certificate (has )?expired|cert(ificate)? .{0,30}expir|expired certificate", "notafter|not after|validity", "pkix|certpathvalidator|x509|unable to verify",
+                    "sslhandshake|handshake (failed|failure)|tls handshake", "(token|key|credential|secret)s? .{0,30}expired|expired (token|key|credential)"]
+refute_patterns = []
+features = { error_logs = 0.5, failed_runs = 0.5 }
+refute_features = { change_mech_permission_removed = 1.0, change_mech_credential_rotation = 1.0, status_event_overlap = 1.0 }
+missing_if_absent = ["Certificate/credential inventory with expiry dates", "Renewal job logs for the affected certificate"]
+
+  [[hypotheses.probes]]
+  tool = "search_logs"
+  args = { pattern = "expir|certificate|x509|PKIX|handshake|NotAfter", min_level = "WARNING" }
+
+  [hypotheses.remediation]
+  kind = "escalate"
+  summary = "Renew or replace the expired credential {cause_component} through the owning team's issuance process, then confirm clients reconnect."
+  actions = ["Ask the owner of {cause_component} to issue a new certificate/credential (NOT done by the agent)",
+             "Deploy it to the serving endpoint and confirm the chain validates",
+             "Add expiry monitoring (alert 30/14/7 days before NotAfter) or move to automated renewal"]
+  risks = ["A new certificate with a different chain may be rejected by clients pinning the old CA"]
+  validation = ["Handshake errors stop", "Downstream outputs return to normal", "Expiry alert configured"]
+  rollback = ["Re-deploy the previous certificate only if it is still valid (it is not, if expiry was the cause)"]

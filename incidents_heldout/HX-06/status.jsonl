@@ -1,0 +1,3 @@
+{"service": "Quanta FX Rates API", "region": "global", "status": "notice", "started_at": "2026-12-10T00:00:00Z", "ended_at": null, "description": "Plan change effective 2026-12-10 00:00 UTC: Standard tier rate limit is now 60 requests/minute (previously 600). Requests above the limit receive HTTP 429. Upgrade to Business for 1200 rpm or use the batch symbols endpoint.", "provider": "quantafx"}
+{"service": "Cloud Run", "region": "europe-west1", "status": "operational", "started_at": "2026-12-10T00:00:00Z", "ended_at": null, "description": "No incidents", "provider": "gcp"}
+{"service": "BigQuery", "region": "EU", "status": "operational", "started_at": "2026-12-10T00:00:00Z", "ended_at": null, "description": "No incidents", "provider": "gcp"}

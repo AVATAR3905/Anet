@@ -1,0 +1,12 @@
+base_url: https://api.quantafx.example/v2
+plan: standard
+base_currency: USD
+symbols_file: symbols.txt   # 170 symbols
+mode: per_symbol
+concurrency: 20
+retry:
+  max_attempts: 5
+  backoff_initial_s: 2
+  backoff_max_s: 32
+write_mode: all_or_nothing
+api_key_ref: projects/treasury-prod/secrets/quantafx-key/versions/latest

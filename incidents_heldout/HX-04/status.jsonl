@@ -1,0 +1,3 @@
+{"service": "BigQuery", "region": "EU", "status": "resolved", "started_at": "2026-12-15T13:10:00Z", "ended_at": "2026-12-15T13:48:00Z", "description": "Delays in query job listing in the console", "provider": "gcp"}
+{"service": "Cloud Run", "region": "us-central1", "status": "operational", "started_at": "2026-12-19T00:00:00Z", "ended_at": null, "description": "No incidents", "provider": "gcp"}
+{"service": "Cloud Storage", "region": "europe-west3", "status": "degraded", "started_at": "2026-12-19T03:52:00Z", "ended_at": "2026-12-19T06:31:00Z", "description": "Elevated 503 errors and increased latency for object read and write operations on regional buckets in europe-west3. Multi-region buckets are not affected.", "provider": "gcp"}

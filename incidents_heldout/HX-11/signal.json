@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-77340",
+  "source": "cloud-monitoring",
+  "name": "partner_delivery_missing",
+  "severity": "high",
+  "component": "sftp.out.airline_partner",
+  "metric": "files_delivered",
+  "fired_at": "2026-12-22T03:15:00Z",
+  "value": 0,
+  "threshold": 1,
+  "message": "No loyalty feed delivered to airline partner for 2026-12-22",
+  "labels": {
+    "team": "partner-integrations",
+    "env": "prod"
+  }
+}

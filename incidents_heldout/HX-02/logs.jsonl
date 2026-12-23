@@ -1,0 +1,236 @@
+{"ts": "2026-12-09T00:00:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4080"}
+{"ts": "2026-12-09T00:03:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 346 account records", "run_id": "run-4080"}
+{"ts": "2026-12-09T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-09T02:00:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4088"}
+{"ts": "2026-12-09T02:03:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 610 account records", "run_id": "run-4088"}
+{"ts": "2026-12-09T04:00:37Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4098"}
+{"ts": "2026-12-09T04:03:37Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 527 account records", "run_id": "run-4098"}
+{"ts": "2026-12-09T06:00:23Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4115"}
+{"ts": "2026-12-09T06:03:23Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 494 account records", "run_id": "run-4115"}
+{"ts": "2026-12-09T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-09T08:00:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4122"}
+{"ts": "2026-12-09T08:03:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2132 account records", "run_id": "run-4122"}
+{"ts": "2026-12-09T10:00:38Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4138"}
+{"ts": "2026-12-09T10:03:38Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1986 account records", "run_id": "run-4138"}
+{"ts": "2026-12-09T12:00:31Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4152"}
+{"ts": "2026-12-09T12:03:31Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1965 account records", "run_id": "run-4152"}
+{"ts": "2026-12-09T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-09T14:00:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4168"}
+{"ts": "2026-12-09T14:03:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2327 account records", "run_id": "run-4168"}
+{"ts": "2026-12-09T16:00:38Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4182"}
+{"ts": "2026-12-09T16:03:38Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2541 account records", "run_id": "run-4182"}
+{"ts": "2026-12-09T18:00:20Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4190"}
+{"ts": "2026-12-09T18:03:20Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2591 account records", "run_id": "run-4190"}
+{"ts": "2026-12-09T18:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-09T20:00:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4204"}
+{"ts": "2026-12-09T20:03:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 633 account records", "run_id": "run-4204"}
+{"ts": "2026-12-09T22:00:07Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4217"}
+{"ts": "2026-12-09T22:03:07Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 474 account records", "run_id": "run-4217"}
+{"ts": "2026-12-10T00:00:40Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4227"}
+{"ts": "2026-12-10T00:03:40Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 416 account records", "run_id": "run-4227"}
+{"ts": "2026-12-10T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-10T02:00:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4232"}
+{"ts": "2026-12-10T02:03:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 516 account records", "run_id": "run-4232"}
+{"ts": "2026-12-10T04:00:04Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4238"}
+{"ts": "2026-12-10T04:03:04Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 342 account records", "run_id": "run-4238"}
+{"ts": "2026-12-10T05:52:20Z", "component": "airflow.crm_ingest", "level": "WARNING", "message": "Pool crm_pool at 75% utilisation"}
+{"ts": "2026-12-10T06:00:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4242"}
+{"ts": "2026-12-10T06:03:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 365 account records", "run_id": "run-4242"}
+{"ts": "2026-12-10T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-10T08:00:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4250"}
+{"ts": "2026-12-10T08:03:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1955 account records", "run_id": "run-4250"}
+{"ts": "2026-12-10T08:47:59Z", "component": "cloudrun.crm_sync_worker", "level": "WARNING", "message": "CRM API responded with X-RateLimit-Remaining=120 (low watermark)"}
+{"ts": "2026-12-10T10:00:24Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4257"}
+{"ts": "2026-12-10T10:03:24Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2300 account records", "run_id": "run-4257"}
+{"ts": "2026-12-10T12:00:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4261"}
+{"ts": "2026-12-10T12:03:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2573 account records", "run_id": "run-4261"}
+{"ts": "2026-12-10T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-10T14:00:09Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4266"}
+{"ts": "2026-12-10T14:03:09Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1824 account records", "run_id": "run-4266"}
+{"ts": "2026-12-10T16:00:23Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4279"}
+{"ts": "2026-12-10T16:03:23Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1947 account records", "run_id": "run-4279"}
+{"ts": "2026-12-10T18:00:38Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4285"}
+{"ts": "2026-12-10T18:03:38Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1943 account records", "run_id": "run-4285"}
+{"ts": "2026-12-10T18:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-10T20:00:17Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4292"}
+{"ts": "2026-12-10T20:03:17Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 560 account records", "run_id": "run-4292"}
+{"ts": "2026-12-10T22:00:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4300"}
+{"ts": "2026-12-10T22:03:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 602 account records", "run_id": "run-4300"}
+{"ts": "2026-12-11T00:00:03Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4312"}
+{"ts": "2026-12-11T00:03:03Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 377 account records", "run_id": "run-4312"}
+{"ts": "2026-12-11T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-11T02:00:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4322"}
+{"ts": "2026-12-11T02:03:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 352 account records", "run_id": "run-4322"}
+{"ts": "2026-12-11T04:00:04Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4332"}
+{"ts": "2026-12-11T04:03:04Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 566 account records", "run_id": "run-4332"}
+{"ts": "2026-12-11T06:00:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4346"}
+{"ts": "2026-12-11T06:03:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 673 account records", "run_id": "run-4346"}
+{"ts": "2026-12-11T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-11T06:49:08Z", "component": "cloudrun.crm_sync_worker", "level": "WARNING", "message": "CRM API responded with X-RateLimit-Remaining=120 (low watermark)"}
+{"ts": "2026-12-11T08:00:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4349"}
+{"ts": "2026-12-11T08:03:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2395 account records", "run_id": "run-4349"}
+{"ts": "2026-12-11T10:00:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4360"}
+{"ts": "2026-12-11T10:03:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1921 account records", "run_id": "run-4360"}
+{"ts": "2026-12-11T12:00:29Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4370"}
+{"ts": "2026-12-11T12:03:29Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1903 account records", "run_id": "run-4370"}
+{"ts": "2026-12-11T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-11T14:00:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4379"}
+{"ts": "2026-12-11T14:03:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2220 account records", "run_id": "run-4379"}
+{"ts": "2026-12-11T16:00:21Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4386"}
+{"ts": "2026-12-11T16:03:21Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1824 account records", "run_id": "run-4386"}
+{"ts": "2026-12-11T16:36:04Z", "component": "airflow.crm_ingest", "level": "WARNING", "message": "Pool crm_pool at 75% utilisation"}
+{"ts": "2026-12-11T18:00:34Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4396"}
+{"ts": "2026-12-11T18:03:34Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1996 account records", "run_id": "run-4396"}
+{"ts": "2026-12-11T18:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-11T20:00:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4401"}
+{"ts": "2026-12-11T20:03:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 362 account records", "run_id": "run-4401"}
+{"ts": "2026-12-11T22:00:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4408"}
+{"ts": "2026-12-11T22:03:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 408 account records", "run_id": "run-4408"}
+{"ts": "2026-12-12T00:00:34Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4417"}
+{"ts": "2026-12-12T00:03:34Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 448 account records", "run_id": "run-4417"}
+{"ts": "2026-12-12T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-12T02:00:33Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4430"}
+{"ts": "2026-12-12T02:03:33Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 668 account records", "run_id": "run-4430"}
+{"ts": "2026-12-12T04:00:13Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4446"}
+{"ts": "2026-12-12T04:03:13Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 550 account records", "run_id": "run-4446"}
+{"ts": "2026-12-12T06:00:39Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4454"}
+{"ts": "2026-12-12T06:03:39Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 349 account records", "run_id": "run-4454"}
+{"ts": "2026-12-12T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-12T06:40:55Z", "component": "dbt.dim_account", "level": "WARNING", "message": "Model dim_account: source freshness warn (> 3h) for crm_accounts"}
+{"ts": "2026-12-12T07:55:29Z", "component": "cloudrun.crm_sync_worker", "level": "WARNING", "message": "Slow page fetch 3.4s for /v3/accounts?page=41"}
+{"ts": "2026-12-12T08:00:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4464"}
+{"ts": "2026-12-12T08:03:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2497 account records", "run_id": "run-4464"}
+{"ts": "2026-12-12T10:00:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4472"}
+{"ts": "2026-12-12T10:03:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2336 account records", "run_id": "run-4472"}
+{"ts": "2026-12-12T12:00:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4477"}
+{"ts": "2026-12-12T12:03:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2054 account records", "run_id": "run-4477"}
+{"ts": "2026-12-12T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-12T13:42:46Z", "component": "airflow.crm_ingest", "level": "WARNING", "message": "DeprecationWarning: GCSObjectsWithPrefixExistenceSensor will be removed in providers 11.0"}
+{"ts": "2026-12-12T14:00:39Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4489"}
+{"ts": "2026-12-12T14:03:39Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2546 account records", "run_id": "run-4489"}
+{"ts": "2026-12-12T16:00:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4504"}
+{"ts": "2026-12-12T16:03:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2202 account records", "run_id": "run-4504"}
+{"ts": "2026-12-12T18:00:33Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4513"}
+{"ts": "2026-12-12T18:03:33Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2168 account records", "run_id": "run-4513"}
+{"ts": "2026-12-12T18:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-12T20:00:15Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4518"}
+{"ts": "2026-12-12T20:03:15Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 506 account records", "run_id": "run-4518"}
+{"ts": "2026-12-12T22:00:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4533"}
+{"ts": "2026-12-12T22:03:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 348 account records", "run_id": "run-4533"}
+{"ts": "2026-12-13T00:00:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4549"}
+{"ts": "2026-12-13T00:03:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 351 account records", "run_id": "run-4549"}
+{"ts": "2026-12-13T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-13T02:00:40Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4557"}
+{"ts": "2026-12-13T02:03:40Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 398 account records", "run_id": "run-4557"}
+{"ts": "2026-12-13T04:00:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4572"}
+{"ts": "2026-12-13T04:03:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 562 account records", "run_id": "run-4572"}
+{"ts": "2026-12-13T04:49:39Z", "component": "dbt.dim_account", "level": "WARNING", "message": "Model dim_account: source freshness warn (> 3h) for crm_accounts"}
+{"ts": "2026-12-13T06:00:34Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4586"}
+{"ts": "2026-12-13T06:03:34Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 572 account records", "run_id": "run-4586"}
+{"ts": "2026-12-13T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-13T06:30:39Z", "component": "cloudrun.crm_sync_worker", "level": "WARNING", "message": "Slow page fetch 3.4s for /v3/accounts?page=41"}
+{"ts": "2026-12-13T08:00:32Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4600"}
+{"ts": "2026-12-13T08:03:32Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1828 account records", "run_id": "run-4600"}
+{"ts": "2026-12-13T10:00:11Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4613"}
+{"ts": "2026-12-13T10:03:11Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1855 account records", "run_id": "run-4613"}
+{"ts": "2026-12-13T12:00:03Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4619"}
+{"ts": "2026-12-13T12:03:03Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2089 account records", "run_id": "run-4619"}
+{"ts": "2026-12-13T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-13T14:00:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4634"}
+{"ts": "2026-12-13T14:03:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2492 account records", "run_id": "run-4634"}
+{"ts": "2026-12-13T14:19:42Z", "component": "airflow.crm_ingest", "level": "WARNING", "message": "DeprecationWarning: GCSObjectsWithPrefixExistenceSensor will be removed in providers 11.0"}
+{"ts": "2026-12-13T16:00:22Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4649"}
+{"ts": "2026-12-13T16:03:22Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1878 account records", "run_id": "run-4649"}
+{"ts": "2026-12-13T18:00:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4663"}
+{"ts": "2026-12-13T18:03:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2330 account records", "run_id": "run-4663"}
+{"ts": "2026-12-13T18:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-13T20:00:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4677"}
+{"ts": "2026-12-13T20:03:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 621 account records", "run_id": "run-4677"}
+{"ts": "2026-12-13T22:00:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4688"}
+{"ts": "2026-12-13T22:03:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 442 account records", "run_id": "run-4688"}
+{"ts": "2026-12-14T00:00:23Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4700"}
+{"ts": "2026-12-14T00:03:23Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 482 account records", "run_id": "run-4700"}
+{"ts": "2026-12-14T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-14T02:00:32Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4712"}
+{"ts": "2026-12-14T02:03:32Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 368 account records", "run_id": "run-4712"}
+{"ts": "2026-12-14T03:37:30Z", "component": "cloudrun.crm_sync_worker", "level": "WARNING", "message": "Slow page fetch 3.4s for /v3/accounts?page=41"}
+{"ts": "2026-12-14T04:00:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4721"}
+{"ts": "2026-12-14T04:03:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 540 account records", "run_id": "run-4721"}
+{"ts": "2026-12-14T06:00:20Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4731"}
+{"ts": "2026-12-14T06:03:20Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 581 account records", "run_id": "run-4731"}
+{"ts": "2026-12-14T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-14T06:59:19Z", "component": "dbt.dim_account", "level": "WARNING", "message": "Model dim_account: source freshness warn (> 3h) for crm_accounts"}
+{"ts": "2026-12-14T08:00:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4744"}
+{"ts": "2026-12-14T08:03:35Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2394 account records", "run_id": "run-4744"}
+{"ts": "2026-12-14T10:00:07Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4756"}
+{"ts": "2026-12-14T10:03:07Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2176 account records", "run_id": "run-4756"}
+{"ts": "2026-12-14T12:00:33Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4768"}
+{"ts": "2026-12-14T12:03:33Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1889 account records", "run_id": "run-4768"}
+{"ts": "2026-12-14T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-14T14:00:25Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4771"}
+{"ts": "2026-12-14T14:03:25Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1878 account records", "run_id": "run-4771"}
+{"ts": "2026-12-14T16:00:21Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4784"}
+{"ts": "2026-12-14T16:03:21Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2280 account records", "run_id": "run-4784"}
+{"ts": "2026-12-14T18:00:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4789"}
+{"ts": "2026-12-14T18:03:16Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2139 account records", "run_id": "run-4789"}
+{"ts": "2026-12-14T18:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-14T20:00:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4792"}
+{"ts": "2026-12-14T20:03:18Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 662 account records", "run_id": "run-4792"}
+{"ts": "2026-12-14T20:44:46Z", "component": "airflow.crm_ingest", "level": "WARNING", "message": "Pool crm_pool at 75% utilisation"}
+{"ts": "2026-12-14T22:00:12Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4800"}
+{"ts": "2026-12-14T22:03:12Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 390 account records", "run_id": "run-4800"}
+{"ts": "2026-12-15T00:00:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4809"}
+{"ts": "2026-12-15T00:03:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 595 account records", "run_id": "run-4809"}
+{"ts": "2026-12-15T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-15T00:13:26Z", "component": "airflow.crm_ingest", "level": "WARNING", "message": "Pool crm_pool at 75% utilisation"}
+{"ts": "2026-12-15T02:00:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4824"}
+{"ts": "2026-12-15T02:03:28Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 692 account records", "run_id": "run-4824"}
+{"ts": "2026-12-15T03:48:30Z", "component": "cloudrun.crm_sync_worker", "level": "WARNING", "message": "Slow page fetch 3.4s for /v3/accounts?page=41"}
+{"ts": "2026-12-15T04:00:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4840"}
+{"ts": "2026-12-15T04:03:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 601 account records", "run_id": "run-4840"}
+{"ts": "2026-12-15T06:00:27Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4844"}
+{"ts": "2026-12-15T06:03:27Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 568 account records", "run_id": "run-4844"}
+{"ts": "2026-12-15T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-15T06:53:52Z", "component": "dbt.dim_account", "level": "WARNING", "message": "Model dim_account: source freshness warn (> 3h) for crm_accounts"}
+{"ts": "2026-12-15T08:00:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4852"}
+{"ts": "2026-12-15T08:03:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 1879 account records", "run_id": "run-4852"}
+{"ts": "2026-12-15T10:00:09Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4857"}
+{"ts": "2026-12-15T10:03:09Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2484 account records", "run_id": "run-4857"}
+{"ts": "2026-12-15T12:00:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4865"}
+{"ts": "2026-12-15T12:03:08Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2144 account records", "run_id": "run-4865"}
+{"ts": "2026-12-15T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-15T14:00:11Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4872"}
+{"ts": "2026-12-15T14:03:11Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2372 account records", "run_id": "run-4872"}
+{"ts": "2026-12-15T16:00:15Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4882"}
+{"ts": "2026-12-15T16:03:15Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2359 account records", "run_id": "run-4882"}
+{"ts": "2026-12-15T18:00:26Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4889"}
+{"ts": "2026-12-15T18:03:26Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2303 account records", "run_id": "run-4889"}
+{"ts": "2026-12-15T18:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-15T20:00:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4898"}
+{"ts": "2026-12-15T20:03:06Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 615 account records", "run_id": "run-4898"}
+{"ts": "2026-12-15T22:00:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4914"}
+{"ts": "2026-12-15T22:03:36Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 559 account records", "run_id": "run-4914"}
+{"ts": "2026-12-16T00:00:27Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4924"}
+{"ts": "2026-12-16T00:03:27Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 403 account records", "run_id": "run-4924"}
+{"ts": "2026-12-16T00:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-16T02:00:22Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4935"}
+{"ts": "2026-12-16T02:03:22Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 350 account records", "run_id": "run-4935"}
+{"ts": "2026-12-16T04:00:17Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4952"}
+{"ts": "2026-12-16T04:00:50Z", "component": "dbt.dim_account", "level": "WARNING", "message": "Model dim_account: source freshness warn (> 3h) for crm_accounts"}
+{"ts": "2026-12-16T04:03:17Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 515 account records", "run_id": "run-4952"}
+{"ts": "2026-12-16T04:04:10Z", "component": "cloudrun.crm_sync_worker", "level": "WARNING", "message": "Slow page fetch 3.4s for /v3/accounts?page=41"}
+{"ts": "2026-12-16T06:00:15Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4968"}
+{"ts": "2026-12-16T06:03:15Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 408 account records", "run_id": "run-4968"}
+{"ts": "2026-12-16T06:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 7); token OK"}
+{"ts": "2026-12-16T08:00:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4980"}
+{"ts": "2026-12-16T08:03:19Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Exported 2519 account records", "run_id": "run-4980"}
+{"ts": "2026-12-16T08:34:46Z", "component": "airflow.crm_ingest", "level": "WARNING", "message": "Pool crm_pool at 75% utilisation"}
+{"ts": "2026-12-16T09:30:00Z", "component": "secret.crm_oauth_client", "level": "INFO", "message": "Rotation function crm-oauth-rotator: created version 8 of crm-oauth-client; provider credential for previous version revoked (revoke_previous_on_rotate=true)", "logger": "secret-rotator"}
+{"ts": "2026-12-16T09:31:00Z", "component": "secret.crm_oauth_client", "level": "INFO", "message": "Published rotation event to topic secret-rotation-events", "logger": "secret-rotator"}
+{"ts": "2026-12-16T10:00:23Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4987"}
+{"ts": "2026-12-16T10:00:25Z", "component": "cloudrun.crm_sync_worker", "level": "ERROR", "message": "POST https://login.halcyoncrm.example/oauth2/token -> 401 {\"error\":\"invalid_client\",\"error_description\":\"Client authentication failed\"}", "run_id": "run-4987"}
+{"ts": "2026-12-16T10:00:32Z", "component": "cloudrun.crm_sync_worker", "level": "ERROR", "message": "Giving up after 3 attempts: unable to obtain access token; exported 0 records", "run_id": "run-4987"}
+{"ts": "2026-12-16T12:00:14Z", "component": "cloudrun.crm_sync_worker", "level": "INFO", "message": "Loaded credential crm-oauth-client version=7 (pinned)", "run_id": "run-4998"}
+{"ts": "2026-12-16T12:00:16Z", "component": "cloudrun.crm_sync_worker", "level": "ERROR", "message": "POST https://login.halcyoncrm.example/oauth2/token -> 401 {\"error\":\"invalid_client\",\"error_description\":\"Client authentication failed\"}", "run_id": "run-4998"}
+{"ts": "2026-12-16T12:00:23Z", "component": "cloudrun.crm_sync_worker", "level": "ERROR", "message": "Giving up after 3 attempts: unable to obtain access token; exported 0 records", "run_id": "run-4998"}
+{"ts": "2026-12-16T12:05:00Z", "component": "cloudrun.lead_router", "level": "INFO", "message": "Refreshed secret crm-oauth-client version=latest (resolved 8); token OK"}

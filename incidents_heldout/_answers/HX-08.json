@@ -1,0 +1,23 @@
+{
+  "bundle_id": "HX-08",
+  "is_incident": true,
+  "failure_class": "application_code_defect",
+  "root_cause_component": "cloudrun.ap_invoice_parser",
+  "root_cause_component_aliases": [],
+  "root_cause_change_id": "5e0a9b2",
+  "first_affected_component": "bq.ap.invoices",
+  "root_cause_summary": "Renovate change 5e0a9b2 bumped dateparse-lite 1.9.4 -> 2.0.1. v2.0.0 changed parse() to default dayfirst=False, and parse.py relies on the default, so EU dd/mm/yyyy dates with day <= 12 are swapped (e.g. 03/12/2026 -> 2026-03-12). Invoices appear long overdue or far in the future, and overdue_amount jumps to 3.92M EUR. The job succeeds with 0 rejects. The concurrent HRIS headcount alert is unrelated vendor maintenance.",
+  "expected_remediation": "Pin dateparse-lite back to 1.9.4, or pass dayfirst=True / an explicit '%d/%m/%Y' format in parse.py, and redeploy. Re-parse the 21 Dec files (and anything since the 20 Dec 13:10 build), rebuild ap_aging and hold the 14:00 supplier payment run until verified. Add a test asserting due_date >= invoice_date.",
+  "key_evidence": [
+    "dependency change 5e0a9b2: dateparse-lite 1.9.4 -> 2.0.1",
+    "CHANGELOG 2.0.0: dayfirst default True -> False",
+    "parse.py calls dateparse.parse() without dayfirst",
+    "due_before_invoice_date_count ~0 -> ~690; parser run success with 0 rejects",
+    "source_data sample shows 03/12/2026 parsed as 2026-03-12",
+    "independent concurrent alert bq.hr.headcount_daily due to HRIS maintenance",
+    "d0c7a31 aging bucket split is a red herring"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

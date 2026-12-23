@@ -1,0 +1,58 @@
+{"ts": "2026-12-07T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (41093 rows)]", "run_id": "run-4038"}
+{"ts": "2026-12-07T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4038"}
+{"ts": "2026-12-08T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (44051 rows)]", "run_id": "run-4049"}
+{"ts": "2026-12-08T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4049"}
+{"ts": "2026-12-08T08:06:50Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Autoscaling: resized worker pool from 3 to 4 based on backlog"}
+{"ts": "2026-12-08T17:16:45Z", "component": "run.payments_gateway", "level": "WARNING", "message": "Idempotency key reused within 24h, returning cached response"}
+{"ts": "2026-12-09T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (44615 rows)]", "run_id": "run-4055"}
+{"ts": "2026-12-09T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4055"}
+{"ts": "2026-12-09T09:00:39Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Throttling observed on BigQuery Storage Write API; backing off 200ms"}
+{"ts": "2026-12-09T10:06:13Z", "component": "run.payments_gateway", "level": "WARNING", "message": "Idempotency key reused within 24h, returning cached response"}
+{"ts": "2026-12-10T00:05:26Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Autoscaling: resized worker pool from 3 to 4 based on backlog"}
+{"ts": "2026-12-10T01:01:00Z", "component": "run.payments_gateway", "level": "WARNING", "message": "Idempotency key reused within 24h, returning cached response"}
+{"ts": "2026-12-10T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (41318 rows)]", "run_id": "run-4062"}
+{"ts": "2026-12-10T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4062"}
+{"ts": "2026-12-10T21:22:16Z", "component": "dash.treasury_cashflow", "level": "WARNING", "message": "Tile 'FX exposure' query 5.2s exceeded 5s budget"}
+{"ts": "2026-12-11T01:12:15Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Throttling observed on BigQuery Storage Write API; backing off 200ms"}
+{"ts": "2026-12-11T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (44954 rows)]", "run_id": "run-4075"}
+{"ts": "2026-12-11T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4075"}
+{"ts": "2026-12-11T17:13:19Z", "component": "dash.treasury_cashflow", "level": "WARNING", "message": "Tile 'FX exposure' query 5.2s exceeded 5s budget"}
+{"ts": "2026-12-11T23:38:20Z", "component": "run.payments_gateway", "level": "WARNING", "message": "Idempotency key reused within 24h, returning cached response"}
+{"ts": "2026-12-12T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (42561 rows)]", "run_id": "run-4088"}
+{"ts": "2026-12-12T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4088"}
+{"ts": "2026-12-12T07:23:05Z", "component": "dash.treasury_cashflow", "level": "WARNING", "message": "Tile 'FX exposure' query 5.2s exceeded 5s budget"}
+{"ts": "2026-12-12T12:20:25Z", "component": "run.payments_gateway", "level": "WARNING", "message": "Slow upstream acquirer response 1840ms (acquirer=adyen-eu)"}
+{"ts": "2026-12-12T13:10:07Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Autoscaling: resized worker pool from 4 to 3"}
+{"ts": "2026-12-13T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (41077 rows)]", "run_id": "run-4096"}
+{"ts": "2026-12-13T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4096"}
+{"ts": "2026-12-13T02:48:28Z", "component": "dash.treasury_cashflow", "level": "WARNING", "message": "Tile 'FX exposure' query 5.2s exceeded 5s budget"}
+{"ts": "2026-12-13T02:58:20Z", "component": "run.payments_gateway", "level": "WARNING", "message": "Idempotency key reused within 24h, returning cached response"}
+{"ts": "2026-12-13T05:43:15Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Autoscaling: resized worker pool from 3 to 4 based on backlog"}
+{"ts": "2026-12-14T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (44522 rows)]", "run_id": "run-4107"}
+{"ts": "2026-12-14T02:30:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=14 WARN=0 ERROR=0 SKIP=0 TOTAL=14", "run_id": "run-4107"}
+{"ts": "2026-12-14T03:16:13Z", "component": "run.payments_gateway", "level": "WARNING", "message": "Idempotency key reused within 24h, returning cached response"}
+{"ts": "2026-12-14T16:42:00Z", "component": "run.payments_gateway", "level": "INFO", "message": "Revision payments-gateway-00412-qmk deployed; routing 100% traffic (image tag v4.12.0)"}
+{"ts": "2026-12-14T16:43:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '4500 EUR' (event_id=pe_82237154); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T16:45:00Z", "component": "run.payments_gateway", "level": "INFO", "message": "Receipt notification queued for customer maria.lopez@example.com phone +34 612 345 678 (order pi_88314)"}
+{"ts": "2026-12-14T17:14:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '899 GBP' (event_id=pe_54591622); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T17:58:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1999 PLN' (event_id=pe_44264608); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T18:34:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '899 GBP' (event_id=pe_55672311); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T19:02:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '899 GBP' (event_id=pe_41566601); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T19:05:00Z", "component": "dataflow.payment_events_stream", "level": "INFO", "message": "Pipeline options updated: maxNumWorkers=8"}
+{"ts": "2026-12-14T19:54:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1999 PLN' (event_id=pe_75604662); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T20:23:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1999 PLN' (event_id=pe_83976848); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T20:36:41Z", "component": "dash.treasury_cashflow", "level": "WARNING", "message": "Tile 'FX exposure' query 5.2s exceeded 5s budget"}
+{"ts": "2026-12-14T21:12:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1299 EUR' (event_id=pe_53047109); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T21:38:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '25000 EUR' (event_id=pe_19823854); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T22:15:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '4500 EUR' (event_id=pe_26779531); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T22:50:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1299 EUR' (event_id=pe_92568871); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T23:33:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '25000 EUR' (event_id=pe_20288008); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-14T23:54:06Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Autoscaling: resized worker pool from 4 to 3"}
+{"ts": "2026-12-15T00:16:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1999 PLN' (event_id=pe_40026394); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-15T00:59:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1299 EUR' (event_id=pe_45799041); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-15T01:35:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '899 GBP' (event_id=pe_85758771); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-15T02:17:12Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Field 'amount_minor' expected INT64, got STRING value '1299 EUR' (event_id=pe_71440749); on_type_error=set_null applied", "logger": "BigQueryRowConverter"}
+{"ts": "2026-12-15T02:24:00Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "1 of 1 OK created sql table model marts.fct_settlements [CREATE TABLE (45115 rows)]", "run_id": "run-4118"}
+{"ts": "2026-12-15T02:31:00Z", "component": "dbt.fct_settlements", "level": "ERROR", "message": "Failure in test not_null_fct_settlements_amount_minor (models/marts/schema.yml): Got 31877 results, configured to fail if != 0", "run_id": "run-4118"}
+{"ts": "2026-12-15T02:31:05Z", "component": "dbt.fct_settlements", "level": "INFO", "message": "Done. PASS=13 WARN=0 ERROR=1 SKIP=0 TOTAL=14", "run_id": "run-4118"}
+{"ts": "2026-12-15T12:51:34Z", "component": "dataflow.payment_events_stream", "level": "WARNING", "message": "Autoscaling: resized worker pool from 4 to 3"}

@@ -15,7 +15,7 @@ change_types = ["config", "deploy", "commit"]
 support_patterns = ["\\b429\\b", "too many requests", "rate.?limit", "throttl", "retry-after", "quota (exceeded|exhausted)", "backoff",
                     "concurren|parallel|workers?|threads?|pool.?size|max_in_flight|batch.?size|requests? per"]
 refute_patterns = []
-features = { change_config = 1.5, change_identifier_overlap = 1.5, volume_drop = 1.0, error_logs = 0.5 }
+features = { change_config = 1.5, change_identifier_overlap = 1.5, volume_drop = 1.0, error_logs = 0.5, change_mech_rate_increase = 2.0, change_mech_capacity_increase = 0.5 }
 refute_features = { status_event_overlap = 0.5 }
 missing_if_absent = ["API provider's published rate limits / account quota", "Request-rate metric of the client", "Provider status page"]
 
@@ -58,3 +58,29 @@ missing_if_absent = ["Dependency provider status / changelog", "Exact library ve
   risks = ["Pinning old versions may reintroduce fixed vulnerabilities"]
   validation = ["Dependency calls succeed", "Data completeness restored"]
   rollback = ["Unpin the version"]
+
+[[hypotheses]]
+id = "provider_quota_reduced"
+statement = "The API provider lowered the quota/rate limit or plan (an external change, not ours), so unchanged traffic is now throttled with HTTP 429"
+cause_kind = "external"
+cause_asset_patterns = ["\\bapi\\b|vendor|provider|third.?party|external|partner"]
+support_patterns = ["\\b429\\b", "too many requests", "rate.?limit", "throttl", "retry-after", "quota (exceeded|exhausted|reduced|lowered|change)",
+                    "(plan|tier|quota|limit) .{0,40}(change|reduc|lower|downgrad)"]
+refute_patterns = []
+features = { status_event_overlap = 2.0, error_logs = 0.5, failed_runs = 0.5 }
+refute_features = { change_mech_rate_increase = 1.5 }
+missing_if_absent = ["Provider's current published quota for the account", "Client request-rate metric before and after the onset"]
+
+  [[hypotheses.probes]]
+  tool = "get_service_status"
+  args = {}
+
+  [hypotheses.remediation]
+  kind = "escalate"
+  summary = "Agree a quota with the provider of {cause_component} (or adapt the client to the new limit), then backfill the missing data."
+  actions = ["Contact the provider/vendor about the quota change (account owner, NOT the agent)",
+             "Meanwhile throttle the client below the new limit and honour Retry-After (proposed config, NOT applied)",
+             "Backfill the records skipped while throttled"]
+  risks = ["A lower client rate may not fit the SLA window", "Backfill bursts can trigger throttling again"]
+  validation = ["429 rate back to ~0", "All expected records fetched", "Downstream values complete"]
+  rollback = ["Restore the previous client rate once the quota is restored"]

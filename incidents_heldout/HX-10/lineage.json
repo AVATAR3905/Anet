@@ -1,0 +1,98 @@
+{
+  "nodes": [
+    {
+      "id": "src.pos.store_terminals",
+      "type": "source",
+      "owner": "retail-tech",
+      "criticality": "tier1",
+      "description": "POS terminals across 538 stores"
+    },
+    {
+      "id": "kafka.pos_transactions",
+      "type": "ingestion",
+      "owner": "retail-tech",
+      "criticality": "tier1",
+      "description": "Kafka topic pos.transactions.v3"
+    },
+    {
+      "id": "kafka.connect.pos_sink",
+      "type": "ingestion",
+      "owner": "data-platform",
+      "criticality": "tier1",
+      "description": "Kafka Connect BigQuery sink"
+    },
+    {
+      "id": "bq.retail.pos_transactions",
+      "type": "table",
+      "owner": "retail-data",
+      "criticality": "tier1",
+      "description": "Raw POS transactions"
+    },
+    {
+      "id": "bq.ref.store_calendar",
+      "type": "table",
+      "owner": "retail-data",
+      "criticality": "tier2",
+      "description": "Store opening calendar",
+      "config_path": "config/retail_calendar_2026.yaml"
+    },
+    {
+      "id": "dbt.pos_sales_daily",
+      "type": "job",
+      "owner": "retail-data",
+      "criticality": "tier1",
+      "description": "dbt daily sales model (02:00)"
+    },
+    {
+      "id": "bq.retail.pos_sales_daily",
+      "type": "table",
+      "owner": "retail-data",
+      "criticality": "tier1",
+      "description": "Daily POS sales per store",
+      "sla": {
+        "freshness_minutes": 1560
+      },
+      "consumers": [
+        "Store performance dashboard",
+        "Replenishment forecasting"
+      ]
+    },
+    {
+      "id": "dash.store_performance",
+      "type": "dashboard",
+      "owner": "retail-data",
+      "criticality": "tier2",
+      "description": "Store performance dashboard"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src.pos.store_terminals",
+      "to": "kafka.pos_transactions"
+    },
+    {
+      "from": "kafka.pos_transactions",
+      "to": "kafka.connect.pos_sink"
+    },
+    {
+      "from": "kafka.connect.pos_sink",
+      "to": "bq.retail.pos_transactions"
+    },
+    {
+      "from": "bq.retail.pos_transactions",
+      "to": "dbt.pos_sales_daily"
+    },
+    {
+      "from": "bq.ref.store_calendar",
+      "to": "dbt.pos_sales_daily"
+    },
+    {
+      "from": "dbt.pos_sales_daily",
+      "to": "bq.retail.pos_sales_daily"
+    },
+    {
+      "from": "bq.retail.pos_sales_daily",
+      "to": "dash.store_performance"
+    }
+  ]
+}

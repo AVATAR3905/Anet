@@ -1,0 +1,16 @@
+{
+  "alert_id": "AL-51020",
+  "source": "cloud-monitoring",
+  "name": "table_staleness",
+  "severity": "high",
+  "component": "bq.mkt.channel_attribution",
+  "metric": "minutes_since_update",
+  "fired_at": "2026-12-20T06:30:00Z",
+  "value": 1655,
+  "threshold": 1620,
+  "message": "mkt.channel_attribution not refreshed for 1655 minutes (SLA 1620)",
+  "labels": {
+    "team": "marketing-analytics",
+    "env": "prod"
+  }
+}

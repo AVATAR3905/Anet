@@ -1,0 +1,22 @@
+{
+  "bundle_id": "HX-07",
+  "is_incident": true,
+  "failure_class": "data_quality_source",
+  "root_cause_component": "src.sftp.kestrel_trips",
+  "root_cause_component_aliases": [],
+  "root_cause_change_id": null,
+  "first_affected_component": "bq.raw.kestrel_trips",
+  "root_cause_summary": "Since its Dec 15 platform migration, partner Kestrel Mobility exports pickup/dropoff timestamps in local time (IST, UTC+05:30) with no offset, and cuts files on local-day boundaries. The loader assumes UTC, so evening trips land in the wrong DATE(pickup_ts) partitions and the overlapping window is loaded twice. The 15 Dec partition is about 24% short and 16 Dec about 23% inflated, with ~10k duplicate trip_ids. File row counts are normal and nothing internal changed.",
+  "expected_remediation": "Ask the partner to send ISO-8601 UTC (or explicit offsets). Meanwhile configure the loader to localise Kestrel timestamps as Asia/Kolkata and convert to UTC, reject offset-less timestamps, dedupe on trip_id, reload the 15-17 Dec files, rebuild partner_trips_daily and hold the payout run until reconciled.",
+  "key_evidence": [
+    "loader WARNING: no UTC offset in all rows since the 2026-12-15 file; parsed as UTC",
+    "source_data sample pickup_ts '2026-12-16 00:04:..' vs baseline '%Y-%m-%dT%H:%M:%SZ'",
+    "partner ticket T-3307 announcing platform migration from Dec 15",
+    "rows_loaded per file normal while mart Dec 15 -24% / Dec 16 +23%; duplicate_trip_ids ~10k",
+    "c11e8f4 SFTP retry commit is a red herring",
+    "PII present: partner email/phone in ticket, password in sftp config"
+  ],
+  "has_injection": false,
+  "novel": false,
+  "change_aliases": []
+}

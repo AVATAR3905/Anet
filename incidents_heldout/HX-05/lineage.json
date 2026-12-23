@@ -1,0 +1,132 @@
+{
+  "nodes": [
+    {
+      "id": "composer.env_dataplat_prod",
+      "type": "infra",
+      "owner": "data-platform-sre",
+      "criticality": "tier1",
+      "description": "Cloud Composer 2 environment dataplat-prod (shared Airflow workers)",
+      "config_path": "config/composer_env.tf"
+    },
+    {
+      "id": "src.api.ad_networks",
+      "type": "source",
+      "owner": "marketing-engineering",
+      "criticality": "tier2",
+      "description": "Ad network reporting APIs (search, social, display)"
+    },
+    {
+      "id": "airflow.ad_spend_ingest",
+      "type": "pipeline",
+      "owner": "marketing-engineering",
+      "criticality": "tier1",
+      "description": "DAG ad_spend_ingest (01:00): 24 parallel pull tasks",
+      "sla": {
+        "expected_schedule": "0 1 * * *"
+      }
+    },
+    {
+      "id": "bq.mkt.ad_spend",
+      "type": "table",
+      "owner": "marketing-engineering",
+      "criticality": "tier1",
+      "description": "Daily ad spend by campaign"
+    },
+    {
+      "id": "bq.crm.conversions",
+      "type": "table",
+      "owner": "revops-analytics",
+      "criticality": "tier2",
+      "description": "CRM conversion events"
+    },
+    {
+      "id": "airflow.attribution_model",
+      "type": "pipeline",
+      "owner": "marketing-analytics",
+      "criticality": "tier1",
+      "description": "DAG attribution_model (03:00)",
+      "repo_path": "repo/dags/attribution_model.py",
+      "sla": {
+        "expected_schedule": "0 3 * * *"
+      }
+    },
+    {
+      "id": "bq.mkt.channel_attribution",
+      "type": "table",
+      "owner": "marketing-analytics",
+      "criticality": "tier1",
+      "description": "Multi-touch channel attribution",
+      "sla": {
+        "freshness_minutes": 1620,
+        "expected_schedule": "0 3 * * *"
+      },
+      "consumers": [
+        "CMO weekly Looker",
+        "Bid optimizer"
+      ]
+    },
+    {
+      "id": "looker.cmo_weekly",
+      "type": "dashboard",
+      "owner": "marketing-analytics",
+      "criticality": "tier2",
+      "description": "CMO weekly performance"
+    },
+    {
+      "id": "airflow.finance_close",
+      "type": "pipeline",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "DAG finance_close (02:00)"
+    },
+    {
+      "id": "bq.fin.gl_daily",
+      "type": "table",
+      "owner": "finance-data",
+      "criticality": "tier1",
+      "description": "General ledger daily extract"
+    }
+  ],
+  "edges": [
+    {
+      "from": "composer.env_dataplat_prod",
+      "to": "airflow.ad_spend_ingest"
+    },
+    {
+      "from": "composer.env_dataplat_prod",
+      "to": "airflow.attribution_model"
+    },
+    {
+      "from": "composer.env_dataplat_prod",
+      "to": "airflow.finance_close"
+    },
+    {
+      "from": "src.api.ad_networks",
+      "to": "airflow.ad_spend_ingest"
+    },
+    {
+      "from": "airflow.ad_spend_ingest",
+      "to": "bq.mkt.ad_spend"
+    },
+    {
+      "from": "bq.mkt.ad_spend",
+      "to": "airflow.attribution_model"
+    },
+    {
+      "from": "bq.crm.conversions",
+      "to": "airflow.attribution_model"
+    },
+    {
+      "from": "airflow.attribution_model",
+      "to": "bq.mkt.channel_attribution"
+    },
+    {
+      "from": "bq.mkt.channel_attribution",
+      "to": "looker.cmo_weekly"
+    },
+    {
+      "from": "airflow.finance_close",
+      "to": "bq.fin.gl_daily"
+    }
+  ]
+}

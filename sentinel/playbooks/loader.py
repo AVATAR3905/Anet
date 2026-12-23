@@ -56,6 +56,9 @@ class Hypothesis:
     remediation: Remediation
     playbook_id: str = ""
     change_file_patterns: list[re.Pattern] = field(default_factory=list)
+    # for a cause that is an asset rather than a change (an expired certificate, a quota): lineage nodes
+    # whose id/type/description match these patterns are blamed, most upstream first
+    cause_asset_patterns: list[re.Pattern] = field(default_factory=list)
 
     @property
     def key(self) -> str:
@@ -112,6 +115,7 @@ def load_playbook(path: Path) -> Playbook:
                                     rollback=list(r.get("rollback", []))),
             playbook_id=pid,
             change_file_patterns=_compile(h.get("change_file_patterns", []), where),
+            cause_asset_patterns=_compile(h.get("cause_asset_patterns", []), where),
         ))
     if not hyps:
         raise PlaybookError(f"{path.name}: at least one hypothesis is required")

@@ -50,6 +50,21 @@ class RunOptions:
     signal_text: str | None = None       # a free-text incident report instead of signal.json
 
 
+def bundle_fingerprint(root) -> dict:
+    """SHA-256 over every file of the bundle (relative path + bytes), taken before and after the run: proof
+    that the investigation changed nothing it read."""
+    h = hashlib.sha256()
+    n = size = 0
+    root = Path(root)
+    for f in sorted(p for p in root.rglob("*") if p.is_file()):
+        rel = f.relative_to(root).as_posix()
+        data = f.read_bytes()
+        h.update(rel.encode() + b"\0" + hashlib.sha256(data).digest())
+        n += 1
+        size += len(data)
+    return {"sha256": h.hexdigest(), "files": n, "bytes": size}
+
+
 class Investigation:
     def __init__(self, bundle_path: str | Path, config: AgentConfig, registry: PlaybookRegistry,
                  llm=None, options: RunOptions | None = None):
@@ -206,6 +221,7 @@ class Investigation:
     def run(self) -> dict:
         t0 = time.monotonic()
         r0 = resources.snapshot()
+        self._fp_before = bundle_fingerprint(self.bundle.root)
         self.observe()
         det, tri = self.detect()
         chosen = [pid for pid, s in tri[:3] if s > 0] or [tri[0][0]]
@@ -347,6 +363,13 @@ class Investigation:
                 lp = self.registry.get(llm["failure_class"])
                 failure_class = {"id": lp.id, "name": lp.name, "domain": lp.domain}
 
+        # without a dependency graph the origin component cannot be checked against topology, so a
+        # localisation is never reported as high confidence (it may still be right)
+        if verdict != "false_alarm" and ("lineage" in sit.sources_missing or not sit.graph.nodes) \
+                and final >= self.config.high_confidence:
+            final = round(self.config.high_confidence - 0.01, 3)
+            self.trace.log("guardrail", {"message": "no lineage graph available: confidence capped below 'high' "
+                                                    "because the origin component cannot be verified against topology"})
         level = "high" if final >= self.config.high_confidence else "medium" if final >= self.config.medium_confidence else "low"
         missing = self._missing(top, level, verdict)
         missing = list(dict.fromkeys(missing + [self.redactor.redact(str(m)) for m in llm.get("missing_evidence", [])]))[:14]
@@ -402,6 +425,10 @@ class Investigation:
         bundle_hash = hashlib.sha256(json.dumps(self.bundle.signal, sort_keys=True, default=str).encode()).hexdigest()[:8]
         self.trace.set_stage("approval_gate", "STOP — awaiting human decision; the agent takes no further action")
         self.trace.log("gate", {"message": "Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied."})
+        fp_after = bundle_fingerprint(self.bundle.root)
+        unchanged = fp_after["sha256"] == self._fp_before["sha256"]
+        self.trace.log("guardrail", {"message": f"bundle fingerprint before {self._fp_before['sha256'][:16]}… after "
+                                                f"{fp_after['sha256'][:16]}… ({'unchanged: read-only verified' if unchanged else 'CHANGED'})"})
         usage = self.trace.usage.to_dict()
         usage["evidence_items"] = len(self.store)
         usage["tool_calls_by_actor"] = self.gw.calls_by_actor
@@ -443,7 +470,10 @@ class Investigation:
             "recommendation": rec,
             "guardrails": {
                 "read_only": {"tools_available": self.gw.names(), "write_attempts_blocked": self.trace.usage.blocked_calls,
-                              "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"},
+                              "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path",
+                              "bundle_fingerprint": {"files": self._fp_before["files"], "bytes": self._fp_before["bytes"],
+                                                     "sha256_before": self._fp_before["sha256"],
+                                                     "sha256_after": fp_after["sha256"], "unchanged": unchanged}},
                 "redactions": self.redactor.summary(),
                 "prompt_injection_flags": injections,
                 "grounding": grounding.to_dict(),

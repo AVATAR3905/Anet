@@ -17,7 +17,7 @@ support_patterns = ["(column|field|attribute|key) .{0,60}(not found|missing|does
                     "provided schema does not match", "keyerror", "required (field|column)", "(rename|renamed|drop|dropped|remove|removed) .{0,30}(column|field)",
                     "null(s)? .{0,30}(column|field)|null[_ ]rate|100% null|all null", "invalid field", "contract"]
 refute_patterns = []
-features = { schema_change_detected = 2.5, change_identifier_overlap = 2.0, change_schema = 1.0, change_commit = 0.5, error_logs = 0.5 }
+features = { schema_change_detected = 2.5, change_identifier_overlap = 2.0, change_schema = 1.0, change_commit = 0.5, error_logs = 0.5, change_mech_type_change = 2.5, change_mech_field_removed = 2.5 }
 refute_features = { status_event_overlap = 1.0 }
 missing_if_absent = ["Producer-side schema registry / contract history", "Raw payload sample from before and after the onset",
                      "The producer repository change log"]
