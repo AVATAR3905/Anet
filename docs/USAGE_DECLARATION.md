@@ -9,9 +9,9 @@
 | Prompts | `sentinel/reasoning/prompts.py`, with `PROMPT_VERSION` and a hash. The output JSON schema is in the same file. |
 | Seeds / determinism | The deterministic reasoner is fully deterministic: same bundle and config give the same package, except timestamps. `seed = 7` is recorded. The Claude API exposes no sampling seed on this model; LLM-mode variance is bounded by evidence-anchored confidence blending (the LLM can raise confidence by at most +0.15). |
 | Configuration | `sentinel.toml`. The effective config is embedded in every package (`agent.config`) together with playbook file hashes. |
-| External services | **Offline mode: none.** LLM mode: Anthropic Messages API (`api.anthropic.com`) only. It receives only redacted evidence; secrets and personal data are masked at the tool gateway before any model call. |
+| External services | **Offline mode: none.** With an agent: only the endpoint of the provider you chose (Anthropic Messages API by default; an OpenAI-compatible server, a local model or your own agent otherwise). It receives only redacted evidence; secrets and personal data are masked at the tool gateway before any model call. `out/usage_declaration.json` lists every endpoint actually used. |
 | Libraries | Python standard library. Optional: `anthropic` Python SDK (MIT). |
-| Token and tool-call totals | Generated per run in `out/usage_declaration.json` (aggregate and per incident) and `out/<id>/usage.json`. Fields: tool calls by name, blocked write attempts, LLM calls, input/output/cache tokens, wall-clock seconds. |
+| Token, tool-call and compute totals | Generated per run in `out/usage_declaration.json` (aggregate and per incident) and `out/<id>/usage.json`. Fields: total investigation time (wall clock), AI model invocations (`llm_calls`, per model), tool calls (total, by tool, by actor), blocked write attempts, input/output/cache tokens, and compute (`cpu_seconds` per incident, process peak memory, CPU count, Python version, platform). |
 
 ## Totals for the practice set (offline run)
 

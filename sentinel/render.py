@@ -23,6 +23,19 @@ def _li(items) -> str:
     return "".join(f"<li>{E(str(x))}</li>" for x in items or []) or "<li class='muted'>—</li>"
 
 
+def _sev_why(sev: dict) -> str:
+    return sev.get("rationale") or "; ".join(str(f) for f in sev.get("factors", []))
+
+
+def _signal_line(pkg: dict) -> str:
+    sig = pkg.get("input_signal") or {}
+    if sig.get("origin") == "free_text":
+        d = sig.get("derived_from_text") or {}
+        return (f"free-text report ({sig.get('source')}): \"{str(sig.get('report_text') or '')[:300]}\" "
+                f"— component {d.get('component')}; time {d.get('fired_at')}")
+    return f"monitoring signal ({sig.get('source') or 'signal.json'})"
+
+
 def render_markdown(pkg: dict) -> str:
     s, d, r, det = pkg["summary"], pkg["diagnosis"], pkg["recommendation"], pkg["detection"]
     c = d["confidence"]
@@ -33,8 +46,9 @@ def render_markdown(pkg: dict) -> str:
          f"Recommendation status: **{s['change_status']}**.", "",
          "## Summary", "",
          "| | |", "|---|---|",
+         f"| Initial signal | {_signal_line(pkg)} |",
          f"| Verdict | {s['verdict']} |",
-         f"| Severity | {s['severity']} — {det['severity'].get('rationale', '')} |",
+         f"| Severity | {s['severity']} — {_sev_why(det['severity'])} |",
          f"| Failure class | {d['failure_class'].get('name')} ({d['failure_class'].get('domain', '')}) |",
          f"| What broke | {s['what_broke']} |",
          f"| Where (root cause component) | {s['where']} |",
@@ -46,6 +60,17 @@ def render_markdown(pkg: dict) -> str:
         L += ["> **Evidence is insufficient for a confident root cause.** " + d.get("evidence_assessment", ""), ""]
     if d.get("missing_evidence"):
         L += ["### Missing evidence", ""] + [f"- {m}" for m in d["missing_evidence"]] + [""]
+    es = d.get("evidence_status")
+    if es:
+        L += ["### Evidence status: confirmed, assumed, unavailable", "",
+              "**Confirmed findings** (each backed by retrieved evidence)", ""]
+        L += [f"- {x['finding']} [{_ev_md(x.get('evidence'))}]" for x in es.get("confirmed_findings", [])] or ["- none"]
+        L += ["", "**Assumptions** (not verified by the agent)", ""] + [f"- {x}" for x in es.get("assumptions", [])]
+        if es.get("open_alternatives"):
+            L += ["", "**Alternatives not ruled out**", ""] + [f"- {x['hypothesis']} ({x['status']}, {x['score']})"
+                                                             for x in es["open_alternatives"]]
+        L += ["", f"**Sources read:** {', '.join(es.get('available_sources', [])) or 'none'}  ",
+              f"**Sources not available:** {', '.join(es.get('unavailable_sources', [])) or 'none'}", ""]
     L += ["## Root cause and causal chain", "", f"**Root cause:** {d['root_cause'].get('statement')}  ",
           f"Change: `{d['root_cause'].get('change_id')}` · evidence {_ev_md(d['root_cause'].get('evidence'))}", ""]
     for st in d.get("causal_chain", []):
@@ -87,12 +112,22 @@ def render_markdown(pkg: dict) -> str:
     u = pkg["usage"]
     L += ["", "## Usage", "", f"- Tool calls: {u['tool_calls']} · LLM calls: {u['llm_calls']} · tokens in/out: "
           f"{u['input_tokens']}/{u['output_tokens']} · wall clock: {u.get('wall_clock_seconds')}s",
+          f"- Compute: {_compute(u)}",
           f"- Agent: {pkg['agent']['name']} {pkg['agent']['version']} mode={pkg['agent']['mode']} model={pkg['agent']['model']}",
           "", "## Evidence index", ""]
     for e in pkg["evidence"]:
         L.append(f"- `{e['id']}` {'**cited** ' if e.get('cited') else ''}{e['tool']} — {e['title']} (sha256 {e['sha256'][:12]})")
     L += ["", "---", "Decide with: `python -m sentinel decide " + pkg["incident_id"] + " approve|reject|more --by <name> --note \"...\"`"]
     return "\n".join(L) + "\n"
+
+
+def _compute(u: dict) -> str:
+    c = u.get("compute") or {}
+    if not c:
+        return "not recorded"
+    mem = c.get("process_peak_memory_mb")
+    return (f"CPU {c.get('cpu_seconds')} s · process peak memory {mem if mem is not None else 'n/a'} MB · "
+            f"{c.get('cpu_count')} CPUs · Python {c.get('python')} on {c.get('platform')}")
 
 
 CSS = """
@@ -127,8 +162,10 @@ def render_html(pkg: dict, interactive: bool = False) -> str:
     if d.get("insufficient_evidence"):
         o.append(f"<div class='card warn'><b>Evidence is insufficient for a confident root cause.</b> {E(d.get('evidence_assessment', ''))}</div>")
     o.append("<div class='card'><div class='grid'>")
-    rows = [("Verdict", E(s["verdict"])),
-            ("Severity", f"<b>{E(s['severity'])}</b> <span class='muted'>{E(det['severity'].get('rationale', ''))}</span>"),
+    rows = [("Initial signal", E(_signal_line(pkg)) + " " + _ev_links([(pkg.get("input_signal") or {}).get("evidence")]
+                                                               if (pkg.get("input_signal") or {}).get("evidence") else [])),
+            ("Verdict", E(s["verdict"])),
+            ("Severity", f"<b>{E(s['severity'])}</b> <span class='muted'>{E(_sev_why(det['severity']))}</span>"),
             ("Failure class", E(f"{d['failure_class'].get('name')} · {d['failure_class'].get('domain', '')}")),
             ("What broke", E(s["what_broke"]) + " " + _ev_links(d["symptom"].get("evidence"))),
             ("First affected", E(f"{d['first_affected_component']['component']} (onset {d['first_affected_component']['onset']})")
@@ -142,6 +179,18 @@ def render_html(pkg: dict, interactive: bool = False) -> str:
     o.append("</div></div>")
     if d.get("missing_evidence"):
         o.append(f"<div class='card'><b>Missing evidence</b> (what would raise or lower confidence)<ul>{_li(d['missing_evidence'])}</ul></div>")
+    es = d.get("evidence_status")
+    if es:
+        cf = "".join(f"<li>{E(str(x['finding']))} {_ev_links(x.get('evidence'))}</li>" for x in es.get("confirmed_findings", [])) \
+            or "<li class='muted'>none</li>"
+        alt = "".join(f"<li>{E(str(x['hypothesis']))} <span class='muted'>({E(str(x['status']))}, {x['score']})</span></li>"
+                      for x in es.get("open_alternatives", []))
+        o.append("<details><summary>Evidence status: confirmed findings, assumptions, unavailable sources</summary>"
+                 f"<b>Confirmed findings</b> (each backed by retrieved evidence)<ul>{cf}</ul>"
+                 f"<b>Assumptions</b> (not verified by the agent)<ul>{_li(es.get('assumptions'))}</ul>"
+                 + (f"<b>Alternatives not ruled out</b><ul>{alt}</ul>" if alt else "")
+                 + f"<p><b>Sources read</b>: {E(', '.join(es.get('available_sources', [])) or 'none')}<br>"
+                 f"<b>Sources not available</b>: {E(', '.join(es.get('unavailable_sources', [])) or 'none')}</p></details>")
 
     # gate
     o.append("<div class='card gate'><b>Human approval gate.</b> The agent has stopped. It is read-only and cannot apply this change. "
@@ -237,7 +286,8 @@ def render_html(pkg: dict, interactive: bool = False) -> str:
     o.append("</details>")
     u = pkg["usage"]
     o.append(f"<details><summary>Usage and configuration</summary><p>Tool calls {u['tool_calls']} · LLM calls {u['llm_calls']} · "
-             f"tokens in/out {u['input_tokens']}/{u['output_tokens']} · wall clock {u.get('wall_clock_seconds')} s</p>"
+             f"tokens in/out {u['input_tokens']}/{u['output_tokens']} · wall clock {u.get('wall_clock_seconds')} s<br>"
+             f"Compute: {E(_compute(u))}</p>"
              f"<pre>{E(json.dumps(pkg['agent'], indent=1))}</pre></details>")
     o.append(f"<h2>Evidence ({len(pkg['evidence'])} items)</h2>")
     for e in pkg["evidence"]:

@@ -22,7 +22,7 @@
 - **DECISION** triage: sql_transformation_error=1.343, application_code_defect=0.744, data_quality_source=0.625, api_rate_limit_dependency=0.292, cloud_service_degradation=0.167
 - **DECISION** onset 2026-12-16T01:35:00Z; first affected component dataflow.order_events_batch_load; 3 related alert(s) grouped, 1 unrelated
 
-## [0.3s] Stage: investigate — playbooks: sql_transformation_error, application_code_defect, data_quality_source, generic
+## [0.2s] Stage: investigate — playbooks: sql_transformation_error, application_code_defect, data_quality_source, generic
 
 - (H+) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)
 - `list_changes({"types": ["commit", "deploy"]})` → **E-013** 3 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z
@@ -41,7 +41,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.3s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — supported (score 0.57) evidence E-004, E-005, E-006, E-009
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — inconclusive (score 0.33) evidence E-005, E-006
@@ -60,7 +60,7 @@
 - `get_change({"change_id": "iam-5521"})` → **E-022** change iam-5521: Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]
 - `get_change({"change_id": "e90d1b7"})` → **E-023** change e90d1b7: fct_orders_daily: add is_gift_order flag
 
-## [0.4s] Stage: investigate — loop-back 1
+## [0.3s] Stage: investigate — loop-back 1
 
 - (H+) **api_rate_limit_dependency/rate_limited_by_dependency** Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded
 - `search_logs({"pattern": "429|too many|rate.?limit|throttl|retry-after|quota", "min_level": "WARNING"})` → **E-024** 0 matching log line(s) ()
@@ -71,7 +71,7 @@
 - `search_logs({"pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff", "min_level": "WARNING"})` → **E-027** 0 matching log line(s) ()
 - (H+) **cloud_service_degradation/platform_quota_exhausted** A platform quota or regional resource limit was exhausted, causing job failures
 
-## [0.5s] Stage: diagnose — score hypotheses against evidence
+## [0.3s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — supported (score 0.57) evidence E-004, E-005, E-006, E-009
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — inconclusive (score 0.33) evidence E-005, E-006
@@ -90,14 +90,14 @@
 - `get_change({"change_id": "iam-5521"})` → **E-022** (cached) change iam-5521: Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]
 - `get_change({"change_id": "e90d1b7"})` → **E-023** (cached) change e90d1b7: fct_orders_daily: add is_gift_order flag
 
-## [0.5s] Stage: investigate — loop-back 2
+## [0.4s] Stage: investigate — loop-back 2
 
 - `search_logs({"pattern": "429|too many|rate.?limit|throttl|retry-after|quota", "min_level": "WARNING"})` → **E-024** (cached) 0 matching log line(s) ()
 - `list_changes({"types": ["config", "deploy", "commit"]})` → **E-025** (cached) 4 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z
 - `get_service_status({})` → **E-026** (cached) 0 provider/dependency status event(s) overlapping window
 - `search_logs({"pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff", "min_level": "WARNING"})` → **E-027** (cached) 0 matching log line(s) ()
 
-## [0.6s] Stage: diagnose — score hypotheses against evidence
+## [0.4s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — supported (score 0.57) evidence E-004, E-005, E-006, E-009
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — inconclusive (score 0.33) evidence E-005, E-006
@@ -107,9 +107,9 @@
 - (H~) **data_quality_source/source_data_out_of_contract** The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged — refuted (score 0.07) evidence E-004, E-006
 - **DECISION** top hypothesis application_code_defect/code_regression (score 0.57); evidence-derived confidence 0.48: support 0.57 for 'application_code_defect/code_regression', margin 0.23 over sql_transformation_error/logic_change_wrong_results, 4 independent evidence type(s), 100% of key data sources available
 
-## [0.6s] Stage: package — assemble the evidence-backed approval package
+## [0.5s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.6s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

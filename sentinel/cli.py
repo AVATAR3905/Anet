@@ -1,6 +1,7 @@
 """Command line interface.
 
   python -m sentinel run --bundle incidents/INC-2001        investigate one bundle
+  python -m sentinel run --bundle DIR --signal-text "..."   start from a free-text report instead of signal.json
   python -m sentinel run-all [--incidents incidents]        investigate every bundle
   python -m sentinel eval                                   score against incidents/_answers (practice only)
   python -m sentinel decide INC-2001 approve --by NAME      record a human decision
@@ -74,10 +75,10 @@ def make_llm(config: AgentConfig, quiet: bool = False):
 
 
 def investigate(bundle: Path, out_root: Path, config: AgentConfig, registry: PlaybookRegistry, llm=None,
-                reviewer_note: str | None = None, quiet: bool = False) -> dict:
+                reviewer_note: str | None = None, quiet: bool = False, signal_text: str | None = None) -> dict:
     from sentinel.pipeline import Investigation, RunOptions
-    from sentinel.render import render_html, render_markdown
-    inv = Investigation(bundle, config, registry, llm=llm, options=RunOptions(reviewer_note=reviewer_note))
+    inv = Investigation(bundle, config, registry, llm=llm,
+                        options=RunOptions(reviewer_note=reviewer_note, signal_text=signal_text))
     pkg = inv.run()
     return write_outputs(inv, pkg, out_root, reviewer_note, quiet)
 
@@ -117,6 +118,23 @@ def write_outputs(inv, pkg: dict, out_root: Path, reviewer_note: str | None = No
     return pkg
 
 
+def stored_signal_text(pkg: dict, bundle: Path) -> str | None:
+    """For a re-investigation: a package started from --signal-text keeps its (masked) report text,
+    because the bundle itself may have no signal to start from again."""
+    from sentinel.bundle import has_signal
+    sig = pkg.get("input_signal") or {}
+    if sig.get("source") == "--signal-text" and sig.get("report_text"):
+        return sig["report_text"]
+    return None if has_signal(bundle) else (sig.get("report_text") or None)
+
+
+def _signal_text_arg(args) -> str | None:
+    t = getattr(args, "signal_text", None)
+    if t and t.startswith("@"):
+        return Path(t[1:]).read_text(encoding="utf-8-sig")
+    return t
+
+
 def write_index(out_root: Path) -> None:
     from sentinel.render import render_index
     rows, totals = [], {"incidents": 0, "tool_calls": 0, "llm_calls": 0, "input_tokens": 0, "output_tokens": 0,
@@ -140,6 +158,10 @@ def write_index(out_root: Path) -> None:
         for k in totals:
             if k != "incidents" and isinstance(u.get(k), (int, float)):
                 totals[k] += u[k]
+        comp = u.get("compute") or {}
+        totals["cpu_seconds"] = round(totals.get("cpu_seconds", 0.0) + float(comp.get("cpu_seconds") or 0), 2)
+        if comp.get("process_peak_memory_mb") is not None:
+            totals["peak_memory_mb"] = max(totals.get("peak_memory_mb", 0.0), comp["process_peak_memory_mb"])
         for m, n in (u.get("llm_models") or {}).items():
             models[m] = models.get(m, 0) + n
         ag = pkg.get("agent") or {}
@@ -157,13 +179,20 @@ def write_index(out_root: Path) -> None:
 
 def cmd_run(args) -> int:
     cfg, reg = _config(args), _registry(args)
+    from sentinel.bundle import has_signal
     bundle = Path(args.bundle)
-    if not (bundle / "signal.json").is_file():
-        print(f"error: {bundle} is not an incident bundle (no signal.json). See docs/BUNDLE_FORMAT.md", file=sys.stderr)
+    try:
+        text = _signal_text_arg(args)
+    except OSError as exc:
+        print(f"error: cannot read the report file: {exc}", file=sys.stderr)
+        return 1
+    if not bundle.is_dir() or not (text or has_signal(bundle)):
+        print(f"error: {bundle} is not an incident bundle (no signal.json or signal.txt) and no --signal-text "
+              "was given. See docs/BUNDLE_FORMAT.md", file=sys.stderr)
         return 1
     llm = make_llm(cfg)
     try:
-        investigate(bundle, Path(args.out), cfg, reg, llm, reviewer_note=args.note)
+        investigate(bundle, Path(args.out), cfg, reg, llm, reviewer_note=args.note, signal_text=text)
     except Exception as exc:
         print(f"{bundle.name}: FAILED {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
@@ -172,7 +201,8 @@ def cmd_run(args) -> int:
 
 
 def _bundles(root: Path) -> list[Path]:
-    return sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith("_") and (p / "signal.json").exists())
+    from sentinel.bundle import has_signal
+    return sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith("_") and has_signal(p))
 
 
 def cmd_run_all(args) -> int:
@@ -225,7 +255,8 @@ def cmd_decide(args) -> int:
             return 0
         cfg, reg = _config(args), _registry(args)
         print("re-investigating with the reviewer's note as guidance ...")
-        investigate(bundle, Path(args.out), cfg, reg, make_llm(cfg), reviewer_note=args.note or "Reviewer requested more investigation")
+        investigate(bundle, Path(args.out), cfg, reg, make_llm(cfg), reviewer_note=args.note or "Reviewer requested more investigation",
+                    signal_text=stored_signal_text(pkg, bundle))
         write_index(Path(args.out))
     else:
         from sentinel.render import render_html, render_markdown
@@ -246,13 +277,16 @@ def cmd_mcp(args) -> int:
     """Serve one incident to an external agent over MCP (stdio). stdout carries the protocol only."""
     from sentinel.mcp_server import McpBridge
     from sentinel.pipeline import Investigation, RunOptions
+    from sentinel.bundle import has_signal
     bundle = Path(args.bundle)
-    if not (bundle / "signal.json").is_file():
-        print(f"error: {bundle} is not an incident bundle (no signal.json)", file=sys.stderr)
+    text = _signal_text_arg(args)
+    if not bundle.is_dir() or not (text or has_signal(bundle)):
+        print(f"error: {bundle} is not an incident bundle (no signal.json or signal.txt) and no --signal-text", file=sys.stderr)
         return 1
     cfg = AgentConfig.load(Path(args.config) if args.config else None)
     bridge = McpBridge(cfg)
-    inv = Investigation(bundle, cfg, _registry(args), llm=bridge, options=RunOptions(reviewer_note=args.note))
+    inv = Investigation(bundle, cfg, _registry(args), llm=bridge,
+                        options=RunOptions(reviewer_note=args.note, signal_text=text))
     print(f"sentinel MCP server: investigating {bundle.name}; waiting for an agent on stdio", file=sys.stderr)
     pkg = inv.run()
     write_outputs(inv, pkg, Path(args.out), args.note, quiet=False, stream=sys.stderr)
@@ -305,11 +339,20 @@ def cmd_selftest_llm(args) -> int:
 
 
 def cmd_validate(args) -> int:
-    from sentinel.bundle import Bundle
-    b = Bundle(Path(args.bundle))
+    from sentinel.bundle import Bundle, BundleError
+    try:
+        b = Bundle.open(Path(args.bundle))
+        sig = b.signal
+    except BundleError as exc:
+        print(f"INVALID: {exc}")
+        return 1
     print(f"bundle {b.bundle_id}: sources available = {b.available_sources()}")
-    sig = b.signal
     missing = [k for k in ("component", "fired_at") if not sig.get(k)]
+    if b.signal_origin == "free_text":
+        print(f"  free-text report: {sig.get('derived_from_text')}")
+        for k in missing:  # a report that names no component can still be investigated, with less context
+            print(f"  WARNING could not extract '{k}' from the report")
+        missing = []
     for k in missing:
         print(f"  ERROR signal.json missing '{k}'")
     for n in b.notes:
@@ -342,6 +385,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("run", help="investigate one incident bundle")
     p.add_argument("--bundle", required=True)
     p.add_argument("--note", help="reviewer guidance for a re-investigation")
+    p.add_argument("--signal-text", dest="signal_text",
+                   help="start from a free-text incident report instead of signal.json (or @file.txt)")
     common(p)
     p.set_defaults(fn=cmd_run)
     p = sub.add_parser("run-all", help="investigate every bundle in --incidents")
@@ -366,6 +411,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--bundle", required=True)
     p.add_argument("--out", default="out")
     p.add_argument("--note", help="reviewer guidance passed to the agent in the brief")
+    p.add_argument("--signal-text", dest="signal_text", help="free-text incident report instead of signal.json (or @file.txt)")
     p.add_argument("--config", help="path to sentinel.toml")
     p.add_argument("--playbooks", action="append", help="extra playbook directory (repeatable)")
     p.set_defaults(fn=cmd_mcp)

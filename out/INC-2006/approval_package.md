@@ -1,6 +1,6 @@
 # SEV1 Data quality / unexpected source-data conditions — row_count_anomaly on bq.analytics.partner_settlement_daily
 
-**Package** `PKG-INC-2006-419d44be` · **Incident** `INC-2006` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:25Z
+**Package** `PKG-INC-2006-419d44be` · **Incident** `INC-2006` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:38Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV1 —  |
+| Severity | SEV1 — highest criticality among affected assets: tier1; signal breaches threshold (row_count=31204 vs 36400); silent data-correctness impact: jobs report success while data is wrong/incomplete; downstream spread: 9 affected asset(s), 4 related alert(s), consumers: billing export, bq.analytics.partner_settlement_daily, bq.raw.partner_txn, dataflow.partner_txn_ingest, dbt.fct_partner_settlements, dbt.stg_partner_txn |
 | Failure class | Data quality / unexpected source-data conditions (Source data) |
 | What broke | bq.analytics.partner_settlement_daily: analytics.partner_settlement_daily row_count 31204 for business date 2026-12-17 is more than 30% below 14-day baseline (~52000) |
 | Where (root cause component) | src.sftp.acme_partner_txn |
@@ -21,6 +22,31 @@
 ### Missing evidence
 
 - Not available in bundle: Cloud/dependency status feed (status.jsonl)
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- root cause: The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged. Located at src.sftp.acme_partner_txn (source dataset source_data/acme_partner_txn.csv). [`E-010`]
+- Source data source_data/acme_partner_txn.csv deviates from its expected profile: row_count 49 vs baseline 52000 (sample may be partial); unexpected new columns vs baseline: ['customer_email', 'customer_phone', 'memo']; txn_date: 21/49 values do not match expected format %Y-%m-%d (observed formats {' [`E-010`]
+- First failure at composer.partner_txn_daily: Scheduler heartbeat delayed 48s; recovered [`E-004`]
+- Impact propagates downstream along lineage: composer.partner_txn_daily → dataflow.partner_txn_ingest → bq.raw.partner_txn → dbt.stg_partner_txn → dbt.fct_partner_settlements → bq.analytics.partner_settlement_daily [`E-002`]
+- Related alert rejected_rows_high on dataflow.partner_txn_ingest [`E-003`]
+- Related alert dq_rule_failed on bq.raw.partner_txn [`E-003`]
+- Related alert dq_rule_failed on bq.raw.partner_txn [`E-003`]
+- Observed symptom (the signal): analytics.partner_settlement_daily row_count 31204 for business date 2026-12-17 is more than 30% below 14-day baseline (~52000) [`E-001`]
+- ruled out: Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) [`E-011`]
+- ruled out: The source delivery was late, missing or empty, so downstream tables are stale or incomplete [`E-006`]
+- ruled out: A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time [`E-003`]
+- ruled out: A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied [`E-011`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files, Source data samples and baselines  
+**Sources not available:** Cloud/dependency status feed (status.jsonl)
 
 ## Root cause and causal chain
 
@@ -115,7 +141,8 @@ Change: `None` · evidence `E-010`
 
 ## Usage
 
-- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.67s
+- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.52s
+- Compute: CPU 0.53 s · process peak memory 30.0 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

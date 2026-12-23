@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2005-6add6af6",
   "incident_id": "INC-2005",
-  "generated_at": "2026-12-22T19:36:24Z",
+  "generated_at": "2026-12-23T09:51:38Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -28,6 +28,13 @@
     "confidence": 0.765,
     "confidence_level": "high",
     "insufficient_evidence": false
+  },
+  "input_signal": {
+    "origin": "structured",
+    "source": "signal.json",
+    "evidence": "E-001",
+    "derived_from_text": null,
+    "report_text": null
   },
   "detection": {
     "verdict": "incident",
@@ -1072,6 +1079,86 @@
       }
     ],
     "claims": [],
+    "evidence_status": {
+      "available_sources": [
+        "Surrounding alerts (alerts.jsonl)",
+        "Application/pipeline logs (logs.jsonl)",
+        "Metric time series (metrics.jsonl)",
+        "Pipeline run history (runs.jsonl)",
+        "Dependency/lineage graph (lineage.json)",
+        "Change/deploy/IAM audit history (changes.jsonl)",
+        "Table schema metadata & history (metadata.json)",
+        "Cloud/dependency status feed (status.jsonl)",
+        "Past incident records",
+        "User/support tickets",
+        "Repository snapshot",
+        "Deployed configuration files"
+      ],
+      "unavailable_sources": [
+        "Source data samples and baselines"
+      ],
+      "confirmed_findings": [
+        {
+          "finding": "root cause: A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible. Located at pubsub.clickstream_events (gcp:Cloud Pub/Sub/us-central1 degraded (affects pubsub.clickstream_events)).",
+          "evidence": [
+            "E-008"
+          ]
+        },
+        {
+          "finding": "Cloud Pub/Sub (us-central1) reported 'degraded' from 2026-12-18T08:12:00Z: Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes.",
+          "evidence": [
+            "E-008"
+          ]
+        },
+        {
+          "finding": "First failure at dataflow.clickstream_enrich: Pub/Sub pull failed: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable. Retrying with backoff 1s",
+          "evidence": [
+            "E-004"
+          ]
+        },
+        {
+          "finding": "Observed symptom (the signal): Table raw.clickstream has no new rows for 34 minutes (SLA 15)",
+          "evidence": [
+            "E-001"
+          ]
+        },
+        {
+          "finding": "ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
+          "evidence": [
+            "E-008"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
+        "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this."
+      ],
+      "open_alternatives": [
+        {
+          "hypothesis": "An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
+          "status": "supported",
+          "score": 0.565
+        },
+        {
+          "hypothesis": "An external event (provider incident, dependency outage) overlapping the onset caused the anomaly",
+          "status": "inconclusive",
+          "score": 0.413
+        },
+        {
+          "hypothesis": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time",
+          "status": "inconclusive",
+          "score": 0.321
+        },
+        {
+          "hypothesis": "A dependency/library/runtime version upgrade changed behaviour and broke the application",
+          "status": "inconclusive",
+          "score": 0.256
+        }
+      ],
+      "missing_evidence": [
+        "Not available in bundle: Source data samples and baselines"
+      ]
+    },
     "confidence": {
       "score": 0.765,
       "level": "high",
@@ -1765,6 +1852,13 @@
       "playbook:sql_transformation_error": 3,
       "playbook:api_rate_limit_dependency": 2
     },
-    "wall_clock_seconds": 0.73
+    "wall_clock_seconds": 0.55,
+    "compute": {
+      "cpu_seconds": 0.55,
+      "process_peak_memory_mb": 30.0,
+      "cpu_count": 12,
+      "python": "3.12.10",
+      "platform": "win32"
+    }
   }
 }

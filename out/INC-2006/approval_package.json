@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2006-419d44be",
   "incident_id": "INC-2006",
-  "generated_at": "2026-12-22T19:36:25Z",
+  "generated_at": "2026-12-23T09:51:38Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -28,6 +28,13 @@
     "confidence": 0.823,
     "confidence_level": "high",
     "insufficient_evidence": false
+  },
+  "input_signal": {
+    "origin": "structured",
+    "source": "signal.json",
+    "evidence": "E-001",
+    "derived_from_text": null,
+    "report_text": null
   },
   "detection": {
     "verdict": "incident",
@@ -895,6 +902,107 @@
       }
     ],
     "claims": [],
+    "evidence_status": {
+      "available_sources": [
+        "Surrounding alerts (alerts.jsonl)",
+        "Application/pipeline logs (logs.jsonl)",
+        "Metric time series (metrics.jsonl)",
+        "Pipeline run history (runs.jsonl)",
+        "Dependency/lineage graph (lineage.json)",
+        "Change/deploy/IAM audit history (changes.jsonl)",
+        "Table schema metadata & history (metadata.json)",
+        "Past incident records",
+        "User/support tickets",
+        "Repository snapshot",
+        "Deployed configuration files",
+        "Source data samples and baselines"
+      ],
+      "unavailable_sources": [
+        "Cloud/dependency status feed (status.jsonl)"
+      ],
+      "confirmed_findings": [
+        {
+          "finding": "root cause: The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged. Located at src.sftp.acme_partner_txn (source dataset source_data/acme_partner_txn.csv).",
+          "evidence": [
+            "E-010"
+          ]
+        },
+        {
+          "finding": "Source data source_data/acme_partner_txn.csv deviates from its expected profile: row_count 49 vs baseline 52000 (sample may be partial); unexpected new columns vs baseline: ['customer_email', 'customer_phone', 'memo']; txn_date: 21/49 values do not match expected format %Y-%m-%d (observed formats {'",
+          "evidence": [
+            "E-010"
+          ]
+        },
+        {
+          "finding": "First failure at composer.partner_txn_daily: Scheduler heartbeat delayed 48s; recovered",
+          "evidence": [
+            "E-004"
+          ]
+        },
+        {
+          "finding": "Impact propagates downstream along lineage: composer.partner_txn_daily → dataflow.partner_txn_ingest → bq.raw.partner_txn → dbt.stg_partner_txn → dbt.fct_partner_settlements → bq.analytics.partner_settlement_daily",
+          "evidence": [
+            "E-002"
+          ]
+        },
+        {
+          "finding": "Related alert rejected_rows_high on dataflow.partner_txn_ingest",
+          "evidence": [
+            "E-003"
+          ]
+        },
+        {
+          "finding": "Related alert dq_rule_failed on bq.raw.partner_txn",
+          "evidence": [
+            "E-003"
+          ]
+        },
+        {
+          "finding": "Related alert dq_rule_failed on bq.raw.partner_txn",
+          "evidence": [
+            "E-003"
+          ]
+        },
+        {
+          "finding": "Observed symptom (the signal): analytics.partner_settlement_daily row_count 31204 for business date 2026-12-17 is more than 30% below 14-day baseline (~52000)",
+          "evidence": [
+            "E-001"
+          ]
+        },
+        {
+          "finding": "ruled out: Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
+          "evidence": [
+            "E-011"
+          ]
+        },
+        {
+          "finding": "ruled out: The source delivery was late, missing or empty, so downstream tables are stale or incomplete",
+          "evidence": [
+            "E-006"
+          ]
+        },
+        {
+          "finding": "ruled out: A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time",
+          "evidence": [
+            "E-003"
+          ]
+        },
+        {
+          "finding": "ruled out: A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied",
+          "evidence": [
+            "E-011"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
+        "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this."
+      ],
+      "open_alternatives": [],
+      "missing_evidence": [
+        "Not available in bundle: Cloud/dependency status feed (status.jsonl)"
+      ]
+    },
     "confidence": {
       "score": 0.823,
       "level": "high",
@@ -1657,6 +1765,13 @@
       "playbook:sql_transformation_error": 3,
       "playbook:application_code_defect": 1
     },
-    "wall_clock_seconds": 0.67
+    "wall_clock_seconds": 0.52,
+    "compute": {
+      "cpu_seconds": 0.53,
+      "process_peak_memory_mb": 30.0,
+      "cpu_count": 12,
+      "python": "3.12.10",
+      "platform": "win32"
+    }
   }
 }

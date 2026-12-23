@@ -52,20 +52,34 @@ class BundleError(Exception):
     pass
 
 
+def has_signal(root: str | os.PathLike) -> bool:
+    """A bundle starts from a structured signal.json or a free-text signal.txt."""
+    r = Path(root)
+    return (r / "signal.json").is_file() or (r / "signal.txt").is_file()
+
+
 @dataclass
 class Bundle:
     root: Path
     notes: list[str] = field(default_factory=list)
     _cache: dict[str, Any] = field(default_factory=dict)
+    signal_text: str | None = None   # a free-text report given on the command line (not written anywhere)
 
     @classmethod
-    def open(cls, path: str | os.PathLike) -> "Bundle":
+    def open(cls, path: str | os.PathLike, signal_text: str | None = None) -> "Bundle":
         root = Path(path).resolve()
         if not root.is_dir():
             raise BundleError(f"bundle directory not found: {root}")
-        if not (root / "signal.json").is_file():
-            raise BundleError(f"bundle has no signal.json: {root}")
-        return cls(root=root)
+        if not signal_text and not has_signal(root):
+            raise BundleError(f"bundle has no signal.json or signal.txt: {root}")
+        return cls(root=root, signal_text=(signal_text or None))
+
+    @property
+    def signal_origin(self) -> str:
+        """structured (signal.json) or free_text (signal.txt / --signal-text)."""
+        if self.signal_text or not (self.root / "signal.json").is_file():
+            return "free_text"
+        return "structured"
 
     # ------------------------------------------------------------------ paths
     def _safe_path(self, rel: str) -> Path:
@@ -151,9 +165,29 @@ class Bundle:
 
     @property
     def signal(self) -> dict:
+        if self.signal_origin == "free_text":
+            return self._free_text_signal()
         s = self._json("signal.json", {})
         if not isinstance(s, dict):
             raise BundleError("signal.json must be a JSON object")
+        return s
+
+    def _free_text_signal(self) -> dict:
+        if "__free_text_signal" in self._cache:
+            return self._cache["__free_text_signal"]
+        from .analysis.freetext import signal_from_text
+        from .analysis.lineage import LineageGraph
+        text = self.signal_text
+        if not text:
+            text = self.read_file("signal.txt") if (self.root / "signal.txt").is_file() else ""
+        if not str(text).strip():
+            raise BundleError("the free-text incident report is empty")
+        g = LineageGraph.from_dict(self.lineage())
+        times = [str(r.get(k)) for r in self.alerts() + self.tickets() for k in ("fired_at", "created_at", "ts")
+                 if r.get(k)]
+        s = signal_from_text(text, self.lineage(), self.manifest, times,
+                             upstream_of=lambda n: set(g.upstream(n)) if n in g.nodes else set())
+        self._cache["__free_text_signal"] = s
         return s
 
     def alerts(self) -> list[dict]:

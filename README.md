@@ -39,7 +39,7 @@ Each command:
 
 Then open `out/index.html`, or review and decide in a browser with `python -m sentinel serve` (http://127.0.0.1:8765).
 
-**Requirements:** Python 3.11 or newer. Nothing else: no API key, no network, no database.
+**System requirements:** Windows, Linux or macOS with Python 3.11 or newer. Nothing else: no API key, no network, no database, no GPU. One investigation uses about 0.5 s of CPU and about 30 MB of memory. **Software dependencies:** the Python standard library only; the `anthropic` SDK is optional and used only by the Claude agent. **API and model configuration:** none for the default offline mode. To add an agent, see [Two ways to run the agent](#two-ways-to-run-the-agent); keys are read from environment variables only, never from files in the repository.
 
 *Windows tip:* if pip prints a "long path" error while installing the optional `anthropic` package, setup carries on and everything else works. To use the Claude agent anyway, clone into a short path such as `C:\sentinel`, or enable Windows long-path support.
 
@@ -78,6 +78,20 @@ The OpenAI-compatible adapter needs no extra library. Local models keep all data
 
 **Test the agent paths without a key:** `python -m sentinel selftest-llm`. This runs the real Claude adapter (official SDK) and the OpenAI-compatible adapter against local mock APIs (no network, no cost), across 20 scenarios. The mocks reject any request that breaks the API's rules, such as no sampling parameters, no forced tool choice, every tool call answered, and thinking blocks passed back unchanged. They also inject failures: overload, rate limits, rejected optional features, refusals, malformed or fenced output, invented citations, cut-off tool calls, servers without tool or JSON-schema support, server errors and bad keys. It proves the plumbing and the safe fallbacks, not diagnostic quality.
 
+## Incident input format
+
+Each incident is a folder (a **bundle**) of exported operational data: the triggering signal plus any of alerts, logs, metrics, job runs, lineage, changes, table metadata, provider status, tickets, past incidents, repository and config snapshots, and source-data samples. Everything except the signal is optional. Missing sources are reported as missing evidence. Full specification: [docs/BUNDLE_FORMAT.md](docs/BUNDLE_FORMAT.md).
+
+The investigation can start from either:
+- a **structured alert** (`signal.json`), as a monitoring system would send it; or
+- a **free-text report**, such as a ticket or a chat message (`signal.txt`, or `--signal-text "..."`). Sentinel finds the component and time the report names, records how it read them, and then investigates from the evidence exactly as for an alert:
+
+```
+python -m sentinel run --bundle incidents/INC-2003 --signal-text "Finance says daily_revenue for Dec 16 is almost double"
+```
+
+The agent never sees the answer keys (`incidents/_answers/`, used only by `eval`). The bundle reader refuses any path outside the bundle folder.
+
 ## Robustness
 
 Hidden incidents won't look exactly like the practice set, so the test suite (`tests/test_robustness.py`) covers:
@@ -90,6 +104,7 @@ Hidden incidents won't look exactly like the practice set, so the test suite (`t
 | Command | What it does |
 |---|---|
 | `python -m sentinel run --bundle incidents/INC-2001` | investigate one bundle → `out/INC-2001/` |
+| `python -m sentinel run --bundle <dir> --signal-text "..."` | start from a free-text report instead of `signal.json` (`@file.txt` reads a file) |
 | `python -m sentinel run-all` | investigate every bundle; writes `out/index.html` and `out/usage_declaration.json` |
 | `python -m sentinel decide INC-2001 approve --by "A. Reviewer" --note "..."` | record a decision; `more` re-runs the investigation with the note as guidance |
 | `python -m sentinel serve` | local review UI with Approve / Reject / Request more investigation buttons |
@@ -105,10 +120,10 @@ Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--ba
 
 | File | Content |
 |---|---|
-| `approval_package.json` | machine-readable package (status `PENDING_HUMAN_APPROVAL`). Sections: detection, investigation, diagnosis, recommendation, guardrails, full evidence ledger and usage |
+| `approval_package.json` | machine-readable package (status `PENDING_HUMAN_APPROVAL`). Sections: input signal, detection, investigation, diagnosis (including confirmed findings vs assumptions vs unavailable sources), recommendation, guardrails, full evidence ledger and usage. Every field is documented in [docs/OUTPUT_SCHEMA.md](docs/OUTPUT_SCHEMA.md) |
 | `approval_package.html` / `.md` | human-readable package: one-screen summary (what broke, where, why, what to change, confidence, missing evidence), then expandable evidence |
 | `trace.jsonl` / `trace.md` | step-by-step reasoning trace: every tool call, hypothesis update, decision, loop-back, guardrail event and gate stop |
-| `usage.json` | tool calls, LLM calls, tokens and wall-clock time |
+| `usage.json` | investigation time, tool calls, AI model calls, tokens, CPU seconds, peak memory and the endpoint used |
 | `decision.json` | written only when a human decides |
 
 ## Rules: how each is enforced
@@ -142,6 +157,16 @@ Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--ba
 
 Calibration on this small set is conservative: Brier score 0.14, and most correct answers score "medium".
 
+## Known limitations
+
+- **Snapshot, not live.** Sentinel investigates exported bundles. Connecting live sources means adding read-only tools to the gateway; the reasoning does not change.
+- **Calibration** is fitted on 10 practice bundles and is conservative: most correct answers score "medium".
+- **English-centric patterns.** Log and ticket keyword patterns assume English.
+- **Source-data drift** needs a `<dataset>.baseline.json` to compare against.
+- **Name resolution is fuzzy** when logs or a free-text report use names that are not in the lineage graph. The package then says the component was not found and the investigation runs with less dependency context.
+- **Agent paths** (Claude, OpenAI-compatible, plugin, MCP) are verified against local mock APIs and an MCP client, not yet against every live provider.
+- **Peak memory** is per process: in `run-all` it is an upper bound for each incident.
+
 ## Repository map
 
 ```
@@ -154,7 +179,7 @@ sentinel/
   reasoning/prompts.py       versioned and hashed prompts plus the output schema
   playbooks/*.toml           failure classes (data)
   grounding.py, remediation.py, gate.py, render.py, server.py, evaluate.py
-docs/  DESIGN.md · BUNDLE_FORMAT.md · RESEARCH.md · USAGE_DECLARATION.md · DEMO.md
+docs/  DESIGN.md · BUNDLE_FORMAT.md · OUTPUT_SCHEMA.md · AGENTS.md · RESEARCH.md · USAGE_DECLARATION.md · DEMO.md
 incidents/  10 practice bundles (+ _answers/, used only by eval)
 tests/      guardrails, generality, LLM-loop (mocked) tests
 ```

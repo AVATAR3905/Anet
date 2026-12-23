@@ -1,6 +1,6 @@
 # SEV1 API failures, rate limits, dependency issues — row_count_drop on bq.raw.carrier_rates
 
-**Package** `PKG-INC-2004-f405e9be` · **Incident** `INC-2004` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:24Z
+**Package** `PKG-INC-2004-f405e9be` · **Incident** `INC-2004` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:37Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV1 —  |
+| Severity | SEV1 — highest criticality among affected assets: tier1; signal breaches threshold (rows_loaded=4210 vs 11000); silent data-correctness impact: jobs report success while data is wrong/incomplete; downstream spread: 6 affected asset(s), 4 related alert(s), consumers: Checkout quote API, Pricing Ops dashboard |
 | Failure class | API failures, rate limits, dependency issues (External/internal API dependency) |
 | What broke | bq.raw.carrier_rates: raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000) |
 | Where (root cause component) | composer.carrier_rates_ingest |
@@ -24,6 +25,31 @@
 - API provider's published rate limits / account quota
 - Request-rate metric of the client
 - Provider status page
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- config change cf21d88 on composer.carrier_rates_ingest (first new failure signature 20 min after this change): carrier_rates_ingest: raise concurrency to speed up runs (PR #311, run time was ~25 min) [`E-011`]
+- First failure at composer.carrier_rates_ingest: HTTP 429 Too Many Requests lane=LAX-JFK-W2 retry_after=30 attempt=1/3 backoff=1s [`E-004`]
+- Related alert row_count_anomaly on dbt.stg_carrier_rates [`E-003`]
+- Related alert quote_fallback_rate_high on svc.checkout_quote_api [`E-003`]
+- Observed symptom (the signal): raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000) [`E-001`]
+- ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job [`E-004`, `E-006`, `E-004`]
+- ruled out: A platform quota or regional resource limit was exhausted, causing job failures [`E-003`, `E-004`]
+- ruled out: The source delivery was late, missing or empty, so downstream tables are stale or incomplete [`E-006`]
+- ruled out: An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts [`E-011`, `E-004`]
+- ruled out: A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) [`E-011`, `E-004`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+- Change cf21d88 is linked to the failure by timing and dependency position; no shared identifier (column, table, field) ties them directly.
+- The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not.
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Cloud/dependency status feed (status.jsonl), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files  
+**Sources not available:** Source data samples and baselines
 
 ## Root cause and causal chain
 
@@ -132,7 +158,8 @@ Change: `cf21d88` · evidence `E-011`
 
 ## Usage
 
-- Tool calls: 21 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.52s
+- Tool calls: 21 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.38s
+- Compute: CPU 0.36 s · process peak memory 29.5 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

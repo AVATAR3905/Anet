@@ -4,7 +4,7 @@ An **incident bundle** is a read-only snapshot of everything an on-call engineer
 for one abnormal signal: the alert, surrounding alerts, logs, metrics, run history, lineage,
 change history, repository and config files, source-data samples, cloud/dependency status and
 past incidents. The agent reads a bundle only through its read-only tool gateway
-(`sentinel/tools`). Every file except `signal.json` is optional — the agent reports missing
+(`sentinel/tools`). Every file except the signal (`signal.json`, or a free-text `signal.txt`) is optional — the agent reports missing
 sources as missing evidence instead of failing.
 
 All timestamps are ISO-8601 UTC with a `Z` suffix, e.g. `2026-12-18T02:14:07Z`.
@@ -13,7 +13,8 @@ All timestamps are ISO-8601 UTC with a `Z` suffix, e.g. `2026-12-18T02:14:07Z`.
 ```
 <bundle_dir>/
   manifest.json          bundle metadata (NO answers or hints)
-  signal.json            the one abnormal signal that triggers the investigation   [required]
+  signal.json            the one abnormal signal that triggers the investigation   [required, or:]
+  signal.txt             a free-text incident report instead of signal.json (or use --signal-text)
   alerts.jsonl           other alerts fired in the surrounding window
   logs.jsonl             structured log lines from all components
   metrics.jsonl          metric samples (time series)
@@ -45,6 +46,22 @@ All timestamps are ISO-8601 UTC with a `Z` suffix, e.g. `2026-12-18T02:14:07Z`.
  "labels": {"team": "finance-data", "env": "prod"}}
 ```
 `component` must be a node id from `lineage.json` when one exists.
+
+## signal.txt, or `--signal-text`: a free-text report instead of signal.json
+
+A bundle may start from a human report instead of a monitoring alert. Put the text in `signal.txt`, or pass it on the command line without touching the bundle:
+
+```
+python -m sentinel run --bundle incidents/INC-2003 --signal-text "Finance says daily_revenue for Dec 16 is almost double"
+python -m sentinel run --bundle <dir> --signal-text @report.txt
+```
+
+Sentinel turns the report into a signal (`sentinel/analysis/freetext.py`) and records how it derived each field in `input_signal.derived_from_text`:
+- **component:** lineage node IDs, or their last one or two segments, named in the text. When several are named, the most downstream one is the symptom.
+- **time:** the first ISO-8601 timestamp in the text, else `manifest.created_at`, else the latest alert or ticket time.
+- **name:** a coarse symptom label from keywords, such as `reported_staleness` or `reported_data_quality`.
+
+The report is the starting point only. Every finding still comes from evidence retrieved from the other files. When both files exist, `--signal-text` wins over `signal.json`, and `signal.json` wins over `signal.txt`.
 
 ## logs.jsonl
 ```json

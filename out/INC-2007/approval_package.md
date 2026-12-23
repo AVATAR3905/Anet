@@ -1,6 +1,6 @@
 # FALSE ALARM — table_freshness_breach on bq.analytics.shipments_daily is consistent with expected behaviour
 
-**Package** `PKG-INC-2007-9d9a03df` · **Incident** `INC-2007` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:26Z
+**Package** `PKG-INC-2007-9d9a03df` · **Incident** `INC-2007` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:39Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | false_alarm |
-| Severity | SEV4 —  |
+| Severity | SEV4 — highest criticality among affected assets: tier2; signal breaches threshold (freshness_minutes=1768 vs 1440); downstream spread: 5 affected asset(s), 2 related alert(s), consumers: bq.analytics.shipments_daily, bq.raw.carrier_manifest, dash.ops.shipments, dbt.fct_shipments_daily, logistics ops; assessed as false alarm — no business impact expected |
 | Failure class | False alarm (no failure) (Monitoring) |
 | What broke | bq.analytics.shipments_daily: Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440) |
 | Where (root cause component) | n/a (no fault) |
@@ -22,6 +23,26 @@
 
 - Not available in bundle: Table schema metadata & history (metadata.json)
 - Not available in bundle: Source data samples and baselines
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- Signal fired, but weekly_pattern_consistent: bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0; no_error_logs: yes; runs_skipped: yes; monitoring_config_changed: mon [`E-005`, `E-006`, `E-007`]
+- ruled out: An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts [`E-010`]
+- ruled out: Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) [`E-010`]
+- ruled out: A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied [`E-010`]
+- ruled out: A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) [`E-011`]
+- ruled out: A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change [`E-011`]
+- ruled out: A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) [`E-010`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Cloud/dependency status feed (status.jsonl), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files  
+**Sources not available:** Table schema metadata & history (metadata.json), Source data samples and baselines
 
 ## Root cause and causal chain
 
@@ -98,7 +119,8 @@ Change: `None` · evidence `E-005`, `E-006`, `E-007`
 
 ## Usage
 
-- Tool calls: 18 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.36s
+- Tool calls: 18 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.28s
+- Compute: CPU 0.27 s · process peak memory 30.4 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

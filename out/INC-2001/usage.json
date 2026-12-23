@@ -30,7 +30,14 @@
     "playbook:schema_contract_change": 1,
     "playbook:data_quality_source": 2
   },
-  "wall_clock_seconds": 0.81,
+  "wall_clock_seconds": 0.55,
+  "compute": {
+    "cpu_seconds": 0.55,
+    "process_peak_memory_mb": 26.9,
+    "cpu_count": 12,
+    "python": "3.12.10",
+    "platform": "win32"
+  },
   "model": null,
   "mode": "offline",
   "provider": null,

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2007-9d9a03df",
   "incident_id": "INC-2007",
-  "generated_at": "2026-12-22T19:36:26Z",
+  "generated_at": "2026-12-23T09:51:39Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -28,6 +28,13 @@
     "confidence": 0.95,
     "confidence_level": "high",
     "insufficient_evidence": false
+  },
+  "input_signal": {
+    "origin": "structured",
+    "source": "signal.json",
+    "evidence": "E-001",
+    "derived_from_text": null,
+    "report_text": null
   },
   "detection": {
     "verdict": "false_alarm",
@@ -704,6 +711,80 @@
       }
     ],
     "claims": [],
+    "evidence_status": {
+      "available_sources": [
+        "Surrounding alerts (alerts.jsonl)",
+        "Application/pipeline logs (logs.jsonl)",
+        "Metric time series (metrics.jsonl)",
+        "Pipeline run history (runs.jsonl)",
+        "Dependency/lineage graph (lineage.json)",
+        "Change/deploy/IAM audit history (changes.jsonl)",
+        "Cloud/dependency status feed (status.jsonl)",
+        "Past incident records",
+        "User/support tickets",
+        "Repository snapshot",
+        "Deployed configuration files"
+      ],
+      "unavailable_sources": [
+        "Table schema metadata & history (metadata.json)",
+        "Source data samples and baselines"
+      ],
+      "confirmed_findings": [
+        {
+          "finding": "Signal fired, but weekly_pattern_consistent: bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0; no_error_logs: yes; runs_skipped: yes; monitoring_config_changed: mon",
+          "evidence": [
+            "E-005",
+            "E-006",
+            "E-007"
+          ]
+        },
+        {
+          "finding": "ruled out: An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
+          "evidence": [
+            "E-010"
+          ]
+        },
+        {
+          "finding": "ruled out: Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
+          "evidence": [
+            "E-010"
+          ]
+        },
+        {
+          "finding": "ruled out: A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied",
+          "evidence": [
+            "E-010"
+          ]
+        },
+        {
+          "finding": "ruled out: A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)",
+          "evidence": [
+            "E-011"
+          ]
+        },
+        {
+          "finding": "ruled out: A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change",
+          "evidence": [
+            "E-011"
+          ]
+        },
+        {
+          "finding": "ruled out: A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers)",
+          "evidence": [
+            "E-010"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
+        "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this."
+      ],
+      "open_alternatives": [],
+      "missing_evidence": [
+        "Not available in bundle: Table schema metadata & history (metadata.json)",
+        "Not available in bundle: Source data samples and baselines"
+      ]
+    },
     "confidence": {
       "score": 0.95,
       "level": "high",
@@ -1336,6 +1417,13 @@
       "playbook:cloud_service_degradation": 1,
       "playbook:data_pipeline_failure": 3
     },
-    "wall_clock_seconds": 0.36
+    "wall_clock_seconds": 0.28,
+    "compute": {
+      "cpu_seconds": 0.27,
+      "process_peak_memory_mb": 30.4,
+      "cpu_count": 12,
+      "python": "3.12.10",
+      "platform": "win32"
+    }
   }
 }

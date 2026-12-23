@@ -23,7 +23,7 @@ OBSERVE ─► DETECT ─► INVESTIGATE (playbook probes) ⇄ DIAGNOSE ─► G
 
 | Stage | What happens |
 |---|---|
-| **Observe** | Fixed, cheap opening moves: signal, lineage (both directions), alerts, a 48 h WARNING+ log window, runs and metrics on the upstream closure, changes (7 days), provider status, tickets, table metadata, source-data profiles against baselines, the top suspect changes and similar past incidents. |
+| **Observe** | The starting signal is a structured alert (`signal.json`) or a free-text report. For a report, the component (lineage names mentioned, most downstream wins) and the time are extracted and the derivation recorded; the report itself is never treated as evidence of a cause. Then come fixed, cheap opening moves: signal, lineage (both directions), alerts, a 48 h WARNING+ log window, runs and metrics on the upstream closure, changes (7 days), provider status, tickets, table metadata, source-data profiles against baselines, the top suspect changes and similar past incidents. |
 | **Detect** | Generic features are computed from the evidence. Detection weighs incident signals (errors, failed runs, non-seasonal anomalies, silent-correctness signals, provider events) against false-alarm signals (same-weekday seasonality, no errors, skipped runs, recovery, a recently tightened monitoring rule). Alerts are grouped by lineage. Severity (SEV1–4) uses tier criticality, SLA breach, silent-correctness impact and downstream spread. |
 | **Investigate** | The top 3 triage classes plus the generic fallback contribute hypotheses. Each hypothesis carries probes: parametrised read-only tool calls such as `search_logs` with mechanism patterns, `get_change`, `profile_source_data` and `get_service_status`. |
 | **Diagnose** | Every hypothesis is scored. If confidence is below 0.65, the agent loops back (up to 2 times): it widens the change window to 14 days, widens logs to 7 days, deepens lineage, inspects more suspect changes and opens the next playbooks. Each loop is recorded with confidence before and after. |
@@ -106,4 +106,5 @@ Limitations:
 - Calibration is fitted on only 10 bundles and is conservative.
 - Pattern libraries are English-centric.
 - Source-data profiling needs a baseline file to detect drift.
-- Lineage name resolution is fuzzy when logs use names that are not in the lineage graph.
+- Lineage name resolution is fuzzy when logs or a free-text report use names that are not in the lineage graph.
+- Bundles are snapshots. Live sources would be new read-only gateway tools; the reasoning layer would not change.

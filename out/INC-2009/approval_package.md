@@ -1,6 +1,6 @@
 # INCONCLUSIVE — table_freshness_breach on bq.curated.customer_sessions: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2009-1d93eef9` · **Incident** `INC-2009` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:27Z
+**Package** `PKG-INC-2009-1d93eef9` · **Incident** `INC-2009` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:40Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV2 —  |
+| Severity | SEV2 — highest criticality among affected assets: tier1; signal breaches threshold (freshness_minutes=1561 vs 1560); freshness SLA of 1560 min breached; downstream spread: 6 affected asset(s), 4 related alert(s), consumers: bq.analytics.marketing_daily, bq.curated.customer_sessions, dash.marketing.attribution, dataproc.sessionize_events, dbt.fct_marketing_attribution, marketing leadership |
 | Failure class | Infrastructure or configuration change (Infrastructure / runtime configuration) |
 | What broke | bq.curated.customer_sessions: Table curated.customer_sessions not updated for 1561 minutes (SLA 1560) |
 | Where (root cause component) | infra.dataproc.etl_cluster |
@@ -32,6 +33,34 @@
 - No data returned by search_logs({"pattern": "not found|missing|does not exist|upstream_failed|sensor|waiting for)
 - No data returned by search_logs({"pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan", "components")
 - No data returned by search_logs({"pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|inva)
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- infra change tf-9b21c on infra.dataproc.etl_cluster (first new failure signature 11.7 h after this change): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month [`E-011`]
+- First failure at infra.dataproc.etl_cluster: Container [pid=21044,containerID=container_1765980001234_0007_01_000006] is running beyond physical memory limits. Current usage: 9.2 GB of 9 GB physical memory used; 17.1 GB of 18.9 GB virtual memory [`E-004`]
+- Impact propagates downstream along lineage: infra.dataproc.etl_cluster → dataproc.sessionize_events → bq.curated.customer_sessions [`E-002`]
+- Related alert bigquery_slot_utilization_high on bq.analytics.marketing_daily [`E-003`]
+- Observed symptom (the signal): Table curated.customer_sessions not updated for 1561 minutes (SLA 1560) [`E-001`]
+- ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job [`E-008`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+- Change tf-9b21c is linked to the failure by timing and dependency position; no shared identifier (column, table, field) ties them directly.
+- The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not.
+
+**Alternatives not ruled out**
+
+- A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible (supported, 0.566)
+- An external event (provider incident, dependency outage) overlapping the onset caused the anomaly (inconclusive, 0.461)
+- An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade) (inconclusive, 0.402)
+- Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) (inconclusive, 0.219)
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Cloud/dependency status feed (status.jsonl), Past incident records, Repository snapshot, Deployed configuration files  
+**Sources not available:** User/support tickets, Source data samples and baselines
 
 ## Root cause and causal chain
 
@@ -150,7 +179,8 @@ Change: `tf-9b21c` · evidence `E-011`
 
 ## Usage
 
-- Tool calls: 29 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.98s
+- Tool calls: 29 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.75s
+- Compute: CPU 0.72 s · process peak memory 30.4 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

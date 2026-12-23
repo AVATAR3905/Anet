@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2010-b36d3ead",
   "incident_id": "INC-2010",
-  "generated_at": "2026-12-22T19:36:28Z",
+  "generated_at": "2026-12-23T09:51:40Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -28,6 +28,13 @@
     "confidence": 0.448,
     "confidence_level": "low",
     "insufficient_evidence": true
+  },
+  "input_signal": {
+    "origin": "structured",
+    "source": "signal.json",
+    "evidence": "E-001",
+    "derived_from_text": null,
+    "report_text": null
   },
   "detection": {
     "verdict": "incident",
@@ -647,6 +654,98 @@
       }
     ],
     "claims": [],
+    "evidence_status": {
+      "available_sources": [
+        "Surrounding alerts (alerts.jsonl)",
+        "Application/pipeline logs (logs.jsonl)",
+        "Pipeline run history (runs.jsonl)",
+        "Dependency/lineage graph (lineage.json)",
+        "Change/deploy/IAM audit history (changes.jsonl)",
+        "Past incident records"
+      ],
+      "unavailable_sources": [
+        "Metric time series (metrics.jsonl)",
+        "Table schema metadata & history (metadata.json)",
+        "Cloud/dependency status feed (status.jsonl)",
+        "User/support tickets",
+        "Repository snapshot",
+        "Deployed configuration files",
+        "Source data samples and baselines"
+      ],
+      "confirmed_findings": [
+        {
+          "finding": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (cause not further localisable from available evidence)",
+          "evidence": [
+            "E-003",
+            "E-004"
+          ]
+        },
+        {
+          "finding": "First failure at composer.vendor_catalog_sync: Task timed out after 3600 seconds; terminating process [log truncated]",
+          "evidence": [
+            "E-004"
+          ]
+        },
+        {
+          "finding": "Observed symptom (the signal): Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+          "evidence": [
+            "E-001"
+          ]
+        },
+        {
+          "finding": "ruled out: An internal fault in the first affected component whose cause is not determinable from the available evidence",
+          "evidence": [
+            "E-004",
+            "E-005"
+          ]
+        },
+        {
+          "finding": "ruled out: A platform quota or regional resource limit was exhausted, causing job failures",
+          "evidence": [
+            "E-004"
+          ]
+        },
+        {
+          "finding": "ruled out: A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
+          "evidence": [
+            "E-005"
+          ]
+        },
+        {
+          "finding": "ruled out: An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
+          "evidence": [
+            "E-004"
+          ]
+        },
+        {
+          "finding": "ruled out: Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
+          "evidence": [
+            "E-003",
+            "E-004"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
+        "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.",
+        "The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not."
+      ],
+      "open_alternatives": [],
+      "missing_evidence": [
+        "Not available in bundle: Metric time series (metrics.jsonl)",
+        "Not available in bundle: Table schema metadata & history (metadata.json)",
+        "Not available in bundle: Cloud/dependency status feed (status.jsonl)",
+        "Not available in bundle: User/support tickets",
+        "Not available in bundle: Repository snapshot",
+        "Not available in bundle: Deployed configuration files",
+        "Not available in bundle: Source data samples and baselines",
+        "Worker/executor logs for the timed-out task attempt",
+        "Execution-time history of the task (p50/p95)",
+        "Source-system or warehouse load metrics at the time (slots, locks, queue depth)",
+        "No data returned by get_metrics({\"components\": [\"bq.raw.vendor_catalog\", \"composer.vendor_catalog_sync\", \"src.ap)",
+        "No data returned by list_changes({})"
+      ]
+    },
     "confidence": {
       "score": 0.448,
       "level": "low",
@@ -1315,6 +1414,13 @@
       "playbook:data_quality_source": 2,
       "playbook:auth_permission_connectivity": 2
     },
-    "wall_clock_seconds": 0.38
+    "wall_clock_seconds": 0.34,
+    "compute": {
+      "cpu_seconds": 0.34,
+      "process_peak_memory_mb": 30.4,
+      "cpu_count": 12,
+      "python": "3.12.10",
+      "platform": "win32"
+    }
   }
 }

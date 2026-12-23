@@ -1,6 +1,6 @@
 # SEV1 GCP service degradation or misconfiguration — streaming_freshness_breach on bq.raw.clickstream
 
-**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:24Z
+**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:38Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV1 —  |
+| Severity | SEV1 — highest criticality among affected assets: tier1; signal breaches threshold (freshness_minutes=34 vs 15); freshness SLA of 15 min breached; silent data-correctness impact: jobs report success while data is wrong/incomplete; downstream spread: 6 affected asset(s), 4 related alert(s), consumers: n/a |
 | Failure class | GCP service degradation or misconfiguration (Managed cloud service (BigQuery, Pub/Sub, Dataflow, GCS, Composer, Dataproc)) |
 | What broke | bq.raw.clickstream: Table raw.clickstream has no new rows for 34 minutes (SLA 15) |
 | Where (root cause component) | pubsub.clickstream_events |
@@ -21,6 +22,31 @@
 ### Missing evidence
 
 - Not available in bundle: Source data samples and baselines
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- root cause: A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible. Located at pubsub.clickstream_events (gcp:Cloud Pub/Sub/us-central1 degraded (affects pubsub.clickstream_events)). [`E-008`]
+- Cloud Pub/Sub (us-central1) reported 'degraded' from 2026-12-18T08:12:00Z: Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes. [`E-008`]
+- First failure at dataflow.clickstream_enrich: Pub/Sub pull failed: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable. Retrying with backoff 1s [`E-004`]
+- Observed symptom (the signal): Table raw.clickstream has no new rows for 34 minutes (SLA 15) [`E-001`]
+- ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job [`E-008`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+
+**Alternatives not ruled out**
+
+- An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade) (supported, 0.565)
+- An external event (provider incident, dependency outage) overlapping the onset caused the anomaly (inconclusive, 0.413)
+- A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (inconclusive, 0.321)
+- A dependency/library/runtime version upgrade changed behaviour and broke the application (inconclusive, 0.256)
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Cloud/dependency status feed (status.jsonl), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files  
+**Sources not available:** Source data samples and baselines
 
 ## Root cause and causal chain
 
@@ -115,7 +141,8 @@ Change: `None` · evidence `E-008`
 
 ## Usage
 
-- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.73s
+- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.55s
+- Compute: CPU 0.55 s · process peak memory 30.0 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

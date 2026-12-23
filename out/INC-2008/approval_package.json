@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2008-16e040ae",
   "incident_id": "INC-2008",
-  "generated_at": "2026-12-22T19:36:26Z",
+  "generated_at": "2026-12-23T09:51:39Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -28,6 +28,13 @@
     "confidence": 0.483,
     "confidence_level": "low",
     "insufficient_evidence": true
+  },
+  "input_signal": {
+    "origin": "structured",
+    "source": "signal.json",
+    "evidence": "E-001",
+    "derived_from_text": null,
+    "report_text": null
   },
   "detection": {
     "verdict": "incident",
@@ -936,6 +943,101 @@
       }
     ],
     "claims": [],
+    "evidence_status": {
+      "available_sources": [
+        "Surrounding alerts (alerts.jsonl)",
+        "Application/pipeline logs (logs.jsonl)",
+        "Metric time series (metrics.jsonl)",
+        "Pipeline run history (runs.jsonl)",
+        "Dependency/lineage graph (lineage.json)",
+        "Change/deploy/IAM audit history (changes.jsonl)",
+        "Table schema metadata & history (metadata.json)",
+        "Past incident records",
+        "Repository snapshot",
+        "Deployed configuration files"
+      ],
+      "unavailable_sources": [
+        "Cloud/dependency status feed (status.jsonl)",
+        "User/support tickets",
+        "Source data samples and baselines"
+      ],
+      "confirmed_findings": [
+        {
+          "finding": "commit change a7c41e9 on lib.ingestlib (33.2 h before onset): partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise) (shipped by dep-3b90c)",
+          "evidence": [
+            "E-009"
+          ]
+        },
+        {
+          "finding": "Earliest abnormal behaviour observed at dataflow.order_events_batch_load (onset 2026-12-16T01:35:00Z)",
+          "evidence": [
+            "E-006"
+          ]
+        },
+        {
+          "finding": "Related alert dashboard_revenue_dip on dash.ops.order_volume",
+          "evidence": [
+            "E-003"
+          ]
+        },
+        {
+          "finding": "Observed symptom (the signal): curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)",
+          "evidence": [
+            "E-001"
+          ]
+        },
+        {
+          "finding": "ruled out: Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
+          "evidence": [
+            "E-006",
+            "E-004"
+          ]
+        },
+        {
+          "finding": "ruled out: The source delivery was late, missing or empty, so downstream tables are stale or incomplete",
+          "evidence": [
+            "E-006"
+          ]
+        },
+        {
+          "finding": "ruled out: A dependency/library/runtime version upgrade changed behaviour and broke the application",
+          "evidence": [
+            "E-004"
+          ]
+        },
+        {
+          "finding": "ruled out: The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged",
+          "evidence": [
+            "E-006",
+            "E-004"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
+        "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.",
+        "Change a7c41e9 is linked to the failure by timing and dependency position; no shared identifier (column, table, field) ties them directly.",
+        "The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not."
+      ],
+      "open_alternatives": [
+        {
+          "hypothesis": "A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)",
+          "status": "inconclusive",
+          "score": 0.334
+        }
+      ],
+      "missing_evidence": [
+        "Not available in bundle: Cloud/dependency status feed (status.jsonl)",
+        "Not available in bundle: User/support tickets",
+        "Not available in bundle: Source data samples and baselines",
+        "Unit/integration test results for the changed module",
+        "Per-partition row counts before/after the change",
+        "Release notes of the deployed framework version",
+        "No data returned by search_logs({\"pattern\": \"syntax|compil|unrecognized|ambiguous|division|cast|query error|inva)",
+        "No data returned by search_logs({\"pattern\": \"429|too many|rate.?limit|throttl|retry-after|quota\", \"min_level\": \")",
+        "No data returned by search_logs({\"pattern\": \"UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff\")"
+      ]
+    },
     "confidence": {
       "score": 0.483,
       "level": "low",
@@ -1840,6 +1942,13 @@
       "playbook:api_rate_limit_dependency": 2,
       "playbook:cloud_service_degradation": 2
     },
-    "wall_clock_seconds": 0.62
+    "wall_clock_seconds": 0.45,
+    "compute": {
+      "cpu_seconds": 0.42,
+      "process_peak_memory_mb": 30.4,
+      "cpu_count": 12,
+      "python": "3.12.10",
+      "platform": "win32"
+    }
   }
 }

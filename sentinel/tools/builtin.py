@@ -72,8 +72,13 @@ def _as_list(x) -> list[str] | None:
 def get_signal(ctx: ToolContext) -> ToolResult:
     s = ctx.bundle.signal
     lines = [f"{k}: {v}" for k, v in s.items()]
-    return ToolResult(title=f"Triggering signal {s.get('alert_id', '')}: {s.get('name', '')}",
-                      text="\n".join(lines), data=s, source="signal.json",
+    free = ctx.bundle.signal_origin == "free_text"
+    src = "signal.json"
+    if free:
+        src = "signal.txt" if not ctx.bundle.signal_text else "free-text report (--signal-text)"
+    return ToolResult(title=(f"Free-text incident report ({s.get('name', '')})" if free else
+                             f"Triggering signal {s.get('alert_id', '')}: {s.get('name', '')}"),
+                      text="\n".join(lines), data=s, source=src,
                       components=[str(s.get("component", ""))], ts_start=parse_ts(s.get("fired_at")),
                       ts_end=parse_ts(s.get("fired_at")))
 

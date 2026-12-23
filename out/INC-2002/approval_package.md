@@ -1,6 +1,6 @@
 # SEV2 Authentication, permissions, connectivity — table_freshness_breach on bq.analytics.shipment_otd
 
-**Package** `PKG-INC-2002-d252fb47` · **Incident** `INC-2002` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:22Z
+**Package** `PKG-INC-2002-d252fb47` · **Incident** `INC-2002` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:36Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV2 —  |
+| Severity | SEV2 — highest criticality among affected assets: tier1; signal breaches threshold (freshness_minutes=1545 vs 1500); freshness SLA of 1500 min breached; downstream spread: 6 affected asset(s), 4 related alert(s), consumers: Carrier SLA report, Logistics Ops dashboard |
 | Failure class | Authentication, permissions, connectivity (Identity & access / network) |
 | What broke | bq.analytics.shipment_otd: Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500) |
 | Where (root cause component) | infra.iam.sa_bq_loader |
@@ -22,6 +23,36 @@
 
 - Not available in bundle: Cloud/dependency status feed (status.jsonl)
 - Not available in bundle: Source data samples and baselines
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- root cause: A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied. Located at infra.iam.sa_bq_loader (iam change e5b7a30). [`E-010`]
+- iam change e5b7a30 on infra.iam.sa_bq_loader (2.8 h before onset): terraform apply (PR #482 'IAM least-privilege cleanup') approved by sec-review [`E-010`]
+- First failure at infra.iam.sa_bq_loader: AuditLog google.cloud.bigquery.v2.JobService.InsertJob principal=sa-bq-loader@acme-data-prod.iam.gserviceaccount.com status.code=7 PERMISSION_DENIED resource=projects/acme-data-prod/datasets/raw/table [`E-004`]
+- Impact propagates downstream along lineage: infra.iam.sa_bq_loader → composer.shipments_load → bq.raw.shipments → dbt.stg_shipments → bq.analytics.shipment_otd [`E-002`]
+- Related alert task_failed on composer.shipments_load [`E-003`]
+- Related alert upstream_failed on dbt.stg_shipments [`E-003`]
+- Related alert dashboard_stale_data on dash.logistics_ops [`E-003`]
+- Observed symptom (the signal): Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500) [`E-001`]
+- ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job [`E-004`, `E-004`, `E-004`]
+- ruled out: Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret [`E-010`, `E-004`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+- Change e5b7a30 is linked to the failure by timing and dependency position; no shared identifier (column, table, field) ties them directly.
+
+**Alternatives not ruled out**
+
+- A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited (inconclusive, 0.403)
+- An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts (inconclusive, 0.234)
+- A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (inconclusive, 0.232)
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files  
+**Sources not available:** Cloud/dependency status feed (status.jsonl), Source data samples and baselines
 
 ## Root cause and causal chain
 
@@ -133,7 +164,8 @@ Change: `e5b7a30` · evidence `E-010`
 
 ## Usage
 
-- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.61s
+- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.45s
+- Compute: CPU 0.45 s · process peak memory 29.1 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

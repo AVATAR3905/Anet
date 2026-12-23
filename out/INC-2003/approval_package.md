@@ -1,6 +1,6 @@
 # SEV1 SQL or transformation error — metric_anomaly on bq.analytics.daily_revenue
 
-**Package** `PKG-INC-2003-603121f4` · **Incident** `INC-2003` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:23Z
+**Package** `PKG-INC-2003-603121f4` · **Incident** `INC-2003` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:37Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV1 —  |
+| Severity | SEV1 — highest criticality among affected assets: tier1; signal breaches threshold (daily_revenue=806420 vs 449000); silent data-correctness impact: jobs report success while data is wrong/incomplete; downstream spread: 4 affected asset(s), 3 related alert(s), consumers: Exec Revenue dashboard, Finance close pack |
 | Failure class | SQL or transformation error (Transformation logic (dbt/BigQuery SQL/Spark)) |
 | What broke | bq.analytics.daily_revenue: daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000) |
 | Where (root cause component) | dbt.fct_revenue |
@@ -24,6 +25,34 @@
 - Row counts per model before/after the change
 - Uniqueness test results for the join keys
 - Compiled SQL of the model before and after the change
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- commit change 3fa91bd on dbt.fct_revenue (17.2 h before onset): Add promo campaign attribution to fct_revenue (campaign_id), simplify promos CTE — touches identifiers seen in failure evidence: campaign_id [`E-011`]
+- First failure at dbt.fct_revenue: row_count deviation check: fct_revenue merged rows 160,944 vs 14-day mean 82,100 (+96.0%, limit 15%) [`E-004`]
+- Impact propagates downstream along lineage: dbt.fct_revenue → bq.analytics.fct_revenue → bq.analytics.daily_revenue [`E-002`]
+- Related alert row_count_anomaly on bq.analytics.fct_revenue [`E-003`]
+- Related alert tile_value_anomaly on dash.exec_revenue [`E-003`]
+- Observed symptom (the signal): daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000) [`E-001`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+- The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not.
+
+**Alternatives not ruled out**
+
+- An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract (inconclusive, 0.441)
+- A dependency/library/runtime version upgrade changed behaviour and broke the application (inconclusive, 0.357)
+- Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded (inconclusive, 0.255)
+- A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change (inconclusive, 0.17)
+- A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) (inconclusive, 0.156)
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files, Source data samples and baselines  
+**Sources not available:** Cloud/dependency status feed (status.jsonl)
 
 ## Root cause and causal chain
 
@@ -140,7 +169,8 @@ Change: `3fa91bd` · evidence `E-011`
 
 ## Usage
 
-- Tool calls: 28 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.7s
+- Tool calls: 28 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.55s
+- Compute: CPU 0.53 s · process peak memory 29.4 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

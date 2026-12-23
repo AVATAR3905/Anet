@@ -1,6 +1,6 @@
 # INCONCLUSIVE — task_timeout on composer.vendor_catalog_sync: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2010-b36d3ead` · **Incident** `INC-2010` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:28Z
+**Package** `PKG-INC-2010-b36d3ead` · **Incident** `INC-2010` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:40Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV4 —  |
+| Severity | SEV4 — highest criticality among affected assets: tier3/unknown |
 | Failure class | Data pipeline / orchestration failure (Pipeline orchestration (Composer/Airflow, Dataflow, scheduled jobs)) |
 | What broke | composer.vendor_catalog_sync: Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2) |
 | Where (root cause component) | composer.vendor_catalog_sync |
@@ -34,6 +35,28 @@
 - Source-system or warehouse load metrics at the time (slots, locks, queue depth)
 - No data returned by get_metrics({"components": ["bq.raw.vendor_catalog", "composer.vendor_catalog_sync", "src.ap)
 - No data returned by list_changes({})
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (cause not further localisable from available evidence) [`E-003`, `E-004`]
+- First failure at composer.vendor_catalog_sync: Task timed out after 3600 seconds; terminating process [log truncated] [`E-004`]
+- Observed symptom (the signal): Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2) [`E-001`]
+- ruled out: An internal fault in the first affected component whose cause is not determinable from the available evidence [`E-004`, `E-005`]
+- ruled out: A platform quota or regional resource limit was exhausted, causing job failures [`E-004`]
+- ruled out: A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited [`E-005`]
+- ruled out: An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade) [`E-004`]
+- ruled out: Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded [`E-003`, `E-004`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+- The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not.
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Past incident records  
+**Sources not available:** Metric time series (metrics.jsonl), Table schema metadata & history (metadata.json), Cloud/dependency status feed (status.jsonl), User/support tickets, Repository snapshot, Deployed configuration files, Source data samples and baselines
 
 ## Root cause and causal chain
 
@@ -106,7 +129,8 @@ Change: `None` · evidence `E-003`, `E-004`
 
 ## Usage
 
-- Tool calls: 21 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.38s
+- Tool calls: 21 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.34s
+- Compute: CPU 0.34 s · process peak memory 30.4 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

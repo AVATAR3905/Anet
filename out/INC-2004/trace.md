@@ -18,13 +18,13 @@
 - `get_change({"change_id": "cfg-1215"})` → **E-013** change cfg-1215: Composer scheduler CPU 2 -> 3 vCPU
 - `search_past_incidents({"query": "row_count_drop raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000) Slow query 2532ms on tile 'Margin by carrier' Slow query 3928ms on tile 'Margin by carrier' Slow response 4798ms from api.carrierhub.example"})` → **E-014** 2 similar past incident(s)
 
-## [0.4s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 1.05, false-alarm score 0.15)
 - **DECISION** triage: sql_transformation_error=1.161, api_rate_limit_dependency=0.937, data_quality_source=0.625, application_code_defect=0.518, cloud_service_degradation=0.483
 - **DECISION** onset 2026-12-17T08:00:00Z; first affected component bq.raw.lanes; 4 related alert(s) grouped, 0 unrelated
 
-## [0.4s] Stage: investigate — playbooks: sql_transformation_error, api_rate_limit_dependency, data_quality_source, generic
+## [0.3s] Stage: investigate — playbooks: sql_transformation_error, api_rate_limit_dependency, data_quality_source, generic
 
 - (H+) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)
 - `list_changes({"types": ["commit", "deploy"]})` → **E-015** 3 change(s) between 2026-12-10T12:25:00Z and 2026-12-17T18:25:00Z
@@ -43,7 +43,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.5s] Stage: diagnose — score hypotheses against evidence
+## [0.3s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **api_rate_limit_dependency/rate_limited_by_dependency** Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded — supported (score 0.71) evidence E-004, E-006, E-011
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — refuted (score 0.30) evidence E-004, E-006
@@ -53,10 +53,10 @@
 - (H~) **generic/recent_change_regression** A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) — refuted (score 0.06) evidence E-004, E-011
 - **DECISION** top hypothesis api_rate_limit_dependency/rate_limited_by_dependency (score 0.71); evidence-derived confidence 0.71: support 0.71 for 'api_rate_limit_dependency/rate_limited_by_dependency', margin 0.41 over application_code_defect/code_regression, 3 independent evidence type(s), 100% of key data sources available
 
-## [0.5s] Stage: package — assemble the evidence-backed approval package
+## [0.4s] Stage: package — assemble the evidence-backed approval package
 
 - **DECISION** first affected component revised bq.raw.lanes -> composer.carrier_rates_ingest: bq.raw.lanes lies upstream of the located cause composer.carrier_rates_ingest
 
-## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.4s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.

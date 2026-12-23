@@ -28,7 +28,14 @@
     "playbook:cloud_service_degradation": 1,
     "playbook:data_pipeline_failure": 3
   },
-  "wall_clock_seconds": 0.36,
+  "wall_clock_seconds": 0.28,
+  "compute": {
+    "cpu_seconds": 0.27,
+    "process_peak_memory_mb": 30.4,
+    "cpu_count": 12,
+    "python": "3.12.10",
+    "platform": "win32"
+  },
   "model": null,
   "mode": "offline",
   "provider": null,

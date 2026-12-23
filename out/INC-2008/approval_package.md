@@ -1,6 +1,6 @@
 # INCONCLUSIVE — completeness_check_failed on bq.curated.order_events: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2008-16e040ae` · **Incident** `INC-2008` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-22T19:36:26Z
+**Package** `PKG-INC-2008-16e040ae` · **Incident** `INC-2008` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:39Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -8,8 +8,9 @@
 
 | | |
 |---|---|
+| Initial signal | monitoring signal (signal.json) |
 | Verdict | incident |
-| Severity | SEV1 —  |
+| Severity | SEV1 — highest criticality among affected assets: tier1; signal breaches threshold (partition_completeness_ratio=0.84 vs 0.98); silent data-correctness impact: jobs report success while data is wrong/incomplete; downstream spread: 6 affected asset(s), 3 related alert(s), consumers: bq.analytics.orders_daily, bq.curated.order_events, dash.ops.order_volume, dataflow.order_events_batch_load, dbt.fct_orders_daily, ops leadership |
 | Failure class | Framework or application-code defect (Application / shared framework code) |
 | What broke | bq.curated.order_events: curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98) |
 | Where (root cause component) | lib.ingestlib |
@@ -31,6 +32,33 @@
 - No data returned by search_logs({"pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|inva)
 - No data returned by search_logs({"pattern": "429|too many|rate.?limit|throttl|retry-after|quota", "min_level": ")
 - No data returned by search_logs({"pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff")
+
+### Evidence status: confirmed, assumed, unavailable
+
+**Confirmed findings** (each backed by retrieved evidence)
+
+- commit change a7c41e9 on lib.ingestlib (33.2 h before onset): partitioning: replace deprecated utcfromtimestamp (Python 3.12 DeprecationWarning noise) (shipped by dep-3b90c) [`E-009`]
+- Earliest abnormal behaviour observed at dataflow.order_events_batch_load (onset 2026-12-16T01:35:00Z) [`E-006`]
+- Related alert dashboard_revenue_dip on dash.ops.order_volume [`E-003`]
+- Observed symptom (the signal): curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98) [`E-001`]
+- ruled out: Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded [`E-006`, `E-004`]
+- ruled out: The source delivery was late, missing or empty, so downstream tables are stale or incomplete [`E-006`]
+- ruled out: A dependency/library/runtime version upgrade changed behaviour and broke the application [`E-004`]
+- ruled out: The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged [`E-006`, `E-004`]
+
+**Assumptions** (not verified by the agent)
+
+- The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
+- Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+- Change a7c41e9 is linked to the failure by timing and dependency position; no shared identifier (column, table, field) ties them directly.
+- The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not.
+
+**Alternatives not ruled out**
+
+- A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) (inconclusive, 0.334)
+
+**Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Past incident records, Repository snapshot, Deployed configuration files  
+**Sources not available:** Cloud/dependency status feed (status.jsonl), User/support tickets, Source data samples and baselines
 
 ## Root cause and causal chain
 
@@ -129,7 +157,8 @@ Change: `a7c41e9` · evidence `E-009`
 
 ## Usage
 
-- Tool calls: 27 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.62s
+- Tool calls: 27 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.45s
+- Compute: CPU 0.42 s · process peak memory 30.4 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: sentinel 1.0.0 mode=offline model=None
 
 ## Evidence index

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2001-07372d52",
   "incident_id": "INC-2001",
-  "generated_at": "2026-12-22T19:36:22Z",
+  "generated_at": "2026-12-23T09:51:35Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -28,6 +28,13 @@
     "confidence": 0.701,
     "confidence_level": "medium",
     "insufficient_evidence": false
+  },
+  "input_signal": {
+    "origin": "structured",
+    "source": "signal.json",
+    "evidence": "E-001",
+    "derived_from_text": null,
+    "report_text": null
   },
   "detection": {
     "verdict": "incident",
@@ -1070,6 +1077,102 @@
       }
     ],
     "claims": [],
+    "evidence_status": {
+      "available_sources": [
+        "Surrounding alerts (alerts.jsonl)",
+        "Application/pipeline logs (logs.jsonl)",
+        "Metric time series (metrics.jsonl)",
+        "Pipeline run history (runs.jsonl)",
+        "Dependency/lineage graph (lineage.json)",
+        "Change/deploy/IAM audit history (changes.jsonl)",
+        "Table schema metadata & history (metadata.json)",
+        "Past incident records",
+        "User/support tickets",
+        "Repository snapshot",
+        "Deployed configuration files",
+        "Source data samples and baselines"
+      ],
+      "unavailable_sources": [
+        "Cloud/dependency status feed (status.jsonl)"
+      ],
+      "confirmed_findings": [
+        {
+          "finding": "commit change a41f9c7 on svc.orders_service (1.7 h before onset): Rename customer_id to cust_id in OrderCreated event payload (v2 naming convention) [instruction-like text in this record omitted and flagged] — touches identifiers seen in failure evidence: cust_id, customer_id, schema",
+          "evidence": [
+            "E-011"
+          ]
+        },
+        {
+          "finding": "First failure at dataflow.order_events_ingest: payload missing key 'customer_id' (logged once per 60s; 3000 similar suppressed)",
+          "evidence": [
+            "E-004"
+          ]
+        },
+        {
+          "finding": "Impact propagates downstream along lineage: dataflow.order_events_ingest → bq.raw.order_events → dbt.stg_order_events → bq.analytics.fct_orders → bq.analytics.customer_ltv_mart",
+          "evidence": [
+            "E-002"
+          ]
+        },
+        {
+          "finding": "Related alert dbt_test_warning on dbt.stg_order_events",
+          "evidence": [
+            "E-003"
+          ]
+        },
+        {
+          "finding": "Related alert dashboard_tile_empty on dash.customer_360",
+          "evidence": [
+            "E-003"
+          ]
+        },
+        {
+          "finding": "Observed symptom (the signal): Column customer_id in analytics.customer_ltv_mart has null rate 62.17% (threshold 1%)",
+          "evidence": [
+            "E-001"
+          ]
+        },
+        {
+          "finding": "ruled out: A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)",
+          "evidence": [
+            "E-010"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
+        "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.",
+        "The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not."
+      ],
+      "open_alternatives": [
+        {
+          "hypothesis": "The source delivered data that violates its expected profile (format, nulls, ranges, duplicates); the pipeline code is unchanged",
+          "status": "supported",
+          "score": 0.613
+        },
+        {
+          "hypothesis": "A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers)",
+          "status": "inconclusive",
+          "score": 0.239
+        },
+        {
+          "hypothesis": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
+          "status": "inconclusive",
+          "score": 0.235
+        },
+        {
+          "hypothesis": "Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
+          "status": "inconclusive",
+          "score": 0.159
+        }
+      ],
+      "missing_evidence": [
+        "Not available in bundle: Cloud/dependency status feed (status.jsonl)",
+        "Producer-side schema registry / contract history",
+        "Raw payload sample from before and after the onset",
+        "The producer repository change log"
+      ]
+    },
     "confidence": {
       "score": 0.701,
       "level": "medium",
@@ -1931,6 +2034,13 @@
       "playbook:schema_contract_change": 1,
       "playbook:data_quality_source": 2
     },
-    "wall_clock_seconds": 0.81
+    "wall_clock_seconds": 0.55,
+    "compute": {
+      "cpu_seconds": 0.55,
+      "process_peak_memory_mb": 26.9,
+      "cpu_count": 12,
+      "python": "3.12.10",
+      "platform": "win32"
+    }
   }
 }

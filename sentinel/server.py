@@ -20,7 +20,7 @@ SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 
 
 def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: int = 8765) -> None:
-    from sentinel.cli import _config, _registry, investigate, make_llm, write_index
+    from sentinel.cli import _config, _registry, investigate, make_llm, stored_signal_text, write_index
     from sentinel.gate import record_decision
     from sentinel.render import render_html
 
@@ -81,8 +81,10 @@ def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: 
                 bundle = incidents / parts[1]
                 if bundle.exists():
                     cfg = _config(args)
+                    old = json.loads((d / "approval_package.json").read_text(encoding="utf-8"))
                     investigate(bundle, out_root, cfg, _registry(args), make_llm(cfg, quiet=True),
-                                reviewer_note=note or "Reviewer requested more investigation", quiet=True)
+                                reviewer_note=note or "Reviewer requested more investigation", quiet=True,
+                                signal_text=stored_signal_text(old, bundle))
             else:
                 pkg = json.loads((d / "approval_package.json").read_text(encoding="utf-8"))
                 (d / "approval_package.html").write_text(render_html(pkg), encoding="utf-8")

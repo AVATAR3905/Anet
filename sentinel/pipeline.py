@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from sentinel import __version__
+from sentinel import __version__, resources
 from sentinel.analysis.lineage import LineageGraph
 from sentinel.analysis.situation import (Situation, collect_identifiers, compute_features, compute_onset,
                                          ingest_evidence, rank_changes)
@@ -47,16 +47,17 @@ FRIENDLY_SOURCE = {
 class RunOptions:
     reviewer_note: str | None = None     # from a "request more investigation" decision
     previous_package: dict | None = None
+    signal_text: str | None = None       # a free-text incident report instead of signal.json
 
 
 class Investigation:
     def __init__(self, bundle_path: str | Path, config: AgentConfig, registry: PlaybookRegistry,
                  llm=None, options: RunOptions | None = None):
-        self.bundle = Bundle.open(bundle_path)
+        self.options = options or RunOptions()
+        self.bundle = Bundle.open(bundle_path, signal_text=self.options.signal_text)
         self.config = config
         self.registry = registry
         self.llm = llm
-        self.options = options or RunOptions()
         self.trace = Trace(self.bundle.bundle_id)
         self.store = EvidenceStore()
         self.redactor = Redactor(enabled=config.redact)
@@ -124,6 +125,12 @@ class Investigation:
         else:
             self.trace.log("note", {"message": f"signal component '{signal.get('component')}' not found in lineage; "
                                                "investigating without dependency context"})
+        if self.bundle.signal_origin == "free_text":
+            d = signal.get("derived_from_text") or {}
+            self.trace.log("note", {"message": "the investigation starts from a free-text report, not a monitoring alert. "
+                                               f"Component: {d.get('component')}. Time: {d.get('fired_at')}. "
+                                               "The report itself is not evidence of a cause; every finding below "
+                                               "comes from retrieved operational data.", "evidence": [sig_ev.id]})
         start = iso(anchor - timedelta(hours=48)) if anchor else None
         self.call("list_alerts", {}, reason="group related alerts around the signal")
         self.call("search_logs", {"min_level": "WARNING", "start": start, "limit": 150},
@@ -198,6 +205,7 @@ class Investigation:
     # ------------------------------------------------------------ main
     def run(self) -> dict:
         t0 = time.monotonic()
+        r0 = resources.snapshot()
         self.observe()
         det, tri = self.detect()
         chosen = [pid for pid, s in tri[:3] if s > 0] or [tri[0][0]]
@@ -273,6 +281,7 @@ class Investigation:
             self.llm_result = {"error": f"merge_failed:{type(exc).__name__}"}
             pkg = self.package(det, tri, ranked, conf)
         pkg["usage"]["wall_clock_seconds"] = round(time.monotonic() - t0, 2)
+        pkg["usage"]["compute"] = resources.report(r0)
         return pkg
 
     # ------------------------------------------------------------ package
@@ -360,6 +369,7 @@ class Investigation:
             level = "low"
             final = min(final, 0.45)
         insufficient = level == "low"
+        diag["evidence_status"] = self._evidence_status(diag, top, verdict, level, missing)
         diag["confidence"] = {"score": round(final, 3), "level": level, "evidence_score": ev_score,
                               "llm_score": llm_score, "llm_agrees_with_evidence_reasoner": agree,
                               "factors": conf.get("factors", {}), "explanation": conf.get("explanation", "")}
@@ -409,6 +419,13 @@ class Investigation:
                              "through the normal change process.",
             },
             "summary": summary,
+            "input_signal": {"origin": self.bundle.signal_origin,
+                             "source": ("signal.json" if self.bundle.signal_origin == "structured" else
+                                        "--signal-text" if self.bundle.signal_text else "signal.txt"),
+                             "evidence": sit.signal_ev,
+                             "derived_from_text": sit.signal.get("derived_from_text"),
+                             "report_text": (self.redactor.redact(str(sit.signal.get("message", "")))
+                                             if self.bundle.signal_origin == "free_text" else None)},
             "detection": detection,
             "investigation": {
                 "playbooks_used": chosen_playbooks(self.probe_stats),
@@ -475,6 +492,45 @@ class Investigation:
         self.trace.log("decision", {"message": f"first affected component revised {old} -> {sit.first_affected}: "
                                                f"{old} lies upstream of the located cause {cause}"})
 
+    def _evidence_status(self, diag: dict, top: HypothesisResult | None, verdict: str, level: str,
+                         missing: list[str]) -> dict:
+        """Keep four things apart for the reviewer (FAQ Q48): sources we could read, sources we could not,
+        findings confirmed by retrieved evidence, and assumptions the conclusion still rests on."""
+        avail = self.bundle.available_sources()
+        available = [FRIENDLY_SOURCE.get(k, k) for k, v in avail.items() if v and k != "signal"]
+        unavailable = [FRIENDLY_SOURCE.get(k, k) for k, v in avail.items() if not v and k != "signal"]
+        confirmed = []
+        rc = diag["root_cause"]
+        if rc.get("grounded") and verdict != "false_alarm" and level == "high":
+            confirmed.append({"finding": "root cause: " + str(rc.get("statement"))[:300], "evidence": rc.get("evidence", [])})
+        for s in diag.get("causal_chain") or []:
+            if s.get("grounded", True) and s.get("evidence"):
+                confirmed.append({"finding": str(s.get("claim"))[:300], "evidence": s["evidence"]})
+        for h in diag.get("hypotheses") or []:
+            if h.get("status") == "refuted":
+                confirmed.append({"finding": f"ruled out: {h.get('statement')}",
+                                  "evidence": [x.get("evidence") for x in h.get("refuting", []) if x.get("evidence")]
+                                  or [x.get("evidence") for x in h.get("supporting", []) if x.get("evidence")][:3]})
+        assumptions = ["The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
+                       "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this."]
+        if self.bundle.signal_origin == "free_text":
+            assumptions.append("The affected component and the time were extracted from a human report "
+                               "(see the signal evidence for how); a different reading of the report would change the starting point.")
+        if verdict != "false_alarm" and top is not None:
+            if top.change is not None and not top.change.overlap:
+                assumptions.append(f"Change {top.change.change_id} is linked to the failure by timing and dependency position; "
+                                   "no shared identifier (column, table, field) ties them directly.")
+            if level != "high":
+                assumptions.append("The root cause is the leading hypothesis on the evidence retrieved, not a confirmed "
+                                   "finding; the observations below it are confirmed, the causal link is not.")
+        if not self.graph.nodes:
+            assumptions.append("No dependency graph was available: impact and propagation are inferred from names in the evidence.")
+        unconfirmed = [{"hypothesis": h.get("statement"), "status": h.get("status"), "score": h.get("score")}
+                       for h in (diag.get("hypotheses") or [])[1:] if h.get("status") in ("inconclusive", "supported")]
+        return {"available_sources": available, "unavailable_sources": unavailable,
+                "confirmed_findings": confirmed[:12], "assumptions": assumptions,
+                "open_alternatives": unconfirmed[:5], "missing_evidence": missing}
+
     def _missing(self, top: HypothesisResult | None, level: str, verdict: str) -> list[str]:
         out = []
         for s in self.sit.sources_missing:
@@ -492,17 +548,18 @@ class Investigation:
     def _summary(self, verdict: str, diag: dict, rec: dict, sev: dict, fc: dict) -> dict:
         c = diag["confidence"]
         sig = self.sit.signal
+        comp_name = sig.get("component") or "an unidentified component"
         if verdict == "false_alarm":
-            headline = f"FALSE ALARM — {sig.get('name')} on {sig.get('component')} is consistent with expected behaviour"
+            headline = f"FALSE ALARM — {sig.get('name')} on {comp_name} is consistent with expected behaviour"
         elif c["level"] == "low":
-            headline = f"INCONCLUSIVE — {sig.get('name')} on {sig.get('component')}: evidence insufficient for a confident root cause"
+            headline = f"INCONCLUSIVE — {sig.get('name')} on {comp_name}: evidence insufficient for a confident root cause"
         else:
-            headline = f"{sev['level']} {fc.get('name')} — {sig.get('name')} on {sig.get('component')}"
+            headline = f"{sev['level']} {fc.get('name')} — {sig.get('name')} on {comp_name}"
         return {
             "headline": headline,
             "verdict": verdict,
             "severity": sev["level"],
-            "what_broke": f"{sig.get('component')}: {str(sig.get('message', sig.get('name')))[:240]}",
+            "what_broke": f"{comp_name}: {str(sig.get('message', sig.get('name')))[:240]}",
             "where": diag["root_cause"].get("component") or (self.sit.first_affected if verdict != "false_alarm" else "n/a (no fault)"),
             "why": diag["root_cause"].get("statement"),
             "what_to_change": rec.get("summary"),

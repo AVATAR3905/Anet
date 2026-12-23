@@ -30,7 +30,14 @@
     "playbook:api_rate_limit_dependency": 2,
     "playbook:data_quality_source": 2
   },
-  "wall_clock_seconds": 0.52,
+  "wall_clock_seconds": 0.38,
+  "compute": {
+    "cpu_seconds": 0.36,
+    "process_peak_memory_mb": 29.5,
+    "cpu_count": 12,
+    "python": "3.12.10",
+    "platform": "win32"
+  },
   "model": null,
   "mode": "offline",
   "provider": null,
