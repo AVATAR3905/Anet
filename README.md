@@ -1,4 +1,4 @@
-# Sentinel — read-only incident intelligence with a human approval gate
+# Anet — read-only incident intelligence with a human approval gate
 
 Sentinel investigates a data-platform incident the way a careful on-call engineer would, in four steps:
 
