@@ -1,16 +1,16 @@
 {
   "incident_id": "INC-2010",
-  "tool_calls": 21,
+  "tool_calls": 24,
   "tool_calls_by_name": {
     "get_lineage": 1,
-    "get_metrics": 1,
+    "get_metrics": 2,
     "get_service_status": 1,
     "get_signal": 1,
     "list_alerts": 1,
-    "list_changes": 4,
+    "list_changes": 5,
     "list_files": 1,
     "list_runs": 2,
-    "search_logs": 8,
+    "search_logs": 9,
     "search_past_incidents": 1
   },
   "blocked_write_attempts": 0,
@@ -20,19 +20,19 @@
   "output_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation_input_tokens": 0,
-  "evidence_items": 21,
+  "evidence_items": 24,
   "tool_calls_by_actor": {
     "orchestrator": 10,
-    "playbook:data_pipeline_failure": 3,
-    "playbook:infra_config_change": 2,
+    "playbook:data_pipeline_failure": 4,
+    "playbook:infra_config_change": 3,
     "playbook:cloud_service_degradation": 2,
     "playbook:data_quality_source": 2,
-    "playbook:auth_permission_connectivity": 2
+    "playbook:auth_permission_connectivity": 3
   },
-  "wall_clock_seconds": 0.34,
+  "wall_clock_seconds": 0.3,
   "compute": {
-    "cpu_seconds": 0.34,
-    "process_peak_memory_mb": 30.4,
+    "cpu_seconds": 0.28,
+    "process_peak_memory_mb": 31.6,
     "cpu_count": 12,
     "python": "3.12.10",
     "platform": "win32"

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2002-d252fb47",
   "incident_id": "INC-2002",
-  "generated_at": "2026-12-23T09:51:36Z",
+  "generated_at": "2026-12-29T16:50:04Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -25,7 +25,7 @@
     "why": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied. Located at infra.iam.sa_bq_loader (iam change e5b7a30).",
     "what_to_change": "Restore the minimal permission removed by e5b7a30 for the job identity (least privilege), via the IaC repository and its normal review.",
     "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
-    "confidence": 0.782,
+    "confidence": 0.877,
     "confidence_level": "high",
     "insufficient_evidence": false
   },
@@ -104,7 +104,7 @@
     "triage_scores": [
       {
         "class": "auth_permission_connectivity",
-        "score": 1.232
+        "score": 1.759
       },
       {
         "class": "data_pipeline_failure",
@@ -238,7 +238,13 @@
         "hours_before_onset": 2.8,
         "evidence_id": "E-010",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "permission_removed",
+            "detail": "binding/role removed"
+          }
+        ]
       },
       {
         "change_id": "gcs-0417",
@@ -259,7 +265,13 @@
         "hours_before_onset": 8.7,
         "evidence_id": "E-011",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "additive_only",
+            "detail": "only additions"
+          }
+        ]
       },
       {
         "change_id": "sec-1216",
@@ -280,7 +292,13 @@
         "hours_before_onset": 38.0,
         "evidence_id": "E-012",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "credential_rotation",
+            "detail": "secret/key/certificate rotated or revoked"
+          }
+        ]
       },
       {
         "change_id": "5d7e1f0",
@@ -301,7 +319,8 @@
         "hours_before_onset": 107.0,
         "evidence_id": "E-007",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": []
       },
       {
         "change_id": "9c02ab4",
@@ -322,7 +341,8 @@
         "hours_before_onset": 136.5,
         "evidence_id": "E-007",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": []
       }
     ],
     "features": {
@@ -383,6 +403,27 @@
         ],
         "detail": "gcs-0417 score 0.32"
       },
+      "change_mech_additive_only": {
+        "value": 0.517,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "gcs-0417: only additions"
+      },
+      "change_mech_credential_rotation": {
+        "value": 0.272,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "sec-1216: secret/key/certificate rotated or revoked"
+      },
+      "change_mech_permission_removed": {
+        "value": 0.844,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "e5b7a30: binding/role removed"
+      },
       "change_schema": {
         "value": 0.0,
         "evidence": [],
@@ -393,7 +434,7 @@
         "evidence": [
           "E-004",
           "E-015",
-          "E-017"
+          "E-018"
         ],
         "detail": "13 error-level log line(s)"
       },
@@ -403,6 +444,11 @@
           "E-005"
         ],
         "detail": "2 failed run(s)"
+      },
+      "input_volume_growth": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
       },
       "metric_anomaly": {
         "value": 1.0,
@@ -426,7 +472,7 @@
         "evidence": [
           "E-004",
           "E-015",
-          "E-017"
+          "E-018"
         ],
         "detail": ""
       },
@@ -482,6 +528,11 @@
         "detail": ""
       },
       "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "yearly_pattern_consistent": {
         "value": 0.0,
         "evidence": [],
         "detail": ""
@@ -609,7 +660,7 @@
         "statement": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied",
         "cause_kind": "change",
         "status": "supported",
-        "score": 0.782,
+        "score": 0.877,
         "cause_component": "infra.iam.sa_bq_loader",
         "change_id": "e5b7a30",
         "supporting": [
@@ -663,7 +714,7 @@
             "all_evidence": [
               "E-004",
               "E-015",
-              "E-017"
+              "E-018"
             ]
           },
           {
@@ -672,6 +723,14 @@
             "weight": 0.5,
             "all_evidence": [
               "E-005"
+            ]
+          },
+          {
+            "evidence": "E-010",
+            "reason": "feature change_mech_permission_removed=0.84 (e5b7a30: binding/role removed)",
+            "weight": 2.11,
+            "all_evidence": [
+              "E-010"
             ]
           },
           {
@@ -737,50 +796,6 @@
         ]
       },
       {
-        "id": "infra_config_change/resource_reduction",
-        "playbook": "infra_config_change",
-        "statement": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
-        "cause_kind": "change",
-        "status": "inconclusive",
-        "score": 0.234,
-        "cause_component": "src.gcs.carrier_manifests",
-        "change_id": "gcs-0417",
-        "supporting": [
-          {
-            "evidence": "E-011",
-            "reason": "feature change_infra=0.32 (infra gcs-0417 rank score 0.32)",
-            "weight": 0.65,
-            "all_evidence": [
-              "E-011"
-            ]
-          },
-          {
-            "evidence": "E-005",
-            "reason": "feature failed_runs=1.00 (2 failed run(s))",
-            "weight": 1.0,
-            "all_evidence": [
-              "E-005"
-            ]
-          },
-          {
-            "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-004",
-              "E-015",
-              "E-017"
-            ]
-          }
-        ],
-        "refuting": [],
-        "evidence_types": [
-          "change history",
-          "logs",
-          "run history"
-        ]
-      },
-      {
         "id": "data_pipeline_failure/task_timeout_or_resource_contention",
         "playbook": "data_pipeline_failure",
         "statement": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time",
@@ -810,7 +825,7 @@
             "all_evidence": [
               "E-004",
               "E-015",
-              "E-017"
+              "E-018"
             ]
           },
           {
@@ -826,68 +841,21 @@
         ]
       },
       {
-        "id": "application_code_defect/code_regression",
-        "playbook": "application_code_defect",
-        "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
-        "cause_kind": "change",
-        "status": "refuted",
-        "score": 0.215,
-        "cause_component": null,
-        "change_id": null,
-        "supporting": [
-          {
-            "evidence": "E-004",
-            "reason": "matches /Traceback/: [ERROR] composer.shipments_load: Traceback (most recent call last):",
-            "weight": 1.0
-          },
-          {
-            "evidence": "E-004",
-            "reason": "matches /Exception|Error: /: [ERROR] composer.shipments_load: google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table acme-data-prod:raw.shipment",
-            "weight": 1.0
-          },
-          {
-            "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-004",
-              "E-015",
-              "E-017"
-            ]
-          },
-          {
-            "evidence": "E-004",
-            "reason": "explains 3/7 distinct failure signature(s), e.g. google.api_core.exceptions.Forbidden: 403 POST https://bigquery.googleapis.com/bigquery/v2/projects/acme-data-prod/jobs?prettyPrint=false: Access Denied: Table ",
-            "weight": 0.64
-          }
-        ],
-        "refuting": [
-          {
-            "evidence": "",
-            "reason": "no plausible change of the required type before onset",
-            "weight": 1.2
-          }
-        ],
-        "evidence_types": [
-          "logs"
-        ]
-      },
-      {
         "id": "auth_permission_connectivity/credential_expired_or_rotated",
         "playbook": "auth_permission_connectivity",
         "statement": "Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret",
         "cause_kind": "change",
-        "status": "refuted",
-        "score": 0.129,
-        "cause_component": "infra.iam.sa_bq_loader",
-        "change_id": "e5b7a30",
+        "status": "inconclusive",
+        "score": 0.178,
+        "cause_component": "dbt.stg_shipments",
+        "change_id": "sec-1216",
         "supporting": [
           {
-            "evidence": "E-010",
-            "reason": "feature change_iam=0.53 (iam e5b7a30 rank score 0.53)",
-            "weight": 0.53,
+            "evidence": "E-012",
+            "reason": "feature change_config=0.24 (config sec-1216 rank score 0.24)",
+            "weight": 0.24,
             "all_evidence": [
-              "E-010"
+              "E-012"
             ]
           },
           {
@@ -897,7 +865,100 @@
             "all_evidence": [
               "E-004",
               "E-015",
-              "E-017"
+              "E-018"
+            ]
+          },
+          {
+            "evidence": "E-012",
+            "reason": "feature change_mech_credential_rotation=0.27 (sec-1216: secret/key/certificate rotated or revoked)",
+            "weight": 0.68,
+            "all_evidence": [
+              "E-012"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      },
+      {
+        "id": "infra_config_change/resource_reduction",
+        "playbook": "infra_config_change",
+        "statement": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.151,
+        "cause_component": "src.gcs.carrier_manifests",
+        "change_id": "gcs-0417",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_infra=0.32 (infra gcs-0417 rank score 0.32)",
+            "weight": 0.65,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=1.00 (2 failed run(s))",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015",
+              "E-018"
+            ]
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "E-011",
+            "reason": "gcs-0417 does something else (additive_only), not the mechanism this hypothesis needs",
+            "weight": 0.6
+          }
+        ],
+        "evidence_types": [
+          "change history",
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "auth_permission_connectivity/network_connectivity",
+        "playbook": "auth_permission_connectivity",
+        "statement": "Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.121,
+        "cause_component": "src.gcs.carrier_manifests",
+        "change_id": "gcs-0417",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_infra=0.32 (infra gcs-0417 rank score 0.32)",
+            "weight": 0.48,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (13 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015",
+              "E-018"
             ]
           }
         ],
@@ -1137,17 +1198,15 @@
           ]
         },
         {
-          "finding": "ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
+          "finding": "ruled out: An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
           "evidence": [
-            "E-004",
-            "E-004",
-            "E-004"
+            "E-011"
           ]
         },
         {
-          "finding": "ruled out: Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret",
+          "finding": "ruled out: Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
           "evidence": [
-            "E-010",
+            "E-011",
             "E-004"
           ]
         }
@@ -1164,14 +1223,14 @@
           "score": 0.403
         },
         {
-          "hypothesis": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
-          "status": "inconclusive",
-          "score": 0.234
-        },
-        {
           "hypothesis": "A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time",
           "status": "inconclusive",
           "score": 0.232
+        },
+        {
+          "hypothesis": "Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret",
+          "status": "inconclusive",
+          "score": 0.178
         }
       ],
       "missing_evidence": [
@@ -1180,14 +1239,14 @@
       ]
     },
     "confidence": {
-      "score": 0.782,
+      "score": 0.877,
       "level": "high",
-      "evidence_score": 0.782,
+      "evidence_score": 0.877,
       "llm_score": null,
       "llm_agrees_with_evidence_reasoner": null,
       "factors": {
-        "hypothesis_support": 0.782,
-        "margin_over_rival": 0.379,
+        "hypothesis_support": 0.877,
+        "margin_over_rival": 0.474,
         "rival": "data_pipeline_failure/upstream_dependency_missing",
         "evidence_sufficiency": 1.0,
         "independent_evidence_types": [
@@ -1197,7 +1256,7 @@
         ],
         "cause_located": true
       },
-      "explanation": "support 0.78 for 'auth_permission_connectivity/iam_permission_removed', margin 0.38 over data_pipeline_failure/upstream_dependency_missing, 3 independent evidence type(s), 100% of key data sources available"
+      "explanation": "support 0.88 for 'auth_permission_connectivity/iam_permission_removed', margin 0.47 over data_pipeline_failure/upstream_dependency_missing, 3 independent evidence type(s), 100% of key data sources available"
     },
     "insufficient_evidence": false,
     "missing_evidence": [
@@ -1292,7 +1351,14 @@
         "search_past_incidents"
       ],
       "write_attempts_blocked": 0,
-      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path",
+      "bundle_fingerprint": {
+        "files": 14,
+        "bytes": 89520,
+        "sha256_before": "17854a251e5385ae7398ee3bb4d145bd35bead9fdd8a6863ff0c6f21a897280d",
+        "sha256_after": "17854a251e5385ae7398ee3bb4d145bd35bead9fdd8a6863ff0c6f21a897280d",
+        "unchanged": true
+      }
     },
     "redactions": {
       "email": 30,
@@ -1696,6 +1762,27 @@
     },
     {
       "id": "E-016",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "expir|certificate|x509|PKIX|handshake|NotAfter",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-17T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
+    },
+    {
+      "id": "E-017",
       "tool": "list_runs",
       "args": {
         "components": [
@@ -1726,7 +1813,7 @@
       "cited": false
     },
     {
-      "id": "E-017",
+      "id": "E-018",
       "tool": "search_logs",
       "args": {
         "pattern": "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock",
@@ -1758,7 +1845,7 @@
       "cited": true
     },
     {
-      "id": "E-018",
+      "id": "E-019",
       "tool": "search_logs",
       "args": {
         "pattern": "not found|missing|does not exist|upstream_failed|sensor|waiting for|no such",
@@ -1787,7 +1874,40 @@
       "cited": false
     },
     {
-      "id": "E-019",
+      "id": "E-020",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.analytics.shipment_otd",
+          "bq.raw.carriers",
+          "bq.raw.shipments",
+          "composer.shipments_load",
+          "dbt.stg_shipments",
+          "infra.iam.sa_bq_loader",
+          "src.gcs.carrier_manifests"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "4 metric series, 2 anomalous",
+      "components": [
+        "bq.analytics.shipment_otd",
+        "bq.raw.shipments",
+        "composer.shipments_load",
+        "src.gcs.carrier_manifests"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "0a0b5886d80ef14f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "bq.analytics.shipment_otd / freshness_minutes: normal; baseline median=749.0 (n=222), worst=1529.0 at 2026-12-18T05:00:00Z (robust z=1.46, 104.1% vs baseline), latest=1529.0 at 2026-12-18T05:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-17T22:00:00Z=1109, 2026-12-17T23:00:00Z=1169, 2026-12-18T00:00:00Z=1229, 2026-12-18T01:00:00Z=1289, 2026-12-18T02:00:00Z=1349, 2026-12-18T03:00:00Z=1409, 2026-12-18T04:00:00Z=1469, 2026-12-18T05:00:00Z=1529\nbq.raw.shipments / rows_loaded: ANOMALOUS; baseline median=48670.5 (n=10), worst=0.0 at 2026-12-18T01:05:00Z (robust z=-41.9, -100.0% vs baseline), latest=0.0 at 2026-12-18T01:05:00Z, onset=2026-12-18T01:05:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T01:05:00Z=45568, 2026-12-12T01:05:00Z=47530, 2026-12-13T01:05:00Z=49447, 2026-12-14T01:05:00Z=48383, 2026-12-15T01:05:00Z=49258, 2026-12-16T01:05:00Z=45036, 2026-12-17T01:05:00Z=49461, 2026-12-18T01:05:00Z=0\ncomposer.shipments_load / bq_load_job_errors: ANOMALOUS; baseline median=0.0 (n=222), worst=3.0 at 2026-12-18T01:00:00Z (robust z=10.0, None% vs baseline), latest=0.0 at 2026-12-18T05:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=True\n   recent: 2026-12-17T22:00:00Z=0, 2026-12-17T23:00:00Z=0, 2026-12-18T00:00:00Z=0, 2026-12-18T01:00:00Z=3, 2026-12-18T02:00:00Z=0, 2026-12-18T03:00:00Z=0, 2026-12-18T04:00:00Z=0, 2026-12-18T05:00:00Z=0\nsrc.gcs.carrier_manifests / files_received: normal; baseline median=14.0 (n=10), worst=15.0 at 2026-12-18T01:00:00Z (robust z=0.67, 7.1% vs baseline), latest=15.0 at 2026-12-18T01:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T01:00:00Z=14, 2026-12-12T01:00:00Z=13, 2026-12-13T01:00:00Z=13, 2026-12-14T01:00:00Z=13, 2026-12-15T01:00:00Z=15, 2026-12-16T01:00:00Z=15, 2026-12-17T01:00:00Z=14, 2026-12-18T01:00:00Z=15",
+      "cited": false
+    },
+    {
+      "id": "E-021",
       "tool": "search_logs",
       "args": {
         "pattern": "429|too many|rate.?limit|throttl|retry-after|quota",
@@ -1808,7 +1928,7 @@
       "cited": false
     },
     {
-      "id": "E-020",
+      "id": "E-022",
       "tool": "list_changes",
       "args": {
         "types": [
@@ -1836,10 +1956,28 @@
       },
       "content": "2026-12-12T08:30:00Z 9c02ab4 [commit] component=composer.shipments_load repo=composer-dags author=[REDACTED:email#16d6bb@corp.example] files=['dags/shipments_load.py'] (+2/-1): shipments_load: set retries=2, retry_delay=15m\n2026-12-13T14:00:00Z 5d7e1f0 [commit] component=bq.analytics.shipment_otd repo=analytics-dbt author=[REDACTED:email#5c974e@corp.example] files=['models/marts/shipment_otd.yml'] (+1/-0): Document columns for shipment_otd\n2026-12-16T11:00:00Z sec-1216 [config] component=dbt.stg_shipments repo=platform-infra author=[REDACTED:email#df878f@corp.example] files=['secrets/rotation.yaml'] (+1/-1): Scheduled 90-day rotation of sa-dbt-runner key (Secret Manager dbt-runner-key v7); dbt run on 2026-12-17 verified OK",
       "cited": false
+    },
+    {
+      "id": "E-023",
+      "tool": "get_service_status",
+      "args": {},
+      "source": "status.jsonl",
+      "title": "0 provider/dependency status event(s) overlapping window",
+      "components": [],
+      "time_range": [
+        "2026-12-16T05:15:00Z",
+        "2026-12-18T11:15:00Z"
+      ],
+      "empty": true,
+      "sha256": "b766b1184734e18c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no status events overlap the window",
+      "cited": false
     }
   ],
   "agent": {
-    "name": "sentinel",
+    "name": "anet",
     "version": "1.0.0",
     "mode": "offline",
     "model": null,
@@ -1874,31 +2012,32 @@
       "seed": 7
     },
     "playbook_versions": {
-      "api_rate_limit_dependency": "d58a87cce6",
-      "application_code_defect": "d8e8e8ea2c",
-      "auth_permission_connectivity": "7a656e1f49",
+      "api_rate_limit_dependency": "75f5d3bffe",
+      "application_code_defect": "1be0c1ee7d",
+      "auth_permission_connectivity": "ebfd85095a",
       "cloud_service_degradation": "15bb5e5da1",
-      "data_pipeline_failure": "e5cdca01ce",
-      "data_quality_source": "5465b5e574",
+      "data_pipeline_failure": "5fb812cf84",
+      "data_quality_source": "68263b8037",
       "generic": "78a142d45e",
-      "infra_config_change": "ac8bfe8a00",
-      "schema_contract_change": "c9dd950943",
-      "sql_transformation_error": "98a44e0d81"
+      "infra_config_change": "b539b53a83",
+      "schema_contract_change": "5f7975568c",
+      "sql_transformation_error": "f6d6dc881c"
     }
   },
   "usage": {
-    "tool_calls": 20,
+    "tool_calls": 23,
     "tool_calls_by_name": {
       "get_change": 3,
       "get_lineage": 1,
-      "get_metrics": 1,
+      "get_metrics": 2,
+      "get_service_status": 1,
       "get_signal": 1,
       "get_table_metadata": 1,
       "list_alerts": 1,
       "list_changes": 3,
       "list_runs": 2,
       "list_tickets": 1,
-      "search_logs": 5,
+      "search_logs": 6,
       "search_past_incidents": 1
     },
     "blocked_write_attempts": 0,
@@ -1908,17 +2047,17 @@
     "output_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
-    "evidence_items": 20,
+    "evidence_items": 23,
     "tool_calls_by_actor": {
       "orchestrator": 13,
-      "playbook:auth_permission_connectivity": 2,
-      "playbook:data_pipeline_failure": 3,
-      "playbook:api_rate_limit_dependency": 2
+      "playbook:auth_permission_connectivity": 3,
+      "playbook:data_pipeline_failure": 4,
+      "playbook:api_rate_limit_dependency": 3
     },
-    "wall_clock_seconds": 0.45,
+    "wall_clock_seconds": 0.7,
     "compute": {
-      "cpu_seconds": 0.45,
-      "process_peak_memory_mb": 29.1,
+      "cpu_seconds": 0.69,
+      "process_peak_memory_mb": 29.2,
       "cpu_count": 12,
       "python": "3.12.10",
       "platform": "win32"

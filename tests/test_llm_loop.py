@@ -19,9 +19,9 @@ try:
 except ImportError:
     HAVE_SDK = False
 
-from sentinel.config import AgentConfig  # noqa: E402
-from sentinel.pipeline import Investigation  # noqa: E402
-from sentinel.playbooks import PlaybookRegistry  # noqa: E402
+from anet.config import AgentConfig  # noqa: E402
+from anet.pipeline import Investigation  # noqa: E402
+from anet.playbooks import PlaybookRegistry  # noqa: E402
 
 
 class FakeMessages:
@@ -48,7 +48,7 @@ def tool_turn(name, args):
 @unittest.skipUnless(HAVE_SDK, "anthropic SDK not installed")
 class LLMLoop(unittest.TestCase):
     def _run(self, final):
-        from sentinel.reasoning.llm import ClaudeInvestigator
+        from anet.reasoning.llm import ClaudeInvestigator
         cfg = AgentConfig.load(mode="llm")
         inv_llm = ClaudeInvestigator.__new__(ClaudeInvestigator)
         import anthropic

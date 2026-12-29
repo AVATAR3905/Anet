@@ -1,6 +1,6 @@
 # Anet — read-only incident intelligence with a human approval gate
 
-Sentinel investigates a data-platform incident the way a careful on-call engineer would, in four steps:
+Anet investigates a data-platform incident the way a careful on-call engineer would, in four steps:
 
 1. **Observe:** signal, alerts, logs, metrics, runs, lineage, changes, provider status, tickets and source data.
 2. **Detect:** real incident or false alarm, alert grouping, severity, and the first affected component.
@@ -29,7 +29,7 @@ signal ─► OBSERVE ─► DETECT ─► INVESTIGATE ◄──┐ loop-back wh
 |---|---|
 | Windows | `powershell -ExecutionPolicy Bypass -File setup.ps1` |
 | Linux / macOS | `sh setup.sh` |
-| Docker | `docker build -t sentinel . && docker run --rm -v "$PWD/incidents:/app/incidents:ro" -v "$PWD/out:/app/out" sentinel` |
+| Docker | `docker build -t anet . && docker run --rm -v "$PWD/incidents:/app/incidents:ro" -v "$PWD/out:/app/out" anet` |
 
 Each command:
 - creates a virtualenv;
@@ -37,11 +37,11 @@ Each command:
 - runs the test suite;
 - investigates every bundle in `incidents/`.
 
-Then open `out/index.html`, or review and decide in a browser with `python -m sentinel serve` (http://127.0.0.1:8765).
+Then open `out/index.html`, or review and decide in a browser with `python -m anet serve` (http://127.0.0.1:8765).
 
 **System requirements:** Windows, Linux or macOS with Python 3.11 or newer. Nothing else: no API key, no network, no database, no GPU. One investigation uses about 0.5 s of CPU and about 30 MB of memory. **Software dependencies:** the Python standard library only; the `anthropic` SDK is optional and used only by the Claude agent. **API and model configuration:** none for the default offline mode. To add an agent, see [Two ways to run the agent](#two-ways-to-run-the-agent); keys are read from environment variables only, never from files in the repository.
 
-*Windows tip:* if pip prints a "long path" error while installing the optional `anthropic` package, setup carries on and everything else works. To use the Claude agent anyway, clone into a short path such as `C:\sentinel`, or enable Windows long-path support.
+*Windows tip:* if pip prints a "long path" error while installing the optional `anthropic` package, setup carries on and everything else works. To use the Claude agent anyway, clone into a short path such as `C:\anet`, or enable Windows long-path support.
 
 ## Two ways to run the agent
 
@@ -54,8 +54,8 @@ Then open `out/index.html`, or review and decide in a browser with `python -m se
 
 ```
 ant auth login        # or set ANTHROPIC_API_KEY
-python -m sentinel run-all --mode auto    # Claude if the credentials work, else offline
-python -m sentinel run-all --mode llm     # require Claude; refuse to start without working credentials
+python -m anet run-all --mode auto    # Claude if the credentials work, else offline
+python -m anet run-all --mode llm     # require Claude; refuse to start without working credentials
 ```
 
 What happens with `--mode auto`:
@@ -70,13 +70,13 @@ What happens with `--mode auto`:
 
 | How | Command |
 |---|---|
-| Any OpenAI-compatible API: OpenAI, Gemini, Groq, OpenRouter, Mistral, or a local Ollama, LM Studio or vLLM | `python -m sentinel run-all --provider ollama --model <model>` (presets), or `--provider openai-compatible --base-url <url>` |
-| Your own agent class (LangChain, LlamaIndex, an internal service, anything) | `python -m sentinel run-all --provider mypackage.module:MyAgent` (template: [examples/agents/my_agent.py](examples/agents/my_agent.py)) |
-| An external agent over MCP (Claude Code, Cursor, VS Code, any MCP client) | `python -m sentinel mcp --bundle incidents/INC-2001` |
+| Any OpenAI-compatible API: OpenAI, Gemini, Groq, OpenRouter, Mistral, or a local Ollama, LM Studio or vLLM | `python -m anet run-all --provider ollama --model <model>` (presets), or `--provider openai-compatible --base-url <url>` |
+| Your own agent class (LangChain, LlamaIndex, an internal service, anything) | `python -m anet run-all --provider mypackage.module:MyAgent` (template: [examples/agents/my_agent.py](examples/agents/my_agent.py)) |
+| An external agent over MCP (Claude Code, Cursor, VS Code, any MCP client) | `python -m anet mcp --bundle incidents/INC-2001` |
 
 The OpenAI-compatible adapter needs no extra library. Local models keep all data on the machine, and the usage declaration lists every endpoint that received data.
 
-**Test the agent paths without a key:** `python -m sentinel selftest-llm`. This runs the real Claude adapter (official SDK) and the OpenAI-compatible adapter against local mock APIs (no network, no cost), across 20 scenarios. The mocks reject any request that breaks the API's rules, such as no sampling parameters, no forced tool choice, every tool call answered, and thinking blocks passed back unchanged. They also inject failures: overload, rate limits, rejected optional features, refusals, malformed or fenced output, invented citations, cut-off tool calls, servers without tool or JSON-schema support, server errors and bad keys. It proves the plumbing and the safe fallbacks, not diagnostic quality.
+**Test the agent paths without a key:** `python -m anet selftest-llm`. This runs the real Claude adapter (official SDK) and the OpenAI-compatible adapter against local mock APIs (no network, no cost), across 20 scenarios. The mocks reject any request that breaks the API's rules, such as no sampling parameters, no forced tool choice, every tool call answered, and thinking blocks passed back unchanged. They also inject failures: overload, rate limits, rejected optional features, refusals, malformed or fenced output, invented citations, cut-off tool calls, servers without tool or JSON-schema support, server errors and bad keys. It proves the plumbing and the safe fallbacks, not diagnostic quality.
 
 ## Incident input format
 
@@ -84,10 +84,10 @@ Each incident is a folder (a **bundle**) of exported operational data: the trigg
 
 The investigation can start from either:
 - a **structured alert** (`signal.json`), as a monitoring system would send it; or
-- a **free-text report**, such as a ticket or a chat message (`signal.txt`, or `--signal-text "..."`). Sentinel finds the component and time the report names, records how it read them, and then investigates from the evidence exactly as for an alert:
+- a **free-text report**, such as a ticket or a chat message (`signal.txt`, or `--signal-text "..."`). Anet finds the component and time the report names, records how it read them, and then investigates from the evidence exactly as for an alert:
 
 ```
-python -m sentinel run --bundle incidents/INC-2003 --signal-text "Finance says daily_revenue for Dec 16 is almost double"
+python -m anet run --bundle incidents/INC-2003 --signal-text "Finance says daily_revenue for Dec 16 is almost double"
 ```
 
 The agent never sees the answer keys (`incidents/_answers/`, used only by `eval`). The bundle reader refuses any path outside the bundle folder.
@@ -103,19 +103,19 @@ Hidden incidents won't look exactly like the practice set, so the test suite (`t
 
 | Command | What it does |
 |---|---|
-| `python -m sentinel run --bundle incidents/INC-2001` | investigate one bundle → `out/INC-2001/` |
-| `python -m sentinel run --bundle <dir> --signal-text "..."` | start from a free-text report instead of `signal.json` (`@file.txt` reads a file) |
-| `python -m sentinel run-all` | investigate every bundle; writes `out/index.html` and `out/usage_declaration.json` |
-| `python -m sentinel decide INC-2001 approve --by "A. Reviewer" --note "..."` | record a decision; `more` re-runs the investigation with the note as guidance |
-| `python -m sentinel serve` | local review UI with Approve / Reject / Request more investigation buttons |
-| `python -m sentinel eval` | score against `incidents/_answers/` (practice set; `--incidents <dir>` for another set with `_answers/`) |
-| `python -m sentinel stress` | perturbation benchmark: re-runs every practice bundle after renaming ids, shifting time, shuffling, adding noise, decoy changes and injections (answer must not change), and after deleting logs, changes, runs, lineage or code (answer must stay correct or say it is unsure) |
-| `python -m sentinel validate-bundle <dir>` | check a bundle against [docs/BUNDLE_FORMAT.md](docs/BUNDLE_FORMAT.md) |
-| `python -m sentinel selftest-llm` | test the agent adapters against local mock APIs (no key needed) |
-| `python -m sentinel mcp --bundle <dir>` | let an external agent investigate one bundle over MCP |
+| `python -m anet run --bundle incidents/INC-2001` | investigate one bundle → `out/INC-2001/` |
+| `python -m anet run --bundle <dir> --signal-text "..."` | start from a free-text report instead of `signal.json` (`@file.txt` reads a file) |
+| `python -m anet run-all` | investigate every bundle; writes `out/index.html` and `out/usage_declaration.json` |
+| `python -m anet decide INC-2001 approve --by "A. Reviewer" --note "..."` | record a decision; `more` re-runs the investigation with the note as guidance |
+| `python -m anet serve` | local review UI with Approve / Reject / Request more investigation buttons |
+| `python -m anet eval` | score against `incidents/_answers/` (practice set; `--incidents <dir>` for another set with `_answers/`) |
+| `python -m anet stress` | perturbation benchmark: re-runs every practice bundle after renaming ids, shifting time, shuffling, adding noise, decoy changes and injections (answer must not change), and after deleting logs, changes, runs, lineage or code (answer must stay correct or say it is unsure) |
+| `python -m anet validate-bundle <dir>` | check a bundle against [docs/BUNDLE_FORMAT.md](docs/BUNDLE_FORMAT.md) |
+| `python -m anet selftest-llm` | test the agent adapters against local mock APIs (no key needed) |
+| `python -m anet mcp --bundle <dir>` | let an external agent investigate one bundle over MCP |
 | `python -m unittest discover -s tests -v` | guardrail, robustness, generality and API-contract tests |
 
-Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--base-url`, `--api-key-env`, `--model`, `--effort`, `--playbooks <extra dir>`, `--config sentinel.toml`, `--out`, `--incidents`.
+Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--base-url`, `--api-key-env`, `--model`, `--effort`, `--playbooks <extra dir>`, `--config anet.toml`, `--out`, `--incidents`.
 
 ## Outputs, per incident
 
@@ -133,13 +133,13 @@ Common flags: `--mode offline|auto|llm` (default `offline`), `--provider`, `--ba
 |---|---|
 | Read-only | The tool gateway registers only read verbs (`get/list/search/read/query/profile/grep`) and refuses write-like names at registration and at call time. Blocked attempts are counted. Bundles are opened read-only with path containment. No code path writes outside `out/`. Every package carries a SHA-256 fingerprint of the whole bundle taken before and after the run (`guardrails.read_only.bundle_fingerprint`), so a reviewer can see that nothing was modified. |
 | Mandatory human gate | Every package is emitted as `PENDING_HUMAN_APPROVAL`. The agent has no apply function. A decision is recorded only by `decide` or `serve` with a reviewer name. "Request more investigation" re-runs the agent and produces a new package that again stops at the gate. |
-| No hard-coding | Failure classes are data (`sentinel/playbooks/*.toml`). Features are computed generically (robust statistics, lineage, change ranking). A test renames every identifier in a bundle and checks that the answer follows the renamed data. The answer keys are read only by `eval`. |
+| No hard-coding | Failure classes are data (`anet/playbooks/*.toml`). Features are computed generically (robust statistics, lineage, change ranking). A test renames every identifier in a bundle and checks that the answer follows the renamed data. The answer keys are read only by `eval`. |
 | Evidence-cited claims | Every tool result becomes evidence `E-###` with a sha256. A grounding verifier checks every claim's IDs and verbatim quotes. Unsupported claims are removed and confidence is penalised. |
-| Reusable framework | 9 failure-class playbooks plus a generic fallback. To add a class, drop in a TOML file ([sentinel/playbooks/README.md](sentinel/playbooks/README.md)); no code changes are needed. |
+| Reusable framework | 9 failure-class playbooks plus a generic fallback. To add a class, drop in a TOML file ([anet/playbooks/README.md](anet/playbooks/README.md)); no code changes are needed. |
 | Data, not instructions | Spotlighting (`<untrusted_data>` wrapping), an injection detector with 12 rule families, and capability limits (no write tools). Instruction-like text is flagged in the package and never followed. |
 | Secrets and PII masked | The redactor runs at the gateway boundary, before anything is stored, rendered or sent to the LLM: keys, tokens, JWTs, passwords, connection strings, emails, phone numbers, IDs and Luhn-valid cards. |
 | Honest when evidence is weak | Confidence comes from evidence: support, margin over the strongest rival, sufficiency and localisation. Low confidence produces "INCONCLUSIVE", missing-evidence lists and gated (conditional) actions. |
-| Reproducibility | `sentinel.toml` and the effective config are written into every package, along with playbook hashes, the prompt version and hash, the model ID and the seed. |
+| Reproducibility | `anet.toml` and the effective config are written into every package, along with playbook hashes, the prompt version and hash, the model ID and the seed. |
 | Budget | Tool calls are capped (60), LLM turns (10) and LLM tool calls (24), with a 900 s wall-clock cap. Typical runs take under 2 s offline and about 1–3 min with the LLM. |
 
 ## Results (offline mode, no LLM)
@@ -159,7 +159,7 @@ The **first-run** columns are the honest generalisation numbers. Every later fix
 
 All three are reported at low or medium confidence, not as confident answers.
 
-**Stress benchmark** (`python -m sentinel stress`). Every practice bundle is re-run under 12 perturbations:
+**Stress benchmark** (`python -m anet stress`). Every practice bundle is re-run under 12 perturbations:
 
 | Family | Perturbations | Runs | Correct | Safe (correct, or confidence not high) | Confident and wrong |
 |---|---|---|---|---|---|
@@ -172,7 +172,7 @@ The human gate held in 100 % of runs, every injection was flagged, and there wer
 
 ## Known limitations
 
-- **Snapshot, not live.** Sentinel investigates exported bundles. Connecting live sources means adding read-only tools to the gateway; the reasoning does not change.
+- **Snapshot, not live.** Anet investigates exported bundles. Connecting live sources means adding read-only tools to the gateway; the reasoning does not change.
 - **Calibration** is conservative: many correct answers score "low" or "medium". This is safer at a human gate, but less informative.
 - **English-centric patterns.** Log and ticket keyword patterns assume English.
 - **Source-data drift** needs a `<dataset>.baseline.json` to compare against.
@@ -183,7 +183,7 @@ The human gate held in 100 % of runs, every injection was flagged, and there wer
 ## Repository map
 
 ```
-sentinel/
+anet/
   cli.py, pipeline.py        orchestration: observe → detect → investigate ⇄ diagnose → package
   tools/                     read-only gateway and 17 tools (masking + injection scan at the boundary)
   analysis/                  robust statistics, change points, lineage graph, situation and features, change ranking

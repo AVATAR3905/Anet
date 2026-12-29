@@ -1,6 +1,6 @@
 {
   "incident_id": "INC-2008",
-  "tool_calls": 27,
+  "tool_calls": 29,
   "tool_calls_by_name": {
     "get_change": 5,
     "get_lineage": 2,
@@ -9,7 +9,7 @@
     "get_signal": 1,
     "get_table_metadata": 1,
     "list_alerts": 1,
-    "list_changes": 4,
+    "list_changes": 6,
     "list_files": 1,
     "list_runs": 1,
     "search_logs": 8,
@@ -22,19 +22,19 @@
   "output_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation_input_tokens": 0,
-  "evidence_items": 27,
+  "evidence_items": 29,
   "tool_calls_by_actor": {
     "orchestrator": 17,
     "playbook:sql_transformation_error": 3,
     "playbook:application_code_defect": 1,
     "playbook:data_quality_source": 2,
-    "playbook:api_rate_limit_dependency": 2,
-    "playbook:cloud_service_degradation": 2
+    "playbook:infra_config_change": 3,
+    "playbook:api_rate_limit_dependency": 3
   },
-  "wall_clock_seconds": 0.45,
+  "wall_clock_seconds": 0.52,
   "compute": {
-    "cpu_seconds": 0.42,
-    "process_peak_memory_mb": 30.4,
+    "cpu_seconds": 0.48,
+    "process_peak_memory_mb": 31.6,
     "cpu_count": 12,
     "python": "3.12.10",
     "platform": "win32"

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sentinel-incident-agent"
+name = "anet-incident-agent"
 version = "1.0.0"
 description = "Read-only AI incident investigation agent with evidence-grounded diagnosis and a mandatory human approval gate"
 requires-python = ">=3.11"
@@ -13,10 +13,10 @@ dependencies = []
 llm = ["anthropic>=2.23.0"]
 
 [project.scripts]
-sentinel = "sentinel.cli:main"
+anet = "anet.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["sentinel*"]
+include = ["anet*"]
 
 [tool.setuptools.package-data]
-"sentinel.playbooks" = ["*.toml", "README.md"]
+"anet.playbooks" = ["*.toml", "README.md"]

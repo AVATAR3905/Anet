@@ -1,6 +1,6 @@
 {
   "incident_id": "INC-2006",
-  "tool_calls": 20,
+  "tool_calls": 22,
   "tool_calls_by_name": {
     "get_change": 3,
     "get_lineage": 1,
@@ -8,7 +8,7 @@
     "get_signal": 1,
     "get_table_metadata": 1,
     "list_alerts": 1,
-    "list_changes": 2,
+    "list_changes": 4,
     "list_files": 1,
     "list_runs": 1,
     "list_tickets": 1,
@@ -23,17 +23,17 @@
   "output_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation_input_tokens": 0,
-  "evidence_items": 20,
+  "evidence_items": 22,
   "tool_calls_by_actor": {
     "orchestrator": 14,
     "playbook:data_quality_source": 2,
     "playbook:sql_transformation_error": 3,
-    "playbook:application_code_defect": 1
+    "playbook:infra_config_change": 3
   },
-  "wall_clock_seconds": 0.52,
+  "wall_clock_seconds": 0.61,
   "compute": {
-    "cpu_seconds": 0.53,
-    "process_peak_memory_mb": 30.0,
+    "cpu_seconds": 0.61,
+    "process_peak_memory_mb": 30.9,
     "cpu_count": 12,
     "python": "3.12.10",
     "platform": "win32"

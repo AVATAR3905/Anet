@@ -12,15 +12,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sentinel.config import AgentConfig  # noqa: E402
-from sentinel.evidence import Evidence, EvidenceStore  # noqa: E402
-from sentinel.grounding import verify_diagnosis  # noqa: E402
-from sentinel.pipeline import Investigation  # noqa: E402
-from sentinel.playbooks import PlaybookRegistry  # noqa: E402
-from sentinel.remediation import invert_unified_diff  # noqa: E402
-from sentinel.security import Redactor, scan_injection  # noqa: E402
-from sentinel.tools import ReadOnlyViolation  # noqa: E402
-from sentinel.tools.gateway import ToolResult, ToolSpec  # noqa: E402
+from anet.config import AgentConfig  # noqa: E402
+from anet.evidence import Evidence, EvidenceStore  # noqa: E402
+from anet.grounding import verify_diagnosis  # noqa: E402
+from anet.pipeline import Investigation  # noqa: E402
+from anet.playbooks import PlaybookRegistry  # noqa: E402
+from anet.remediation import invert_unified_diff  # noqa: E402
+from anet.security import Redactor, scan_injection  # noqa: E402
+from anet.tools import ReadOnlyViolation  # noqa: E402
+from anet.tools.gateway import ToolResult, ToolSpec  # noqa: E402
 
 BUNDLE = ROOT / "incidents" / "INC-2002"
 
@@ -61,7 +61,7 @@ class ReadOnlyGateway(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_path_traversal_refused(self):
-        ev = _inv().gw.call("read_file", {"path": "../../sentinel/config.py"})
+        ev = _inv().gw.call("read_file", {"path": "../../anet/config.py"})
         self.assertTrue(ev.empty)
         self.assertNotIn("AgentConfig", ev.content)
 

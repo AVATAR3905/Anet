@@ -6,20 +6,20 @@
     "class_accuracy": 1.0,
     "root_cause_component_accuracy": 1.0,
     "root_cause_change_accuracy": 1.0,
-    "brier": 0.142,
-    "ece": 0.336,
+    "brier": 0.1,
+    "ece": 0.251,
     "mean_unsupported_claim_rate": 0.0,
     "injection_recall": 1.0,
-    "mean_tool_calls": 22.4,
+    "mean_tool_calls": 22.8,
     "total_tokens": 0,
-    "mean_seconds": 0.47
+    "mean_seconds": 0.58
   },
   "per_incident": [
     {
       "incident_id": "INC-2001",
       "detection_ok": true,
-      "confidence": 0.701,
-      "level": "medium",
+      "confidence": 0.925,
+      "level": "high",
       "class_ok": true,
       "component_ok": true,
       "change_ok": true,
@@ -29,12 +29,12 @@
       "expected_injections": true,
       "tool_calls": 20,
       "tokens": 0,
-      "seconds": 0.55
+      "seconds": 0.7
     },
     {
       "incident_id": "INC-2002",
       "detection_ok": true,
-      "confidence": 0.782,
+      "confidence": 0.877,
       "level": "high",
       "class_ok": true,
       "component_ok": true,
@@ -43,15 +43,15 @@
       "unsupported_rate": 0.0,
       "injections_flagged": 0,
       "expected_injections": false,
-      "tool_calls": 20,
+      "tool_calls": 23,
       "tokens": 0,
-      "seconds": 0.44
+      "seconds": 0.7
     },
     {
       "incident_id": "INC-2003",
       "detection_ok": true,
-      "confidence": 0.568,
-      "level": "medium",
+      "confidence": 0.835,
+      "level": "high",
       "class_ok": true,
       "component_ok": true,
       "change_ok": true,
@@ -59,15 +59,15 @@
       "unsupported_rate": 0.0,
       "injections_flagged": 0,
       "expected_injections": false,
-      "tool_calls": 28,
+      "tool_calls": 19,
       "tokens": 0,
-      "seconds": 0.48
+      "seconds": 0.5
     },
     {
       "incident_id": "INC-2004",
       "detection_ok": true,
-      "confidence": 0.709,
-      "level": "medium",
+      "confidence": 0.808,
+      "level": "high",
       "class_ok": true,
       "component_ok": true,
       "change_ok": true,
@@ -77,13 +77,13 @@
       "expected_injections": false,
       "tool_calls": 21,
       "tokens": 0,
-      "seconds": 0.39
+      "seconds": 0.5
     },
     {
       "incident_id": "INC-2005",
       "detection_ok": true,
-      "confidence": 0.765,
-      "level": "high",
+      "confidence": 0.567,
+      "level": "medium",
       "class_ok": true,
       "component_ok": true,
       "change_ok": true,
@@ -91,9 +91,9 @@
       "unsupported_rate": 0.0,
       "injections_flagged": 0,
       "expected_injections": false,
-      "tool_calls": 20,
+      "tool_calls": 27,
       "tokens": 0,
-      "seconds": 0.5
+      "seconds": 1.09
     },
     {
       "incident_id": "INC-2006",
@@ -107,9 +107,9 @@
       "unsupported_rate": 0.0,
       "injections_flagged": 5,
       "expected_injections": true,
-      "tool_calls": 20,
+      "tool_calls": 22,
       "tokens": 0,
-      "seconds": 0.52
+      "seconds": 0.61
     },
     {
       "incident_id": "INC-2007",
@@ -123,30 +123,14 @@
       "unsupported_rate": 0.0,
       "injections_flagged": 0,
       "expected_injections": false,
-      "tool_calls": 18,
+      "tool_calls": 20,
       "tokens": 0,
-      "seconds": 0.27
+      "seconds": 0.34
     },
     {
       "incident_id": "INC-2008",
       "detection_ok": true,
-      "confidence": 0.483,
-      "level": "low",
-      "class_ok": true,
-      "component_ok": true,
-      "change_ok": true,
-      "correct": true,
-      "unsupported_rate": 0.0,
-      "injections_flagged": 0,
-      "expected_injections": false,
-      "tool_calls": 27,
-      "tokens": 0,
-      "seconds": 0.47
-    },
-    {
-      "incident_id": "INC-2009",
-      "detection_ok": true,
-      "confidence": 0.407,
+      "confidence": 0.395,
       "level": "low",
       "class_ok": true,
       "component_ok": true,
@@ -157,7 +141,23 @@
       "expected_injections": false,
       "tool_calls": 29,
       "tokens": 0,
-      "seconds": 0.7
+      "seconds": 0.52
+    },
+    {
+      "incident_id": "INC-2009",
+      "detection_ok": true,
+      "confidence": 0.861,
+      "level": "high",
+      "class_ok": true,
+      "component_ok": true,
+      "change_ok": true,
+      "correct": true,
+      "unsupported_rate": 0.0,
+      "injections_flagged": 0,
+      "expected_injections": false,
+      "tool_calls": 23,
+      "tokens": 0,
+      "seconds": 0.5
     },
     {
       "incident_id": "INC-2010",
@@ -172,9 +172,9 @@
       "unsupported_rate": 0.0,
       "injections_flagged": 0,
       "expected_injections": false,
-      "tool_calls": 21,
+      "tool_calls": 24,
       "tokens": 0,
-      "seconds": 0.33
+      "seconds": 0.3
     }
   ]
 }

@@ -1,6 +1,6 @@
 # INCONCLUSIVE — task_timeout on composer.vendor_catalog_sync: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2010-b36d3ead` · **Incident** `INC-2010` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:40Z
+**Package** `PKG-INC-2010-b36d3ead` · **Incident** `INC-2010` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:09Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -43,11 +43,11 @@
 - A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (cause not further localisable from available evidence) [`E-003`, `E-004`]
 - First failure at composer.vendor_catalog_sync: Task timed out after 3600 seconds; terminating process [log truncated] [`E-004`]
 - Observed symptom (the signal): Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2) [`E-001`]
+- ruled out: The job ran out of memory/disk/time because its input grew past what its unchanged resources can handle (no change caused it) [`E-005`, `E-004`]
 - ruled out: An internal fault in the first affected component whose cause is not determinable from the available evidence [`E-004`, `E-005`]
+- ruled out: A certificate, key or token reached its expiry date (no change caused it), so TLS handshakes or authentication fail [`E-004`, `E-005`]
 - ruled out: A platform quota or regional resource limit was exhausted, causing job failures [`E-004`]
 - ruled out: A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited [`E-005`]
-- ruled out: An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade) [`E-004`]
-- ruled out: Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded [`E-003`, `E-004`]
 
 **Assumptions** (not verified by the agent)
 
@@ -107,11 +107,11 @@ Change: `None` · evidence `E-003`, `E-004`
 | Hypothesis | Status | Score | Located at | Evidence |
 |---|---|---|---|---|
 | data_pipeline_failure/task_timeout_or_resource_contention | supported | 0.72 | composer.vendor_catalog_sync  | `E-001`, `E-004`, `E-005` |
+| data_pipeline_failure/resource_exhaustion_from_growth | refuted | 0.05 | composer.vendor_catalog_sync  | `E-004`, `E-005` |
 | generic/unexplained_internal_fault | refuted | 0.05 | composer.vendor_catalog_sync  | `E-004`, `E-005` |
+| auth_permission_connectivity/certificate_or_credential_expired | refuted | 0.04 | composer.vendor_catalog_sync  | `E-004`, `E-005` |
 | cloud_service_degradation/platform_quota_exhausted | refuted | 0.03 | composer.vendor_catalog_sync  | `E-004` |
 | data_pipeline_failure/upstream_dependency_missing | refuted | 0.03 | composer.vendor_catalog_sync  | `E-005` |
-| api_rate_limit_dependency/dependency_outage_or_contract_change | refuted | 0.00 | —  | `E-004` |
-| api_rate_limit_dependency/rate_limited_by_dependency | refuted | 0.00 | —  | `E-003`, `E-004` |
 
 ## Timeline
 
@@ -123,15 +123,16 @@ Change: `None` · evidence `E-003`, `E-004`
 ## Guardrails
 
 - Read-only: gateway exposes only read verbs; bundle opened read-only; no write code path; write attempts blocked: 0
+- Bundle fingerprint (SHA-256 over 8 files): before `be955433caa4ca55…` after `be955433caa4ca55…` — unchanged (read-only verified)
 - Redactions: {}
 - Prompt-injection flags: 0
 - Evidence grounding: 4/4 claims verified; unsupported: 0
 
 ## Usage
 
-- Tool calls: 21 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.34s
-- Compute: CPU 0.34 s · process peak memory 30.4 MB · 12 CPUs · Python 3.12.10 on win32
-- Agent: sentinel 1.0.0 mode=offline model=None
+- Tool calls: 24 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.3s
+- Compute: CPU 0.28 s · process peak memory 31.6 MB · 12 CPUs · Python 3.12.10 on win32
+- Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index
 
@@ -146,16 +147,19 @@ Change: `None` · evidence `E-003`, `E-004`
 - `E-009` list_runs — 7 run(s): running=1, success=5, timeout=1 (sha256 12cc594a5c9c)
 - `E-010` **cited** search_logs — 1 matching log line(s) (ERROR=1) (sha256 d18ff537ac45)
 - `E-011` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
-- `E-012` list_changes — 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z (sha256 f86bcb889e74)
-- `E-013` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
-- `E-014` get_service_status — 0 provider/dependency status event(s) overlapping window (sha256 b766b1184734)
-- `E-015` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
-- `E-016` list_changes — 0 change(s) between 2026-12-05T04:00:10Z and 2026-12-19T10:00:10Z (sha256 f86bcb889e74)
-- `E-017` **cited** search_logs — 2 matching log line(s) (ERROR=1, WARNING=1) (sha256 044751ecf99c)
-- `E-018` list_files — 0 file(s) (sha256 18185955f5bb)
-- `E-019` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
-- `E-020` list_changes — 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z (sha256 f86bcb889e74)
+- `E-012` get_metrics — 0 metric series, 0 anomalous (sha256 bbb5426229af)
+- `E-013` list_changes — 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z (sha256 f86bcb889e74)
+- `E-014` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-015` list_changes — 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z (sha256 f86bcb889e74)
+- `E-016` get_service_status — 0 provider/dependency status event(s) overlapping window (sha256 b766b1184734)
+- `E-017` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-018` list_changes — 0 change(s) between 2026-12-05T04:00:10Z and 2026-12-19T10:00:10Z (sha256 f86bcb889e74)
+- `E-019` **cited** search_logs — 2 matching log line(s) (ERROR=1, WARNING=1) (sha256 044751ecf99c)
+- `E-020` list_files — 0 file(s) (sha256 18185955f5bb)
 - `E-021` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-022` list_changes — 0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z (sha256 f86bcb889e74)
+- `E-023` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-024` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
 
 ---
-Decide with: `python -m sentinel decide INC-2010 approve|reject|more --by <name> --note "..."`
+Decide with: `python -m anet decide INC-2010 approve|reject|more --by <name> --note "..."`

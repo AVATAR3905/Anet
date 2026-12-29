@@ -10,10 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sentinel.config import AgentConfig  # noqa: E402
-from sentinel.pipeline import Investigation  # noqa: E402
-from sentinel.playbooks import PlaybookRegistry  # noqa: E402
-from sentinel.render import render_html, render_markdown  # noqa: E402
+from anet.config import AgentConfig  # noqa: E402
+from anet.pipeline import Investigation  # noqa: E402
+from anet.playbooks import PlaybookRegistry  # noqa: E402
+from anet.render import render_html, render_markdown  # noqa: E402
 
 BUNDLES = ["INC-2001", "INC-2006", "INC-2009"]
 CFG = AgentConfig.load(mode="offline")

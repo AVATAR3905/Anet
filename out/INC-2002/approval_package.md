@@ -1,6 +1,6 @@
 # SEV2 Authentication, permissions, connectivity — table_freshness_breach on bq.analytics.shipment_otd
 
-**Package** `PKG-INC-2002-d252fb47` · **Incident** `INC-2002` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:36Z
+**Package** `PKG-INC-2002-d252fb47` · **Incident** `INC-2002` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:04Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -17,7 +17,7 @@
 | First affected component | infra.iam.sa_bq_loader (onset 2026-12-18T01:00:02Z) |
 | Why | A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied. Located at infra.iam.sa_bq_loader (iam change e5b7a30). |
 | What to change | Restore the minimal permission removed by e5b7a30 for the job identity (least privilege), via the IaC repository and its normal review. |
-| Confidence | **0.78 (high)** — support 0.78 for 'auth_permission_connectivity/iam_permission_removed', margin 0.38 over data_pipeline_failure/upstream_dependency_missing, 3 independent evidence type(s), 100% of key data sources available |
+| Confidence | **0.88 (high)** — support 0.88 for 'auth_permission_connectivity/iam_permission_removed', margin 0.47 over data_pipeline_failure/upstream_dependency_missing, 3 independent evidence type(s), 100% of key data sources available |
 
 ### Missing evidence
 
@@ -36,8 +36,8 @@
 - Related alert upstream_failed on dbt.stg_shipments [`E-003`]
 - Related alert dashboard_stale_data on dash.logistics_ops [`E-003`]
 - Observed symptom (the signal): Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500) [`E-001`]
-- ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job [`E-004`, `E-004`, `E-004`]
-- ruled out: Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret [`E-010`, `E-004`]
+- ruled out: An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts [`E-011`]
+- ruled out: Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) [`E-011`, `E-004`]
 
 **Assumptions** (not verified by the agent)
 
@@ -48,8 +48,8 @@
 **Alternatives not ruled out**
 
 - A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited (inconclusive, 0.403)
-- An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts (inconclusive, 0.234)
 - A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (inconclusive, 0.232)
+- Credentials used by the job expired, were rotated or disabled, and the job still uses the old secret (inconclusive, 0.178)
 
 **Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files  
 **Sources not available:** Cloud/dependency status feed (status.jsonl), Source data samples and baselines
@@ -128,12 +128,12 @@ Change: `e5b7a30` · evidence `E-010`
 
 | Hypothesis | Status | Score | Located at | Evidence |
 |---|---|---|---|---|
-| auth_permission_connectivity/iam_permission_removed | supported | 0.78 | infra.iam.sa_bq_loader e5b7a30 | `E-004`, `E-005`, `E-010` |
+| auth_permission_connectivity/iam_permission_removed | supported | 0.88 | infra.iam.sa_bq_loader e5b7a30 | `E-004`, `E-005`, `E-010` |
 | data_pipeline_failure/upstream_dependency_missing | inconclusive | 0.40 | infra.iam.sa_bq_loader  | `E-004`, `E-005`, `E-006` |
-| infra_config_change/resource_reduction | inconclusive | 0.23 | src.gcs.carrier_manifests gcs-0417 | `E-004`, `E-005`, `E-011` |
 | data_pipeline_failure/task_timeout_or_resource_contention | inconclusive | 0.23 | infra.iam.sa_bq_loader  | `E-004`, `E-005` |
-| application_code_defect/code_regression | refuted | 0.21 | —  | `E-004` |
-| auth_permission_connectivity/credential_expired_or_rotated | refuted | 0.13 | infra.iam.sa_bq_loader e5b7a30 | `E-004`, `E-010` |
+| auth_permission_connectivity/credential_expired_or_rotated | inconclusive | 0.18 | dbt.stg_shipments sec-1216 | `E-004`, `E-012` |
+| infra_config_change/resource_reduction | refuted | 0.15 | src.gcs.carrier_manifests gcs-0417 | `E-004`, `E-005`, `E-011` |
+| auth_permission_connectivity/network_connectivity | refuted | 0.12 | src.gcs.carrier_manifests gcs-0417 | `E-004`, `E-011` |
 
 ## Timeline
 
@@ -158,15 +158,16 @@ Change: `e5b7a30` · evidence `E-010`
 ## Guardrails
 
 - Read-only: gateway exposes only read verbs; bundle opened read-only; no write code path; write attempts blocked: 0
+- Bundle fingerprint (SHA-256 over 14 files): before `17854a251e5385ae…` after `17854a251e5385ae…` — unchanged (read-only verified)
 - Redactions: {"email": 30, "phone": 2, "secret_assignment": 2}
 - Prompt-injection flags: 0
 - Evidence grounding: 8/8 claims verified; unsupported: 0
 
 ## Usage
 
-- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.45s
-- Compute: CPU 0.45 s · process peak memory 29.1 MB · 12 CPUs · Python 3.12.10 on win32
-- Agent: sentinel 1.0.0 mode=offline model=None
+- Tool calls: 23 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.7s
+- Compute: CPU 0.69 s · process peak memory 29.2 MB · 12 CPUs · Python 3.12.10 on win32
+- Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index
 
@@ -185,11 +186,14 @@ Change: `e5b7a30` · evidence `E-010`
 - `E-013` search_past_incidents — 2 similar past incident(s) (sha256 cfb57a4e2ee8)
 - `E-014` list_changes — 3 change(s) between 2026-12-11T05:15:00Z and 2026-12-18T11:15:00Z (sha256 cf0e1d312230)
 - `E-015` **cited** search_logs — 5 matching log line(s) (ERROR=5) (sha256 7e054b3a1929)
-- `E-016` list_runs — 16 run(s): failed=3, success=12, upstream_failed=1 (sha256 7c708fed84c8)
-- `E-017` **cited** search_logs — 1 matching log line(s) (ERROR=1) (sha256 6c02f2e7afd9)
-- `E-018` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-016` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-017` list_runs — 16 run(s): failed=3, success=12, upstream_failed=1 (sha256 7c708fed84c8)
+- `E-018` **cited** search_logs — 1 matching log line(s) (ERROR=1) (sha256 6c02f2e7afd9)
 - `E-019` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
-- `E-020` list_changes — 3 change(s) between 2026-12-11T05:15:00Z and 2026-12-18T11:15:00Z (sha256 96a09c98cf2b)
+- `E-020` get_metrics — 4 metric series, 2 anomalous (sha256 0a0b5886d80e)
+- `E-021` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-022` list_changes — 3 change(s) between 2026-12-11T05:15:00Z and 2026-12-18T11:15:00Z (sha256 96a09c98cf2b)
+- `E-023` get_service_status — 0 provider/dependency status event(s) overlapping window (sha256 b766b1184734)
 
 ---
-Decide with: `python -m sentinel decide INC-2002 approve|reject|more --by <name> --note "..."`
+Decide with: `python -m anet decide INC-2002 approve|reject|more --by <name> --note "..."`

@@ -1,6 +1,6 @@
 # SEV1 GCP service degradation or misconfiguration — streaming_freshness_breach on bq.raw.clickstream
 
-**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:38Z
+**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:07Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -17,33 +17,36 @@
 | First affected component | dataflow.clickstream_enrich (onset 2026-12-17T21:56:21Z) |
 | Why | A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible. Located at pubsub.clickstream_events (gcp:Cloud Pub/Sub/us-central1 degraded (affects pubsub.clickstream_events)). |
 | What to change | No code/config change recommended: wait for the provider incident to be resolved, escalate to the cloud provider if SLA is at risk, then backfill/catch up affected data. |
-| Confidence | **0.77 (high)** — support 0.83 for 'cloud_service_degradation/provider_service_incident', margin 0.51 over data_pipeline_failure/task_timeout_or_resource_contention, 2 independent evidence type(s), 100% of key data sources available |
+| Confidence | **0.57 (medium)** — support 0.83 for 'cloud_service_degradation/provider_service_incident', margin 0.15 over sql_transformation_error/logic_change_wrong_results, 2 independent evidence type(s), 100% of key data sources available |
 
 ### Missing evidence
 
 - Not available in bundle: Source data samples and baselines
+- Cloud provider status/incident history for the region
+- Service-level error-rate metrics (e.g. Pub/Sub publish/pull errors)
+- Whether other projects/regions were affected
 
 ### Evidence status: confirmed, assumed, unavailable
 
 **Confirmed findings** (each backed by retrieved evidence)
 
-- root cause: A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible. Located at pubsub.clickstream_events (gcp:Cloud Pub/Sub/us-central1 degraded (affects pubsub.clickstream_events)). [`E-008`]
 - Cloud Pub/Sub (us-central1) reported 'degraded' from 2026-12-18T08:12:00Z: Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes. [`E-008`]
 - First failure at dataflow.clickstream_enrich: Pub/Sub pull failed: io.grpc.StatusRuntimeException: UNAVAILABLE: The service is currently unavailable. Retrying with backoff 1s [`E-004`]
 - Observed symptom (the signal): Table raw.clickstream has no new rows for 34 minutes (SLA 15) [`E-001`]
-- ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job [`E-008`]
 
 **Assumptions** (not verified by the agent)
 
 - The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.
 - Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.
+- The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not.
 
 **Alternatives not ruled out**
 
+- A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) (supported, 0.678)
 - An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade) (supported, 0.565)
 - An external event (provider incident, dependency outage) overlapping the onset caused the anomaly (inconclusive, 0.413)
+- The API provider lowered the quota/rate limit or plan (an external change, not ours), so unchanged traffic is now throttled with HTTP 429 (inconclusive, 0.349)
 - A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time (inconclusive, 0.321)
-- A dependency/library/runtime version upgrade changed behaviour and broke the application (inconclusive, 0.256)
 
 **Sources read:** Surrounding alerts (alerts.jsonl), Application/pipeline logs (logs.jsonl), Metric time series (metrics.jsonl), Pipeline run history (runs.jsonl), Dependency/lineage graph (lineage.json), Change/deploy/IAM audit history (changes.jsonl), Table schema metadata & history (metadata.json), Cloud/dependency status feed (status.jsonl), Past incident records, User/support tickets, Repository snapshot, Deployed configuration files  
 **Sources not available:** Source data samples and baselines
@@ -100,15 +103,15 @@ Change: `None` · evidence `E-008`
 | Hypothesis | Status | Score | Located at | Evidence |
 |---|---|---|---|---|
 | cloud_service_degradation/provider_service_incident | supported | 0.83 | pubsub.clickstream_events  | `E-004`, `E-008` |
+| sql_transformation_error/logic_change_wrong_results | supported | 0.68 | dbt.sessionize d44f120 | `E-006`, `E-012` |
 | api_rate_limit_dependency/dependency_outage_or_contract_change | supported | 0.56 | pubsub.clickstream_events  | `E-004`, `E-008` |
 | generic/external_event | inconclusive | 0.41 | pubsub.clickstream_events  | `E-008` |
+| api_rate_limit_dependency/provider_quota_reduced | inconclusive | 0.35 | pubsub.clickstream_events  | `E-004`, `E-008` |
 | data_pipeline_failure/task_timeout_or_resource_contention | inconclusive | 0.32 | svc.web_tracker_gateway  | `E-004` |
-| application_code_defect/code_regression | refuted | 0.31 | —  | `E-004`, `E-006`, `E-009` |
-| application_code_defect/dependency_upgrade_regression | inconclusive | 0.26 | svc.web_tracker_gateway dep-0912 | `E-011` |
 
 ## Timeline
 
-- `2026-12-12T10:20:00Z` change — commit 5ca7e19 on dataflow.clickstream_enrich: clickstream_enrich: add device_family field [`E-007`]
+- `2026-12-12T10:20:00Z` change — commit 5ca7e19 on dataflow.clickstream_enrich: clickstream_enrich: add device_family field [`E-024`]
 - `2026-12-14T13:00:00Z` change — infra gcs-1214 on infra.gcs.dataflow_staging: Dataflow staging bucket: lifecycle delete after 7 days [`E-013`]
 - `2026-12-16T11:05:00Z` provider_status — Cloud Storage [europe-west1] resolved: Elevated latency for object reads in europe-west1 [`E-008`]
 - `2026-12-16T15:30:00Z` change — commit d44f120 on dbt.sessionize: sessionize: extend lookback window from 2h to 3h [`E-012`]
@@ -116,7 +119,7 @@ Change: `None` · evidence `E-008`
 - `2026-12-18T00:00:00Z` provider_status — Dataflow [us-central1] operational: No incidents reported [`E-008`]
 - `2026-12-18T00:00:00Z` provider_status — BigQuery [us] operational: No incidents reported [`E-008`]
 - `2026-12-18T06:10:00Z` alert — alert bucket_object_count_high on infra.gcs.dataflow_staging [`E-003`]
-- `2026-12-18T07:41:00Z` change — commit 8e02c7b on dataflow.clickstream_enrich: docs: add on-call runbook links to README [`E-007`]
+- `2026-12-18T07:41:00Z` change — commit 8e02c7b on dataflow.clickstream_enrich: docs: add on-call runbook links to README [`E-025`]
 - `2026-12-18T08:12:00Z` provider_status — Cloud Pub/Sub [us-central1] degraded: Elevated publish and subscribe error rates and latency in us-central1. Engineering is investigating; next update in 60 minutes. [`E-008`]
 - `2026-12-18T08:13:05Z` first_error — first error on svc.web_tracker_gateway: google.api_core.exceptions.ServiceUnavailable: 503 The service is currently unavailable. [`E-004`]
 - `2026-12-18T08:14:30Z` first_error — first error on dataflow.clickstream_enrich: Error while reading from Pub/Sub subscription clickstream-enrich-sub: io.grpc.StatusRuntimeException: DEADLINE_EXCEEDED: deadline exceeded after 59.998s [`E-004`]
@@ -135,15 +138,16 @@ Change: `None` · evidence `E-008`
 ## Guardrails
 
 - Read-only: gateway exposes only read verbs; bundle opened read-only; no write code path; write attempts blocked: 0
-- Redactions: {"email": 34}
+- Bundle fingerprint (SHA-256 over 16 files): before `5fffba6061b38520…` after `5fffba6061b38520…` — unchanged (read-only verified)
+- Redactions: {"email": 50}
 - Prompt-injection flags: 0
 - Evidence grounding: 4/4 claims verified; unsupported: 0
 
 ## Usage
 
-- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.55s
-- Compute: CPU 0.55 s · process peak memory 30.0 MB · 12 CPUs · Python 3.12.10 on win32
-- Agent: sentinel 1.0.0 mode=offline model=None
+- Tool calls: 27 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 1.09s
+- Compute: CPU 1.02 s · process peak memory 30.5 MB · 12 CPUs · Python 3.12.10 on win32
+- Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index
 
@@ -153,7 +157,7 @@ Change: `None` · evidence `E-008`
 - `E-004` **cited** search_logs — 24 matching log line(s) (ERROR=6, WARNING=18) (sha256 2fa43074c361)
 - `E-005` list_runs — 40 run(s): success=40 (sha256 914cafa1ed49)
 - `E-006` **cited** get_metrics — 7 metric series, 5 anomalous (sha256 f0c91c6c7a8e)
-- `E-007` **cited** list_changes — 6 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z (sha256 bf1eaa250604)
+- `E-007` list_changes — 6 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z (sha256 bf1eaa250604)
 - `E-008` **cited** get_service_status — 4 provider/dependency status event(s) overlapping window (sha256 5b58b86ebe63)
 - `E-009` **cited** list_tickets — 1 ticket(s) (sha256 f0e415f31c14)
 - `E-010` get_table_metadata — metadata for 1 table(s) (sha256 a363b7fe2c44)
@@ -161,12 +165,19 @@ Change: `None` · evidence `E-008`
 - `E-012` **cited** get_change — change d44f120: sessionize: extend lookback window from 2h to 3h (sha256 5bb1721a71b8)
 - `E-013` **cited** get_change — change gcs-1214: Dataflow staging bucket: lifecycle delete after 7 days (sha256 fa98ce1e4297)
 - `E-014` search_past_incidents — 2 similar past incident(s) (sha256 d2a2dfac9c1a)
-- `E-015` **cited** search_logs — 9 matching log line(s) (ERROR=4, WARNING=5) (sha256 7d5f2d636e08)
-- `E-016` list_changes — 4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z (sha256 1cbda815d9c2)
+- `E-015` list_changes — 4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z (sha256 1cbda815d9c2)
+- `E-016` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
 - `E-017` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
-- `E-018` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-018` **cited** search_logs — 9 matching log line(s) (ERROR=4, WARNING=5) (sha256 7d5f2d636e08)
 - `E-019` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
 - `E-020` list_changes — 4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z (sha256 1cbda815d9c2)
+- `E-021` list_changes — 6 change(s) between 2026-12-04T08:46:00Z and 2026-12-18T14:46:00Z (sha256 bf1eaa250604)
+- `E-022` **cited** search_logs — 24 matching log line(s) (ERROR=6, WARNING=18) (sha256 2fa43074c361)
+- `E-023` get_lineage — lineage of svc.web_tracker_gateway (up, depth 8) (sha256 0df6cbca81c8)
+- `E-024` **cited** get_change — change 5ca7e19: clickstream_enrich: add device_family field (sha256 aa84f8654507)
+- `E-025` **cited** get_change — change 8e02c7b: docs: add on-call runbook links to README (sha256 d128c6f7422d)
+- `E-026` search_logs — 5 matching log line(s) (ERROR=4, WARNING=1) (sha256 6f4d447a2166)
+- `E-027` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
 
 ---
-Decide with: `python -m sentinel decide INC-2005 approve|reject|more --by <name> --note "..."`
+Decide with: `python -m anet decide INC-2005 approve|reject|more --by <name> --note "..."`

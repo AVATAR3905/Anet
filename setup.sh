@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 PY=python3
 command -v "$PY" >/dev/null 2>&1 || PY=python
 "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' || {
-  echo "Sentinel needs Python 3.11 or newer (found: $("$PY" --version 2>&1))"; exit 1; }
+  echo "Anet needs Python 3.11 or newer (found: $("$PY" --version 2>&1))"; exit 1; }
 
 if [ -d .venv ] || "$PY" -m venv .venv >/dev/null 2>&1; then
   . .venv/bin/activate
@@ -22,9 +22,9 @@ fi
   || echo "note: optional dependency 'anthropic' not installed; offline mode still works"
 
 "$PY" -m unittest discover -s tests
-"$PY" -m sentinel run-all --incidents incidents --out out
+"$PY" -m anet run-all --incidents incidents --out out
 echo
-echo "Open out/index.html, or review and decide in the browser with:  $PY -m sentinel serve"
+echo "Open out/index.html, or review and decide in the browser with:  $PY -m anet serve"
 echo "Optional AI agent (Claude, OpenAI, Gemini, a local Ollama, your own class, or MCP): see docs/AGENTS.md"
 echo "  e.g. run-all --provider anthropic   (with ANTHROPIC_API_KEY set)   or   run-all --provider ollama --model <model>"
-echo "Test the agent adapters without a key:  $PY -m sentinel selftest-llm"
+echo "Test the agent adapters without a key:  $PY -m anet selftest-llm"

@@ -2,7 +2,7 @@
 
 No key, no network. Each scenario checks the API contract (the mock answers violations with
 HTTP 400, like the real API) and that the outcome is safe: the LLM result is used, or the run
-falls back cleanly to the deterministic diagnosis. See sentinel/devtools/mock_api.py.
+falls back cleanly to the deterministic diagnosis. See anet/devtools/mock_api.py.
 """
 import sys
 import unittest
@@ -22,15 +22,15 @@ except ImportError:
 class MockAPIContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        from sentinel.config import AgentConfig
-        from sentinel.pipeline import Investigation
-        from sentinel.playbooks import PlaybookRegistry
+        from anet.config import AgentConfig
+        from anet.pipeline import Investigation
+        from anet.playbooks import PlaybookRegistry
         cls.bundle = ROOT / "incidents" / "INC-2002"
         cls.reg = PlaybookRegistry.load()
         cls.offline = Investigation(cls.bundle, AgentConfig.load(mode="offline"), cls.reg).run()
 
     def _check(self, scenario, bundle=None):
-        from sentinel.devtools.selftest import run_scenario
+        from anet.devtools.selftest import run_scenario
         r = run_scenario(scenario, bundle or self.bundle, self.reg, None if bundle else self.offline)
         failed = [k for k, v in r["checks"].items() if not v]
         self.assertEqual(r["violations"], [], f"{scenario}: API contract violations")
@@ -66,7 +66,7 @@ class MockAPIContract(unittest.TestCase):
 
     def test_validator_rejects_bad_requests(self):
         import anthropic
-        from sentinel.devtools.mock_api import MockAnthropic
+        from anet.devtools.mock_api import MockAnthropic
         with MockAnthropic() as api:
             c = anthropic.Anthropic(base_url=api.url, api_key="k", max_retries=0)
             for kw in (dict(extra_body={"temperature": 0.2}),

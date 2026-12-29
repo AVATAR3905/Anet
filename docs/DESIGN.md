@@ -1,4 +1,4 @@
-# Sentinel — design (4 pages)
+# Anet — design (4 pages)
 
 ## 1. Problem framing
 
@@ -8,7 +8,7 @@ The agent receives an incident bundle. It must decide whether the signal is real
 2. **Safety.** The agent is read-only, injection-resistant and keeps secrets masked.
 3. **Generality.** Hidden incidents of new classes must work without code changes.
 
-We therefore designed Sentinel as a deterministic, auditable evidence engine. An LLM investigator can explore through it, but it cannot bypass it.
+We therefore designed Anet as a deterministic, auditable evidence engine. An LLM investigator can explore through it, but it cannot bypass it.
 
 ## 2. Architecture
 
@@ -72,7 +72,7 @@ The levels are high ≥ 0.75, medium ≥ 0.5 and low otherwise. Without a lineag
 | Failure handling | A start-up check (one free Models API call) disables the LLM when the credentials or model access don't work. During a run, retries with backoff cover 429/5xx/overload. Refusals, malformed answers, cut-off tool calls and any unexpected error fall back to the deterministic diagnosis. The package records `llm-fallback-offline (reason)` and the trace logs why. If the API rejects an optional feature (the fallback beta or cache_control), the request is retried without it. |
 | Testing without a key | `selftest-llm` and `tests/test_llm_contract.py` run the real SDK and loop against a local mock of the Messages API. The mock validates every request (no sampling parameters, no forced tool_choice, alternating roles ending on the user, tool calls answered first, thinking blocks returned unchanged, strict JSON schemas) and injects 10 failure modes. |
 | Default | Offline. Claude is opt-in (`--mode auto` or `llm`), so a re-run is reproducible and never spends the reviewer's credits unexpectedly. |
-| Any agent | The brief, tool execution, sanitising and logging are provider-neutral (`reasoning/common.py`); adapters only translate the wire format. Three ways in: (1) `--provider` with the Anthropic SDK, or one standard-library adapter for any OpenAI-compatible server (OpenAI, Gemini, Groq, OpenRouter, Mistral, Ollama, LM Studio, vLLM), which steps down when a server lacks JSON-schema output, `max_tokens` or tools; (2) `--provider module:Class` for your own agent; (3) `sentinel mcp`, an MCP server through which an external agent drives the read-only tools and submits a diagnosis. Every route ends in the same grounding, confidence cap and human gate. See [AGENTS.md](AGENTS.md). |
+| Any agent | The brief, tool execution, sanitising and logging are provider-neutral (`reasoning/common.py`); adapters only translate the wire format. Three ways in: (1) `--provider` with the Anthropic SDK, or one standard-library adapter for any OpenAI-compatible server (OpenAI, Gemini, Groq, OpenRouter, Mistral, Ollama, LM Studio, vLLM), which steps down when a server lacks JSON-schema output, `max_tokens` or tools; (2) `--provider module:Class` for your own agent; (3) `anet mcp`, an MCP server through which an external agent drives the read-only tools and submits a diagnosis. Every route ends in the same grounding, confidence cap and human gate. See [AGENTS.md](AGENTS.md). |
 | Why not a hosted agent runtime | Every tool call must pass through our read-only gateway, the run must stop at a human gate, and judges must be able to re-run locally. A manual loop gives that control. |
 | Data protection | Only redacted evidence leaves the machine. Prompts are versioned (`PROMPT_VERSION`) and hashed into each package. |
 
@@ -110,7 +110,7 @@ Practice set, offline: 10/10 on detection, class, root-cause component and chang
 
 No first-run answer was high-confidence and wrong. Each miss was then analysed and fixed only generically: change semantics, seasonality, relevance of provider events, the delivering source and required mechanisms. The sets are now at 12/12 and 11/14 and serve as development sets.
 
-**Stress benchmark** (`sentinel stress`, a generator separate from the agent, FAQ Q27). The 6 invariant perturbations (renamed ids, a one-year time shift, shuffling, noise, a decoy commit, injections) keep 100 % of answers. The 6 degrading ones (drop logs, changes, runs/metrics, lineage, code/config, or use a free-text signal) keep 83 % correct and 100 % *safe*, meaning correct or not high-confidence, with 0 % confident-wrong.
+**Stress benchmark** (`anet stress`, a generator separate from the agent, FAQ Q27). The 6 invariant perturbations (renamed ids, a one-year time shift, shuffling, noise, a decoy commit, injections) keep 100 % of answers. The 6 degrading ones (drop logs, changes, runs/metrics, lineage, code/config, or use a free-text signal) keep 83 % correct and 100 % *safe*, meaning correct or not high-confidence, with 0 % confident-wrong.
 
 Each run takes about 22 tool calls and under 1 s. A bundle with 20× the practice data (weeks of history) runs in a few seconds: change-point search computes each baseline once and scans long series on a coarse grid, then refines locally.
 

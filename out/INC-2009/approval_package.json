@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2009-1d93eef9",
   "incident_id": "INC-2009",
-  "generated_at": "2026-12-23T09:51:40Z",
+  "generated_at": "2026-12-29T16:50:09Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -17,17 +17,17 @@
     "statement": "The agent has stopped. It is read-only, cannot apply any change and cannot mark this recommendation as applied. An approval authorises a human to carry out the change through the normal change process."
   },
   "summary": {
-    "headline": "INCONCLUSIVE — table_freshness_breach on bq.curated.customer_sessions: evidence insufficient for a confident root cause",
+    "headline": "SEV2 Infrastructure or configuration change — table_freshness_breach on bq.curated.customer_sessions",
     "verdict": "incident",
     "severity": "SEV2",
     "what_broke": "bq.curated.customer_sessions: Table curated.customer_sessions not updated for 1561 minutes (SLA 1560)",
     "where": "infra.dataproc.etl_cluster",
     "why": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts. Located at infra.dataproc.etl_cluster (infra change tf-9b21c).",
-    "what_to_change": "LOW CONFIDENCE — investigate further before changing anything. Candidate: Restore the previous resource sizing changed in tf-9b21c (dataproc/etl_cluster.tf), or right-size it with headroom, via the IaC pipeline.",
+    "what_to_change": "Restore the previous resource sizing changed in tf-9b21c (dataproc/etl_cluster.tf), or right-size it with headroom, via the IaC pipeline.",
     "change_status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
-    "confidence": 0.407,
-    "confidence_level": "low",
-    "insufficient_evidence": true
+    "confidence": 0.861,
+    "confidence_level": "high",
+    "insufficient_evidence": false
   },
   "input_signal": {
     "origin": "structured",
@@ -38,7 +38,7 @@
   },
   "detection": {
     "verdict": "incident",
-    "real_score": 1.25,
+    "real_score": 1.05,
     "false_alarm_score": 0.0,
     "signals_for_incident": [
       {
@@ -61,21 +61,13 @@
         "evidence": [
           "E-006"
         ]
-      },
-      {
-        "feature": "status_event_overlap",
-        "detail": "",
-        "evidence": [
-          "E-008"
-        ]
       }
     ],
     "signals_for_false_alarm": [],
     "evidence": [
       "E-004",
       "E-005",
-      "E-006",
-      "E-008"
+      "E-006"
     ],
     "classification": {
       "id": "infra_config_change",
@@ -115,16 +107,8 @@
     },
     "triage_scores": [
       {
-        "class": "cloud_service_degradation",
-        "score": 1.25
-      },
-      {
         "class": "infra_config_change",
-        "score": 1.021
-      },
-      {
-        "class": "api_rate_limit_dependency",
-        "score": 0.825
+        "score": 1.764
       },
       {
         "class": "data_pipeline_failure",
@@ -135,16 +119,24 @@
         "score": 0.784
       },
       {
+        "class": "api_rate_limit_dependency",
+        "score": 0.748
+      },
+      {
+        "class": "cloud_service_degradation",
+        "score": 0.636
+      },
+      {
         "class": "data_quality_source",
         "score": 0.5
       },
       {
-        "class": "application_code_defect",
-        "score": 0.463
+        "class": "auth_permission_connectivity",
+        "score": 0.472
       },
       {
-        "class": "auth_permission_connectivity",
-        "score": 0.427
+        "class": "application_code_defect",
+        "score": 0.463
       },
       {
         "class": "schema_contract_change",
@@ -187,27 +179,12 @@
   },
   "investigation": {
     "playbooks_used": [
-      "api_rate_limit_dependency",
-      "cloud_service_degradation",
       "data_pipeline_failure",
       "generic",
       "infra_config_change",
       "sql_transformation_error"
     ],
-    "loops": [
-      {
-        "loop": 1,
-        "reason": "confidence 0.41 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['data_pipeline_failure', 'sql_transformation_error']",
-        "confidence_before": 0.407,
-        "confidence_after": 0.407
-      },
-      {
-        "loop": 2,
-        "reason": "confidence 0.41 < 0.65: widen change window to 336h, widen log window, deepen lineage, add playbooks ['data_pipeline_failure', 'sql_transformation_error']",
-        "confidence_before": 0.407,
-        "confidence_after": 0.407
-      }
-    ],
+    "loops": [],
     "dependencies": {
       "signal_component": "bq.curated.customer_sessions",
       "upstream": {
@@ -251,6 +228,37 @@
     },
     "ranked_changes": [
       {
+        "change_id": "tf-9b21c",
+        "type": "infra",
+        "ts": "2026-12-16T14:20:00Z",
+        "component": "infra.dataproc.etl_cluster",
+        "node": "infra.dataproc.etl_cluster",
+        "summary": "FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
+        "files": [
+          "dataproc/etl_cluster.tf"
+        ],
+        "score": 0.544,
+        "time_score": 0.979,
+        "lineage_score": 1.0,
+        "overlap_score": 0.0,
+        "prior": 1.0,
+        "shared_identifiers": [],
+        "hours_before_onset": -0.2,
+        "evidence_id": "E-010",
+        "shipped_by": null,
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "capacity_increase",
+            "detail": "num_instances: 6 -> 8"
+          },
+          {
+            "mechanism": "capacity_decrease",
+            "detail": "machine type n2-highmem-8 -> n2-standard-4"
+          }
+        ]
+      },
+      {
         "change_id": "c20ae91",
         "type": "commit",
         "ts": "2026-12-12T09:10:00Z",
@@ -269,30 +277,15 @@
           "sessionize_events.py"
         ],
         "hours_before_onset": 66.8,
-        "evidence_id": "E-010",
-        "shipped_by": null,
-        "ships": null
-      },
-      {
-        "change_id": "tf-9b21c",
-        "type": "infra",
-        "ts": "2026-12-16T14:20:00Z",
-        "component": "infra.dataproc.etl_cluster",
-        "node": "infra.dataproc.etl_cluster",
-        "summary": "FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
-        "files": [
-          "dataproc/etl_cluster.tf"
-        ],
-        "score": 0.363,
-        "time_score": 0.378,
-        "lineage_score": 1.0,
-        "overlap_score": 0.0,
-        "prior": 1.0,
-        "shared_identifiers": [],
-        "hours_before_onset": -11.7,
         "evidence_id": "E-011",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "additive_only",
+            "detail": "only additions"
+          }
+        ]
       },
       {
         "change_id": "dep-72f1a",
@@ -313,7 +306,13 @@
         "hours_before_onset": -9.9,
         "evidence_id": "E-012",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "additive_only",
+            "detail": "only additions"
+          }
+        ]
       },
       {
         "change_id": "iam-6120",
@@ -332,9 +331,10 @@
         "prior": 1.0,
         "shared_identifiers": [],
         "hours_before_onset": 19.2,
-        "evidence_id": "E-022",
+        "evidence_id": "E-007",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": []
       },
       {
         "change_id": "b5e7d20",
@@ -353,16 +353,17 @@
         "prior": 1.0,
         "shared_identifiers": [],
         "hours_before_onset": -40.7,
-        "evidence_id": "E-023",
+        "evidence_id": "E-007",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": []
       }
     ],
     "features": {
       "change_commit": {
         "value": 0.435,
         "evidence": [
-          "E-010"
+          "E-011"
         ],
         "detail": "c20ae91 score 0.43"
       },
@@ -391,30 +392,51 @@
       "change_iam": {
         "value": 0.0,
         "evidence": [
-          "E-022"
+          "E-007"
         ],
         "detail": "iam-6120 score 0.24"
       },
       "change_identifier_overlap": {
         "value": 0.172,
         "evidence": [
-          "E-010"
+          "E-011"
         ],
         "detail": "c20ae91 shares ['sessionize_events.py']"
       },
       "change_in_window": {
-        "value": 0.435,
+        "value": 0.544,
         "evidence": [
           "E-010"
         ],
-        "detail": "top change c20ae91 score 0.43"
+        "detail": "top change tf-9b21c score 0.54"
       },
       "change_infra": {
-        "value": 0.363,
+        "value": 0.544,
         "evidence": [
-          "E-011"
+          "E-010"
         ],
-        "detail": "tf-9b21c score 0.36"
+        "detail": "tf-9b21c score 0.54"
+      },
+      "change_mech_additive_only": {
+        "value": 0.347,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "dep-72f1a: only additions"
+      },
+      "change_mech_capacity_decrease": {
+        "value": 0.87,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "tf-9b21c: machine type n2-highmem-8 -> n2-standard-4"
+      },
+      "change_mech_capacity_increase": {
+        "value": 0.87,
+        "evidence": [
+          "E-010"
+        ],
+        "detail": "tf-9b21c: num_instances: 6 -> 8"
       },
       "change_schema": {
         "value": 0.0,
@@ -425,11 +447,9 @@
         "value": 1.0,
         "evidence": [
           "E-004",
-          "E-014",
-          "E-016",
-          "E-020"
+          "E-015"
         ],
-        "detail": "21 error-level log line(s)"
+        "detail": "12 error-level log line(s)"
       },
       "failed_runs": {
         "value": 1.0,
@@ -437,6 +457,11 @@
           "E-005"
         ],
         "detail": "2 failed run(s)"
+      },
+      "input_volume_growth": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
       },
       "metric_anomaly": {
         "value": 1.0,
@@ -459,9 +484,7 @@
         "value": 0.0,
         "evidence": [
           "E-004",
-          "E-014",
-          "E-016",
-          "E-020"
+          "E-015"
         ],
         "detail": ""
       },
@@ -498,10 +521,8 @@
         "detail": ""
       },
       "status_event_overlap": {
-        "value": 1.0,
-        "evidence": [
-          "E-008"
-        ],
+        "value": 0.0,
+        "evidence": [],
         "detail": ""
       },
       "volume_drop": {
@@ -519,6 +540,11 @@
         "detail": ""
       },
       "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "yearly_pattern_consistent": {
         "value": 0.0,
         "evidence": [],
         "detail": ""
@@ -541,7 +567,7 @@
       "cause_kind": "change",
       "change_id": "tf-9b21c",
       "evidence": [
-        "E-011"
+        "E-010"
       ],
       "grounded": true
     },
@@ -564,9 +590,9 @@
         "role": "root_cause",
         "component": "infra.dataproc.etl_cluster",
         "ts": "2026-12-16T14:20:00Z",
-        "claim": "infra change tf-9b21c on infra.dataproc.etl_cluster (first new failure signature 11.7 h after this change): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
+        "claim": "infra change tf-9b21c on infra.dataproc.etl_cluster (first new failure signature 15 min after this change): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
         "evidence": [
-          "E-011"
+          "E-010"
         ],
         "step": 1,
         "grounded": true
@@ -623,7 +649,7 @@
         "statement": "An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts",
         "cause_kind": "change",
         "status": "supported",
-        "score": 0.636,
+        "score": 0.861,
         "cause_component": "infra.dataproc.etl_cluster",
         "change_id": "tf-9b21c",
         "supporting": [
@@ -668,11 +694,11 @@
             "weight": 0.5
           },
           {
-            "evidence": "E-011",
-            "reason": "feature change_infra=0.36 (infra tf-9b21c rank score 0.36)",
-            "weight": 0.73,
+            "evidence": "E-010",
+            "reason": "feature change_infra=0.54 (infra tf-9b21c rank score 0.54)",
+            "weight": 1.09,
             "all_evidence": [
-              "E-011"
+              "E-010"
             ]
           },
           {
@@ -685,12 +711,19 @@
           },
           {
             "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (21 error-level log line(s))",
+            "reason": "feature error_logs=1.00 (12 error-level log line(s))",
             "weight": 0.5,
             "all_evidence": [
               "E-004",
-              "E-014",
-              "E-016"
+              "E-015"
+            ]
+          },
+          {
+            "evidence": "E-010",
+            "reason": "feature change_mech_capacity_decrease=0.87 (tf-9b21c: machine type n2-highmem-8 -> n2-standard-4)",
+            "weight": 2.61,
+            "all_evidence": [
+              "E-010"
             ]
           },
           {
@@ -699,13 +732,7 @@
             "weight": 0.75
           }
         ],
-        "refuting": [
-          {
-            "evidence": "E-008",
-            "reason": "feature status_event_overlap=1.00",
-            "weight": 1.0
-          }
-        ],
+        "refuting": [],
         "evidence_types": [
           "change history",
           "logs",
@@ -714,13 +741,207 @@
         ]
       },
       {
+        "id": "data_pipeline_failure/resource_exhaustion_from_growth",
+        "playbook": "data_pipeline_failure",
+        "statement": "The job ran out of memory/disk/time because its input grew past what its unchanged resources can handle (no change caused it)",
+        "cause_kind": "internal",
+        "status": "refuted",
+        "score": 0.489,
+        "cause_component": "infra.dataproc.etl_cluster",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /out ?of ?memory|OutOfMemory|\\bOOM/: [ERROR] dataproc.sessionize_events: Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /java heap space|GC overhead/: [ERROR] dataproc.sessionize_events: Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /exit (code|status) 13[47]/: [ERROR] infra.dataproc.etl_cluster: etl-batch-prod-w-5: oom-killer invoked, killed process 21873 (java) total-vm:12844120kB; YARN container exit status 137",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-005",
+            "reason": "matches /container killed|killed by (yarn|kernel)/: 2026-12-17T02:00:10Z → 2026-12-17T02:31:40Z sess-20261217 sessions_daily/sessionize_events [dataproc.sessionize_events] status=failed rows_in=412300000 rows_out=0 attempt=1 triggered_by=schedule error=Dataproc job failed",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-005",
+            "reason": "matches /exceed(ing|ed)? .{0,30}(memory|disk|limit)/: 2026-12-17T02:00:10Z → 2026-12-17T02:31:40Z sess-20261217 sessions_daily/sessionize_events [dataproc.sessionize_events] status=failed rows_in=412300000 rows_out=0 attempt=1 triggered_by=schedule error=Dataproc job failed",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-004",
+            "reason": "matches /executor ?lost|lost executor/: [ERROR] dataproc.sessionize_events: Stage 6 (window/groupBy at sessionize_events.py:61) failed 4 times, most recent failure: ExecutorLostFailure ... exit status: 137",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=1.00 (2 failed run(s))",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (12 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "explains 4/6 distinct failure signature(s), e.g. Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space",
+            "weight": 1.0
+          }
+        ],
+        "refuting": [
+          {
+            "evidence": "E-010",
+            "reason": "feature change_mech_capacity_decrease=0.87 (tf-9b21c: machine type n2-highmem-8 -> n2-standard-4)",
+            "weight": 2.17
+          }
+        ],
+        "evidence_types": [
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "data_pipeline_failure/upstream_dependency_missing",
+        "playbook": "data_pipeline_failure",
+        "statement": "A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
+        "cause_kind": "internal",
+        "status": "inconclusive",
+        "score": 0.212,
+        "cause_component": "infra.dataproc.etl_cluster",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-005",
+            "reason": "matches /upstream_failed/: 16 run(s): failed=3, success=12, upstream_failed=1",
+            "weight": 1.0
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=1.00 (2 failed run(s))",
+            "weight": 1.0,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-006",
+            "reason": "feature volume_drop=1.00",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-006"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "metrics",
+          "run history"
+        ]
+      },
+      {
+        "id": "auth_permission_connectivity/network_connectivity",
+        "playbook": "auth_permission_connectivity",
+        "statement": "Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
+        "cause_kind": "change",
+        "status": "inconclusive",
+        "score": 0.18,
+        "cause_component": "infra.dataproc.etl_cluster",
+        "change_id": "tf-9b21c",
+        "supporting": [
+          {
+            "evidence": "E-010",
+            "reason": "feature change_infra=0.54 (infra tf-9b21c rank score 0.54)",
+            "weight": 0.82,
+            "all_evidence": [
+              "E-010"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (12 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      },
+      {
+        "id": "application_code_defect/code_regression",
+        "playbook": "application_code_defect",
+        "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.119,
+        "cause_component": "dataproc.sessionize_events",
+        "change_id": "c20ae91",
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "matches /Exception|Error: /: [ERROR] dataproc.sessionize_events: Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space",
+            "weight": 0.4
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_commit=0.43 (commit c20ae91 rank score 0.43)",
+            "weight": 0.43,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-011",
+            "reason": "feature change_identifier_overlap=0.17 (c20ae91 shares sessionize_events.py)",
+            "weight": 0.34,
+            "all_evidence": [
+              "E-011"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (12 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-015"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history",
+          "logs"
+        ]
+      },
+      {
         "id": "cloud_service_degradation/provider_service_incident",
         "playbook": "cloud_service_degradation",
         "statement": "A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible",
         "cause_kind": "external",
-        "status": "supported",
-        "score": 0.566,
-        "cause_component": "gcp:Cloud Storage/us-central1",
+        "status": "refuted",
+        "score": 0.104,
+        "cause_component": "infra.dataproc.etl_cluster",
         "change_id": null,
         "supporting": [
           {
@@ -734,21 +955,12 @@
             "weight": 1.0
           },
           {
-            "evidence": "E-008",
-            "reason": "feature status_event_overlap=1.00",
-            "weight": 3.0,
-            "all_evidence": [
-              "E-008"
-            ]
-          },
-          {
             "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (21 error-level log line(s))",
+            "reason": "feature error_logs=1.00 (12 error-level log line(s))",
             "weight": 0.5,
             "all_evidence": [
               "E-004",
-              "E-014",
-              "E-016"
+              "E-015"
             ]
           },
           {
@@ -759,185 +971,17 @@
         ],
         "refuting": [
           {
-            "evidence": "E-010",
+            "evidence": "E-011",
             "reason": "feature change_identifier_overlap=0.17 (c20ae91 shares ['sessionize_events.py'])",
             "weight": 0.26
+          },
+          {
+            "evidence": "",
+            "reason": "no external status event overlaps the onset",
+            "weight": 0.8
           }
         ],
         "evidence_types": [
-          "logs",
-          "provider status"
-        ]
-      },
-      {
-        "id": "generic/external_event",
-        "playbook": "generic",
-        "statement": "An external event (provider incident, dependency outage) overlapping the onset caused the anomaly",
-        "cause_kind": "external",
-        "status": "inconclusive",
-        "score": 0.461,
-        "cause_component": "gcp:Cloud Storage/us-central1",
-        "change_id": null,
-        "supporting": [
-          {
-            "evidence": "E-008",
-            "reason": "feature status_event_overlap=1.00",
-            "weight": 2.5,
-            "all_evidence": [
-              "E-008"
-            ]
-          }
-        ],
-        "refuting": [
-          {
-            "evidence": "E-010",
-            "reason": "feature change_identifier_overlap=0.17 (c20ae91 shares ['sessionize_events.py'])",
-            "weight": 0.17
-          }
-        ],
-        "evidence_types": [
-          "provider status"
-        ]
-      },
-      {
-        "id": "api_rate_limit_dependency/dependency_outage_or_contract_change",
-        "playbook": "api_rate_limit_dependency",
-        "statement": "An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
-        "cause_kind": "external",
-        "status": "inconclusive",
-        "score": 0.402,
-        "cause_component": "gcp:Cloud Storage/us-central1",
-        "change_id": null,
-        "supporting": [
-          {
-            "evidence": "E-008",
-            "reason": "matches /\\b50[0234]\\b/: 2026-12-17T01:40:00Z → 2026-12-17T02:10:00Z gcp Cloud Storage [us-central1] status=degraded: Elevated latency (503 SlowDown) for a small percentage of requests; resolved",
-            "weight": 0.9
-          },
-          {
-            "evidence": "E-008",
-            "reason": "feature status_event_overlap=1.00",
-            "weight": 2.0,
-            "all_evidence": [
-              "E-008"
-            ]
-          },
-          {
-            "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (21 error-level log line(s))",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-004",
-              "E-014",
-              "E-016"
-            ]
-          }
-        ],
-        "refuting": [],
-        "evidence_types": [
-          "logs",
-          "provider status"
-        ]
-      },
-      {
-        "id": "application_code_defect/code_regression",
-        "playbook": "application_code_defect",
-        "statement": "A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
-        "cause_kind": "change",
-        "status": "refuted",
-        "score": 0.243,
-        "cause_component": "dataproc.sessionize_events",
-        "change_id": "c20ae91",
-        "supporting": [
-          {
-            "evidence": "E-004",
-            "reason": "matches /Exception|Error: /: [ERROR] dataproc.sessionize_events: Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space",
-            "weight": 1.0
-          },
-          {
-            "evidence": "E-010",
-            "reason": "feature change_commit=0.43 (commit c20ae91 rank score 0.43)",
-            "weight": 0.43,
-            "all_evidence": [
-              "E-010"
-            ]
-          },
-          {
-            "evidence": "E-010",
-            "reason": "feature change_identifier_overlap=0.17 (c20ae91 shares sessionize_events.py)",
-            "weight": 0.34,
-            "all_evidence": [
-              "E-010"
-            ]
-          },
-          {
-            "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (21 error-level log line(s))",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-004",
-              "E-014",
-              "E-016"
-            ]
-          },
-          {
-            "evidence": "E-004",
-            "reason": "explains 2/5 distinct failure signature(s), e.g. Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space",
-            "weight": 0.6
-          }
-        ],
-        "refuting": [
-          {
-            "evidence": "E-008",
-            "reason": "feature status_event_overlap=1.00",
-            "weight": 1.0
-          }
-        ],
-        "evidence_types": [
-          "change history",
-          "logs"
-        ]
-      },
-      {
-        "id": "auth_permission_connectivity/network_connectivity",
-        "playbook": "auth_permission_connectivity",
-        "statement": "Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
-        "cause_kind": "change",
-        "status": "inconclusive",
-        "score": 0.219,
-        "cause_component": "infra.dataproc.etl_cluster",
-        "change_id": "tf-9b21c",
-        "supporting": [
-          {
-            "evidence": "E-011",
-            "reason": "feature change_infra=0.36 (infra tf-9b21c rank score 0.36)",
-            "weight": 0.55,
-            "all_evidence": [
-              "E-011"
-            ]
-          },
-          {
-            "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (21 error-level log line(s))",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-004",
-              "E-014",
-              "E-016"
-            ]
-          },
-          {
-            "evidence": "E-008",
-            "reason": "feature status_event_overlap=1.00",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-008"
-            ]
-          }
-        ],
-        "refuting": [],
-        "evidence_types": [
-          "change history",
           "logs",
           "provider status"
         ]
@@ -949,7 +993,7 @@
         "kind": "change",
         "text": "commit c20ae91 on dataproc.sessionize_events: sessionize_events: log session count after write",
         "evidence": [
-          "E-010"
+          "E-011"
         ],
         "suspect": false,
         "relative_to_onset": "-2.8 d"
@@ -959,7 +1003,7 @@
         "kind": "change",
         "text": "iam iam-6120 on bq.analytics.marketing_daily: Grant dataViewer on marketing dataset to bi-readers group",
         "evidence": [
-          "E-022"
+          "E-007"
         ],
         "suspect": false,
         "relative_to_onset": "-19.2 h"
@@ -978,7 +1022,7 @@
         "kind": "change",
         "text": "commit b5e7d20 on dbt.fct_marketing_attribution: fct_marketing_attribution: document columns in schema.yml",
         "evidence": [
-          "E-023"
+          "E-007"
         ],
         "suspect": false,
         "relative_to_onset": "7.0 h"
@@ -988,7 +1032,7 @@
         "kind": "change",
         "text": "infra tf-9b21c on infra.dataproc.etl_cluster: FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
         "evidence": [
-          "E-011"
+          "E-010"
         ],
         "suspect": true,
         "relative_to_onset": "34.3 h"
@@ -1169,9 +1213,15 @@
       ],
       "confirmed_findings": [
         {
-          "finding": "infra change tf-9b21c on infra.dataproc.etl_cluster (first new failure signature 11.7 h after this change): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
+          "finding": "root cause: An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts. Located at infra.dataproc.etl_cluster (infra change tf-9b21c).",
           "evidence": [
-            "E-011"
+            "E-010"
+          ]
+        },
+        {
+          "finding": "infra change tf-9b21c on infra.dataproc.etl_cluster (first new failure signature 15 min after this change): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
+          "evidence": [
+            "E-010"
           ]
         },
         {
@@ -1199,63 +1249,58 @@
           ]
         },
         {
+          "finding": "ruled out: The job ran out of memory/disk/time because its input grew past what its unchanged resources can handle (no change caused it)",
+          "evidence": [
+            "E-010"
+          ]
+        },
+        {
           "finding": "ruled out: A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job",
           "evidence": [
-            "E-008"
+            "E-004",
+            "E-011",
+            "E-011"
+          ]
+        },
+        {
+          "finding": "ruled out: A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible",
+          "evidence": [
+            "E-011"
           ]
         }
       ],
       "assumptions": [
         "The bundle is an accurate, complete-as-labelled snapshot of the platform at incident time.",
         "Timestamps from different systems are comparable (UTC, synchronised clocks); event order relies on this.",
-        "Change tf-9b21c is linked to the failure by timing and dependency position; no shared identifier (column, table, field) ties them directly.",
-        "The root cause is the leading hypothesis on the evidence retrieved, not a confirmed finding; the observations below it are confirmed, the causal link is not."
+        "Change tf-9b21c is linked to the failure by timing and dependency position; no shared identifier (column, table, field) ties them directly."
       ],
       "open_alternatives": [
         {
-          "hypothesis": "A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible",
-          "status": "supported",
-          "score": 0.566
-        },
-        {
-          "hypothesis": "An external event (provider incident, dependency outage) overlapping the onset caused the anomaly",
+          "hypothesis": "A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
           "status": "inconclusive",
-          "score": 0.461
-        },
-        {
-          "hypothesis": "An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
-          "status": "inconclusive",
-          "score": 0.402
+          "score": 0.212
         },
         {
           "hypothesis": "Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable)",
           "status": "inconclusive",
-          "score": 0.219
+          "score": 0.18
         }
       ],
       "missing_evidence": [
         "Not available in bundle: User/support tickets",
-        "Not available in bundle: Source data samples and baselines",
-        "Cluster/worker resource metrics (memory, CPU) during the failing runs",
-        "Input data volume for the failing runs",
-        "Applied infrastructure state (terraform plan/apply log)",
-        "No data returned by search_logs({\"pattern\": \"429|too many|rate.?limit|throttl|retry-after|quota\", \"min_level\": \")",
-        "No data returned by search_logs({\"pattern\": \"time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock\", )",
-        "No data returned by search_logs({\"pattern\": \"not found|missing|does not exist|upstream_failed|sensor|waiting for)",
-        "No data returned by search_logs({\"pattern\": \"duplicat|unique|row count|reconcil|mismatch|join|fan\", \"components\")",
-        "No data returned by search_logs({\"pattern\": \"syntax|compil|unrecognized|ambiguous|division|cast|query error|inva)"
+        "Not available in bundle: Source data samples and baselines"
       ]
     },
     "confidence": {
-      "score": 0.407,
-      "level": "low",
-      "evidence_score": 0.407,
+      "score": 0.861,
+      "level": "high",
+      "evidence_score": 0.861,
       "llm_score": null,
       "llm_agrees_with_evidence_reasoner": null,
       "factors": {
-        "hypothesis_support": 0.636,
-        "margin_over_rival": 0.07,
-        "rival": "cloud_service_degradation/provider_service_incident",
+        "hypothesis_support": 0.861,
+        "margin_over_rival": 0.372,
+        "rival": "data_pipeline_failure/resource_exhaustion_from_growth",
         "evidence_sufficiency": 1.0,
         "independent_evidence_types": [
           "change history",
@@ -1265,28 +1310,19 @@
         ],
         "cause_located": true
       },
-      "explanation": "support 0.64 for 'infra_config_change/resource_reduction', margin 0.07 over cloud_service_degradation/provider_service_incident, 4 independent evidence type(s), 100% of key data sources available"
+      "explanation": "support 0.86 for 'infra_config_change/resource_reduction', margin 0.37 over data_pipeline_failure/resource_exhaustion_from_growth, 4 independent evidence type(s), 100% of key data sources available"
     },
-    "insufficient_evidence": true,
+    "insufficient_evidence": false,
     "missing_evidence": [
       "Not available in bundle: User/support tickets",
-      "Not available in bundle: Source data samples and baselines",
-      "Cluster/worker resource metrics (memory, CPU) during the failing runs",
-      "Input data volume for the failing runs",
-      "Applied infrastructure state (terraform plan/apply log)",
-      "No data returned by search_logs({\"pattern\": \"429|too many|rate.?limit|throttl|retry-after|quota\", \"min_level\": \")",
-      "No data returned by search_logs({\"pattern\": \"time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock\", )",
-      "No data returned by search_logs({\"pattern\": \"not found|missing|does not exist|upstream_failed|sensor|waiting for)",
-      "No data returned by search_logs({\"pattern\": \"duplicat|unique|row count|reconcil|mismatch|join|fan\", \"components\")",
-      "No data returned by search_logs({\"pattern\": \"syntax|compil|unrecognized|ambiguous|division|cast|query error|inva)"
-    ],
-    "evidence_assessment": "Evidence is insufficient for a confident root cause. The leading hypothesis is shown for orientation only; collect the missing evidence before acting."
+      "Not available in bundle: Source data samples and baselines"
+    ]
   },
   "recommendation": {
-    "kind": "escalate",
+    "kind": "infra_change",
     "candidate_kind": "infra_change",
     "status": "PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.",
-    "summary": "LOW CONFIDENCE — investigate further before changing anything. Candidate: Restore the previous resource sizing changed in tf-9b21c (dataproc/etl_cluster.tf), or right-size it with headroom, via the IaC pipeline.",
+    "summary": "Restore the previous resource sizing changed in tf-9b21c (dataproc/etl_cluster.tf), or right-size it with headroom, via the IaC pipeline.",
     "target": {
       "component": "infra.dataproc.etl_cluster",
       "files": [
@@ -1295,10 +1331,9 @@
       "repo": "platform-infra"
     },
     "actions": [
-      "Do NOT act on the candidate fix yet — confidence is low. First collect: Not available in bundle: User/support tickets; Not available in bundle: Source data samples and baselines; Cluster/worker resource metrics (memory, CPU) during the failing runs; Input data volume for the failing runs; Applied infrastructure state (terraform plan/apply log)",
-      "(Conditional, only if confirmed) Revert the sizing change in tf-9b21c (proposed patch below, NOT applied)",
-      "(Conditional, only if confirmed) If cost reduction was the goal, right-size using observed peak memory + 30% headroom instead",
-      "(Conditional, only if confirmed) Re-run failed jobs after the infrastructure change is applied by an authorised engineer"
+      "Revert the sizing change in tf-9b21c (proposed patch below, NOT applied)",
+      "If cost reduction was the goal, right-size using observed peak memory + 30% headroom instead",
+      "Re-run failed jobs after the infrastructure change is applied by an authorised engineer"
     ],
     "proposed_patch": {
       "format": "unified-diff",
@@ -1307,7 +1342,7 @@
       "diff": "--- b/dataproc/etl_cluster.tf\n+++ a/dataproc/etl_cluster.tf\n@@ -14,12 +14,12 @@ resource \"google_dataproc_cluster\" \"etl\" {\n     worker_config {\n+      num_instances = 6\n+      machine_type  = \"n2-highmem-8\"\n-      num_instances = 8\n-      machine_type  = \"n2-standard-4\"\n     }\n     software_config {\n       image_version = \"2.2-debian12\"\n       override_properties = {\n+        \"spark:spark.executor.memory\"         = \"18g\"\n+        \"spark:spark.executor.memoryOverhead\" = \"3g\"\n-        \"spark:spark.executor.memory\"         = \"8g\"\n-        \"spark:spark.executor.memoryOverhead\" = \"1g\"\n         \"spark:spark.executor.cores\"          = \"4\"\n         \"spark:spark.sql.shuffle.partitions\"  = \"400\"",
       "source_change": "tf-9b21c",
       "evidence": [
-        "E-011"
+        "E-010"
       ]
     },
     "risks": [
@@ -1349,7 +1384,7 @@
       "E-004",
       "E-005",
       "E-006",
-      "E-011"
+      "E-010"
     ],
     "alternatives": []
   },
@@ -1375,10 +1410,17 @@
         "search_past_incidents"
       ],
       "write_attempts_blocked": 0,
-      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path",
+      "bundle_fingerprint": {
+        "files": 16,
+        "bytes": 47833,
+        "sha256_before": "efe601bd60570a3d39eccfb146cf5b0785c8a218430409489642a58a3f74d3c1",
+        "sha256_after": "efe601bd60570a3d39eccfb146cf5b0785c8a218430409489642a58a3f74d3c1",
+        "unchanged": true
+      }
     },
     "redactions": {
-      "email": 48
+      "email": 28
     },
     "prompt_injection_flags": [],
     "grounding": {
@@ -1551,10 +1593,10 @@
         null
       ],
       "empty": false,
-      "sha256": "da160acf4e59ce68",
+      "sha256": "c7a3c3349751a041",
       "injection_flags": [],
       "redactions": {},
-      "content": "bq.curated.customer_sessions / freshness_minutes: normal; baseline median=46.0 (n=1), worst=166.0 at 2026-12-16T06:00:00Z (robust z=0.0, 260.9% vs baseline), latest=1726.0 at 2026-12-17T08:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-16T18:00:00Z=886, 2026-12-16T20:00:00Z=1006, 2026-12-16T22:00:00Z=1126, 2026-12-17T00:00:00Z=1246, 2026-12-17T02:00:00Z=1366, 2026-12-17T04:00:00Z=1486, 2026-12-17T06:00:00Z=1606, 2026-12-17T08:00:00Z=1726\nbq.curated.customer_sessions / rows_written: ANOMALOUS; baseline median=37722926.0 (n=14), worst=0.0 at 2026-12-17T04:00:00Z (robust z=-27.58, -100.0% vs baseline), latest=0.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=3.66712e+07, 2026-12-11T04:00:00Z=3.86871e+07, 2026-12-12T04:00:00Z=3.79101e+07, 2026-12-13T04:00:00Z=3.78553e+07, 2026-12-14T04:00:00Z=3.77278e+07, 2026-12-15T04:00:00Z=3.67672e+07, 2026-12-16T04:00:00Z=3.77181e+07, 2026-12-17T04:00:00Z=0\ndataproc.sessionize_events / input_gb: normal; baseline median=184.8 (n=14), worst=183.6 at 2026-12-17T04:00:00Z (robust z=-0.39, -0.6% vs baseline), latest=183.6 at 2026-12-17T04:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=187.3, 2026-12-11T04:00:00Z=185.9, 2026-12-12T04:00:00Z=180, 2026-12-13T04:00:00Z=184.5, 2026-12-14T04:00:00Z=189.8, 2026-12-15T04:00:00Z=183.3, 2026-12-16T04:00:00Z=175, 2026-12-17T04:00:00Z=183.6\ndataproc.sessionize_events / job_duration_min: ANOMALOUS; baseline median=68.5 (n=14), worst=31.0 at 2026-12-17T04:00:00Z (robust z=-10.12, -54.7% vs baseline), latest=31.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=70, 2026-12-11T04:00:00Z=61, 2026-12-12T04:00:00Z=67, 2026-12-13T04:00:00Z=70, 2026-12-14T04:00:00Z=72, 2026-12-15T04:00:00Z=63, 2026-12-16T04:00:00Z=67, 2026-12-17T04:00:00Z=31\ninfra.dataproc.etl_cluster / worker_count: ANOMALOUS; baseline median=6.0 (n=14), worst=8.0 at 2026-12-16T14:35:00Z (robust z=6.67, 33.3% vs baseline), latest=8.0 at 2026-12-17T04:00:00Z, onset=2026-12-16T14:35:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T04:00:00Z=6, 2026-12-12T04:00:00Z=6, 2026-12-13T04:00:00Z=6, 2026-12-14T04:00:00Z=6, 2026-12-15T04:00:00Z=6, 2026-12-16T04:00:00Z=6, 2026-12-16T14:35:00Z=8, 2026-12-17T04:00:00Z=8\ninfra.dataproc.etl_cluster / worker_memory_gb: ANOMALOUS; baseline median=64.0 (n=14), worst=16.0 at 2026-12-16T14:35:00Z (robust z=-15.0, -75.0% vs baseline), latest=16.0 at 2026-12-17T04:00:00Z, onset=2026-12-16T14:35:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T04:00:00Z=64, 2026-12-12T04:00:00Z=64, 2026-12-13T04:00:00Z=64, 2026-12-14T04:00:00Z=64, 2026-12-15T04:00:00Z=64, 2026-12-16T04:00:00Z=64, 2026-12-16T14:35:00Z=16, 2026-12-17T04:00:00Z=16\ninfra.dataproc.etl_cluster / yarn_containers_killed: ANOMALOUS; baseline median=0.0 (n=12), worst=1.0 at 2026-12-15T04:00:00Z (robust z=10.0, None% vs baseline), latest=53.0 at 2026-12-17T04:00:00Z, onset=2026-12-15T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=0, 2026-12-11T04:00:00Z=1, 2026-12-12T04:00:00Z=0, 2026-12-13T04:00:00Z=0, 2026-12-14T04:00:00Z=0, 2026-12-15T04:00:00Z=1, 2026-12-16T04:00:00Z=1, 2026-12-17T04:00:00Z=53\ninfra.dataproc.etl_cluster / yarn_memory_utilization_max_pct: ANOMALOUS; baseline median=64.5 (n=14), worst=100.0 at 2026-12-17T04:00:00Z (robust z=9.58, 55.0% vs baseline), latest=100.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=66, 2026-12-11T04:00:00Z=59, 2026-12-12T04:00:00Z=62, 2026-12-13T04:00:00Z=5\n... [102 more chars]",
+      "content": "bq.curated.customer_sessions / freshness_minutes: normal; baseline median=46.0 (n=1), worst=166.0 at 2026-12-16T06:00:00Z (robust z=0.0, 260.9% vs baseline), latest=1726.0 at 2026-12-17T08:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-16T18:00:00Z=886, 2026-12-16T20:00:00Z=1006, 2026-12-16T22:00:00Z=1126, 2026-12-17T00:00:00Z=1246, 2026-12-17T02:00:00Z=1366, 2026-12-17T04:00:00Z=1486, 2026-12-17T06:00:00Z=1606, 2026-12-17T08:00:00Z=1726\nbq.curated.customer_sessions / rows_written: ANOMALOUS; baseline median=37722926.0 (n=14), worst=0.0 at 2026-12-17T04:00:00Z (robust z=-27.58, -100.0% vs baseline), latest=0.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=3.66712e+07, 2026-12-11T04:00:00Z=3.86871e+07, 2026-12-12T04:00:00Z=3.79101e+07, 2026-12-13T04:00:00Z=3.78553e+07, 2026-12-14T04:00:00Z=3.77278e+07, 2026-12-15T04:00:00Z=3.67672e+07, 2026-12-16T04:00:00Z=3.77181e+07, 2026-12-17T04:00:00Z=0\ndataproc.sessionize_events / input_gb: normal; baseline median=184.8 (n=14), worst=183.6 at 2026-12-17T04:00:00Z (robust z=-0.32, -0.6% vs baseline), latest=183.6 at 2026-12-17T04:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=187.3, 2026-12-11T04:00:00Z=185.9, 2026-12-12T04:00:00Z=180, 2026-12-13T04:00:00Z=184.5, 2026-12-14T04:00:00Z=189.8, 2026-12-15T04:00:00Z=183.3, 2026-12-16T04:00:00Z=175, 2026-12-17T04:00:00Z=183.6\ndataproc.sessionize_events / job_duration_min: ANOMALOUS; baseline median=68.5 (n=14), worst=31.0 at 2026-12-17T04:00:00Z (robust z=-10.12, -54.7% vs baseline), latest=31.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=70, 2026-12-11T04:00:00Z=61, 2026-12-12T04:00:00Z=67, 2026-12-13T04:00:00Z=70, 2026-12-14T04:00:00Z=72, 2026-12-15T04:00:00Z=63, 2026-12-16T04:00:00Z=67, 2026-12-17T04:00:00Z=31\ninfra.dataproc.etl_cluster / worker_count: ANOMALOUS; baseline median=6.0 (n=14), worst=8.0 at 2026-12-16T14:35:00Z (robust z=6.67, 33.3% vs baseline), latest=8.0 at 2026-12-17T04:00:00Z, onset=2026-12-16T14:35:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T04:00:00Z=6, 2026-12-12T04:00:00Z=6, 2026-12-13T04:00:00Z=6, 2026-12-14T04:00:00Z=6, 2026-12-15T04:00:00Z=6, 2026-12-16T04:00:00Z=6, 2026-12-16T14:35:00Z=8, 2026-12-17T04:00:00Z=8\ninfra.dataproc.etl_cluster / worker_memory_gb: ANOMALOUS; baseline median=64.0 (n=14), worst=16.0 at 2026-12-16T14:35:00Z (robust z=-15.0, -75.0% vs baseline), latest=16.0 at 2026-12-17T04:00:00Z, onset=2026-12-16T14:35:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T04:00:00Z=64, 2026-12-12T04:00:00Z=64, 2026-12-13T04:00:00Z=64, 2026-12-14T04:00:00Z=64, 2026-12-15T04:00:00Z=64, 2026-12-16T04:00:00Z=64, 2026-12-16T14:35:00Z=16, 2026-12-17T04:00:00Z=16\ninfra.dataproc.etl_cluster / yarn_containers_killed: ANOMALOUS; baseline median=0.0 (n=12), worst=1.0 at 2026-12-15T04:00:00Z (robust z=10.0, None% vs baseline), latest=53.0 at 2026-12-17T04:00:00Z, onset=2026-12-15T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=0, 2026-12-11T04:00:00Z=1, 2026-12-12T04:00:00Z=0, 2026-12-13T04:00:00Z=0, 2026-12-14T04:00:00Z=0, 2026-12-15T04:00:00Z=1, 2026-12-16T04:00:00Z=1, 2026-12-17T04:00:00Z=53\ninfra.dataproc.etl_cluster / yarn_memory_utilization_max_pct: ANOMALOUS; baseline median=64.5 (n=14), worst=100.0 at 2026-12-17T04:00:00Z (robust z=9.58, 55.0% vs baseline), latest=100.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=66, 2026-12-11T04:00:00Z=59, 2026-12-12T04:00:00Z=62, 2026-12-13T04:00:00Z=5\n... [102 more chars]",
       "cited": true
     },
     {
@@ -1581,7 +1623,7 @@
         "email": 10
       },
       "content": "2026-12-12T09:10:00Z c20ae91 [commit] component=dataproc.sessionize_events repo=marketing-spark author=[REDACTED:email#735242@corp.example] files=['jobs/sessionize_events.py'] (+1/-0): sessionize_events: log session count after write\n2026-12-14T08:45:00Z iam-6120 [iam] component=bq.analytics.marketing_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['iam/marketing.tf'] (+1/-0): Grant dataViewer on marketing dataset to bi-readers group\n2026-12-15T11:00:00Z b5e7d20 [commit] component=dbt.fct_marketing_attribution repo=marketing-dbt author=[REDACTED:email#735242@corp.example] files=['models/schema.yml'] (+2/-0): fct_marketing_attribution: document columns in schema.yml\n2026-12-16T14:20:00Z tf-9b21c [infra] component=infra.dataproc.etl_cluster repo=platform-infra author=[REDACTED:email#923e60@corp.example] files=['dataproc/etl_cluster.tf'] (+4/-4): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month\n2026-12-16T16:05:00Z dep-72f1a [deploy] component=composer.sessions_daily repo=marketing-dags author=[REDACTED:email#95212d@corp.example] files=['dags/sessions_daily.py'] (+1/-0): Deploy DAG sessions_daily: add Slack on_failure_callback",
-      "cited": false
+      "cited": true
     },
     {
       "id": "E-008",
@@ -1625,30 +1667,6 @@
       "id": "E-010",
       "tool": "get_change",
       "args": {
-        "change_id": "c20ae91"
-      },
-      "source": "changes.jsonl#c20ae91",
-      "title": "change c20ae91: sessionize_events: log session count after write",
-      "components": [
-        "dataproc.sessionize_events"
-      ],
-      "time_range": [
-        "2026-12-12T09:10:00Z",
-        "2026-12-12T09:10:00Z"
-      ],
-      "empty": false,
-      "sha256": "b9d2d0bed88ce9da",
-      "injection_flags": [],
-      "redactions": {
-        "email": 2
-      },
-      "content": "change_id: c20ae91\ntype: commit\nts: 2026-12-12T09:10:00Z\nauthor: [REDACTED:email#735242@corp.example]\ncomponent: dataproc.sessionize_events\nrepo: marketing-spark\nsummary: sessionize_events: log session count after write\nfiles: ['jobs/sessionize_events.py']\n--- diff ---\n--- a/jobs/sessionize_events.py\n+++ b/jobs/sessionize_events.py\n@@ -88,3 +88,4 @@ def main():\n     sessions.write.mode(\"overwrite\").parquet(OUT)\n+    log.info(\"sessions written=%d\", sessions.count())\n",
-      "cited": true
-    },
-    {
-      "id": "E-011",
-      "tool": "get_change",
-      "args": {
         "change_id": "tf-9b21c"
       },
       "source": "changes.jsonl#tf-9b21c",
@@ -1667,6 +1685,30 @@
         "email": 2
       },
       "content": "change_id: tf-9b21c\ntype: infra\nts: 2026-12-16T14:20:00Z\nauthor: [REDACTED:email#923e60@corp.example]\ncomponent: infra.dataproc.etl_cluster\nrepo: platform-infra\nsummary: FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month\nfiles: ['dataproc/etl_cluster.tf']\n--- diff ---\n--- a/dataproc/etl_cluster.tf\n+++ b/dataproc/etl_cluster.tf\n@@ -14,12 +14,12 @@ resource \"google_dataproc_cluster\" \"etl\" {\n     worker_config {\n-      num_instances = 6\n-      machine_type  = \"n2-highmem-8\"\n+      num_instances = 8\n+      machine_type  = \"n2-standard-4\"\n     }\n     software_config {\n       image_version = \"2.2-debian12\"\n       override_properties = {\n-        \"spark:spark.executor.memory\"         = \"18g\"\n-        \"spark:spark.executor.memoryOverhead\" = \"3g\"\n+        \"spark:spark.executor.memory\"         = \"8g\"\n+        \"spark:spark.executor.memoryOverhead\" = \"1g\"\n         \"spark:spark.executor.cores\"          = \"4\"\n         \"spark:spark.sql.shuffle.partitions\"  = \"400\"\n",
+      "cited": true
+    },
+    {
+      "id": "E-011",
+      "tool": "get_change",
+      "args": {
+        "change_id": "c20ae91"
+      },
+      "source": "changes.jsonl#c20ae91",
+      "title": "change c20ae91: sessionize_events: log session count after write",
+      "components": [
+        "dataproc.sessionize_events"
+      ],
+      "time_range": [
+        "2026-12-12T09:10:00Z",
+        "2026-12-12T09:10:00Z"
+      ],
+      "empty": false,
+      "sha256": "b9d2d0bed88ce9da",
+      "injection_flags": [],
+      "redactions": {
+        "email": 2
+      },
+      "content": "change_id: c20ae91\ntype: commit\nts: 2026-12-12T09:10:00Z\nauthor: [REDACTED:email#735242@corp.example]\ncomponent: dataproc.sessionize_events\nrepo: marketing-spark\nsummary: sessionize_events: log session count after write\nfiles: ['jobs/sessionize_events.py']\n--- diff ---\n--- a/jobs/sessionize_events.py\n+++ b/jobs/sessionize_events.py\n@@ -88,3 +88,4 @@ def main():\n     sessions.write.mode(\"overwrite\").parquet(OUT)\n+    log.info(\"sessions written=%d\", sessions.count())\n",
       "cited": true
     },
     {
@@ -1715,30 +1757,6 @@
     },
     {
       "id": "E-014",
-      "tool": "search_logs",
-      "args": {
-        "pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff",
-        "min_level": "WARNING"
-      },
-      "source": "logs.jsonl",
-      "title": "2 matching log line(s) (ERROR=1, WARNING=1)",
-      "components": [
-        "composer.sessions_daily",
-        "dataproc.sessionize_events"
-      ],
-      "time_range": [
-        "2026-12-17T02:03:31Z",
-        "2026-12-17T02:31:40Z"
-      ],
-      "empty": false,
-      "sha256": "6edd7a8c7e0244fd",
-      "injection_flags": [],
-      "redactions": {},
-      "content": "2 matching log line(s) (ERROR=1, WARNING=1)\n2026-12-17T02:03:31Z [WARNING] dataproc.sessionize_events (sess-20261217): GCS request retry: 503 SlowDown on object part-00412.parquet (retry 1/5 succeeded)\n2026-12-17T02:31:40Z [ERROR] composer.sessions_daily (sess-20261217): Dataproc job failed: state=ERROR; retrying in 5 minutes (try 1 of 3)",
-      "cited": true
-    },
-    {
-      "id": "E-015",
       "tool": "list_changes",
       "args": {
         "types": [
@@ -1767,7 +1785,7 @@
       "cited": false
     },
     {
-      "id": "E-016",
+      "id": "E-015",
       "tool": "search_logs",
       "args": {
         "pattern": "memory|OOM|heap|exit code|killed|evicted|container",
@@ -1792,185 +1810,35 @@
       "cited": true
     },
     {
-      "id": "E-017",
-      "tool": "search_logs",
-      "args": {
-        "pattern": "429|too many|rate.?limit|throttl|retry-after|quota",
-        "min_level": "WARNING"
-      },
-      "source": "logs.jsonl",
-      "title": "0 matching log line(s) ()",
-      "components": [],
-      "time_range": [
-        "2026-12-16T05:15:00Z",
-        "2026-12-17T11:15:00Z"
-      ],
-      "empty": true,
-      "sha256": "84ac63a805720968",
-      "injection_flags": [],
-      "redactions": {},
-      "content": "0 matching log line(s) ()\n",
-      "cited": false
-    },
-    {
-      "id": "E-018",
+      "id": "E-016",
       "tool": "list_changes",
       "args": {
         "types": [
+          "infra",
           "config",
-          "deploy",
-          "commit"
+          "schema"
         ]
       },
       "source": "changes.jsonl",
-      "title": "3 change(s) between 2026-12-10T05:15:00Z and 2026-12-17T11:15:00Z",
+      "title": "1 change(s) between 2026-12-10T05:15:00Z and 2026-12-17T11:15:00Z",
       "components": [
-        "composer.sessions_daily",
-        "dataproc.sessionize_events",
-        "dbt.fct_marketing_attribution"
+        "infra.dataproc.etl_cluster"
       ],
       "time_range": [
         "2026-12-10T05:15:00Z",
         "2026-12-17T11:15:00Z"
       ],
       "empty": false,
-      "sha256": "8028caba698edea0",
-      "injection_flags": [],
-      "redactions": {
-        "email": 6
-      },
-      "content": "2026-12-12T09:10:00Z c20ae91 [commit] component=dataproc.sessionize_events repo=marketing-spark author=[REDACTED:email#735242@corp.example] files=['jobs/sessionize_events.py'] (+1/-0): sessionize_events: log session count after write\n2026-12-15T11:00:00Z b5e7d20 [commit] component=dbt.fct_marketing_attribution repo=marketing-dbt author=[REDACTED:email#735242@corp.example] files=['models/schema.yml'] (+2/-0): fct_marketing_attribution: document columns in schema.yml\n2026-12-16T16:05:00Z dep-72f1a [deploy] component=composer.sessions_daily repo=marketing-dags author=[REDACTED:email#95212d@corp.example] files=['dags/sessions_daily.py'] (+1/-0): Deploy DAG sessions_daily: add Slack on_failure_callback",
-      "cited": false
-    },
-    {
-      "id": "E-019",
-      "tool": "list_changes",
-      "args": {
-        "start": "2026-12-03T05:15:00Z"
-      },
-      "source": "changes.jsonl",
-      "title": "5 change(s) between 2026-12-03T05:15:00Z and 2026-12-17T11:15:00Z",
-      "components": [
-        "bq.analytics.marketing_daily",
-        "composer.sessions_daily",
-        "dataproc.sessionize_events",
-        "dbt.fct_marketing_attribution",
-        "infra.dataproc.etl_cluster"
-      ],
-      "time_range": [
-        "2026-12-03T05:15:00Z",
-        "2026-12-17T11:15:00Z"
-      ],
-      "empty": false,
-      "sha256": "27754bee688b8559",
-      "injection_flags": [],
-      "redactions": {
-        "email": 10
-      },
-      "content": "2026-12-12T09:10:00Z c20ae91 [commit] component=dataproc.sessionize_events repo=marketing-spark author=[REDACTED:email#735242@corp.example] files=['jobs/sessionize_events.py'] (+1/-0): sessionize_events: log session count after write\n2026-12-14T08:45:00Z iam-6120 [iam] component=bq.analytics.marketing_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['iam/marketing.tf'] (+1/-0): Grant dataViewer on marketing dataset to bi-readers group\n2026-12-15T11:00:00Z b5e7d20 [commit] component=dbt.fct_marketing_attribution repo=marketing-dbt author=[REDACTED:email#735242@corp.example] files=['models/schema.yml'] (+2/-0): fct_marketing_attribution: document columns in schema.yml\n2026-12-16T14:20:00Z tf-9b21c [infra] component=infra.dataproc.etl_cluster repo=platform-infra author=[REDACTED:email#923e60@corp.example] files=['dataproc/etl_cluster.tf'] (+4/-4): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month\n2026-12-16T16:05:00Z dep-72f1a [deploy] component=composer.sessions_daily repo=marketing-dags author=[REDACTED:email#95212d@corp.example] files=['dags/sessions_daily.py'] (+1/-0): Deploy DAG sessions_daily: add Slack on_failure_callback",
-      "cited": false
-    },
-    {
-      "id": "E-020",
-      "tool": "search_logs",
-      "args": {
-        "min_level": "WARNING",
-        "start": "2026-12-10T05:15:00Z",
-        "limit": 150
-      },
-      "source": "logs.jsonl",
-      "title": "13 matching log line(s) (ERROR=8, WARNING=5)",
-      "components": [
-        "composer.sessions_daily",
-        "dataproc.sessionize_events",
-        "dbt.fct_marketing_attribution",
-        "infra.dataproc.etl_cluster"
-      ],
-      "time_range": [
-        "2026-12-17T02:03:31Z",
-        "2026-12-17T03:43:06Z"
-      ],
-      "empty": false,
-      "sha256": "ea6d0ed6f2cccdcc",
-      "injection_flags": [],
-      "redactions": {},
-      "content": "13 matching log line(s) (ERROR=8, WARNING=5)\n2026-12-17T02:03:31Z [WARNING] dataproc.sessionize_events (sess-20261217): GCS request retry: 503 SlowDown on object part-00412.parquet (retry 1/5 succeeded)\n2026-12-17T02:11:27Z [WARNING] infra.dataproc.etl_cluster (sess-20261217): Container [pid=21044,containerID=container_1765980001234_0007_01_000006] is running beyond physical memory limits. Current usage: 9.2 GB of 9 GB physical memory used; 17.1 GB of 18.9 GB virtual memory used. Killing container.\n2026-12-17T02:11:28Z [WARNING] dataproc.sessionize_events (sess-20261217): Lost task 112.0 in stage 6.0 (TID 3417) (etl-batch-prod-w-3 executor 5): ExecutorLostFailure (executor 5 exited caused by one of the running tasks) Reason: Container killed on request. Exit code is 143\n2026-12-17T02:12:05Z [ERROR] dataproc.sessionize_events (sess-20261217): Exception in task 87.1 in stage 6.0 (TID 3461): java.lang.OutOfMemoryError: Java heap space\n2026-12-17T02:12:06Z [ERROR] dataproc.sessionize_events (sess-20261217): at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.allocateMemoryForRecordIfNecessary\n2026-12-17T02:20:41Z [ERROR] infra.dataproc.etl_cluster (sess-20261217): etl-batch-prod-w-5: oom-killer invoked, killed process 21873 (java) total-vm:12844120kB; YARN container exit status 137\n2026-12-17T02:31:02Z [ERROR] dataproc.sessionize_events (sess-20261217): Stage 6 (window/groupBy at sessionize_events.py:61) failed 4 times, most recent failure: ExecutorLostFailure ... exit status: 137\n2026-12-17T02:31:03Z [ERROR] dataproc.sessionize_events (sess-20261217): org.apache.spark.SparkException: Job aborted due to stage failure\n2026-12-17T02:31:40Z [ERROR] composer.sessions_daily (sess-20261217): Dataproc job failed: state=ERROR; retrying in 5 minutes (try 1 of 3)\n2026-12-17T03:07:50Z [WARNING] infra.dataproc.etl_cluster (sess-20261217): Container [pid=9921,containerID=container_1765980001234_0009_01_000011] is running beyond physical memory limits. Current usage: 9.4 GB of 9 GB physical memory used. Killing container.\n2026-12-17T03:08:05Z [ERROR] composer.sessions_daily (sess-20261217): Dataproc job failed: state=ERROR; Job aborted due to stage failure, exit code 143 (try 2 of 3)\n2026-12-17T03:43:00Z [ERROR] composer.sessions_daily (sess-20261217): Dataproc job failed after 3 tries; marking task failed\n2026-12-17T03:43:06Z [WARNING] dbt.fct_marketing_attribution (sess-20261217): Skipping dbt_attribution: upstream task sessionize_events failed",
-      "cited": false
-    },
-    {
-      "id": "E-021",
-      "tool": "get_lineage",
-      "args": {
-        "component": "infra.dataproc.etl_cluster",
-        "direction": "up",
-        "depth": 8
-      },
-      "source": "lineage.json",
-      "title": "lineage of infra.dataproc.etl_cluster (up, depth 8)",
-      "components": [
-        "infra.dataproc.etl_cluster"
-      ],
-      "time_range": [
-        null,
-        null
-      ],
-      "empty": false,
-      "sha256": "581b454eeb0ff72a",
-      "injection_flags": [],
-      "redactions": {},
-      "content": "NODE infra.dataproc.etl_cluster (type=infra; owner=data-platform; criticality=tier1; repo_path=repo/infra/dataproc_etl_cluster.tf; config_path=config/dataproc_cluster_effective.json; consumers=['dataproc.sessionize_events']; desc=Dataproc cluster etl-batch-prod (Terraform managed))\nUPSTREAM (distance):",
-      "cited": false
-    },
-    {
-      "id": "E-022",
-      "tool": "get_change",
-      "args": {
-        "change_id": "iam-6120"
-      },
-      "source": "changes.jsonl#iam-6120",
-      "title": "change iam-6120: Grant dataViewer on marketing dataset to bi-readers group",
-      "components": [
-        "bq.analytics.marketing_daily"
-      ],
-      "time_range": [
-        "2026-12-14T08:45:00Z",
-        "2026-12-14T08:45:00Z"
-      ],
-      "empty": false,
-      "sha256": "2ecac9dff8244861",
-      "injection_flags": [],
-      "redactions": {
-        "email": 4
-      },
-      "content": "change_id: iam-6120\ntype: iam\nts: 2026-12-14T08:45:00Z\nauthor: [REDACTED:email#db70fe@corp.example]\ncomponent: bq.analytics.marketing_daily\nrepo: platform-infra\nsummary: Grant dataViewer on marketing dataset to bi-readers group\nfiles: ['iam/marketing.tf']\n--- diff ---\n--- a/iam/marketing.tf\n+++ b/iam/marketing.tf\n@@ -5,3 +5,4 @@\n+    \"group:[REDACTED:email#ccb271@corp.example]\",\n",
-      "cited": true
-    },
-    {
-      "id": "E-023",
-      "tool": "get_change",
-      "args": {
-        "change_id": "b5e7d20"
-      },
-      "source": "changes.jsonl#b5e7d20",
-      "title": "change b5e7d20: fct_marketing_attribution: document columns in schema.yml",
-      "components": [
-        "dbt.fct_marketing_attribution"
-      ],
-      "time_range": [
-        "2026-12-15T11:00:00Z",
-        "2026-12-15T11:00:00Z"
-      ],
-      "empty": false,
-      "sha256": "35bf8e55f2bced7a",
+      "sha256": "3c89dbdd8d505220",
       "injection_flags": [],
       "redactions": {
         "email": 2
       },
-      "content": "change_id: b5e7d20\ntype: commit\nts: 2026-12-15T11:00:00Z\nauthor: [REDACTED:email#735242@corp.example]\ncomponent: dbt.fct_marketing_attribution\nrepo: marketing-dbt\nsummary: fct_marketing_attribution: document columns in schema.yml\nfiles: ['models/schema.yml']\n--- diff ---\n--- a/models/schema.yml\n+++ b/models/schema.yml\n@@ -20,3 +20,5 @@\n     columns:\n+      - name: channel\n+        description: Last-touch marketing channel\n",
-      "cited": true
+      "content": "2026-12-16T14:20:00Z tf-9b21c [infra] component=infra.dataproc.etl_cluster repo=platform-infra author=[REDACTED:email#923e60@corp.example] files=['dataproc/etl_cluster.tf'] (+4/-4): FINOPS-212: right-size etl-batch-prod workers (n2-highmem-8 -> n2-standard-4) and executor memory; est. saving $3.1k/month",
+      "cited": false
     },
     {
-      "id": "E-024",
+      "id": "E-017",
       "tool": "list_runs",
       "args": {
         "components": [
@@ -1999,7 +1867,7 @@
       "cited": false
     },
     {
-      "id": "E-025",
+      "id": "E-018",
       "tool": "search_logs",
       "args": {
         "pattern": "time.?out|timed out|deadline|zombie|heartbeat|SIGTERM|stuck|lock",
@@ -2027,7 +1895,7 @@
       "cited": false
     },
     {
-      "id": "E-026",
+      "id": "E-019",
       "tool": "search_logs",
       "args": {
         "pattern": "not found|missing|does not exist|upstream_failed|sensor|waiting for|no such",
@@ -2054,7 +1922,37 @@
       "cited": false
     },
     {
-      "id": "E-027",
+      "id": "E-020",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "bq.curated.customer_sessions",
+          "composer.sessions_daily",
+          "dataproc.sessionize_events",
+          "infra.dataproc.etl_cluster",
+          "src.gcs.clickstream_raw"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "8 metric series, 6 anomalous",
+      "components": [
+        "bq.curated.customer_sessions",
+        "dataproc.sessionize_events",
+        "infra.dataproc.etl_cluster"
+      ],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": false,
+      "sha256": "c7a3c3349751a041",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "bq.curated.customer_sessions / freshness_minutes: normal; baseline median=46.0 (n=1), worst=166.0 at 2026-12-16T06:00:00Z (robust z=0.0, 260.9% vs baseline), latest=1726.0 at 2026-12-17T08:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-16T18:00:00Z=886, 2026-12-16T20:00:00Z=1006, 2026-12-16T22:00:00Z=1126, 2026-12-17T00:00:00Z=1246, 2026-12-17T02:00:00Z=1366, 2026-12-17T04:00:00Z=1486, 2026-12-17T06:00:00Z=1606, 2026-12-17T08:00:00Z=1726\nbq.curated.customer_sessions / rows_written: ANOMALOUS; baseline median=37722926.0 (n=14), worst=0.0 at 2026-12-17T04:00:00Z (robust z=-27.58, -100.0% vs baseline), latest=0.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=3.66712e+07, 2026-12-11T04:00:00Z=3.86871e+07, 2026-12-12T04:00:00Z=3.79101e+07, 2026-12-13T04:00:00Z=3.78553e+07, 2026-12-14T04:00:00Z=3.77278e+07, 2026-12-15T04:00:00Z=3.67672e+07, 2026-12-16T04:00:00Z=3.77181e+07, 2026-12-17T04:00:00Z=0\ndataproc.sessionize_events / input_gb: normal; baseline median=184.8 (n=14), worst=183.6 at 2026-12-17T04:00:00Z (robust z=-0.32, -0.6% vs baseline), latest=183.6 at 2026-12-17T04:00:00Z, onset=None, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=187.3, 2026-12-11T04:00:00Z=185.9, 2026-12-12T04:00:00Z=180, 2026-12-13T04:00:00Z=184.5, 2026-12-14T04:00:00Z=189.8, 2026-12-15T04:00:00Z=183.3, 2026-12-16T04:00:00Z=175, 2026-12-17T04:00:00Z=183.6\ndataproc.sessionize_events / job_duration_min: ANOMALOUS; baseline median=68.5 (n=14), worst=31.0 at 2026-12-17T04:00:00Z (robust z=-10.12, -54.7% vs baseline), latest=31.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=70, 2026-12-11T04:00:00Z=61, 2026-12-12T04:00:00Z=67, 2026-12-13T04:00:00Z=70, 2026-12-14T04:00:00Z=72, 2026-12-15T04:00:00Z=63, 2026-12-16T04:00:00Z=67, 2026-12-17T04:00:00Z=31\ninfra.dataproc.etl_cluster / worker_count: ANOMALOUS; baseline median=6.0 (n=14), worst=8.0 at 2026-12-16T14:35:00Z (robust z=6.67, 33.3% vs baseline), latest=8.0 at 2026-12-17T04:00:00Z, onset=2026-12-16T14:35:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T04:00:00Z=6, 2026-12-12T04:00:00Z=6, 2026-12-13T04:00:00Z=6, 2026-12-14T04:00:00Z=6, 2026-12-15T04:00:00Z=6, 2026-12-16T04:00:00Z=6, 2026-12-16T14:35:00Z=8, 2026-12-17T04:00:00Z=8\ninfra.dataproc.etl_cluster / worker_memory_gb: ANOMALOUS; baseline median=64.0 (n=14), worst=16.0 at 2026-12-16T14:35:00Z (robust z=-15.0, -75.0% vs baseline), latest=16.0 at 2026-12-17T04:00:00Z, onset=2026-12-16T14:35:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-11T04:00:00Z=64, 2026-12-12T04:00:00Z=64, 2026-12-13T04:00:00Z=64, 2026-12-14T04:00:00Z=64, 2026-12-15T04:00:00Z=64, 2026-12-16T04:00:00Z=64, 2026-12-16T14:35:00Z=16, 2026-12-17T04:00:00Z=16\ninfra.dataproc.etl_cluster / yarn_containers_killed: ANOMALOUS; baseline median=0.0 (n=12), worst=1.0 at 2026-12-15T04:00:00Z (robust z=10.0, None% vs baseline), latest=53.0 at 2026-12-17T04:00:00Z, onset=2026-12-15T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=0, 2026-12-11T04:00:00Z=1, 2026-12-12T04:00:00Z=0, 2026-12-13T04:00:00Z=0, 2026-12-14T04:00:00Z=0, 2026-12-15T04:00:00Z=1, 2026-12-16T04:00:00Z=1, 2026-12-17T04:00:00Z=53\ninfra.dataproc.etl_cluster / yarn_memory_utilization_max_pct: ANOMALOUS; baseline median=64.5 (n=14), worst=100.0 at 2026-12-17T04:00:00Z (robust z=9.58, 55.0% vs baseline), latest=100.0 at 2026-12-17T04:00:00Z, onset=2026-12-17T04:00:00Z, same-weekday z=None (weekly-pattern-consistent=False), recovered=False\n   recent: 2026-12-10T04:00:00Z=66, 2026-12-11T04:00:00Z=59, 2026-12-12T04:00:00Z=62, 2026-12-13T04:00:00Z=5\n... [102 more chars]",
+      "cited": false
+    },
+    {
+      "id": "E-021",
       "tool": "list_changes",
       "args": {
         "types": [
@@ -2083,7 +1981,7 @@
       "cited": false
     },
     {
-      "id": "E-028",
+      "id": "E-022",
       "tool": "search_logs",
       "args": {
         "pattern": "duplicat|unique|row count|reconcil|mismatch|join|fan",
@@ -2110,7 +2008,7 @@
       "cited": false
     },
     {
-      "id": "E-029",
+      "id": "E-023",
       "tool": "search_logs",
       "args": {
         "pattern": "syntax|compil|unrecognized|ambiguous|division|cast|query error|invalid",
@@ -2139,7 +2037,7 @@
     }
   ],
   "agent": {
-    "name": "sentinel",
+    "name": "anet",
     "version": "1.0.0",
     "mode": "offline",
     "model": null,
@@ -2174,31 +2072,31 @@
       "seed": 7
     },
     "playbook_versions": {
-      "api_rate_limit_dependency": "d58a87cce6",
-      "application_code_defect": "d8e8e8ea2c",
-      "auth_permission_connectivity": "7a656e1f49",
+      "api_rate_limit_dependency": "75f5d3bffe",
+      "application_code_defect": "1be0c1ee7d",
+      "auth_permission_connectivity": "ebfd85095a",
       "cloud_service_degradation": "15bb5e5da1",
-      "data_pipeline_failure": "e5cdca01ce",
-      "data_quality_source": "5465b5e574",
+      "data_pipeline_failure": "5fb812cf84",
+      "data_quality_source": "68263b8037",
       "generic": "78a142d45e",
-      "infra_config_change": "ac8bfe8a00",
-      "schema_contract_change": "c9dd950943",
-      "sql_transformation_error": "98a44e0d81"
+      "infra_config_change": "b539b53a83",
+      "schema_contract_change": "5f7975568c",
+      "sql_transformation_error": "f6d6dc881c"
     }
   },
   "usage": {
-    "tool_calls": 29,
+    "tool_calls": 23,
     "tool_calls_by_name": {
-      "get_change": 5,
-      "get_lineage": 2,
-      "get_metrics": 1,
+      "get_change": 3,
+      "get_lineage": 1,
+      "get_metrics": 2,
       "get_service_status": 1,
       "get_signal": 1,
       "get_table_metadata": 1,
       "list_alerts": 1,
-      "list_changes": 5,
+      "list_changes": 4,
       "list_runs": 2,
-      "search_logs": 9,
+      "search_logs": 6,
       "search_past_incidents": 1
     },
     "blocked_write_attempts": 0,
@@ -2208,19 +2106,17 @@
     "output_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
-    "evidence_items": 29,
+    "evidence_items": 23,
     "tool_calls_by_actor": {
-      "orchestrator": 18,
-      "playbook:cloud_service_degradation": 1,
-      "playbook:infra_config_change": 2,
-      "playbook:api_rate_limit_dependency": 2,
-      "playbook:data_pipeline_failure": 3,
+      "orchestrator": 13,
+      "playbook:infra_config_change": 3,
+      "playbook:data_pipeline_failure": 4,
       "playbook:sql_transformation_error": 3
     },
-    "wall_clock_seconds": 0.75,
+    "wall_clock_seconds": 0.5,
     "compute": {
-      "cpu_seconds": 0.72,
-      "process_peak_memory_mb": 30.4,
+      "cpu_seconds": 0.47,
+      "process_peak_memory_mb": 31.6,
       "cpu_count": 12,
       "python": "3.12.10",
       "platform": "win32"

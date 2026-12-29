@@ -1,12 +1,12 @@
-"""Template: connect your own agent to Sentinel.
+"""Template: connect your own agent to Anet.
 
 Run it with:
-    python -m sentinel run-all --provider examples.agents.my_agent:MyAgent
+    python -m anet run-all --provider examples.agents.my_agent:MyAgent
     (the package directory must be importable: run from the repo root, or put it on PYTHONPATH)
 
 The contract is four attributes and two methods (no base class needed):
     provider, model, endpoint      strings shown in the approval package and usage declaration
-    preflight() -> str | None      None if usable here, else a short reason (Sentinel then runs offline)
+    preflight() -> str | None      None if usable here, else a short reason (Anet then runs offline)
     investigate(inv, det, tri, ranked, conf) -> dict
                                    your structured diagnosis, or {"error": "..."} to fall back
 
@@ -19,7 +19,7 @@ What you get for free, whatever model or framework is inside:
     prompts.SYSTEM_PROMPT / FINAL_INSTRUCTION / diagnosis_schema(class_ids)
                                    the same instructions and answer schema the built-in agents use
 
-After investigate() returns, Sentinel grounds every claim against the evidence, blends confidence
+After investigate() returns, Anet grounds every claim against the evidence, blends confidence
 (the agent may lower it freely, but may raise it at most 0.15 above the evidence score), writes the
 approval package and stops at the human gate. Your agent cannot approve or apply anything.
 
@@ -29,8 +29,8 @@ calls to your model (LangChain, LlamaIndex, a local model, an internal service, 
 """
 from __future__ import annotations
 
-from sentinel.reasoning import common
-from sentinel.reasoning.prompts import diagnosis_schema
+from anet.reasoning import common
+from anet.reasoning.prompts import diagnosis_schema
 
 
 class MyAgent:
@@ -59,7 +59,7 @@ class MyAgent:
         # 2. reason (replace with your model)
         answer = self._think(brief, results, ranked, class_ids)
 
-        # 3. hand back a structured answer; unknown references are dropped here and again by Sentinel
+        # 3. hand back a structured answer; unknown references are dropped here and again by Anet
         out = common.sanitize_diagnosis(answer, inv, class_ids)
         common.log_outcome(inv.trace, out, self.provider)
         return out

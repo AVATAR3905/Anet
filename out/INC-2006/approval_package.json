@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2006-419d44be",
   "incident_id": "INC-2006",
-  "generated_at": "2026-12-23T09:51:38Z",
+  "generated_at": "2026-12-29T16:50:07Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -124,7 +124,11 @@
       },
       {
         "class": "sql_transformation_error",
-        "score": 0.875
+        "score": 0.909
+      },
+      {
+        "class": "infra_config_change",
+        "score": 0.7
       },
       {
         "class": "application_code_defect",
@@ -135,12 +139,8 @@
         "score": 0.369
       },
       {
-        "class": "infra_config_change",
-        "score": 0.362
-      },
-      {
         "class": "api_rate_limit_dependency",
-        "score": 0.25
+        "score": 0.254
       },
       {
         "class": "data_pipeline_failure",
@@ -191,9 +191,9 @@
   },
   "investigation": {
     "playbooks_used": [
-      "application_code_defect",
       "data_quality_source",
       "generic",
+      "infra_config_change",
       "sql_transformation_error"
     ],
     "loops": [],
@@ -262,7 +262,13 @@
         "hours_before_onset": 50.7,
         "evidence_id": "E-011",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "additive_only",
+            "detail": "only additions"
+          }
+        ]
       },
       {
         "change_id": "c3d90fa",
@@ -283,7 +289,13 @@
         "hours_before_onset": 76.3,
         "evidence_id": "E-012",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "join_change",
+            "detail": "join/key/grouping logic changed"
+          }
+        ]
       },
       {
         "change_id": "9ab02de",
@@ -304,7 +316,17 @@
         "hours_before_onset": 142.9,
         "evidence_id": "E-013",
         "shipped_by": null,
-        "ships": null
+        "ships": null,
+        "mechanisms": [
+          {
+            "mechanism": "capacity_increase",
+            "detail": "max_workers: 8 -> 10"
+          },
+          {
+            "mechanism": "rate_increase",
+            "detail": "max_workers: 8 -> 10"
+          }
+        ]
       }
     ],
     "features": {
@@ -363,6 +385,34 @@
         ],
         "detail": "tf-4f7e1 score 0.32"
       },
+      "change_mech_additive_only": {
+        "value": 0.253,
+        "evidence": [
+          "E-011"
+        ],
+        "detail": "tf-4f7e1: only additions"
+      },
+      "change_mech_capacity_increase": {
+        "value": 0.006,
+        "evidence": [
+          "E-013"
+        ],
+        "detail": "9ab02de: max_workers: 8 -> 10"
+      },
+      "change_mech_join_change": {
+        "value": 0.068,
+        "evidence": [
+          "E-012"
+        ],
+        "detail": "c3d90fa: join/key/grouping logic changed"
+      },
+      "change_mech_rate_increase": {
+        "value": 0.006,
+        "evidence": [
+          "E-013"
+        ],
+        "detail": "9ab02de: max_workers: 8 -> 10"
+      },
       "change_schema": {
         "value": 0.0,
         "evidence": [],
@@ -377,6 +427,11 @@
         "value": 0.0,
         "evidence": [],
         "detail": "0 failed run(s)"
+      },
+      "input_volume_growth": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
       },
       "metric_anomaly": {
         "value": 1.0,
@@ -422,8 +477,7 @@
         "evidence": [
           "E-004",
           "E-006",
-          "E-016",
-          "E-020"
+          "E-016"
         ],
         "detail": ""
       },
@@ -461,6 +515,11 @@
         "detail": ""
       },
       "weekly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
+      },
+      "yearly_pattern_consistent": {
         "value": 0.0,
         "evidence": [],
         "detail": ""
@@ -722,30 +781,6 @@
         ]
       },
       {
-        "id": "auth_permission_connectivity/iam_permission_removed",
-        "playbook": "auth_permission_connectivity",
-        "statement": "A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied",
-        "cause_kind": "change",
-        "status": "refuted",
-        "score": 0.096,
-        "cause_component": "composer.partner_txn_daily",
-        "change_id": "tf-4f7e1",
-        "supporting": [
-          {
-            "evidence": "E-011",
-            "reason": "feature change_infra=0.32 (infra tf-4f7e1 rank score 0.32)",
-            "weight": 0.32,
-            "all_evidence": [
-              "E-011"
-            ]
-          }
-        ],
-        "refuting": [],
-        "evidence_types": [
-          "change history"
-        ]
-      },
-      {
         "id": "data_pipeline_failure/upstream_dependency_missing",
         "playbook": "data_pipeline_failure",
         "statement": "A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
@@ -767,6 +802,30 @@
         "refuting": [],
         "evidence_types": [
           "metrics"
+        ]
+      },
+      {
+        "id": "generic/recent_change_regression",
+        "playbook": "generic",
+        "statement": "A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers)",
+        "cause_kind": "change",
+        "status": "refuted",
+        "score": 0.025,
+        "cause_component": "composer.partner_txn_daily",
+        "change_id": "tf-4f7e1",
+        "supporting": [
+          {
+            "evidence": "E-011",
+            "reason": "feature change_in_window=0.32 (tf-4f7e1 rank score 0.32)",
+            "weight": 0.32,
+            "all_evidence": [
+              "E-011"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "change history"
         ]
       }
     ],
@@ -988,9 +1047,9 @@
           ]
         },
         {
-          "finding": "ruled out: A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied",
+          "finding": "ruled out: A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
           "evidence": [
-            "E-011"
+            "E-006"
           ]
         }
       ],
@@ -1118,10 +1177,17 @@
         "search_past_incidents"
       ],
       "write_attempts_blocked": 0,
-      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path",
+      "bundle_fingerprint": {
+        "files": 18,
+        "bytes": 53151,
+        "sha256_before": "a2162780daf6f3ea3f12ef100e3de9689e1db7707005d5eae114c22f050ede00",
+        "sha256_after": "a2162780daf6f3ea3f12ef100e3de9689e1db7707005d5eae114c22f050ede00",
+        "unchanged": true
+      }
     },
     "redactions": {
-      "email": 20,
+      "email": 28,
       "phone": 6
     },
     "prompt_injection_flags": [
@@ -1664,30 +1730,88 @@
     },
     {
       "id": "E-020",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "infra",
+          "config",
+          "deploy"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "2 change(s) between 2026-12-11T03:05:00Z and 2026-12-18T09:05:00Z",
+      "components": [
+        "composer.partner_txn_daily",
+        "dataflow.partner_txn_ingest"
+      ],
+      "time_range": [
+        "2026-12-11T03:05:00Z",
+        "2026-12-18T09:05:00Z"
+      ],
+      "empty": false,
+      "sha256": "0ca2e929a717cccc",
+      "injection_flags": [],
+      "redactions": {
+        "email": 4
+      },
+      "content": "2026-12-11T15:05:00Z 9ab02de [config] component=dataflow.partner_txn_ingest repo=partner-ingest author=[REDACTED:email#992e77@corp.example] files=['config/partner_txn_ingest.yaml'] (+1/-1): partner_txn_ingest: raise max_workers 8 -> 10 for month-end volume\n2026-12-15T11:20:00Z tf-4f7e1 [infra] component=composer.partner_txn_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['composer/prod.tf'] (+1/-0): composer: add cost-center label to prod environment",
+      "cited": false
+    },
+    {
+      "id": "E-021",
       "tool": "search_logs",
       "args": {
-        "pattern": "traceback|exception|reconcil|mismatch|partition|timezone|utc|page|missing",
+        "pattern": "memory|OOM|heap|exit code|killed|evicted|container",
         "min_level": "WARNING"
       },
       "source": "logs.jsonl",
-      "title": "2 matching log line(s) (WARNING=2)",
+      "title": "1 matching log line(s) (WARNING=1)",
       "components": [
-        "dq-runner"
+        "dataflow.partner_txn_ingest"
       ],
       "time_range": [
-        "2026-12-18T01:44:10Z",
-        "2026-12-18T01:44:12Z"
+        "2026-12-18T01:18:44Z",
+        "2026-12-18T01:18:44Z"
       ],
       "empty": false,
-      "sha256": "f9c7245ec027a0b9",
+      "sha256": "d0daa2cb54218a0d",
       "injection_flags": [],
       "redactions": {},
-      "content": "2 matching log line(s) (WARNING=2)\n2026-12-18T01:44:10Z [WARNING] dq-runner (run-7314-b): rule not_null(merchant_ref) failed on raw.partner_txn partition 2026-12-17: null_rate=0.190 > 0.02 (warn)\n2026-12-18T01:44:12Z [WARNING] dq-runner (run-7314-b): rule amount_non_negative failed on raw.partner_txn partition 2026-12-17: 1874 rows < 0 (warn)",
+      "content": "1 matching log line(s) (WARNING=1)\n2026-12-18T01:18:44Z [WARNING] dataflow.partner_txn_ingest (run-7314-a): SDK harness memory usage above 70% on worker partner-txn-ingest-w-2 (transient)",
+      "cited": false
+    },
+    {
+      "id": "E-022",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "infra",
+          "config",
+          "schema"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "2 change(s) between 2026-12-11T03:05:00Z and 2026-12-18T09:05:00Z",
+      "components": [
+        "composer.partner_txn_daily",
+        "dataflow.partner_txn_ingest"
+      ],
+      "time_range": [
+        "2026-12-11T03:05:00Z",
+        "2026-12-18T09:05:00Z"
+      ],
+      "empty": false,
+      "sha256": "0ca2e929a717cccc",
+      "injection_flags": [],
+      "redactions": {
+        "email": 4
+      },
+      "content": "2026-12-11T15:05:00Z 9ab02de [config] component=dataflow.partner_txn_ingest repo=partner-ingest author=[REDACTED:email#992e77@corp.example] files=['config/partner_txn_ingest.yaml'] (+1/-1): partner_txn_ingest: raise max_workers 8 -> 10 for month-end volume\n2026-12-15T11:20:00Z tf-4f7e1 [infra] component=composer.partner_txn_daily repo=platform-infra author=[REDACTED:email#db70fe@corp.example] files=['composer/prod.tf'] (+1/-0): composer: add cost-center label to prod environment",
       "cited": false
     }
   ],
   "agent": {
-    "name": "sentinel",
+    "name": "anet",
     "version": "1.0.0",
     "mode": "offline",
     "model": null,
@@ -1722,20 +1846,20 @@
       "seed": 7
     },
     "playbook_versions": {
-      "api_rate_limit_dependency": "d58a87cce6",
-      "application_code_defect": "d8e8e8ea2c",
-      "auth_permission_connectivity": "7a656e1f49",
+      "api_rate_limit_dependency": "75f5d3bffe",
+      "application_code_defect": "1be0c1ee7d",
+      "auth_permission_connectivity": "ebfd85095a",
       "cloud_service_degradation": "15bb5e5da1",
-      "data_pipeline_failure": "e5cdca01ce",
-      "data_quality_source": "5465b5e574",
+      "data_pipeline_failure": "5fb812cf84",
+      "data_quality_source": "68263b8037",
       "generic": "78a142d45e",
-      "infra_config_change": "ac8bfe8a00",
-      "schema_contract_change": "c9dd950943",
-      "sql_transformation_error": "98a44e0d81"
+      "infra_config_change": "b539b53a83",
+      "schema_contract_change": "5f7975568c",
+      "sql_transformation_error": "f6d6dc881c"
     }
   },
   "usage": {
-    "tool_calls": 20,
+    "tool_calls": 22,
     "tool_calls_by_name": {
       "get_change": 3,
       "get_lineage": 1,
@@ -1743,7 +1867,7 @@
       "get_signal": 1,
       "get_table_metadata": 1,
       "list_alerts": 1,
-      "list_changes": 2,
+      "list_changes": 4,
       "list_files": 1,
       "list_runs": 1,
       "list_tickets": 1,
@@ -1758,17 +1882,17 @@
     "output_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
-    "evidence_items": 20,
+    "evidence_items": 22,
     "tool_calls_by_actor": {
       "orchestrator": 14,
       "playbook:data_quality_source": 2,
       "playbook:sql_transformation_error": 3,
-      "playbook:application_code_defect": 1
+      "playbook:infra_config_change": 3
     },
-    "wall_clock_seconds": 0.52,
+    "wall_clock_seconds": 0.61,
     "compute": {
-      "cpu_seconds": 0.53,
-      "process_peak_memory_mb": 30.0,
+      "cpu_seconds": 0.61,
+      "process_peak_memory_mb": 30.9,
       "cpu_count": 12,
       "python": "3.12.10",
       "platform": "win32"

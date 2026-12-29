@@ -11,7 +11,7 @@ foreach ($cand in @("python", "py")) {
 }
 if (-not $py) { throw "Python 3.11+ not found on PATH. Install it from https://www.python.org/downloads/" }
 & $py -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)"
-if ($LASTEXITCODE -ne 0) { throw "Sentinel needs Python 3.11 or newer (found: $(& $py --version))" }
+if ($LASTEXITCODE -ne 0) { throw "Anet needs Python 3.11 or newer (found: $(& $py --version))" }
 
 if (-not (Test-Path .venv)) { & $py -m venv .venv }
 $vpy = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
@@ -23,9 +23,9 @@ if ($LASTEXITCODE -ne 0) { Write-Host "note: optional dependency 'anthropic' not
 
 & $vpy -m unittest discover -s tests
 if ($LASTEXITCODE -ne 0) { throw "tests failed" }
-& $vpy -m sentinel run-all --incidents incidents --out out
+& $vpy -m anet run-all --incidents incidents --out out
 if ($LASTEXITCODE -ne 0) { throw "run-all failed" }
-Write-Host "`nOpen out\index.html, or review and decide in the browser with:  .\.venv\Scripts\python.exe -m sentinel serve"
+Write-Host "`nOpen out\index.html, or review and decide in the browser with:  .\.venv\Scripts\python.exe -m anet serve"
 Write-Host "Optional AI agent (Claude, OpenAI, Gemini, a local Ollama, your own class, or MCP): see docs\AGENTS.md"
 Write-Host "  e.g. run-all --provider anthropic   (with ANTHROPIC_API_KEY set)   or   run-all --provider ollama --model <model>"
-Write-Host "Test the agent adapters without a key:  .\.venv\Scripts\python.exe -m sentinel selftest-llm"
+Write-Host "Test the agent adapters without a key:  .\.venv\Scripts\python.exe -m anet selftest-llm"

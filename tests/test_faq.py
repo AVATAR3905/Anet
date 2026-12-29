@@ -12,10 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sentinel.config import AgentConfig  # noqa: E402
-from sentinel.pipeline import Investigation, RunOptions  # noqa: E402
-from sentinel.playbooks import PlaybookRegistry  # noqa: E402
-from sentinel.render import render_html, render_markdown  # noqa: E402
+from anet.config import AgentConfig  # noqa: E402
+from anet.pipeline import Investigation, RunOptions  # noqa: E402
+from anet.playbooks import PlaybookRegistry  # noqa: E402
+from anet.render import render_html, render_markdown  # noqa: E402
 
 CFG = AgentConfig.load(mode="offline")
 REG = PlaybookRegistry.load()
@@ -104,11 +104,11 @@ class FreeTextSignal(unittest.TestCase):
         d = self._copy("INC-2003")
         (d / "signal.json").unlink()
         out = self.tmp / "out"
-        r = subprocess.run([sys.executable, "-m", "sentinel", "run", "--bundle", str(d), "--out", str(out),
+        r = subprocess.run([sys.executable, "-m", "anet", "run", "--bundle", str(d), "--out", str(out),
                             "--signal-text", "daily_revenue doubled for 2026-12-16"],
                            cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        r = subprocess.run([sys.executable, "-m", "sentinel", "decide", "INC-2003", "more", "--by", "tester",
+        r = subprocess.run([sys.executable, "-m", "anet", "decide", "INC-2003", "more", "--by", "tester",
                             "--note", "check promotions", "--out", str(out), "--incidents", str(self.tmp)],
                            cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -120,7 +120,7 @@ class FreeTextSignal(unittest.TestCase):
     def test_bundle_without_any_signal_is_refused(self):
         d = self._copy("INC-2003")
         (d / "signal.json").unlink()
-        r = subprocess.run([sys.executable, "-m", "sentinel", "run", "--bundle", str(d), "--out", str(self.tmp / "o")],
+        r = subprocess.run([sys.executable, "-m", "anet", "run", "--bundle", str(d), "--out", str(self.tmp / "o")],
                            cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
         self.assertIn("signal.txt", r.stderr)

@@ -11,12 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sentinel.analysis.diffsem import mechanisms  # noqa: E402
-from sentinel.analysis.stats import analyse_series  # noqa: E402
-from sentinel.config import AgentConfig  # noqa: E402
-from sentinel.pipeline import Investigation, bundle_fingerprint  # noqa: E402
-from sentinel.playbooks import PlaybookRegistry  # noqa: E402
-from sentinel.reasoning.engine import is_catch_all, mask_times  # noqa: E402
+from anet.analysis.diffsem import mechanisms  # noqa: E402
+from anet.analysis.stats import analyse_series  # noqa: E402
+from anet.config import AgentConfig  # noqa: E402
+from anet.pipeline import Investigation, bundle_fingerprint  # noqa: E402
+from anet.playbooks import PlaybookRegistry  # noqa: E402
+from anet.reasoning.engine import is_catch_all, mask_times  # noqa: E402
 
 CFG = AgentConfig.load(mode="offline")
 REG = PlaybookRegistry.load()
@@ -60,7 +60,7 @@ class ChangeSemantics(unittest.TestCase):
         self.assertIn("join_change", mechanisms(_chg(d, ctype="commit", files=["models/fct.sql"])))
 
     def test_schedule_and_paging_raise_request_rate(self):
-        from sentinel.analysis.diffsem import runs_per_day
+        from anet.analysis.diffsem import runs_per_day
         self.assertEqual(24, runs_per_day('"0 * * * *"'))
         self.assertEqual(288, runs_per_day("*/5 * * * *"))
         self.assertEqual(288, runs_per_day("rate(5 minutes)"))
@@ -185,7 +185,7 @@ class ProviderRelevanceAndReadOnly(unittest.TestCase):
 
 class StressBenchmark(unittest.TestCase):
     def test_invariant_perturbations_keep_the_answer(self):
-        from sentinel.devtools.stress import run_stress
+        from anet.devtools.stress import run_stress
         tmp = Path(tempfile.mkdtemp())
         try:
             src = tmp / "set"

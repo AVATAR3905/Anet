@@ -1,6 +1,6 @@
 # FALSE ALARM — table_freshness_breach on bq.analytics.shipments_daily is consistent with expected behaviour
 
-**Package** `PKG-INC-2007-9d9a03df` · **Incident** `INC-2007` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-23T09:51:39Z
+**Package** `PKG-INC-2007-9d9a03df` · **Incident** `INC-2007` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:08Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -17,7 +17,7 @@
 | First affected component | job.carrier_manifest_load (onset 2026-12-19T02:03:44Z) |
 | Why | No platform fault: the signal is consistent with expected behaviour (see detection evidence). |
 | What to change | No remediation of the platform is recommended: the signal is consistent with expected behaviour. Tune the alert to avoid repeat false alarms. |
-| Confidence | **0.95 (high)** — support 0.15 for 'infra_config_change/resource_reduction', margin 0.12 over sql_transformation_error/logic_change_wrong_results, 1 independent evidence type(s), 100% of key data sources available |
+| Confidence | **0.95 (high)** — support 0.11 for 'auth_permission_connectivity/network_connectivity', margin 0.09 over sql_transformation_error/logic_change_wrong_results, 1 independent evidence type(s), 100% of key data sources available |
 
 ### Missing evidence
 
@@ -28,13 +28,13 @@
 
 **Confirmed findings** (each backed by retrieved evidence)
 
-- Signal fired, but weekly_pattern_consistent: bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0; no_error_logs: yes; runs_skipped: yes; monitoring_config_changed: mon [`E-005`, `E-006`, `E-007`]
-- ruled out: An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts [`E-010`]
+- Signal fired, but weekly_pattern_consistent: bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-3.66; job.carrier_manifest_load/rows_loaded same-weekday z=0.0; no_error_logs: yes; runs_skipped: yes; monitoring_config_changed: mon [`E-005`, `E-006`, `E-007`]
 - ruled out: Network connectivity to a dependency failed (firewall/VPC/DNS/TLS change or endpoint unreachable) [`E-010`]
-- ruled out: A permission required by the job's identity was removed or never granted (IAM change), so calls fail with access denied [`E-010`]
 - ruled out: A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) [`E-011`]
 - ruled out: A transformation fails to compile or run (syntax, unknown name, bad cast, division by zero) after a code change [`E-011`]
 - ruled out: A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) [`E-010`]
+- ruled out: An upstream producer changed the schema (field renamed/removed/retyped) without a coordinated consumer change, breaking the data contract [`E-011`]
+- ruled out: An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade) [—]
 
 **Assumptions** (not verified by the agent)
 
@@ -49,7 +49,7 @@
 **Root cause:** No platform fault: the signal is consistent with expected behaviour (see detection evidence).  
 Change: `None` · evidence `E-005`, `E-006`, `E-007`
 
-1. **assessment** `bq.analytics.shipments_daily` 2026-12-20T08:00:00Z: Signal fired, but weekly_pattern_consistent: bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0; no_error_logs: yes; runs_skipped: yes; monitoring_config_changed: mon-7a21c [`E-005`, `E-006`, `E-007`]
+1. **assessment** `bq.analytics.shipments_daily` 2026-12-20T08:00:00Z: Signal fired, but weekly_pattern_consistent: bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-3.66; job.carrier_manifest_load/rows_loaded same-weekday z=0.0; no_error_logs: yes; runs_skipped: yes; monitoring_config_changed: mon-7a21c [`E-005`, `E-006`, `E-007`]
 
 ## Recommendation (PROPOSED — NOT APPLIED)
 
@@ -80,7 +80,7 @@ Change: `None` · evidence `E-005`, `E-006`, `E-007`
 ## Detection
 
 - Verdict: false_alarm (incident score 0.2, false-alarm score 1.15)
-  - for false alarm: weekly_pattern_consistent bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-4.38; job.carrier_manifest_load/rows_loaded same-weekday z=0.0
+  - for false alarm: weekly_pattern_consistent bq.analytics.shipments_daily/freshness_minutes same-weekday z=0.0; bq.analytics.shipments_daily/row_count same-weekday z=-3.66; job.carrier_manifest_load/rows_loaded same-weekday z=0.0
   - for false alarm: no_error_logs 
   - for false alarm: runs_skipped 
   - for false alarm: monitoring_config_changed mon-7a21c
@@ -91,12 +91,12 @@ Change: `None` · evidence `E-005`, `E-006`, `E-007`
 
 | Hypothesis | Status | Score | Located at | Evidence |
 |---|---|---|---|---|
-| infra_config_change/resource_reduction | refuted | 0.14 | composer.carrier_manifest_daily tf-88e0d | `E-010` |
 | auth_permission_connectivity/network_connectivity | refuted | 0.11 | composer.carrier_manifest_daily tf-88e0d | `E-010` |
-| auth_permission_connectivity/iam_permission_removed | refuted | 0.07 | composer.carrier_manifest_daily tf-88e0d | `E-010` |
 | sql_transformation_error/logic_change_wrong_results | refuted | 0.02 | dbt.fct_shipments_daily d4410ab | `E-011` |
 | sql_transformation_error/sql_compile_or_runtime_error | refuted | 0.02 | dbt.fct_shipments_daily d4410ab | `E-011` |
 | generic/recent_change_regression | refuted | 0.02 | composer.carrier_manifest_daily tf-88e0d | `E-010` |
+| schema_contract_change/upstream_schema_change | refuted | 0.01 | dbt.fct_shipments_daily d4410ab | `E-011` |
+| api_rate_limit_dependency/dependency_outage_or_contract_change | refuted | 0.00 | job.carrier_manifest_load  | — |
 
 ## Timeline
 
@@ -113,15 +113,16 @@ Change: `None` · evidence `E-005`, `E-006`, `E-007`
 ## Guardrails
 
 - Read-only: gateway exposes only read verbs; bundle opened read-only; no write code path; write attempts blocked: 0
+- Bundle fingerprint (SHA-256 over 15 files): before `81eb1e934519afb1…` after `81eb1e934519afb1…` — unchanged (read-only verified)
 - Redactions: {"email": 14}
 - Prompt-injection flags: 0
 - Evidence grounding: 2/2 claims verified; unsupported: 0
 
 ## Usage
 
-- Tool calls: 18 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.28s
-- Compute: CPU 0.27 s · process peak memory 30.4 MB · 12 CPUs · Python 3.12.10 on win32
-- Agent: sentinel 1.0.0 mode=offline model=None
+- Tool calls: 20 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.34s
+- Compute: CPU 0.31 s · process peak memory 31.6 MB · 12 CPUs · Python 3.12.10 on win32
+- Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index
 
@@ -130,7 +131,7 @@ Change: `None` · evidence `E-005`, `E-006`, `E-007`
 - `E-003` **cited** list_alerts — 3 alert(s) in window (sha256 51698d6d061b)
 - `E-004` **cited** search_logs — 1 matching log line(s) (WARNING=1) (sha256 073cb2499475)
 - `E-005` **cited** list_runs — 21 run(s): skipped=3, success=18 (sha256 1aa405fab376)
-- `E-006` **cited** get_metrics — 3 metric series, 3 anomalous (sha256 e84988941e20)
+- `E-006` **cited** get_metrics — 3 metric series, 3 anomalous (sha256 c54ec5433421)
 - `E-007` **cited** list_changes — 3 change(s) between 2026-12-13T08:00:00Z and 2026-12-20T14:00:00Z (sha256 1ef39f65d38d)
 - `E-008` get_service_status — 0 provider/dependency status event(s) overlapping window (sha256 b766b1184734)
 - `E-009` **cited** list_tickets — 1 ticket(s) (sha256 62ae876fd31d)
@@ -140,9 +141,11 @@ Change: `None` · evidence `E-005`, `E-006`, `E-007`
 - `E-013` list_changes — 2 change(s) between 2026-12-13T08:00:00Z and 2026-12-20T14:00:00Z (sha256 9ffc4c2e6ffb)
 - `E-014` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
 - `E-015` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
-- `E-016` list_runs — 21 run(s): skipped=3, success=18 (sha256 1aa405fab376)
-- `E-017` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-016` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-017` list_runs — 21 run(s): skipped=3, success=18 (sha256 1aa405fab376)
 - `E-018` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-019` search_logs — 0 matching log line(s) () (sha256 84ac63a80572)
+- `E-020` get_metrics — 3 metric series, 3 anomalous (sha256 c54ec5433421)
 
 ---
-Decide with: `python -m sentinel decide INC-2007 approve|reject|more --by <name> --note "..."`
+Decide with: `python -m anet decide INC-2007 approve|reject|more --by <name> --note "..."`

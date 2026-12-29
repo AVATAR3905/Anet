@@ -1,4 +1,4 @@
-# Research notes: what the state of the art says, and what Sentinel borrows
+# Research notes: what the state of the art says, and what Anet borrows
 
 There are no published winners or repos for earlier editions of this challenge; it appears to be
 the first edition of the "Self-Healing Platform" track. The design therefore builds on public
@@ -7,7 +7,7 @@ re-checked against a primary source.
 
 ## Systems and papers
 
-| Source | Key idea | What Sentinel takes from it |
+| Source | Key idea | What Anet takes from it |
 |---|---|---|
 | HolmesGPT (CNCF sandbox) https://github.com/HolmesGPT/holmesgpt | Read-only toolsets and runbooks declared as data | Read-only tool registry; playbooks as TOML data |
 | Flow-of-Action (WWW'25) https://arxiv.org/abs/2502.08224 | SOPs constrain the agent; 64% accuracy vs 35.5% for plain ReAct | One playbook (SOP) per failure class, selected dynamically, plus a generic fallback |

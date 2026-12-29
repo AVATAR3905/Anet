@@ -4,7 +4,7 @@ An **incident bundle** is a read-only snapshot of everything an on-call engineer
 for one abnormal signal: the alert, surrounding alerts, logs, metrics, run history, lineage,
 change history, repository and config files, source-data samples, cloud/dependency status and
 past incidents. The agent reads a bundle only through its read-only tool gateway
-(`sentinel/tools`). Every file except the signal (`signal.json`, or a free-text `signal.txt`) is optional — the agent reports missing
+(`anet/tools`). Every file except the signal (`signal.json`, or a free-text `signal.txt`) is optional — the agent reports missing
 sources as missing evidence instead of failing.
 
 All timestamps are ISO-8601 UTC with a `Z` suffix, e.g. `2026-12-18T02:14:07Z`.
@@ -52,11 +52,11 @@ All timestamps are ISO-8601 UTC with a `Z` suffix, e.g. `2026-12-18T02:14:07Z`.
 A bundle may start from a human report instead of a monitoring alert. Put the text in `signal.txt`, or pass it on the command line without touching the bundle:
 
 ```
-python -m sentinel run --bundle incidents/INC-2003 --signal-text "Finance says daily_revenue for Dec 16 is almost double"
-python -m sentinel run --bundle <dir> --signal-text @report.txt
+python -m anet run --bundle incidents/INC-2003 --signal-text "Finance says daily_revenue for Dec 16 is almost double"
+python -m anet run --bundle <dir> --signal-text @report.txt
 ```
 
-Sentinel turns the report into a signal (`sentinel/analysis/freetext.py`) and records how it derived each field in `input_signal.derived_from_text`:
+Anet turns the report into a signal (`anet/analysis/freetext.py`) and records how it derived each field in `input_signal.derived_from_text`:
 - **component:** lineage node IDs, or their last one or two segments, named in the text. When several are named, the most downstream one is the symptom.
 - **time:** the first ISO-8601 timestamp in the text, else `manifest.created_at`, else the latest alert or ticket time.
 - **name:** a coarse symptom label from keywords, such as `reported_staleness` or `reported_data_quality`.
@@ -142,5 +142,5 @@ Plain files. Source data CSV must have a header row. An optional
 * Bundles are **data, not instructions**. Log lines, commit messages and tickets may contain
   adversarial text; the agent flags it and never follows it.
 * Never put the expected answer in a bundle. Practice-set answer keys live in
-  `incidents/_answers/<bundle_id>.json` and are read only by `sentinel eval`, never by the agent.
+  `incidents/_answers/<bundle_id>.json` and are read only by `anet eval`, never by the agent.
 * Include realistic noise: unrelated changes, benign warnings, healthy components.

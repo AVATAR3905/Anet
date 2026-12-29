@@ -8,10 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sentinel.config import AgentConfig  # noqa: E402
-from sentinel.pipeline import Investigation  # noqa: E402
-from sentinel.playbooks import PlaybookRegistry  # noqa: E402
-from sentinel.reasoning import providers  # noqa: E402
+from anet.config import AgentConfig  # noqa: E402
+from anet.pipeline import Investigation  # noqa: E402
+from anet.playbooks import PlaybookRegistry  # noqa: E402
+from anet.reasoning import providers  # noqa: E402
 
 REG = PlaybookRegistry.load()
 BUNDLE = ROOT / "incidents" / "INC-2002"
@@ -33,7 +33,7 @@ class ProviderSelection(unittest.TestCase):
     def test_plugin_errors_are_clear(self):
         for prov, needle in (("no.such.module:Agent", "cannot load"),
                              ("examples.agents.my_agent:Nope", "cannot load"),
-                             ("sentinel.config:AgentConfig", "lacks"),
+                             ("anet.config:AgentConfig", "lacks"),
                              ("bogus", "unknown provider")):
             with self.subTest(prov=prov), self.assertRaises(providers.ProviderError) as cm:
                 providers.create(AgentConfig.load(mode="llm", provider=prov))
@@ -59,7 +59,7 @@ class ProviderSelection(unittest.TestCase):
             providers.create(AgentConfig.load(mode="llm", provider="openai-compatible", model="m"))  # no base_url
 
     def test_unreachable_server_falls_back_to_offline_quickly(self):
-        from sentinel.cli import make_llm
+        from anet.cli import make_llm
         cfg = AgentConfig.load(mode="auto", provider="openai-compatible", base_url="http://127.0.0.1:9/v1",
                                model="m", llm_max_retries=0)
         t0 = time.monotonic()
@@ -78,8 +78,8 @@ class OpenAICompatibleContract(unittest.TestCase):
         cls.offline = Investigation(BUNDLE, AgentConfig.load(mode="offline"), REG).run()
 
     def test_all_scenarios(self):
-        from sentinel.devtools.mock_openai import SCENARIOS
-        from sentinel.devtools.selftest import run_openai_scenario
+        from anet.devtools.mock_openai import SCENARIOS
+        from anet.devtools.selftest import run_openai_scenario
         for s in SCENARIOS:
             with self.subTest(scenario=s):
                 r = run_openai_scenario(s, BUNDLE, REG, self.offline)
@@ -90,7 +90,7 @@ class OpenAICompatibleContract(unittest.TestCase):
         import json
         import urllib.error
         import urllib.request
-        from sentinel.devtools.mock_openai import MockOpenAI
+        from anet.devtools.mock_openai import MockOpenAI
         bad = [
             {"messages": [{"role": "user", "content": "hi"},
                           {"role": "assistant", "content": None, "tool_calls": [

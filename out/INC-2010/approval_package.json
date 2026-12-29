@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2010-b36d3ead",
   "incident_id": "INC-2010",
-  "generated_at": "2026-12-23T09:51:40Z",
+  "generated_at": "2026-12-29T16:50:09Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -109,12 +109,12 @@
         "score": 0.167
       },
       {
-        "class": "application_code_defect",
-        "score": 0.062
+        "class": "api_rate_limit_dependency",
+        "score": 0.104
       },
       {
-        "class": "api_rate_limit_dependency",
-        "score": 0.042
+        "class": "application_code_defect",
+        "score": 0.062
       },
       {
         "class": "schema_contract_change",
@@ -239,7 +239,7 @@
         "evidence": [
           "E-004",
           "E-010",
-          "E-017"
+          "E-019"
         ],
         "detail": "3 error-level log line(s)"
       },
@@ -249,6 +249,11 @@
           "E-005"
         ],
         "detail": "1 failed run(s)"
+      },
+      "input_volume_growth": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
       },
       "metric_anomaly": {
         "value": 0.0,
@@ -270,7 +275,7 @@
         "evidence": [
           "E-004",
           "E-010",
-          "E-017"
+          "E-019"
         ],
         "detail": ""
       },
@@ -325,6 +330,11 @@
         "value": 0.0,
         "evidence": [],
         "detail": ""
+      },
+      "yearly_pattern_consistent": {
+        "value": 0.0,
+        "evidence": [],
+        "detail": ""
       }
     },
     "llm_investigation": {},
@@ -363,7 +373,7 @@
         "E-003",
         "E-004",
         "E-005",
-        "E-017"
+        "E-019"
       ]
     },
     "causal_chain": [
@@ -443,7 +453,7 @@
             "all_evidence": [
               "E-004",
               "E-010",
-              "E-017"
+              "E-019"
             ]
           },
           {
@@ -455,6 +465,41 @@
         "refuting": [],
         "evidence_types": [
           "alerts",
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "data_pipeline_failure/resource_exhaustion_from_growth",
+        "playbook": "data_pipeline_failure",
+        "statement": "The job ran out of memory/disk/time because its input grew past what its unchanged resources can handle (no change caused it)",
+        "cause_kind": "internal",
+        "status": "refuted",
+        "score": 0.05,
+        "cause_component": "composer.vendor_catalog_sync",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=0.50 (1 failed run(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-005"
+            ]
+          },
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-010",
+              "E-019"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
           "logs",
           "run history"
         ]
@@ -476,13 +521,48 @@
             "all_evidence": [
               "E-004",
               "E-010",
-              "E-017"
+              "E-019"
             ]
           },
           {
             "evidence": "E-005",
             "reason": "feature failed_runs=0.50 (1 failed run(s))",
             "weight": 0.2,
+            "all_evidence": [
+              "E-005"
+            ]
+          }
+        ],
+        "refuting": [],
+        "evidence_types": [
+          "logs",
+          "run history"
+        ]
+      },
+      {
+        "id": "auth_permission_connectivity/certificate_or_credential_expired",
+        "playbook": "auth_permission_connectivity",
+        "statement": "A certificate, key or token reached its expiry date (no change caused it), so TLS handshakes or authentication fail",
+        "cause_kind": "internal",
+        "status": "refuted",
+        "score": 0.038,
+        "cause_component": "composer.vendor_catalog_sync",
+        "change_id": null,
+        "supporting": [
+          {
+            "evidence": "E-004",
+            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
+            "weight": 0.5,
+            "all_evidence": [
+              "E-004",
+              "E-010",
+              "E-019"
+            ]
+          },
+          {
+            "evidence": "E-005",
+            "reason": "feature failed_runs=0.50 (1 failed run(s))",
+            "weight": 0.25,
             "all_evidence": [
               "E-005"
             ]
@@ -511,7 +591,7 @@
             "all_evidence": [
               "E-004",
               "E-010",
-              "E-017"
+              "E-019"
             ]
           }
         ],
@@ -542,76 +622,6 @@
         "refuting": [],
         "evidence_types": [
           "run history"
-        ]
-      },
-      {
-        "id": "api_rate_limit_dependency/dependency_outage_or_contract_change",
-        "playbook": "api_rate_limit_dependency",
-        "statement": "An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
-        "cause_kind": "external",
-        "status": "refuted",
-        "score": 0.0,
-        "cause_component": null,
-        "change_id": null,
-        "supporting": [
-          {
-            "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-004",
-              "E-010",
-              "E-017"
-            ]
-          }
-        ],
-        "refuting": [
-          {
-            "evidence": "",
-            "reason": "no external status event overlaps the onset",
-            "weight": 0.8
-          }
-        ],
-        "evidence_types": [
-          "logs"
-        ]
-      },
-      {
-        "id": "api_rate_limit_dependency/rate_limited_by_dependency",
-        "playbook": "api_rate_limit_dependency",
-        "statement": "Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
-        "cause_kind": "change",
-        "status": "refuted",
-        "score": 0.0,
-        "cause_component": null,
-        "change_id": null,
-        "supporting": [
-          {
-            "evidence": "E-003",
-            "reason": "matches /concurren|parallel|workers?|threads?|pool.?size|max_in_fligh/: 2026-12-19T03:10:00Z [low] AL-93988 composer_worker_cpu_high on composer.vendor_catalog_sync: Composer worker CPU 82% for 5 minutes",
-            "weight": 0.7
-          },
-          {
-            "evidence": "E-004",
-            "reason": "feature error_logs=1.00 (3 error-level log line(s))",
-            "weight": 0.5,
-            "all_evidence": [
-              "E-004",
-              "E-010",
-              "E-017"
-            ]
-          }
-        ],
-        "refuting": [
-          {
-            "evidence": "",
-            "reason": "no plausible change of the required type before onset",
-            "weight": 1.2
-          }
-        ],
-        "evidence_types": [
-          "alerts",
-          "logs"
         ]
       }
     ],
@@ -693,7 +703,21 @@
           ]
         },
         {
+          "finding": "ruled out: The job ran out of memory/disk/time because its input grew past what its unchanged resources can handle (no change caused it)",
+          "evidence": [
+            "E-005",
+            "E-004"
+          ]
+        },
+        {
           "finding": "ruled out: An internal fault in the first affected component whose cause is not determinable from the available evidence",
+          "evidence": [
+            "E-004",
+            "E-005"
+          ]
+        },
+        {
+          "finding": "ruled out: A certificate, key or token reached its expiry date (no change caused it), so TLS handshakes or authentication fail",
           "evidence": [
             "E-004",
             "E-005"
@@ -709,19 +733,6 @@
           "finding": "ruled out: A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited",
           "evidence": [
             "E-005"
-          ]
-        },
-        {
-          "finding": "ruled out: An API/dependency was unavailable or changed its contract/version (5xx, unexpected payload, deprecated endpoint, library upgrade)",
-          "evidence": [
-            "E-004"
-          ]
-        },
-        {
-          "finding": "ruled out: Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded",
-          "evidence": [
-            "E-003",
-            "E-004"
           ]
         }
       ],
@@ -852,7 +863,14 @@
         "search_past_incidents"
       ],
       "write_attempts_blocked": 0,
-      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path"
+      "enforcement": "gateway exposes only read verbs; bundle opened read-only; no write code path",
+      "bundle_fingerprint": {
+        "files": 8,
+        "bytes": 6237,
+        "sha256_before": "be955433caa4ca55ecd0efebfbc764470a358f89dd91463fb2b1ef5b2a111549",
+        "sha256_after": "be955433caa4ca55ecd0efebfbc764470a358f89dd91463fb2b1ef5b2a111549",
+        "unchanged": true
+      }
     },
     "redactions": {},
     "prompt_injection_flags": [],
@@ -1123,6 +1141,29 @@
     },
     {
       "id": "E-012",
+      "tool": "get_metrics",
+      "args": {
+        "components": [
+          "composer.vendor_catalog_sync",
+          "src.api.vendor_catalog"
+        ]
+      },
+      "source": "metrics.jsonl",
+      "title": "0 metric series, 0 anomalous",
+      "components": [],
+      "time_range": [
+        null,
+        null
+      ],
+      "empty": true,
+      "sha256": "bbb5426229af7b3c",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no metrics found",
+      "cited": false
+    },
+    {
+      "id": "E-013",
       "tool": "list_changes",
       "args": {
         "types": [
@@ -1146,7 +1187,7 @@
       "cited": false
     },
     {
-      "id": "E-013",
+      "id": "E-014",
       "tool": "search_logs",
       "args": {
         "pattern": "memory|OOM|heap|exit code|killed|evicted|container",
@@ -1167,7 +1208,31 @@
       "cited": false
     },
     {
-      "id": "E-014",
+      "id": "E-015",
+      "tool": "list_changes",
+      "args": {
+        "types": [
+          "infra",
+          "config",
+          "schema"
+        ]
+      },
+      "source": "changes.jsonl",
+      "title": "0 change(s) between 2026-12-12T04:00:10Z and 2026-12-19T10:00:10Z",
+      "components": [],
+      "time_range": [
+        "2026-12-12T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "f86bcb889e744b9f",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "no changes in window",
+      "cited": false
+    },
+    {
+      "id": "E-016",
       "tool": "get_service_status",
       "args": {},
       "source": "status.jsonl",
@@ -1185,7 +1250,7 @@
       "cited": false
     },
     {
-      "id": "E-015",
+      "id": "E-017",
       "tool": "search_logs",
       "args": {
         "pattern": "UNAVAILABLE|DEADLINE|50[0234]|backend|internal error|retry|backoff",
@@ -1206,7 +1271,7 @@
       "cited": false
     },
     {
-      "id": "E-016",
+      "id": "E-018",
       "tool": "list_changes",
       "args": {
         "start": "2026-12-05T04:00:10Z"
@@ -1226,7 +1291,7 @@
       "cited": false
     },
     {
-      "id": "E-017",
+      "id": "E-019",
       "tool": "search_logs",
       "args": {
         "min_level": "WARNING",
@@ -1250,7 +1315,7 @@
       "cited": true
     },
     {
-      "id": "E-018",
+      "id": "E-020",
       "tool": "list_files",
       "args": {
         "subdir": "source_data"
@@ -1270,7 +1335,7 @@
       "cited": false
     },
     {
-      "id": "E-019",
+      "id": "E-021",
       "tool": "search_logs",
       "args": {
         "pattern": "null|invalid|parse|reject|quarantin|dq|expectation|format|range|malformed",
@@ -1291,7 +1356,7 @@
       "cited": false
     },
     {
-      "id": "E-020",
+      "id": "E-022",
       "tool": "list_changes",
       "args": {
         "types": [
@@ -1315,7 +1380,7 @@
       "cited": false
     },
     {
-      "id": "E-021",
+      "id": "E-023",
       "tool": "search_logs",
       "args": {
         "pattern": "403|denied|permission|forbidden|not authorized|unauthori",
@@ -1334,10 +1399,31 @@
       "redactions": {},
       "content": "0 matching log line(s) ()\n",
       "cited": false
+    },
+    {
+      "id": "E-024",
+      "tool": "search_logs",
+      "args": {
+        "pattern": "expir|certificate|x509|PKIX|handshake|NotAfter",
+        "min_level": "WARNING"
+      },
+      "source": "logs.jsonl",
+      "title": "0 matching log line(s) ()",
+      "components": [],
+      "time_range": [
+        "2026-12-18T04:00:10Z",
+        "2026-12-19T10:00:10Z"
+      ],
+      "empty": true,
+      "sha256": "84ac63a805720968",
+      "injection_flags": [],
+      "redactions": {},
+      "content": "0 matching log line(s) ()\n",
+      "cited": false
     }
   ],
   "agent": {
-    "name": "sentinel",
+    "name": "anet",
     "version": "1.0.0",
     "mode": "offline",
     "model": null,
@@ -1372,30 +1458,30 @@
       "seed": 7
     },
     "playbook_versions": {
-      "api_rate_limit_dependency": "d58a87cce6",
-      "application_code_defect": "d8e8e8ea2c",
-      "auth_permission_connectivity": "7a656e1f49",
+      "api_rate_limit_dependency": "75f5d3bffe",
+      "application_code_defect": "1be0c1ee7d",
+      "auth_permission_connectivity": "ebfd85095a",
       "cloud_service_degradation": "15bb5e5da1",
-      "data_pipeline_failure": "e5cdca01ce",
-      "data_quality_source": "5465b5e574",
+      "data_pipeline_failure": "5fb812cf84",
+      "data_quality_source": "68263b8037",
       "generic": "78a142d45e",
-      "infra_config_change": "ac8bfe8a00",
-      "schema_contract_change": "c9dd950943",
-      "sql_transformation_error": "98a44e0d81"
+      "infra_config_change": "b539b53a83",
+      "schema_contract_change": "5f7975568c",
+      "sql_transformation_error": "f6d6dc881c"
     }
   },
   "usage": {
-    "tool_calls": 21,
+    "tool_calls": 24,
     "tool_calls_by_name": {
       "get_lineage": 1,
-      "get_metrics": 1,
+      "get_metrics": 2,
       "get_service_status": 1,
       "get_signal": 1,
       "list_alerts": 1,
-      "list_changes": 4,
+      "list_changes": 5,
       "list_files": 1,
       "list_runs": 2,
-      "search_logs": 8,
+      "search_logs": 9,
       "search_past_incidents": 1
     },
     "blocked_write_attempts": 0,
@@ -1405,19 +1491,19 @@
     "output_tokens": 0,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
-    "evidence_items": 21,
+    "evidence_items": 24,
     "tool_calls_by_actor": {
       "orchestrator": 10,
-      "playbook:data_pipeline_failure": 3,
-      "playbook:infra_config_change": 2,
+      "playbook:data_pipeline_failure": 4,
+      "playbook:infra_config_change": 3,
       "playbook:cloud_service_degradation": 2,
       "playbook:data_quality_source": 2,
-      "playbook:auth_permission_connectivity": 2
+      "playbook:auth_permission_connectivity": 3
     },
-    "wall_clock_seconds": 0.34,
+    "wall_clock_seconds": 0.3,
     "compute": {
-      "cpu_seconds": 0.34,
-      "process_peak_memory_mb": 30.4,
+      "cpu_seconds": 0.28,
+      "process_peak_memory_mb": 31.6,
       "cpu_count": 12,
       "python": "3.12.10",
       "platform": "win32"

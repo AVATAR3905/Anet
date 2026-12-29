@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class McpClient:
     def __init__(self, bundle: str, out: Path):
-        self.p = subprocess.Popen([sys.executable, "-m", "sentinel", "mcp", "--bundle", str(ROOT / "incidents" / bundle),
+        self.p = subprocess.Popen([sys.executable, "-m", "anet", "mcp", "--bundle", str(ROOT / "incidents" / bundle),
                                    "--out", str(out)], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.PIPE)
         self.n = 0
