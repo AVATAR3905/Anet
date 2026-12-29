@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 import re
+import socket
+import sys
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -96,8 +98,29 @@ def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: 
         def log_message(self, fmt, *a):  # quieter console
             print("  " + fmt % a)
 
-    httpd = ThreadingHTTPServer((host, port), H)
-    print(f"Anet review UI on http://{host}:{port}/  (Ctrl+C to stop)")
+    class _Server(ThreadingHTTPServer):
+        # On Windows SO_REUSEADDR lets a second copy bind the same port silently; refuse instead.
+        allow_reuse_address = sys.platform != "win32"
+
+        def server_bind(self):
+            if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            super().server_bind()
+
+    try:
+        httpd = _Server((host, port), H)
+    except OSError as e:
+        print(f"Could not start the review UI on {host}:{port} ({e}). The port may be in use: "
+              f"stop the other copy, or run again with --port {port + 1}.", flush=True)
+        return
+    url = f"http://{host}:{port}/"
+    print(f"Anet review UI on {url}  (keep this window open; Ctrl+C to stop)", flush=True)
+    if not getattr(args, "no_browser", False):
+        try:
+            import webbrowser
+            webbrowser.open(url)
+        except Exception:  # noqa: BLE001 - a missing browser must not stop the server
+            pass
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

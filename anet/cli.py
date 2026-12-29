@@ -420,6 +420,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("serve", help="local web UI for reviewing packages and deciding")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--no-browser", action="store_true", help="do not open the browser automatically")
     common(p)
     p.set_defaults(fn=cmd_serve)
     p = sub.add_parser("mcp", help="let an external agent investigate one bundle over MCP (stdio)")
