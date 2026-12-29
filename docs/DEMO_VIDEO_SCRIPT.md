@@ -24,9 +24,9 @@ A recorded walkthrough to submit, and to play as a backup if the live demo fails
 
 ### 0:50–1:10 · The review queue
 
-**Screen:** run `python -m anet serve` and open http://127.0.0.1:8765.
+**Screen:** setup ends by opening the review page at http://127.0.0.1:8765 by itself (to reopen later: `python -m anet serve`). Point at the summary tiles, then click the "False alarms" filter and back to "All".
 
-> This is the reviewer's queue. Every incident is pending. Nothing has been changed anywhere, and nothing can be until a person decides.
+> This is the reviewer's queue. Ten incidents, all waiting for a decision: seven real incidents, one false alarm and two where the evidence is too weak to say. Nothing has been changed anywhere, and nothing can be until a person decides.
 
 ### 1:10–2:20 · INC-2001: diagnosis, evidence and injection
 

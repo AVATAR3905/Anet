@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "package_id": "PKG-INC-2005-6add6af6",
   "incident_id": "INC-2005",
-  "generated_at": "2026-12-29T16:50:07Z",
+  "generated_at": "2026-12-29T17:19:00Z",
   "status": "PENDING_HUMAN_APPROVAL",
   "approval_gate": {
     "state": "pending",
@@ -2094,16 +2094,16 @@
       "seed": 7
     },
     "playbook_versions": {
-      "api_rate_limit_dependency": "75f5d3bffe",
-      "application_code_defect": "1be0c1ee7d",
-      "auth_permission_connectivity": "ebfd85095a",
+      "api_rate_limit_dependency": "5760a421bc",
+      "application_code_defect": "35070624aa",
+      "auth_permission_connectivity": "935b7e635f",
       "cloud_service_degradation": "15bb5e5da1",
-      "data_pipeline_failure": "5fb812cf84",
-      "data_quality_source": "68263b8037",
+      "data_pipeline_failure": "f4f6ff7baf",
+      "data_quality_source": "9ff9814a4a",
       "generic": "78a142d45e",
-      "infra_config_change": "b539b53a83",
-      "schema_contract_change": "5f7975568c",
-      "sql_transformation_error": "f6d6dc881c"
+      "infra_config_change": "edf3b1549f",
+      "schema_contract_change": "45c6e0af22",
+      "sql_transformation_error": "c4e373d870"
     }
   },
   "usage": {
@@ -2138,10 +2138,10 @@
       "playbook:application_code_defect": 1,
       "playbook:schema_contract_change": 1
     },
-    "wall_clock_seconds": 1.09,
+    "wall_clock_seconds": 0.28,
     "compute": {
-      "cpu_seconds": 1.02,
-      "process_peak_memory_mb": 30.5,
+      "cpu_seconds": 0.27,
+      "process_peak_memory_mb": 30.6,
       "cpu_count": 12,
       "python": "3.12.10",
       "platform": "win32"

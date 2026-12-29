@@ -29,10 +29,10 @@
     "playbook:data_quality_source": 2,
     "playbook:auth_permission_connectivity": 3
   },
-  "wall_clock_seconds": 0.3,
+  "wall_clock_seconds": 0.08,
   "compute": {
-    "cpu_seconds": 0.28,
-    "process_peak_memory_mb": 31.6,
+    "cpu_seconds": 0.08,
+    "process_peak_memory_mb": 31.0,
     "cpu_count": 12,
     "python": "3.12.10",
     "platform": "win32"

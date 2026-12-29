@@ -1,6 +1,6 @@
 # SEV1 GCP service degradation or misconfiguration — streaming_freshness_breach on bq.raw.clickstream
 
-**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:07Z
+**Package** `PKG-INC-2005-6add6af6` · **Incident** `INC-2005` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T17:19:00Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -145,8 +145,8 @@ Change: `None` · evidence `E-008`
 
 ## Usage
 
-- Tool calls: 27 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 1.09s
-- Compute: CPU 1.02 s · process peak memory 30.5 MB · 12 CPUs · Python 3.12.10 on win32
+- Tool calls: 27 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.28s
+- Compute: CPU 0.27 s · process peak memory 30.6 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index

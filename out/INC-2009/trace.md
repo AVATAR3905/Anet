@@ -17,13 +17,13 @@
 - `get_change({"change_id": "dep-72f1a"})` → **E-012** change dep-72f1a: Deploy DAG sessions_daily: add Slack on_failure_callback
 - `search_past_incidents({"query": "table_freshness_breach Table curated.customer_sessions not updated for 1561 minutes (SLA 1560) GCS request retry: 503 SlowDown on object part-00412.parquet (retry 1/5 succeeded) Container [pid=21044,containerID=container_1765980001234_0007_01_000006] is running beyond physical memory limits. Curre Lost task 112.0 in stage 6.0 (TID 3417) (etl-batch-prod-w-3 executor 5): ExecutorLostFailure (executor 5 exited caused b"})` → **E-013** 1 similar past incident(s)
 
-## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.1s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 1.05, false-alarm score 0.0)
 - **DECISION** triage: infra_config_change=1.764, data_pipeline_failure=0.792, sql_transformation_error=0.784, api_rate_limit_dependency=0.748, cloud_service_degradation=0.636
 - **DECISION** onset 2026-12-15T04:00:00Z; first affected component infra.dataproc.etl_cluster; 4 related alert(s) grouped, 0 unrelated
 
-## [0.3s] Stage: investigate — playbooks: infra_config_change, data_pipeline_failure, sql_transformation_error, generic
+## [0.1s] Stage: investigate — playbooks: infra_config_change, data_pipeline_failure, sql_transformation_error, generic
 
 - (H+) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts
 - `list_changes({"types": ["infra", "config", "deploy"]})` → **E-014** 2 change(s) between 2026-12-10T05:15:00Z and 2026-12-17T11:15:00Z
@@ -47,7 +47,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.3s] Stage: diagnose — score hypotheses against evidence
+## [0.1s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts — supported (score 0.86) evidence E-004, E-005, E-006, E-010
 - (H~) **data_pipeline_failure/resource_exhaustion_from_growth** The job ran out of memory/disk/time because its input grew past what its unchanged resources can handle (no change caused it) — refuted (score 0.49) evidence E-004, E-005
@@ -57,10 +57,10 @@
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — refuted (score 0.10) evidence E-004, E-008
 - **DECISION** top hypothesis infra_config_change/resource_reduction (score 0.86); evidence-derived confidence 0.86: support 0.86 for 'infra_config_change/resource_reduction', margin 0.37 over data_pipeline_failure/resource_exhaustion_from_growth, 4 independent evidence type(s), 100% of key data sources available
 
-## [0.5s] Stage: package — assemble the evidence-backed approval package
+## [0.1s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.1s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.
 - **GUARDRAIL** bundle fingerprint before efe601bd60570a3d… after efe601bd60570a3d… (unchanged: read-only verified)

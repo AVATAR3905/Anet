@@ -31,10 +31,10 @@
     "playbook:infra_config_change": 3,
     "playbook:api_rate_limit_dependency": 3
   },
-  "wall_clock_seconds": 0.52,
+  "wall_clock_seconds": 0.12,
   "compute": {
-    "cpu_seconds": 0.48,
-    "process_peak_memory_mb": 31.6,
+    "cpu_seconds": 0.12,
+    "process_peak_memory_mb": 31.0,
     "cpu_count": 12,
     "python": "3.12.10",
     "platform": "win32"

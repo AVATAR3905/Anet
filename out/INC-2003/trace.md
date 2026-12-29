@@ -18,13 +18,13 @@
 - `get_change({"change_id": "9a4be77"})` → **E-013** change 9a4be77: Bump dbt-bigquery 1.8.1 -> 1.8.2
 - `search_past_incidents({"query": "metric_anomaly daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000) Slow query 196ms on tile 'Revenue by region' Slow query 2380ms on tile 'Revenue by region' row_count deviation check: fct_revenue merged rows 160,944 vs 14-day mean 82,100 (+96.0%, limit 15%)"})` → **E-014** 2 similar past incident(s)
 
-## [0.4s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.1s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 0.817, false-alarm score 0.15)
 - **DECISION** triage: sql_transformation_error=1.871, application_code_defect=0.705, schema_contract_change=0.664, infra_config_change=0.652, api_rate_limit_dependency=0.624
 - **DECISION** onset 2026-12-17T03:40:00Z; first affected component composer.orders_cdc_load; 3 related alert(s) grouped, 0 unrelated
 
-## [0.4s] Stage: investigate — playbooks: sql_transformation_error, application_code_defect, schema_contract_change, generic
+## [0.1s] Stage: investigate — playbooks: sql_transformation_error, application_code_defect, schema_contract_change, generic
 
 - (H+) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)
 - `list_changes({"types": ["commit", "deploy"]})` → **E-015** 4 change(s) between 2026-12-10T05:10:00Z and 2026-12-17T11:10:00Z
@@ -42,7 +42,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.5s] Stage: diagnose — score hypotheses against evidence
+## [0.1s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.90) evidence E-006, E-011
 - (H~) **api_rate_limit_dependency/rate_limited_by_dependency** Requests to an API dependency exceeded its rate limit (HTTP 429 / throttling), typically after a change that increased request concurrency or volume, leaving data partially loaded — inconclusive (score 0.47) evidence E-003, E-004, E-012
@@ -52,11 +52,11 @@
 - (H~) **generic/recent_change_regression** A recent change on or upstream of the affected component caused the anomaly (change correlated by time, lineage and shared identifiers) — refuted (score 0.15) evidence E-004, E-011
 - **DECISION** top hypothesis sql_transformation_error/logic_change_wrong_results (score 0.90); evidence-derived confidence 0.83: support 0.90 for 'sql_transformation_error/logic_change_wrong_results', margin 0.44 over api_rate_limit_dependency/rate_limited_by_dependency, 2 independent evidence type(s), 100% of key data sources available
 
-## [0.5s] Stage: package — assemble the evidence-backed approval package
+## [0.1s] Stage: package — assemble the evidence-backed approval package
 
 - **DECISION** first affected component revised composer.orders_cdc_load -> dbt.fct_revenue: composer.orders_cdc_load lies upstream of the located cause dbt.fct_revenue
 
-## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.1s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.
 - **GUARDRAIL** bundle fingerprint before 66911fc31d57345b… after 66911fc31d57345b… (unchanged: read-only verified)

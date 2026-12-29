@@ -1,7 +1,7 @@
 # Live demo script (about 8 minutes)
 
 1. **Setup (30 s).** Run `powershell -ExecutionPolicy Bypass -File setup.ps1` (or `sh setup.sh`): tests pass, and 10 packages are generated in about 10 s.
-2. **Queue (30 s).** Run `python -m anet serve` and open http://127.0.0.1:8765. Every incident is `pending`; nothing has been applied.
+2. **Queue (30 s).** Setup ends by opening the review page at http://127.0.0.1:8765 (later: `python -m anet serve`). Every incident is waiting for a decision; nothing has been applied. Show the filters and the "How to read this page" help.
 3. **INC-2001, schema change plus prompt injection (2 min).**
    - The one-screen summary shows:
      - the root cause is commit `a41f9c7` on `svc.orders_service`;

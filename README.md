@@ -105,9 +105,9 @@ Hidden incidents won't look exactly like the practice set, so the test suite (`t
 |---|---|
 | `python -m anet run --bundle incidents/INC-2001` | investigate one bundle → `out/INC-2001/` |
 | `python -m anet run --bundle <dir> --signal-text "..."` | start from a free-text report instead of `signal.json` (`@file.txt` reads a file) |
-| `python -m anet run-all` | investigate every bundle; writes `out/index.html` and `out/usage_declaration.json` |
+| `python -m anet run-all` | investigate every bundle; writes `out/index.html` and `out/usage_declaration.json`, then opens the review page in the browser (`--no-browser` to skip; skipped automatically outside a terminal) |
 | `python -m anet decide INC-2001 approve --by "A. Reviewer" --note "..."` | record a decision; `more` re-runs the investigation with the note as guidance |
-| `python -m anet serve` | local review UI with Approve / Reject / Request more investigation buttons |
+| `python -m anet serve` | local review page (opens the browser): queue with filters, one page per incident with the decision form, evidence search and safety checks |
 | `python -m anet eval` | score against `incidents/_answers/` (practice set; `--incidents <dir>` for another set with `_answers/`) |
 | `python -m anet stress` | perturbation benchmark: re-runs every practice bundle after renaming ids, shifting time, shuffling, adding noise, decoy changes and injections (answer must not change), and after deleting logs, changes, runs, lineage or code (answer must stay correct or say it is unsure) |
 | `python -m anet validate-bundle <dir>` | check a bundle against [docs/BUNDLE_FORMAT.md](docs/BUNDLE_FORMAT.md) |

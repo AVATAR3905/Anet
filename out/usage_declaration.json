@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:50:10Z",
+  "generated_at": "2026-12-29T17:19:00Z",
   "agent_version": "1.0.0",
   "models_used": {
     "none (offline deterministic mode)": 0
@@ -12,9 +12,9 @@
     "output_tokens": 0,
     "cache_read_input_tokens": 0,
     "blocked_write_attempts": 0,
-    "wall_clock_seconds": 5.76,
-    "cpu_seconds": 5.49,
-    "peak_memory_mb": 31.6
+    "wall_clock_seconds": 1.37,
+    "cpu_seconds": 1.27,
+    "peak_memory_mb": 31.0
   },
   "external_services": [
     "none"
@@ -29,7 +29,13 @@
       "level": "high",
       "gate": "pending",
       "tool_calls": 20,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": false,
+      "where": "svc.orders_service",
+      "change_id": "a41f9c7",
+      "what_broke": "bq.analytics.customer_ltv_mart: Column customer_id in analytics.customer_ltv_mart has null rate 62.17% (threshold 1%)",
+      "seconds": 0.16
     },
     {
       "incident_id": "INC-2002",
@@ -40,7 +46,13 @@
       "level": "high",
       "gate": "pending",
       "tool_calls": 23,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": false,
+      "where": "infra.iam.sa_bq_loader",
+      "change_id": "e5b7a30",
+      "what_broke": "bq.analytics.shipment_otd: Table analytics.shipment_otd not updated for 1545 minutes (SLA 1500)",
+      "seconds": 0.16
     },
     {
       "incident_id": "INC-2003",
@@ -51,7 +63,13 @@
       "level": "high",
       "gate": "pending",
       "tool_calls": 19,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": false,
+      "where": "dbt.fct_revenue",
+      "change_id": "3fa91bd",
+      "what_broke": "bq.analytics.daily_revenue: daily_revenue for 2026-12-16 is 806,420 USD, +96% vs 7-day baseline 411,300 (upper band 449,000)",
+      "seconds": 0.09
     },
     {
       "incident_id": "INC-2004",
@@ -62,7 +80,13 @@
       "level": "high",
       "gate": "pending",
       "tool_calls": 21,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": false,
+      "where": "composer.carrier_rates_ingest",
+      "change_id": "cf21d88",
+      "what_broke": "bq.raw.carrier_rates: raw.carrier_rates loaded 4,210 rows in latest batch (expected ~12,400, min 11,000)",
+      "seconds": 0.12
     },
     {
       "incident_id": "INC-2005",
@@ -73,7 +97,13 @@
       "level": "medium",
       "gate": "pending",
       "tool_calls": 27,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": false,
+      "where": "pubsub.clickstream_events",
+      "change_id": null,
+      "what_broke": "bq.raw.clickstream: Table raw.clickstream has no new rows for 34 minutes (SLA 15)",
+      "seconds": 0.28
     },
     {
       "incident_id": "INC-2006",
@@ -84,7 +114,13 @@
       "level": "high",
       "gate": "pending",
       "tool_calls": 22,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": false,
+      "where": "src.sftp.acme_partner_txn",
+      "change_id": null,
+      "what_broke": "bq.analytics.partner_settlement_daily: analytics.partner_settlement_daily row_count 31204 for business date 2026-12-17 is more than 30% below 14-day baseline (~52000)",
+      "seconds": 0.16
     },
     {
       "incident_id": "INC-2007",
@@ -95,7 +131,13 @@
       "level": "high",
       "gate": "pending",
       "tool_calls": 20,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "false_alarm",
+      "insufficient": false,
+      "where": "n/a (no fault)",
+      "change_id": null,
+      "what_broke": "bq.analytics.shipments_daily: Table analytics.shipments_daily not updated for 1768 minutes (policy threshold 1440)",
+      "seconds": 0.08
     },
     {
       "incident_id": "INC-2008",
@@ -106,7 +148,13 @@
       "level": "low",
       "gate": "pending",
       "tool_calls": 29,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": true,
+      "where": "lib.ingestlib",
+      "change_id": "a7c41e9",
+      "what_broke": "bq.curated.order_events: curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98)",
+      "seconds": 0.12
     },
     {
       "incident_id": "INC-2009",
@@ -117,7 +165,13 @@
       "level": "high",
       "gate": "pending",
       "tool_calls": 23,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": false,
+      "where": "infra.dataproc.etl_cluster",
+      "change_id": "tf-9b21c",
+      "what_broke": "bq.curated.customer_sessions: Table curated.customer_sessions not updated for 1561 minutes (SLA 1560)",
+      "seconds": 0.12
     },
     {
       "incident_id": "INC-2010",
@@ -128,7 +182,13 @@
       "level": "low",
       "gate": "pending",
       "tool_calls": 24,
-      "llm_calls": 0
+      "llm_calls": 0,
+      "verdict": "incident",
+      "insufficient": true,
+      "where": "composer.vendor_catalog_sync",
+      "change_id": null,
+      "what_broke": "composer.vendor_catalog_sync: Task sync_vendor_catalog in DAG vendor_catalog_sync exceeded execution_timeout 1h (try 1 of 2)",
+      "seconds": 0.08
     }
   ]
 }

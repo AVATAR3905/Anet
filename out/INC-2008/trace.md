@@ -16,13 +16,13 @@
 - `get_change({"change_id": "af120c4"})` → **E-011** change af120c4: order_events_daily: retries 1 -> 2
 - `search_past_incidents({"query": "completeness_check_failed curated.order_events partition 2026-12-18 has 514226 rows vs 611904 expected from source manifest (ratio 0.840 < 0.98) reconcile partition=2026-12-17 table_rows=495898 source_manifest_rows=584310 diff=-88412 (-15.13%) DeprecationWarning from apache_beam.io.gcp.bigquery: use_legacy_sql default will change (benign) reconcile partition=2026-12-18 table_rows=514226 source_manifest_rows=611904 diff=-97678 (-15.96%)"})` → **E-012** 3 similar past incident(s)
 
-## [0.2s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.0s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 0.6, false-alarm score 0.35)
 - **DECISION** triage: sql_transformation_error=1.343, application_code_defect=0.703, data_quality_source=0.625, infra_config_change=0.5, api_rate_limit_dependency=0.25
 - **DECISION** onset 2026-12-16T01:35:00Z; first affected component dataflow.order_events_batch_load; 3 related alert(s) grouped, 1 unrelated
 
-## [0.2s] Stage: investigate — playbooks: sql_transformation_error, application_code_defect, data_quality_source, generic
+## [0.0s] Stage: investigate — playbooks: sql_transformation_error, application_code_defect, data_quality_source, generic
 
 - (H+) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)
 - `list_changes({"types": ["commit", "deploy"]})` → **E-013** 3 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z
@@ -41,7 +41,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.2s] Stage: diagnose — score hypotheses against evidence
+## [0.1s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — inconclusive (score 0.51) evidence E-005, E-006, E-009
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — inconclusive (score 0.33) evidence E-005, E-006
@@ -60,7 +60,7 @@
 - `get_change({"change_id": "e90d1b7"})` → **E-022** change e90d1b7: fct_orders_daily: add is_gift_order flag
 - `get_change({"change_id": "iam-5521"})` → **E-023** change iam-5521: Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]
 
-## [0.3s] Stage: investigate — loop-back 1
+## [0.1s] Stage: investigate — loop-back 1
 
 - (H+) **infra_config_change/resource_reduction** An infrastructure/config change reduced compute resources (memory/CPU/workers) below what the workload needs, causing OOM/kill or timeouts
 - `list_changes({"types": ["infra", "config", "deploy"]})` → **E-024** 2 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z
@@ -75,7 +75,7 @@
 - (H+) **api_rate_limit_dependency/provider_quota_reduced** The API provider lowered the quota/rate limit or plan (an external change, not ours), so unchanged traffic is now throttled with HTTP 429
 - `get_service_status({})` → **E-029** 0 provider/dependency status event(s) overlapping window
 
-## [0.4s] Stage: diagnose — score hypotheses against evidence
+## [0.1s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — inconclusive (score 0.51) evidence E-005, E-006, E-009
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — inconclusive (score 0.33) evidence E-005, E-006
@@ -94,7 +94,7 @@
 - `get_change({"change_id": "e90d1b7"})` → **E-022** (cached) change e90d1b7: fct_orders_daily: add is_gift_order flag
 - `get_change({"change_id": "iam-5521"})` → **E-023** (cached) change iam-5521: Grant roles/bigquery.dataViewer on analytics dataset to group [REDACTED:email#2e7d0e@corp.example]
 
-## [0.4s] Stage: investigate — loop-back 2
+## [0.1s] Stage: investigate — loop-back 2
 
 - `list_changes({"types": ["infra", "config", "deploy"]})` → **E-024** (cached) 2 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z
 - `search_logs({"pattern": "memory|OOM|heap|exit code|killed|evicted|container", "min_level": "WARNING"})` → **E-025** (cached) 0 matching log line(s) ()
@@ -103,7 +103,7 @@
 - `list_changes({"types": ["config", "deploy", "commit"]})` → **E-028** (cached) 4 change(s) between 2026-12-12T02:10:00Z and 2026-12-19T08:10:00Z
 - `get_service_status({})` → **E-029** (cached) 0 provider/dependency status event(s) overlapping window
 
-## [0.4s] Stage: diagnose — score hypotheses against evidence
+## [0.1s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job — inconclusive (score 0.51) evidence E-005, E-006, E-009
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — inconclusive (score 0.33) evidence E-005, E-006
@@ -113,10 +113,10 @@
 - (H~) **data_pipeline_failure/upstream_dependency_missing** A required upstream input (file, partition, table or upstream task) was missing or late, so the pipeline failed or waited — refuted (score 0.05) evidence E-006
 - **DECISION** top hypothesis application_code_defect/code_regression (score 0.51); evidence-derived confidence 0.40: support 0.51 for 'application_code_defect/code_regression', margin 0.18 over sql_transformation_error/logic_change_wrong_results, 3 independent evidence type(s), 100% of key data sources available
 
-## [0.5s] Stage: package — assemble the evidence-backed approval package
+## [0.1s] Stage: package — assemble the evidence-backed approval package
 
 
-## [0.5s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.1s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.
 - **GUARDRAIL** bundle fingerprint before 861ae0bf675f2edd… after 861ae0bf675f2edd… (unchanged: read-only verified)

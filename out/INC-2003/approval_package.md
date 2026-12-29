@@ -1,6 +1,6 @@
 # SEV1 SQL or transformation error — metric_anomaly on bq.analytics.daily_revenue
 
-**Package** `PKG-INC-2003-603121f4` · **Incident** `INC-2003` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:05Z
+**Package** `PKG-INC-2003-603121f4` · **Incident** `INC-2003` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T17:18:59Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -167,8 +167,8 @@ Change: `3fa91bd` · evidence `E-011`
 
 ## Usage
 
-- Tool calls: 19 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.5s
-- Compute: CPU 0.5 s · process peak memory 29.7 MB · 12 CPUs · Python 3.12.10 on win32
+- Tool calls: 19 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.09s
+- Compute: CPU 0.09 s · process peak memory 29.3 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index

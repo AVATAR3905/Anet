@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -153,7 +154,11 @@ def write_index(out_root: Path) -> None:
                      "headline": pkg["summary"]["headline"], "severity": pkg["summary"]["severity"],
                      "confidence": pkg["summary"]["confidence"], "level": pkg["summary"]["confidence_level"],
                      "gate": pkg["approval_gate"].get("decision") or "pending", "tool_calls": u["tool_calls"],
-                     "llm_calls": u["llm_calls"]})
+                     "llm_calls": u["llm_calls"], "verdict": pkg["summary"].get("verdict"),
+                     "insufficient": bool(pkg["summary"].get("insufficient_evidence")),
+                     "where": pkg["summary"].get("where"),
+                     "change_id": ((pkg.get("diagnosis") or {}).get("root_cause") or {}).get("change_id"),
+                     "what_broke": pkg["summary"].get("what_broke"), "seconds": u.get("wall_clock_seconds")})
         totals["incidents"] += 1
         for k in totals:
             if k != "incidents" and isinstance(u.get(k), (int, float)):
@@ -167,8 +172,8 @@ def write_index(out_root: Path) -> None:
         ag = pkg.get("agent") or {}
         if ag.get("provider") and (u.get("llm_calls") or ag.get("provider") == "mcp"):
             endpoints.add(f"{ag.get('provider') or 'llm'} -> {ag.get('endpoint') or 'unspecified'}")
-    (out_root / "index.html").write_text(render_index(rows), encoding="utf-8")
     totals["wall_clock_seconds"] = round(totals["wall_clock_seconds"], 2)
+    (out_root / "index.html").write_text(render_index(rows, {"totals": totals, "models": models}), encoding="utf-8")
     decl = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "agent_version": __version__,
             "models_used": models or {"none (offline deterministic mode)": 0}, "totals": totals,
             "external_services": ([f"{e} (receives only redacted evidence)" for e in sorted(endpoints)]
@@ -227,6 +232,13 @@ def cmd_run_all(args) -> int:
     print(f"\nindex: {Path(args.out) / 'index.html'}   usage declaration: {Path(args.out) / 'usage_declaration.json'}")
     if failed:
         print(f"{len(failed)} bundle(s) failed: {', '.join(failed)}", file=sys.stderr)
+    interactive = sys.stdin.isatty() and sys.stdout.isatty() and not os.environ.get("CI")
+    if getattr(args, "no_browser", False) or not interactive:
+        print("Review and decide in the browser with:  python -m anet serve")
+        return 0
+    print("\nStarting the review page. Keep this window open while you review; press Ctrl+C to stop.", flush=True)
+    from anet.server import serve
+    serve(Path(args.out), root, args, host=args.host, port=args.port)
     return 0
 
 
@@ -399,7 +411,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="start from a free-text incident report instead of signal.json (or @file.txt)")
     common(p)
     p.set_defaults(fn=cmd_run)
-    p = sub.add_parser("run-all", help="investigate every bundle in --incidents")
+    p = sub.add_parser("run-all", help="investigate every bundle in --incidents, then open the review page")
+    p.add_argument("--no-browser", action="store_true",
+                   help="only write the packages; do not start the review page (automatic when not in a terminal)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
     common(p)
     p.set_defaults(fn=cmd_run_all)
     p = sub.add_parser("eval", help="score packages against incidents/_answers (practice set only)")

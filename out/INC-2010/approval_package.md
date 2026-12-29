@@ -1,6 +1,6 @@
 # INCONCLUSIVE — task_timeout on composer.vendor_catalog_sync: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2010-b36d3ead` · **Incident** `INC-2010` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:09Z
+**Package** `PKG-INC-2010-b36d3ead` · **Incident** `INC-2010` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T17:19:00Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -130,8 +130,8 @@ Change: `None` · evidence `E-003`, `E-004`
 
 ## Usage
 
-- Tool calls: 24 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.3s
-- Compute: CPU 0.28 s · process peak memory 31.6 MB · 12 CPUs · Python 3.12.10 on win32
+- Tool calls: 24 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.08s
+- Compute: CPU 0.08 s · process peak memory 31.0 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index

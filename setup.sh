@@ -22,9 +22,11 @@ fi
   || echo "note: optional dependency 'anthropic' not installed; offline mode still works"
 
 "$PY" -m unittest discover -s tests
-"$PY" -m anet run-all --incidents incidents --out out
 echo
-echo "Open out/index.html, or review and decide in the browser with:  $PY -m anet serve"
 echo "Optional AI agent (Claude, OpenAI, Gemini, a local Ollama, your own class, or MCP): see docs/AGENTS.md"
 echo "  e.g. run-all --provider anthropic   (with ANTHROPIC_API_KEY set)   or   run-all --provider ollama --model <model>"
 echo "Test the agent adapters without a key:  $PY -m anet selftest-llm"
+echo "Reopen the review page later with:  $PY -m anet serve"
+echo
+# Investigates every bundle, then opens the review page in the browser (Ctrl+C stops it).
+"$PY" -m anet run-all --incidents incidents --out out

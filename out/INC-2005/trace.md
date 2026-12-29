@@ -18,13 +18,13 @@
 - `get_change({"change_id": "gcs-1214"})` → **E-013** change gcs-1214: Dataflow staging bucket: lifecycle delete after 7 days
 - `search_past_incidents({"query": "streaming_freshness_breach Table raw.clickstream has no new rows for 34 minutes (SLA 15) Slow publish 3063ms to clickstream-events Slow publish 3581ms to clickstream-events Slow BigQuery append 3881ms for table raw.clickstream"})` → **E-014** 2 similar past incident(s)
 
-## [0.4s] Stage: detect — real incident vs false alarm, grouping, classification
+## [0.1s] Stage: detect — real incident vs false alarm, grouping, classification
 
 - **DECISION** verdict=incident (incident score 1.25, false-alarm score 0.15)
 - **DECISION** triage: sql_transformation_error=1.542, cloud_service_degradation=1.5, api_rate_limit_dependency=1.259, application_code_defect=1.161, schema_contract_change=0.705
 - **DECISION** onset 2026-12-17T20:30:16Z; first affected component svc.web_tracker_gateway; 4 related alert(s) grouped, 0 unrelated
 
-## [0.5s] Stage: investigate — playbooks: sql_transformation_error, cloud_service_degradation, api_rate_limit_dependency, generic
+## [0.1s] Stage: investigate — playbooks: sql_transformation_error, cloud_service_degradation, api_rate_limit_dependency, generic
 
 - (H+) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates)
 - `list_changes({"types": ["commit", "deploy"]})` → **E-015** 4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z
@@ -45,7 +45,7 @@
 - (H+) **generic/external_event** An external event (provider incident, dependency outage) overlapping the onset caused the anomaly
 - (H+) **generic/unexplained_internal_fault** An internal fault in the first affected component whose cause is not determinable from the available evidence
 
-## [0.5s] Stage: diagnose — score hypotheses against evidence
+## [0.1s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.83) evidence E-004, E-008
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.68) evidence E-006, E-012
@@ -64,7 +64,7 @@
 - `get_change({"change_id": "5ca7e19"})` → **E-024** change 5ca7e19: clickstream_enrich: add device_family field
 - `get_change({"change_id": "8e02c7b"})` → **E-025** change 8e02c7b: docs: add on-call runbook links to README
 
-## [0.7s] Stage: investigate — loop-back 1
+## [0.2s] Stage: investigate — loop-back 1
 
 - (H+) **application_code_defect/code_regression** A recent change to application/framework code introduced a defect (logic, timezone, pagination, error handling) that corrupts or drops data or crashes the job
 - `list_changes({"types": ["commit", "deploy"]})` → **E-015** (cached) 4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z
@@ -74,7 +74,7 @@
 - `get_table_metadata({})` → **E-010** (cached) metadata for 1 table(s)
 - `search_logs({"pattern": "schema|column|field|contract|keyerror|unrecognized|null", "components": ["bq.raw.clickstream", "dataflow.clickstream_enrich", "infra.gcs.dataflow_staging", "pubsub.clickstream_events", "svc.web_tracker_gateway"], "min_level": "WARNING"})` → **E-027** 0 matching log line(s) ()
 
-## [0.7s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.83) evidence E-004, E-008
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.68) evidence E-006, E-012
@@ -93,14 +93,14 @@
 - `get_change({"change_id": "5ca7e19"})` → **E-024** (cached) change 5ca7e19: clickstream_enrich: add device_family field
 - `get_change({"change_id": "8e02c7b"})` → **E-025** (cached) change 8e02c7b: docs: add on-call runbook links to README
 
-## [0.9s] Stage: investigate — loop-back 2
+## [0.2s] Stage: investigate — loop-back 2
 
 - `list_changes({"types": ["commit", "deploy"]})` → **E-015** (cached) 4 change(s) between 2026-12-11T08:46:00Z and 2026-12-18T14:46:00Z
 - `search_logs({"pattern": "traceback|exception|reconcil|mismatch|partition|timezone|utc|page|missing", "min_level": "WARNING"})` → **E-026** (cached) 5 matching log line(s) (ERROR=4, WARNING=1)
 - `get_table_metadata({})` → **E-010** (cached) metadata for 1 table(s)
 - `search_logs({"pattern": "schema|column|field|contract|keyerror|unrecognized|null", "components": ["bq.raw.clickstream", "dataflow.clickstream_enrich", "infra.gcs.dataflow_staging", "pubsub.clickstream_events", "svc.web_tracker_gateway"], "min_level": "WARNING"})` → **E-027** (cached) 0 matching log line(s) ()
 
-## [0.9s] Stage: diagnose — score hypotheses against evidence
+## [0.2s] Stage: diagnose — score hypotheses against evidence
 
 - (H~) **cloud_service_degradation/provider_service_incident** A managed cloud service was degraded in the region at the time, causing errors/retries; no internal change is responsible — supported (score 0.83) evidence E-004, E-008
 - (H~) **sql_transformation_error/logic_change_wrong_results** A recent change to transformation logic (join/filter/aggregation) runs successfully but produces wrong results (e.g. join fan-out/duplicates) — supported (score 0.68) evidence E-006, E-012
@@ -110,11 +110,11 @@
 - (H~) **data_pipeline_failure/task_timeout_or_resource_contention** A pipeline task exceeded its execution time (timeout / stuck worker / contention), so downstream data was not produced on time — inconclusive (score 0.32) evidence E-004
 - **DECISION** top hypothesis cloud_service_degradation/provider_service_incident (score 0.83); evidence-derived confidence 0.57: support 0.83 for 'cloud_service_degradation/provider_service_incident', margin 0.15 over sql_transformation_error/logic_change_wrong_results, 2 independent evidence type(s), 100% of key data sources available
 
-## [1.1s] Stage: package — assemble the evidence-backed approval package
+## [0.3s] Stage: package — assemble the evidence-backed approval package
 
 - **DECISION** first affected component revised svc.web_tracker_gateway -> dataflow.clickstream_enrich: svc.web_tracker_gateway lies upstream of the located cause pubsub.clickstream_events
 
-## [1.1s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
+## [0.3s] Stage: approval_gate — STOP — awaiting human decision; the agent takes no further action
 
 - **GATE** Package emitted with status PENDING_HUMAN_APPROVAL. No change has been applied.
 - **GUARDRAIL** bundle fingerprint before 5fffba6061b38520… after 5fffba6061b38520… (unchanged: read-only verified)

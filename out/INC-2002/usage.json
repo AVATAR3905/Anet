@@ -29,10 +29,10 @@
     "playbook:data_pipeline_failure": 4,
     "playbook:api_rate_limit_dependency": 3
   },
-  "wall_clock_seconds": 0.7,
+  "wall_clock_seconds": 0.16,
   "compute": {
-    "cpu_seconds": 0.69,
-    "process_peak_memory_mb": 29.2,
+    "cpu_seconds": 0.14,
+    "process_peak_memory_mb": 29.3,
     "cpu_count": 12,
     "python": "3.12.10",
     "platform": "win32"

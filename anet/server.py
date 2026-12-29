@@ -50,6 +50,8 @@ def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: 
                 write_index(out_root)
                 html = (out_root / "index.html").read_text(encoding="utf-8").replace("/approval_package.html'", "'")
                 return self._send(200, html)
+            if parts == ["usage_declaration.json"] and (out_root / "usage_declaration.json").exists():
+                return self._send(200, (out_root / "usage_declaration.json").read_text(encoding="utf-8"), "application/json")
             d = self._pkg_dir(parts[0])
             if d is None:
                 return self._send(404, "not found", "text/plain")
@@ -58,10 +60,10 @@ def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: 
             if len(parts) > 1 and parts[1] == "json":
                 return self._send(200, (d / "approval_package.json").read_text(encoding="utf-8"), "application/json")
             pkg = json.loads((d / "approval_package.json").read_text(encoding="utf-8"))
-            html = render_html(pkg, interactive=True).replace(
-                "<h1>", f"<p class='meta'><a href='/'>← queue</a> · <a href='/{parts[0]}/trace'>reasoning trace</a> · "
-                        f"<a href='/{parts[0]}/json'>JSON</a></p><h1>", 1)
-            return self._send(200, html)
+            ids = sorted(p.parent.name for p in out_root.glob("*/approval_package.json"))
+            i = ids.index(parts[0]) if parts[0] in ids else -1
+            nav = {"prev": ids[i - 1] if i > 0 else None, "next": ids[i + 1] if 0 <= i < len(ids) - 1 else None}
+            return self._send(200, render_html(pkg, interactive=True, nav=nav))
 
         def do_POST(self):  # noqa: N802
             parts = [p for p in urllib.parse.urlparse(self.path).path.split("/") if p]
@@ -110,8 +112,9 @@ def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: 
     try:
         httpd = _Server((host, port), H)
     except OSError as e:
-        print(f"Could not start the review UI on {host}:{port} ({e}). The port may be in use: "
-              f"stop the other copy, or run again with --port {port + 1}.", flush=True)
+        print(f"Could not start the review UI on {host}:{port} ({e}). The port is probably in use, most likely by "
+              f"a review page that is already open: it now shows the new packages, so just refresh it. "
+              f"Otherwise stop the other program, or use --port {port + 1}.", flush=True)
         return
     url = f"http://{host}:{port}/"
     print(f"Anet review UI on {url}  (keep this window open; Ctrl+C to stop)", flush=True)

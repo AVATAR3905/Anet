@@ -30,10 +30,10 @@
     "playbook:sql_transformation_error": 3,
     "playbook:infra_config_change": 3
   },
-  "wall_clock_seconds": 0.61,
+  "wall_clock_seconds": 0.16,
   "compute": {
-    "cpu_seconds": 0.61,
-    "process_peak_memory_mb": 30.9,
+    "cpu_seconds": 0.12,
+    "process_peak_memory_mb": 30.6,
     "cpu_count": 12,
     "python": "3.12.10",
     "platform": "win32"

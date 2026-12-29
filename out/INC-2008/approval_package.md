@@ -1,6 +1,6 @@
 # INCONCLUSIVE — completeness_check_failed on bq.curated.order_events: evidence insufficient for a confident root cause
 
-**Package** `PKG-INC-2008-16e040ae` · **Incident** `INC-2008` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T16:50:08Z
+**Package** `PKG-INC-2008-16e040ae` · **Incident** `INC-2008` · **Status** `PENDING_HUMAN_APPROVAL` · generated 2026-12-29T17:19:00Z
 
 > The agent has stopped at the human approval gate. Nothing has been changed. Recommendation status: **PROPOSED — NOT APPLIED. Advisory only; requires human approval and the team's normal change process.**.
 
@@ -158,8 +158,8 @@ Change: `a7c41e9` · evidence `E-009`
 
 ## Usage
 
-- Tool calls: 29 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.52s
-- Compute: CPU 0.48 s · process peak memory 31.6 MB · 12 CPUs · Python 3.12.10 on win32
+- Tool calls: 29 · LLM calls: 0 · tokens in/out: 0/0 · wall clock: 0.12s
+- Compute: CPU 0.12 s · process peak memory 31.0 MB · 12 CPUs · Python 3.12.10 on win32
 - Agent: anet 1.0.0 mode=offline model=None
 
 ## Evidence index
