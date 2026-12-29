@@ -44,7 +44,7 @@ A recorded walkthrough to submit, and to play as a backup if the live demo fails
 
 **Screen:** scroll to the recommendation. Show the **PROPOSED — NOT APPLIED** label, then risks, impact, validation and rollback.
 
-> The fix is to revert the rename or update the consumer mapping, then backfill. It is labelled proposed, not applied, with risks, blast radius, a validation plan and rollback steps. Confidence is medium, 0.70, and the package lists what evidence was missing to make it higher.
+> The fix is to revert the rename or update the consumer mapping, then backfill. It is labelled proposed, not applied, with risks, blast radius, a validation plan and rollback steps. Confidence is high, 0.93, because the commit, the first failure and the lineage all agree, and the package still lists what it could not check.
 
 ### 2:20–2:50 · A false alarm and an honest "I don't know"
 
