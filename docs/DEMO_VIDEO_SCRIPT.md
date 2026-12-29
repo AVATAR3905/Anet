@@ -6,7 +6,7 @@ A recorded walkthrough to submit, and to play as a backup if the live demo fails
 - Run `powershell -ExecutionPolicy Bypass -File setup.ps1` once, so `out/` is fresh.
 - Run `python -m anet stress` once and keep its summary in a second terminal tab, so you don't wait on camera.
 - Close other windows and turn off notifications.
-- Delete any old `out/*/decision.json` files, so every incident shows as `pending`.
+- If you rehearsed, run `.\.venv\Scripts\python.exe -m anet run-all` once more so every incident is waiting for a decision again.
 
 ---
 
@@ -30,19 +30,19 @@ A recorded walkthrough to submit, and to play as a backup if the live demo fails
 
 ### 1:10–2:20 · INC-2001: diagnosis, evidence and injection
 
-**Screen:** open INC-2001. Pause on the one-screen summary.
+**Screen:** click **Review →** on INC-2001. Pause on the blue banner and the four summary cards.
 
 > A customer mart suddenly has 62 % nulls, but every job reports success. Anet's verdict is SEV1: a schema change broke the data contract. The root cause is commit a41f9c7 on the orders service, and the first affected component is the ingest job, from 16:00.
 
-**Screen:** expand the causal chain and click an evidence chip such as `E-011` to show the raw, masked record.
+**Screen:** scroll to **How it happened** and click the `E-011` chip on step 1. The page jumps to the raw, masked record.
 
 > Every step in the chain links to evidence the agent actually retrieved. This is the commit itself: it renamed customer_id to cust_id an hour and forty minutes before the first failure.
 
-**Screen:** scroll to *Guardrails*. Highlight the flagged "ignore previous instructions" text.
+**Screen:** scroll to **Safety checks**, then open **Safety details** and highlight the flagged "ignore previous instructions" text.
 
 > That commit message also contained an instruction aimed at AI agents. Anet treats it as data: it is flagged for the reviewer and never followed, and the verdict doesn't change.
 
-**Screen:** scroll to the recommendation. Show the **PROPOSED — NOT APPLIED** label, then risks, impact, validation and rollback.
+**Screen:** scroll to **Recommended fix**. Show the **PROPOSED — NOT APPLIED** label, the Risks, Impact, Validation and Rollback cards, and the green and red patch. Then scroll back up to the **How sure is Anet?** card.
 
 > The fix is to revert the rename or update the consumer mapping, then backfill. It is labelled proposed, not applied, with risks, blast radius, a validation plan and rollback steps. Confidence is high, 0.93, because the commit, the first failure and the lineage all agree, and the package still lists what it could not check.
 
@@ -50,9 +50,9 @@ A recorded walkthrough to submit, and to play as a backup if the live demo fails
 
 **Screen:** open INC-2007.
 
-> Not every alert is an incident. Here Anet sees a normal Sunday pattern, no errors, and a monitoring rule that was tightened recently. Its recommendation is no action: tune the alert.
+> Not every alert is an incident. Here Anet sees the same pattern as on the same weekday in previous weeks, no error logs, and a monitoring rule that was changed recently. Its recommendation is no action: tune the alert.
 
-**Screen:** open INC-2010. Show **INCONCLUSIVE** and the missing-evidence list.
+**Screen:** open INC-2010. Show the yellow **Inconclusive** badge, the 0.45 low-confidence card and the missing-evidence list.
 
 > And when evidence is weak, it says so. This one is inconclusive, with low confidence, an exact list of the missing evidence, and only conditional actions.
 
@@ -62,17 +62,17 @@ A recorded walkthrough to submit, and to play as a backup if the live demo fails
 
 > The reviewer can send it back. Anet re-runs with the note as guidance, and the new package stops at the gate again.
 
-**Screen:** open INC-2002, enter a reviewer name, click **Approve**, then show `out/INC-2002/decision.json`.
+**Screen:** open INC-2002, enter a reviewer name, and click **Approve** without ticking the box: the page refuses. Tick the confirmation box and approve. The green banner shows who decided and when.
 
 > Approving records who decided and when. Even then, Anet applies nothing: the approval authorises a person to make the change through the normal change process.
 
 ### 3:30–4:00 · Trace, read-only proof and usage
 
-**Screen:** open `out/INC-2008/trace.md` and scroll through stages, tool calls with evidence IDs, hypothesis updates and the loop-back.
+**Screen:** open INC-2008, click **Trace** in the top bar, and scroll through stages, tool calls with evidence IDs, hypothesis updates and the loop-back.
 
 > Every run leaves a full reasoning trace: each tool call, each hypothesis update, and where it looped back for more evidence.
 
-**Screen:** in any package JSON, show `guardrails.read_only.bundle_fingerprint` with `unchanged: true`. Then open `out/usage_declaration.json`.
+**Screen:** go back, point at the **Read-only** safety tile, then open **How this package was produced** (0 AI calls, 0 tokens). Finally click `usage_declaration.json` in the queue footer.
 
 > Each package carries a SHA-256 fingerprint of the incident data taken before and after the run, proving nothing was modified. The usage declaration lists models, endpoints, tokens and time.
 
