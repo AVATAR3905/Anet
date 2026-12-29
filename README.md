@@ -39,7 +39,7 @@ Each command:
 
 Then open `out/index.html`, or review and decide in a browser with `python -m anet serve` (http://127.0.0.1:8765).
 
-**System requirements:** Windows, Linux or macOS with Python 3.11 or newer. Nothing else: no API key, no network, no database, no GPU. One investigation uses about 0.5 s of CPU and about 30 MB of memory. **Software dependencies:** the Python standard library only; the `anthropic` SDK is optional and used only by the Claude agent. **API and model configuration:** none for the default offline mode. To add an agent, see [Two ways to run the agent](#two-ways-to-run-the-agent); keys are read from environment variables only, never from files in the repository.
+**System requirements:** Windows, Linux or macOS with Python 3.11 or newer. Nothing else: no API key, no network, no database, no GPU. One investigation uses well under 1 s of CPU and about 30 MB of memory. **Software dependencies:** the Python standard library only; the `anthropic` SDK is optional and used only by the Claude agent. **API and model configuration:** none for the default offline mode. To add an agent, see [Two ways to run the agent](#two-ways-to-run-the-agent); keys are read from environment variables only, never from files in the repository.
 
 *Windows tip:* if pip prints a "long path" error while installing the optional `anthropic` package, setup carries on and everything else works. To use the Claude agent anyway, clone into a short path such as `C:\anet`, or enable Windows long-path support.
 
@@ -194,7 +194,8 @@ anet/
   grounding.py, remediation.py, gate.py, render.py, server.py, evaluate.py
 docs/  DESIGN.md · BUNDLE_FORMAT.md · OUTPUT_SCHEMA.md · AGENTS.md · RESEARCH.md · USAGE_DECLARATION.md · DEMO.md
 incidents/  10 practice bundles (+ _answers/, used only by eval)
-tests/      guardrails, generality, LLM-loop (mocked) tests
+tests/      guardrails, approval gate, generality, LLM-loop (mocked) tests
+presentation/  slides (PowerPoint and PDF) and the demo video script (PDF)
 ```
 
 ## Attribution

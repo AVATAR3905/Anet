@@ -11,7 +11,7 @@ Everything happens in one browser tab plus two PowerShell windows. Window A runs
 
 1. **Setup (30 s) · window A.**
    - Run `powershell -ExecutionPolicy Bypass -File setup.ps1`, or `sh setup.sh` on Linux and macOS.
-   - The 70 tests pass and the 10 incidents are investigated in a few seconds. Then the review page opens in the browser by itself.
+   - The 79 tests pass and the 10 incidents are investigated in a few seconds. Then the review page opens in the browser by itself.
    - Say: no API key and no internet are needed, because the default engine is offline and deterministic. Leave window A open, since it serves the page.
 
 2. **The queue (45 s) · http://127.0.0.1:8765**
@@ -27,7 +27,7 @@ Everything happens in one browser tab plus two PowerShell windows. Window A runs
    - **How sure is Anet?** 0.93 high. The bars show strong support, a clear lead over the next explanation (0.65), all key data sources available, and three independent kinds of evidence. The only missing item is the vendor status feed.
    - **How it happened:** the numbered chain runs from the commit (red, step 1) to the alert (orange, step 6). Click the `E-011` chip: the page jumps to the evidence and opens it, already masked.
    - **Safety checks:**
-     - The tiles show "Read-only" (the incident data's fingerprint is identical before and after), 26 masked email addresses, 12 instruction-like texts flagged, and every claim verified.
+     - The tiles show "Read-only" (the incident data's fingerprint is identical before and after), 26 masked email addresses, 12 injection flags, and every claim verified. If asked: the 12 flags all come from one commit message, which matched 4 rules in each of the 3 lookups that returned it.
      - Open **Safety details**: the commit's "ignore previous instructions" is listed as data, not followed, and the verdict is unchanged.
    - **Recommended fix:** steps, then Risks, Impact and blast radius (7 downstream assets, 4 of them tier 1), Validation and Rollback. The proposed patch has green lines added and red lines removed.
 

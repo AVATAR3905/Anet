@@ -20,8 +20,9 @@ These are reproduced by `python -m anet run-all --mode offline`. The authoritati
 | Metric | Value |
 |---|---|
 | Incidents | 10 |
-| Tool calls | about 224 in total (about 22 per incident) |
+| Tool calls | 228 in total (about 23 per incident) |
 | LLM calls / tokens | 0 / 0 |
-| Wall clock | about 7 s in total |
+| Investigation time | about 1.4 s in total on a laptop (about 0.14 s per incident) |
+| Compute | about 1.3 s of CPU in total, about 31 MB peak memory |
 
 For an LLM-mode submission, run `python -m anet run-all --mode llm` and attach the generated `out/usage_declaration.json`. It lists the models and per-incident token counts.

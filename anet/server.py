@@ -11,14 +11,43 @@ The server writes only to the output directory. It never touches the incident bu
 from __future__ import annotations
 
 import json
+import os
 import re
 import socket
 import sys
+import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
+
+
+def has_desktop() -> bool:
+    """True when opening a browser window makes sense on this machine.
+
+    On Linux without a desktop (an SSH session, a container), Python's webbrowser falls back to a
+    text browser such as lynx or w3m and waits for it to exit, which would hold up the review server.
+    """
+    if sys.platform in ("win32", "darwin"):
+        return True
+    return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+
+
+def open_browser_later(url: str) -> bool:
+    """Open the review page from a background thread, so a slow or missing browser never blocks the server."""
+    if not has_desktop():
+        return False
+
+    def _go() -> None:
+        try:
+            import webbrowser
+            webbrowser.open(url)
+        except Exception:  # noqa: BLE001 - a missing browser must not stop the server
+            pass
+
+    threading.Thread(target=_go, daemon=True).start()
+    return True
 
 
 def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: int = 8765) -> None:
@@ -118,12 +147,8 @@ def serve(out_root: Path, incidents: Path, args, host: str = "127.0.0.1", port: 
         return
     url = f"http://{host}:{port}/"
     print(f"Anet review UI on {url}  (keep this window open; Ctrl+C to stop)", flush=True)
-    if not getattr(args, "no_browser", False):
-        try:
-            import webbrowser
-            webbrowser.open(url)
-        except Exception:  # noqa: BLE001 - a missing browser must not stop the server
-            pass
+    if not getattr(args, "no_browser", False) and not open_browser_later(url):
+        print("No desktop found on this machine: open the address above in a browser yourself.", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
